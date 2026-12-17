@@ -1,50 +1,51 @@
-<!DOCTYPE html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<!DOCTYPE html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <title>BossBuddy · Analytics designs</title>
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500&amp;display=swap" rel="stylesheet">
 <style>
-html,body{margin:0;height:100%;background:#0B0C0F;overflow:hidden;font-family:Inter,sans-serif;color:#fff}
-#stage{position:fixed;inset:0;overflow-y:auto;overflow-x:hidden;background:#fff}
-#frame{width:1440px;height:1000px;border:0;display:block;transform-origin:top left}#sizer{position:relative;overflow:hidden}
-#bar{position:fixed;left:50%;bottom:14px;transform:translateX(-50%);max-width:calc(100% - 24px);display:flex;align-items:center;gap:8px;z-index:9}
-#name{display:none}
-#sw{display:flex;gap:4px;overflow-x:auto;max-width:100%;padding:4px;border-radius:999px;background:rgba(20,21,25,.92);backdrop-filter:blur(8px);box-shadow:0 10px 30px rgba(0,0,0,.25);scrollbar-width:none}
-#sw::-webkit-scrollbar{display:none}
-.grp{display:flex;align-items:center;gap:2px;padding:0 4px;border-left:1px solid #34363C}
-.grp:first-child{border-left:0}
-.gl{font-size:10px;font-weight:300;color:#A1A1AA;padding:0 6px;white-space:nowrap}
-#sw button{all:unset;cursor:pointer;width:32px;height:32px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:14px;font-weight:300;color:#fff;flex-shrink:0}
-#sw button[aria-pressed="true"]{background:#fff;color:#111216;font-weight:500}
-#sw button:focus-visible{outline:2px solid #fff;outline-offset:1px}
-.nav{all:unset;cursor:pointer;width:40px;height:40px;border-radius:50%;background:rgba(20,21,25,.92);display:flex;align-items:center;justify-content:center;flex-shrink:0;box-shadow:0 10px 30px rgba(0,0,0,.25)}
-
-#rot{position:fixed;z-index:9;top:10px;color:#fff;background:rgba(20,21,25,.85)!important;left:50%;transform:translateX(-50%);font-size:12px;font-weight:300;background:rgba(255,255,255,.12);padding:6px 12px;border-radius:999px;display:none;white-space:nowrap}
-@media (orientation:portrait) and (max-width:820px){#rot{display:block}}
+html,body{margin:0;height:100%;overflow:hidden;font-family:Inter,sans-serif;font-weight:300}
+*{box-sizing:border-box}
+#frame{position:fixed;inset:0;width:100%;height:100%;border:0;display:block}
+#dz{position:fixed;left:50%;bottom:16px;transform:translateX(-50%);z-index:5;display:flex;align-items:center;gap:2px;padding:4px;border-radius:999px;background:rgba(20,21,25,.92);backdrop-filter:blur(10px);box-shadow:0 10px 30px rgba(0,0,0,.25);color:#fff}
+#dz button{all:unset;cursor:pointer;height:38px;min-width:38px;border-radius:999px;display:flex;align-items:center;justify-content:center;gap:8px;font-size:14px;padding:0 6px}
+#dz #open{padding:0 14px;background:rgba(255,255,255,.1)}
+#dz button:focus-visible,#sheet button:focus-visible{outline:2px solid #fff;outline-offset:2px}
+#cur{font-weight:500}
+#shade{position:fixed;inset:0;background:rgba(15,23,42,.4);z-index:6;opacity:0;pointer-events:none;transition:opacity .25s}
+#sheet{position:fixed;left:50%;bottom:70px;transform:translate(-50%,16px);opacity:0;pointer-events:none;z-index:7;width:min(720px,calc(100% - 24px));max-height:calc(100% - 100px);overflow-y:auto;background:#fff;color:#211D1A;border-radius:22px;padding:18px;box-shadow:0 30px 80px rgba(0,0,0,.35);transition:.3s cubic-bezier(.2,.8,.2,1)}
+body.menu #shade{opacity:1;pointer-events:auto} body.menu #sheet{opacity:1;pointer-events:auto;transform:translate(-50%,0)}
+#sheet h2{margin:0 0 4px;font-size:18px;font-weight:500}
+#sheet p{margin:0 0 14px;font-size:13px;color:#5D554E}
+.g{margin-top:12px}.gl{font-size:12px;color:#5D554E;margin-bottom:8px}
+.gk{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}
+.gk button{all:unset;cursor:pointer;display:flex;align-items:center;gap:10px;padding:10px 12px;border:1px solid #E3E8F0;border-radius:14px;font-size:13px;min-height:44px}
+.gk button b{width:28px;height:28px;border-radius:50%;background:#F3F5F8;display:flex;align-items:center;justify-content:center;font-weight:500;flex-shrink:0}
+.gk button:hover{background:#F7F8FA}
+.gk button[aria-current="true"]{border-color:#1265DC;background:#E8F0FD}
+.gk button[aria-current="true"] b{background:#1265DC;color:#fff}
+.gk button:focus-visible{outline:2px solid #1265DC}
+@media (max-width:767px){#dz{bottom:calc(78px + env(safe-area-inset-bottom));left:12px;transform:none} #sheet{bottom:calc(130px + env(safe-area-inset-bottom))} .gk{grid-template-columns:1fr} #dz #name{display:none}}
+@media (prefers-reduced-motion:reduce){#sheet,#shade{transition:none}}
 </style></head><body>
-<div id="rot">Turn your phone sideways for a bigger view</div>
-<div id="stage"><div id="sizer"><iframe id="frame" title="Design preview" src="d/S.html"></iframe></div></div>
-<div id="bar"><button class="nav" id="prev" aria-label="Previous design"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m15 18-6-6 6-6"/></svg></button><div id="name"></div><nav id="sw" aria-label="Choose a design"><div class="grp"><span class="gl">Marketing</span><button data-k="D" title="Marketing posts" aria-label="D: Marketing posts">D</button><button data-k="E" title="Marketing posts" aria-label="E: Marketing posts">E</button><button data-k="F" title="Marketing posts" aria-label="F: Marketing posts">F</button></div><div class="grp"><span class="gl">Marketing analytics</span><button data-k="G" title="Marketing analytics tab" aria-label="G: Marketing analytics tab">G</button><button data-k="H" title="Marketing analytics tab" aria-label="H: Marketing analytics tab">H</button><button data-k="I" title="Marketing analytics tab" aria-label="I: Marketing analytics tab">I</button></div><div class="grp"><span class="gl">Analytics menu</span><button data-k="J" title="Analytics menu, colourful" aria-label="J: Analytics menu, colourful">J</button><button data-k="K" title="Analytics menu, colourful" aria-label="K: Analytics menu, colourful">K</button><button data-k="L" title="Analytics menu, colourful" aria-label="L: Analytics menu, colourful">L</button></div><div class="grp"><span class="gl">Every module</span><button data-k="M" title="Every module" aria-label="M: Every module">M</button><button data-k="N" title="Every module" aria-label="N: Every module">N</button><button data-k="O" title="Every module" aria-label="O: Every module">O</button><button data-k="P" title="Every module, dark" aria-label="P: Every module, dark">P</button><button data-k="Q" title="Health score" aria-label="Q: Health score">Q</button><button data-k="R" title="A column per module" aria-label="R: A column per module">R</button></div><div class="grp"><span class="gl">Animated</span><button data-k="S" title="Animated, light" aria-label="S: Animated, light">S</button><button data-k="T" title="Animated, dark" aria-label="T: Animated, dark">T</button><button data-k="U" title="Animated, soft colour" aria-label="U: Animated, soft colour">U</button></div></nav><button class="nav" id="next" aria-label="Next design"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m9 18 6-6-6-6"/></svg></button></div>
+<iframe id="frame" title="Design preview" src="about:blank"></iframe>
+<div id="dz"><button id="prev" aria-label="Previous design"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m15 18-6-6 6-6"/></svg></button><button id="open" aria-haspopup="dialog" aria-expanded="false">Design <span id="cur">S</span><span id="name"></span></button><button id="next" aria-label="Next design"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m9 18 6-6-6-6"/></svg></button></div>
+<div id="shade"></div>
+<div id="sheet" role="dialog" aria-label="Choose a design"><h2>BossBuddy · Analytics designs</h2><p>18 options. Pick one to see it full screen. Every screen works on phone, tablet and computer.</p><div class="g"><div class="gl">Marketing</div><div class="gk"><button data-k="D" aria-label="D: Marketing posts, inbox"><b>D</b><span>Marketing posts, inbox</span></button><button data-k="E" aria-label="E: Marketing posts, calendar"><b>E</b><span>Marketing posts, calendar</span></button><button data-k="F" aria-label="F: Marketing posts, board"><b>F</b><span>Marketing posts, board</span></button></div></div><div class="g"><div class="gl">Marketing analytics</div><div class="gk"><button data-k="G" aria-label="G: Marketing analytics tab"><b>G</b><span>Marketing analytics tab</span></button><button data-k="H" aria-label="H: Marketing analytics, story"><b>H</b><span>Marketing analytics, story</span></button><button data-k="I" aria-label="I: Marketing analytics, two sides"><b>I</b><span>Marketing analytics, two sides</span></button></div></div><div class="g"><div class="gl">Analytics menu</div><div class="gk"><button data-k="J" aria-label="J: Analytics menu, colourful"><b>J</b><span>Analytics menu, colourful</span></button><button data-k="K" aria-label="K: Analytics menu, blocks"><b>K</b><span>Analytics menu, blocks</span></button><button data-k="L" aria-label="L: Analytics menu, greeting"><b>L</b><span>Analytics menu, greeting</span></button></div></div><div class="g"><div class="gl">Every module</div><div class="gk"><button data-k="M" aria-label="M: Every module, rows"><b>M</b><span>Every module, rows</span></button><button data-k="N" aria-label="N: Every module, grid"><b>N</b><span>Every module, grid</span></button><button data-k="O" aria-label="O: Every module, side list"><b>O</b><span>Every module, side list</span></button><button data-k="P" aria-label="P: Every module, dark"><b>P</b><span>Every module, dark</span></button><button data-k="Q" aria-label="Q: Health score"><b>Q</b><span>Health score</span></button><button data-k="R" aria-label="R: A column per module"><b>R</b><span>A column per module</span></button></div></div><div class="g"><div class="gl">Animated · tap a card</div><div class="gk"><button data-k="S" aria-label="S: Animated, light"><b>S</b><span>Animated, light</span></button><button data-k="T" aria-label="T: Animated, dark"><b>T</b><span>Animated, dark</span></button><button data-k="U" aria-label="U: Animated, soft colour"><b>U</b><span>Animated, soft colour</span></button></div></div></div>
 <script>
-const ALL = [["D", "Marketing posts"], ["E", "Marketing posts"], ["F", "Marketing posts"], ["G", "Marketing analytics tab"], ["H", "Marketing analytics tab"], ["I", "Marketing analytics tab"], ["J", "Analytics menu, colourful"], ["K", "Analytics menu, colourful"], ["L", "Analytics menu, colourful"], ["M", "Every module"], ["N", "Every module"], ["O", "Every module"], ["P", "Every module, dark"], ["Q", "Health score"], ["R", "A column per module"], ["S", "Animated, light"], ["T", "Animated, dark"], ["U", "Animated, soft colour"]];
-const keys = ALL.map((a) => a[0]);
-let cur = 'S';
+const ALL = [["D", "Marketing posts, inbox"], ["E", "Marketing posts, calendar"], ["F", "Marketing posts, board"], ["G", "Marketing analytics tab"], ["H", "Marketing analytics, story"], ["I", "Marketing analytics, two sides"], ["J", "Analytics menu, colourful"], ["K", "Analytics menu, blocks"], ["L", "Analytics menu, greeting"], ["M", "Every module, rows"], ["N", "Every module, grid"], ["O", "Every module, side list"], ["P", "Every module, dark"], ["Q", "Health score"], ["R", "A column per module"], ["S", "Animated, light"], ["T", "Animated, dark"], ["U", "Animated, soft colour"]];
+const keys = ALL.map((a) => a[0]); let cur = 'S';
+const $ = (s) => document.querySelector(s);
 function show(k) {
-  cur = k;
-  document.getElementById('frame').src = 'd/' + k + '.html';
-  document.querySelectorAll('#sw button').forEach((b) => { b.setAttribute('aria-pressed', b.dataset.k === k); if (b.dataset.k === k) b.scrollIntoView({inline: 'center', block: 'nearest'}); });
-  document.getElementById('name').textContent = k + ' · ' + ALL.find((a) => a[0] === k)[1] + (('STU'.includes(k)) ? '  ·  tap a card to open it' : '');
-  history.replaceState(null, '', '#' + k);
+  cur = k; $('#frame').src = 'd/' + k + '.html';
+  $('#cur').textContent = k; $('#name').textContent = ' · ' + ALL.find((a) => a[0] === k)[1];
+  document.querySelectorAll('.gk button').forEach((b) => b.setAttribute('aria-current', b.dataset.k === k));
+  history.replaceState(null, '', '#' + k); menu(false);
 }
-document.getElementById('sw').addEventListener('click', (e) => { const b = e.target.closest('button'); if (b) show(b.dataset.k); });
+function menu(on) { document.body.classList.toggle('menu', on); $('#open').setAttribute('aria-expanded', on); }
+$('#open').onclick = () => menu(!document.body.classList.contains('menu'));
+$('#shade').onclick = () => menu(false);
+$('#sheet').addEventListener('click', (e) => { const b = e.target.closest('.gk button'); if (b) show(b.dataset.k); });
 const step = (d) => show(keys[(keys.indexOf(cur) + d + keys.length) % keys.length]);
-document.getElementById('prev').onclick = () => step(-1);
-document.getElementById('next').onclick = () => step(1);
-document.addEventListener('keydown', (e) => { if (e.key === 'ArrowRight') step(1); if (e.key === 'ArrowLeft') step(-1); });
-function fit() {
-  const s = innerWidth / 1440;
-  document.getElementById('frame').style.transform = 'scale(' + s + ')';
-  const sz = document.getElementById('sizer'); sz.style.width = innerWidth + 'px'; sz.style.height = Math.max(1000 * s, innerHeight) + 'px';
-}
-addEventListener('resize', fit); fit();
-const h = location.hash.slice(1).toUpperCase();
-show(keys.includes(h) ? h : 'S');
+$('#prev').onclick = () => step(-1); $('#next').onclick = () => step(1);
+document.addEventListener('keydown', (e) => { if (e.key === 'Escape') menu(false); });
+const h = location.hash.slice(1).toUpperCase(); show(keys.includes(h) ? h : 'S');
 </script></body></html>
