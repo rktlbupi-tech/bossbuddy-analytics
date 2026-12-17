@@ -78,6 +78,85 @@
   var fab = el('button'); fab.id = 'cai-fab'; fab.type = 'button'; fab.setAttribute('aria-label', 'Talk to CAI');
   fab.innerHTML = '<img src="' + LOGO + '" alt=""><span>Talk to CAI</span>'; fab.onclick = function () { openCai(); };
 
+  /* ---------- every menu item opens a screen (sample data) ---------- */
+  var MODS = {
+    Today: { sub: 'Good morning, Rajesh. Three things matter today.', stats: [['To do today', '6'], ['Enquiries waiting', '2'], ['Late invoices', '2'], ['Meetings', '1']],
+      lists: [['Do these first', 'check', [['Send reminders for 2 late invoices', 'Green Lane Dental, Kiran Builds'], ['Reply to 2 enquiries', 'From your website, this morning'], ['Call back Tom Evans', 'About his £4,600 price'], ['Post on WhatsApp', 'Thinking about starting a build this year? · 9:30am']]],
+        ['Coming up', 'row', [['Site visit · Priya Shah', 'Fri 10:30', 'When is my next meeting?'], ['Tiles arrive · Patel kitchen', 'Mon', 'What tasks are late?']]]] },
+    Customers: { sub: 'Everyone you work with, and who needs you next.', stats: [['New this month', '5'], ['Come back', '23'], ['Open deals', '9'], ['Win rate', '42%']],
+      lists: [['Customers', 'row', [['Patel Homes', 'Paid £3,200 · 2h ago', 'Tell me about Patel Homes', 'Top customer'], ['Green Lane Dental', 'Invoice #1042 is 5 days late', 'Which invoices are late?', '£1,200 late'], ['Tom Evans', 'Price sent £4,600 · waiting', 'Which prices are waiting?', 'Waiting'], ['Priya Shah', 'New · site visit Fri 10:30', 'When is my next meeting?', 'New'], ['Kiran Builds', 'Invoice #1039 is 2 days late', 'Which invoices are late?', '£700 late'], ['R. Gupta', 'Invoice #1046 due in 9 days', 'Which invoices are unpaid?', '£900']]]] },
+    Money: { sub: 'December so far.', stats: [['Money in', '£12,480'], ['Money out', '£4,215'], ['Unpaid', '£3,900'], ['Late', '£1,200']],
+      lists: [['Invoices', 'row', [['#1042 · Green Lane Dental', 'Late 5 days', 'Which invoices are late?', '£1,200'], ['#1045 · Tom Evans', 'Due in 3 days', 'Which invoices are unpaid?', '£1,100'], ['#1046 · R. Gupta', 'Due in 9 days', 'Which invoices are unpaid?', '£900'], ['#1039 · Kiran Builds', 'Late 2 days', 'Which invoices are late?', '£700'], ['#1041 · Patel Homes', 'Paid 2h ago', 'How much money came in?', '£3,200']]]] },
+    Business: { sub: 'Your company details, team and services.', stats: [['Team', '4'], ['Services', '5'], ['Areas you cover', '3'], ['Reviews', '4.8']],
+      lists: [['Services', 'row', [['Extensions', 'Most asked for', 'What do customers ask for most?'], ['Kitchens', '3 jobs this month', 'What do customers ask for most?'], ['Bathrooms', '2 jobs this month', 'What do customers ask for most?'], ['Repairs', 'Quick jobs', 'What do customers ask for most?'], ['Loft conversions', 'New', 'What do customers ask for most?']]],
+        ['Team', 'row', [['Rajesh Kumar', 'Owner', 'How is my business?'], ['Site lead', '2 jobs on now', 'What tasks are late?'], ['Office', 'Quotes and invoices', 'Which invoices are unpaid?']]]] },
+    Marketing: { sub: 'Your posts this week, on every platform.', stats: [['Posts done', '22 of 32'], ['Posting days', '15 of 28'], ['Enquiries', '38'], ['Best platform', 'WhatsApp']],
+      lists: [['This week', 'row', [['Thinking about starting a build this year?', 'WhatsApp · today 9:30am', 'Help me plan posts', 'Today'], ['A house gets built in a set order', 'Instagram · tomorrow 7:30pm', 'Help me plan posts'], ['The cheapest choice on site is rarely the cheapest', 'Facebook · Sat 1pm', 'Help me plan posts'], ['What a fair building quote should list', 'LinkedIn · Sun 11am', 'Help me plan posts']]]] },
+    Analytics: { sub: 'How your business is doing, in one place.', stats: [['Health score', '77'], ['Money in', '£12,480'], ['New customers', '5'], ['Things CAI did', '64']],
+      lists: [['Parts of your business', 'row', [['Money', 'Score 78 · up 4', 'How much money came in?'], ['Customers', 'Score 64 · lowest', 'How are my customers?'], ['Marketing', 'Score 71', 'How are my posts doing?'], ['Work', 'Score 82', 'What tasks are late?'], ['CAI', 'Score 90 · best', 'What did CAI do?']]]] },
+    Workspace: { sub: 'Tasks, meetings and reminders. Tick one when it is done.', stats: [['Done', '18 of 24'], ['Late', '3'], ['Meetings', '7'], ['Time saved', '9h']],
+      lists: [['Tasks', 'check', [['Send quote to R. Gupta', 'Late · was due Mon'], ['Order tiles for Patel kitchen', 'Late · was due Tue'], ['Call back Tom Evans', 'Late · was due Wed'], ['Book skip for Green Lane job', 'Due Fri'], ['Check plans for Priya Shah', 'Before Fri 10:30']]]] },
+    Knowledge: { sub: 'Guides you and CAI use to answer customers.', stats: [['Guides', '12'], ['Used by CAI', '41 times'], ['Added this month', '3']],
+      lists: [['Guides', 'row', [['How we price an extension', 'Used 14 times', 'How should I price an extension?'], ['What a fair quote should list', 'Used 9 times', 'What should a quote list?'], ['Kitchen fit, step by step', 'Used 7 times', 'How long does a kitchen fit take?'], ['Building rules checklist', 'Used 6 times', 'What building rules apply?']]]] },
+    Community: { sub: 'Builders helping builders. Tap the heart to like a post.', stats: [['Members', '1,240'], ['New posts today', '18'], ['Your posts', '3']],
+      lists: [['Latest', 'like', [['How do you handle customers who change the plan half way?', 'Sam · Leeds · 12 replies'], ['Best way to price a loft conversion in 2027?', 'Amir · Bristol · 8 replies'], ['Photo: before and after, garden room', 'Jo · Kent · 21 likes'], ['Which van racking do you use?', 'Dev · Leicester · 5 replies']]]] },
+    Apps: { sub: 'Connect the apps you already use. Tap to connect or disconnect.', stats: [['Connected', '3'], ['Ready to add', '3']],
+      lists: [['Apps', 'connect', [['WhatsApp Business', 'Messages and posts', 1], ['Gmail', 'Emails CAI drafts for you', 1], ['Instagram', 'Posts', 1], ['Outlook', 'Send from your own address', 0], ['Xero', 'Invoices and payments', 0], ['Google Calendar', 'Meetings', 0]]]] },
+    Settings: { sub: 'How BossBuddy and CAI work for you.', stats: [],
+      lists: [['CAI', 'toggle', [['Auto mode', 'CAI sends routine replies without asking', 0], ['Morning summary', 'A short note at 8am', 1], ['Weekly report by email', 'Every Monday', 1]]],
+        ['Notifications', 'toggle', [['New enquiries', 'Straight away', 1], ['Late invoices', 'Once a day', 1], ['Community replies', 'Off by default', 0]]]] },
+    More: { sub: 'Everything in BossBuddy.', stats: [], lists: [['Sections', 'nav', [['Business'], ['Marketing'], ['Analytics'], ['Workspace'], ['Knowledge'], ['Community'], ['Apps'], ['Settings']]]] }
+  };
+  var RAIL = {}, HOME = null, modEl = null;
+  function railName(r) { return (r.textContent || '').replace(/\d+/g, '').trim(); }
+  function setOn(name) {
+    Object.keys(RAIL).forEach(function (k) { RAIL[k].classList.toggle('on', k === name); if (k === name) RAIL[k].setAttribute('aria-current', 'page'); else RAIL[k].removeAttribute('aria-current'); });
+    document.querySelectorAll('#bnav button').forEach(function (b) { var on = b.dataset.go === name || (b.dataset.go === 'More' && !document.querySelector('#bnav button[data-go="' + name + '"]')); b.classList.toggle('on', on); });
+  }
+  function go(name) {
+    var page = document.querySelector('.page:not(.bbmod)');
+    if (name === HOME) { if (modEl) modEl.remove(); modEl = null; if (page) page.style.display = ''; setOn(name); return; }
+    var m = MODS[name]; if (!m || !page) return;
+    if (modEl) modEl.remove();
+    modEl = el('div', 'page bbmod'); modEl.setAttribute('role', 'main');
+    var icon = RAIL[name] && RAIL[name].querySelector('svg');
+    var h = '<div class="bm-head"><span class="bm-ic">' + (icon ? icon.outerHTML : '') + '</span><div><h1>' + name + '</h1><p>' + m.sub + '</p></div>' +
+      '<button type="button" class="bm-ask" data-q="Tell me about ' + name.toLowerCase() + '">' + '<img src="' + LOGO + '" alt="">Ask CAI</button></div>';
+    if (m.stats.length) h += '<div class="bm-stats">' + m.stats.map(function (s) { return '<div class="bm-stat"><span>' + s[0] + '</span><b>' + s[1] + '</b></div>'; }).join('') + '</div>';
+    m.lists.forEach(function (L) {
+      h += '<section class="bm-card"><h2>' + L[0] + '</h2>';
+      L[2].forEach(function (r, i) {
+        var right = '';
+        if (L[1] === 'row') right = r[3] ? '<em>' + r[3] + '</em>' : '<i class="bm-go">›</i>';
+        if (L[1] === 'check') right = '';
+        if (L[1] === 'like') right = '<i class="bm-heart" aria-hidden="true">♡</i>';
+        if (L[1] === 'connect') right = '<em class="bm-pill' + (r[2] ? ' on' : '') + '">' + (r[2] ? 'Connected' : 'Connect') + '</em>';
+        if (L[1] === 'toggle') right = '<i class="bm-tog' + (r[2] ? ' on' : '') + '" aria-hidden="true"></i>';
+        if (L[1] === 'nav') right = '<i class="bm-go">›</i>';
+        var lead = L[1] === 'check' ? '<i class="bm-box" aria-hidden="true"></i>' : (L[1] === 'nav' && RAIL[r[0]] ? '<span class="bm-ic sm">' + RAIL[r[0]].querySelector('svg').outerHTML + '</span>' : '');
+        h += '<button type="button" class="bm-row" data-kind="' + L[1] + '" data-i="' + i + '"' + (r[2] && typeof r[2] === 'string' ? ' data-q="' + r[2] + '"' : '') + (L[1] === 'nav' ? ' data-go="' + r[0] + '"' : '') +
+          ((L[1] === 'toggle' || L[1] === 'check') ? ' role="switch" aria-checked="' + (r[2] ? 'true' : 'false') + '"' : '') + '>' + lead +
+          '<span class="bm-tx"><span class="bm-t">' + r[0] + '</span>' + (r[1] ? '<span class="bm-s">' + r[1] + '</span>' : '') + '</span>' + right + '</button>';
+      });
+      h += '</section>';
+    });
+    modEl.innerHTML = h;
+    page.style.display = 'none'; page.parentNode.insertBefore(modEl, page.nextSibling);
+    modEl.addEventListener('click', function (e) {
+      var b = e.target.closest('button'); if (!b) return;
+      var kind = b.dataset.kind;
+      if (b.classList.contains('bm-ask')) return openCai(b.dataset.q);
+      if (kind === 'row') return openCai(b.dataset.q || 'Tell me about ' + b.querySelector('.bm-t').textContent);
+      if (kind === 'nav') return go(b.dataset.go);
+      if (kind === 'check') { var on = b.getAttribute('aria-checked') !== 'true'; b.setAttribute('aria-checked', on); b.classList.toggle('done', on); return showToast(on ? 'Done. Nice work.' : 'Moved back to your list.'); }
+      if (kind === 'toggle') { var t = b.querySelector('.bm-tog'); t.classList.toggle('on'); var v = t.classList.contains('on'); b.setAttribute('aria-checked', v); return showToast(b.querySelector('.bm-t').textContent + (v ? ' is on.' : ' is off.')); }
+      if (kind === 'like') { var hh = b.querySelector('.bm-heart'); var l = hh.textContent === '♡'; hh.textContent = l ? '♥' : '♡'; hh.classList.toggle('on', l); return; }
+      if (kind === 'connect') { var p = b.querySelector('.bm-pill'); var c = !p.classList.contains('on'); p.classList.toggle('on', c); p.textContent = c ? 'Connected' : 'Connect'; return showToast(b.querySelector('.bm-t').textContent + (c ? ' connected (preview).' : ' disconnected.')); }
+    });
+    modEl.scrollTop = 0; setOn(name);
+    try { stack(modEl); } catch (e) {}
+  }
+
   /* ---------- make the shell work ---------- */
   function keyable(n, label, fn) {
     n.setAttribute('role', 'button'); n.setAttribute('tabindex', '0'); if (label) n.setAttribute('aria-label', label);
@@ -89,7 +168,8 @@
     var search = document.querySelector('.search'); if (search) keyable(search, 'Search or ask CAI', function () { openCai(); });
     document.querySelectorAll('.rail .ri').forEach(function (r) {
       var name = (r.textContent || '').replace(/\d+/g, '').trim();
-      keyable(r, name, function () { if (r.classList.contains('on')) return; showToast(name + ' is not part of this preview. Analytics is live.'); });
+      RAIL[name] = r; if (r.classList.contains('on')) HOME = name;
+      keyable(r, name, function () { go(name); });
     });
     var pills = document.querySelectorAll('.top .pillb');
     pills.forEach(function (p, i) {
@@ -134,7 +214,7 @@
       b.type = 'button';
       b.innerHTML = '<span class="bi">' + (svg ? svg.outerHTML : '') + '</span>' + w + (badge ? '<span class="b">' + badge.textContent + '</span>' : '');
       if (src.classList.contains('on')) b.setAttribute('aria-current', 'page');
-      b.onclick = function () { if (!b.classList.contains('on')) showToast(w + ' is not part of this preview. Analytics is live.'); };
+      b.dataset.go = w; b.onclick = function () { go(w); };
       nav.appendChild(b);
     });
     document.body.appendChild(nav);

@@ -35,7 +35,7 @@ const ALL = [["D", "Marketing posts, inbox"], ["E", "Marketing posts, calendar"]
 const keys = ALL.map((a) => a[0]); let cur = 'S';
 const $ = (s) => document.querySelector(s);
 function show(k) {
-  cur = k; $('#frame').src = 'd/' + k + '.html?v=4';
+  cur = k; $('#frame').src = 'd/' + k + '.html?v=6';
   $('#cur').textContent = k; $('#name').textContent = ' · ' + ALL.find((a) => a[0] === k)[1];
   document.querySelectorAll('.gk button').forEach((b) => b.setAttribute('aria-current', b.dataset.k === k));
   history.replaceState(null, '', '#' + k); menu(false);
