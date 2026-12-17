@@ -47,5 +47,6 @@ $('#sheet').addEventListener('click', (e) => { const b = e.target.closest('.gk b
 const step = (d) => show(keys[(keys.indexOf(cur) + d + keys.length) % keys.length]);
 $('#prev').onclick = () => step(-1); $('#next').onclick = () => step(1);
 document.addEventListener('keydown', (e) => { if (e.key === 'Escape') menu(false); });
+window.addEventListener('message', (e) => { if (e.origin === location.origin && e.data && 'bbCai' in e.data) $('#dz').style.display = e.data.bbCai ? 'none' : ''; });
 const h = location.hash.slice(1).toUpperCase(); show(keys.includes(h) ? h : 'S');
 </script></body></html>

@@ -50,25 +50,27 @@
   var greeted = false;
   function add(cls, text) { var m = el('div', 'cp-msg ' + cls); m.textContent = text; body.appendChild(m); body.scrollTop = body.scrollHeight; return m; }
   function reply(r) {
-    var t = add('ai typing', 'CAI is thinking…');
+    var t = add('cp-ai typing', 'CAI is thinking…');
     setTimeout(function () {
       t.classList.remove('typing'); t.textContent = r.a;
       if (r.act) {
         var b = el('button', 'cp-do', r.act[0]); b.type = 'button';
-        b.onclick = function () { b.disabled = true; b.style.opacity = '.5'; add('me', r.act[0]); setTimeout(function () { add('ai', r.act[1]); showToast(r.act[1]); }, reduce ? 0 : 500); };
+        b.onclick = function () { b.disabled = true; b.style.opacity = '.5'; add('cp-me', r.act[0]); setTimeout(function () { add('cp-ai', r.act[1]); showToast(r.act[1]); }, reduce ? 0 : 500); };
         t.appendChild(document.createElement('br')); t.appendChild(b);
       }
       body.scrollTop = body.scrollHeight;
     }, reduce ? 0 : 650);
   }
-  function ask(q) { if (!q.trim()) return; add('me', q); reply(answer(q)); }
+  function ask(q) { if (!q.trim()) return; add('cp-me', q); reply(answer(q)); }
+  function tellParent(on) { try { if (window.parent !== window) window.parent.postMessage({ bbCai: on }, '*'); } catch (e) {} }
   function openCai(q) {
+    tellParent(true);
     document.body.classList.add('cai-open'); panel.setAttribute('aria-hidden', 'false');
-    if (!greeted) { greeted = true; add('ai', 'Hi Rajesh. I can see your numbers for December. What would you like to know?'); }
+    if (!greeted) { greeted = true; add('cp-ai', 'Hi Rajesh. I can see your numbers for December. What would you like to know?'); }
     if (q) ask(q);
     setTimeout(function () { input.focus({ preventScroll: true }); }, 300);
   }
-  function closeCai() { document.body.classList.remove('cai-open'); panel.setAttribute('aria-hidden', 'true'); }
+  function closeCai() { tellParent(false); document.body.classList.remove('cai-open'); panel.setAttribute('aria-hidden', 'true'); }
   panel.querySelector('.cp-x').onclick = closeCai; shade.onclick = closeCai;
   panel.querySelector('form').onsubmit = function (e) { e.preventDefault(); var v = input.value; input.value = ''; ask(v); };
   document.addEventListener('keydown', function (e) { if (e.key === 'Escape') closeCai(); });

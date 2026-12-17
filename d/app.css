@@ -29,8 +29,8 @@ body.cai-open #cai-panel{transform:none}
 .cp-x:focus-visible,.cp-chip:focus-visible,.cp-send:focus-visible{outline:2px solid #1265DC;outline-offset:2px}
 .cp-body{flex:1;overflow-y:auto;padding:18px;display:flex;flex-direction:column;gap:12px}
 .cp-msg{max-width:88%;padding:11px 14px;border-radius:16px;font-size:14px;line-height:1.5;white-space:pre-line;animation:cpin .3s cubic-bezier(.2,.8,.2,1) both}
-.cp-msg.me{align-self:flex-end;background:#1265DC;color:#fff;border-bottom-right-radius:6px}
-.cp-msg.ai{align-self:flex-start;background:#F3F5F8;border-bottom-left-radius:6px}
+.cp-msg.cp-me{align-self:flex-end;background:#1265DC;color:#fff;border-bottom-right-radius:6px}
+.cp-msg.cp-ai{align-self:flex-start;background:#F3F5F8;border-bottom-left-radius:6px}
 .cp-msg.typing{color:#5D554E}
 .cp-msg .cp-do{display:inline-flex;margin-top:10px;height:34px;padding:0 14px;border-radius:999px;background:#1265DC;color:#fff;align-items:center;font-size:13px;cursor:pointer;border:0;font-family:inherit}
 @keyframes cpin{from{opacity:0;transform:translateY(8px)}}
