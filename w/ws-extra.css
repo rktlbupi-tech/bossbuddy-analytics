@@ -13,3 +13,32 @@ body.ws-more-open .ws-more{transform:none;visibility:visible}
 .rail-item[data-analytics] svg{width:24px;height:24px}
 @media (min-width:1024px){.cai-panel[hidden]{display:none!important}}
 @media (max-width:1023px){.cai-panel .btn[data-act="cai-full"]{display:none}}
+/* 18 Dec: menu + top bar match the analytics designs exactly */
+.shell{--rail:96px}
+.rail.bbrail{background:#fff;border-right:1px solid #E3E8F0;display:flex;flex-direction:column;align-items:center;padding:18px 0 14px;gap:2px;width:96px;box-sizing:border-box}
+.bbrail .logo{display:block;margin-bottom:14px}
+.bbrail .logo img{width:44px;height:44px;border-radius:50%;background:#1265DC;display:block}
+.bbrail .rail-item{width:80px;height:58px;min-height:0;padding:0;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:5px;font-size:12px;line-height:15px;font-weight:300;border-radius:12px;color:#211D1A;flex:none}
+.bbrail .rail-item svg{width:22px;height:22px}
+.bbrail .rail-item:hover{background:#F0F2F4;color:#211D1A}
+.bbrail .rail-item[aria-current="page"]{background:#E8F0FD;color:#1265DC;font-weight:300}
+.bbrail .rail-item[aria-current="page"]::after{display:none}
+.bbrail .rail-item .count{position:absolute;top:5px;right:20px;min-width:16px;height:16px;border-radius:8px;background:#E94235;color:#fff;font-size:10px;display:flex;align-items:center;justify-content:center;padding:0 4px;box-sizing:border-box;border:0;font-weight:300}
+.bbrail .rail-item.sp{margin-top:auto}
+.topline.bbtop{gap:12px;height:72px}
+.bbtop .search{flex:0 1 480px;margin:0 auto;height:44px;border:1px solid #E3E8F0;border-radius:999px;background:#fff;padding:0 16px;color:#5D554E;display:flex;align-items:center;gap:10px}
+.bbtop .search input{height:40px;border:0;background:transparent;font:300 14px Inter,sans-serif;color:#211D1A;flex:1;min-width:0;outline:none;padding:0}
+.bbtop .search input::placeholder{color:#5D554E}
+.bbtop .search kbd{margin-left:auto;font-size:11px;border:1px solid #E3E8F0;border-radius:6px;padding:2px 6px;font-family:ui-monospace,monospace;background:#fff;color:#5D554E}
+.bbtop .pillb{height:44px;border:1px solid #E3E8F0;border-radius:999px;background:#fff;display:flex;align-items:center;gap:10px;padding:0 14px;color:#211D1A;font:300 14px Inter,sans-serif;cursor:pointer;text-decoration:none;flex:none}
+.bbtop .pillb.icon{width:44px;padding:0;justify-content:center}
+.bbtop .pillb.me{padding-left:7px}
+.bbtop .pillb .av{width:30px;height:30px;border-radius:50%;background:#F3D9C9;display:flex;align-items:center;justify-content:center;font-size:12px}
+.bbtop .tog{width:40px;height:22px;border-radius:11px;background:#E3E8F0;position:relative;transition:background .2s}
+.bbtop .tog::after{content:"";position:absolute;top:3px;left:3px;width:16px;height:16px;border-radius:50%;background:#fff;transition:left .2s}
+.bbtop .auto[aria-checked="true"] .tog{background:#1265DC}
+.bbtop .auto[aria-checked="true"] .tog::after{left:21px}
+@media (max-width:767px){.bbtop .auto,.bbtop .search kbd,.bbtop .nm{display:none}.bbtop .search{margin:0;flex:1}}
+.rail.bbrail{gap:2px!important;row-gap:2px!important}
+.bbrail .rail-item{margin:0!important}
+@media (max-width:767px){.rail.bbrail{display:none!important}}

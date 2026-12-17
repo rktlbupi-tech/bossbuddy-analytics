@@ -13,7 +13,8 @@
   /* where the "Analytics" rail item goes: the design the person came from */
   var back = 'S';
   try { back = sessionStorage.getItem('bbDesign') || 'S'; } catch (e) {}
-  document.querySelectorAll('[data-analytics]').forEach(function (a) { a.href = '../d/' + back + '.html?v=8'; });
+  document.querySelectorAll('[data-analytics]').forEach(function (a) { a.href = '../d/' + back + '.html?v=9'; });
+  document.querySelectorAll('[data-go]').forEach(function (a) { a.href = '../d/' + back + '.html?v=9&go=' + a.getAttribute('data-go'); });
 
   /* ---------- toast ---------- */
   var toasts = el('div', 'toasts'); toasts.setAttribute('role', 'status'); document.body.appendChild(toasts);
@@ -147,10 +148,9 @@
   if (tabs.indexOf(curName) < 0) more.setAttribute('aria-current', 'page');
   bar.appendChild(more); document.body.appendChild(bar);
   var sheet = el('div', 'ws-more'); sheet.setAttribute('role', 'dialog'); sheet.setAttribute('aria-label', 'More');
-  sheet.innerHTML = '<div class="grab" aria-hidden="true"></div><h2>More</h2>' + ['Business', 'Marketing', 'Calendar', 'Apps'].concat(['Settings']).map(function (n) {
-    var src = n === 'Settings' ? document.querySelector('.rail a[href^="WorkspaceAccount"]') : RI[n]; if (!src) return '';
-    var lbl = n === 'Calendar' ? 'Workspace' : n;
-    return '<a class="row" href="' + src.getAttribute('href') + '"><span class="tile sm">' + src.querySelector('svg').outerHTML + '</span><span class="body">' + lbl + '</span></a>';
+  sheet.innerHTML = '<div class="grab" aria-hidden="true"></div><h2>More</h2>' + ['Business', 'Marketing', 'Workspace', 'Apps', 'Knowledge', 'Community', 'Settings'].map(function (n) {
+    var src = RI[n]; if (!src) return '';
+    return '<a class="row" href="' + src.getAttribute('href') + '"><span class="tile sm">' + src.querySelector('svg').outerHTML + '</span><span class="body">' + n + '</span></a>';
   }).join('');
   document.body.appendChild(sheet);
   more.addEventListener('click', function (e) { e.preventDefault(); e.stopPropagation(); document.body.classList.add('ws-more-open'); });

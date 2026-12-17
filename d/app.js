@@ -154,7 +154,7 @@
   var WS = { Today: 'WorkspaceToday', Customers: 'WorkspaceCustomers', Money: 'WorkspaceMoney', Business: 'WorkspaceBusiness', Marketing: 'WorkspaceMarketing', Workspace: 'WorkspaceCalendar', Apps: 'WorkspaceApps', Settings: 'WorkspaceAccount' };
   try { var mk = /\/([A-Z])\.html/.exec(location.pathname); if (mk) sessionStorage.setItem('bbDesign', mk[1]); } catch (e) {}
   function go(name) {
-    if (name !== HOME && WS[name]) { location.href = '../w/' + WS[name] + '.html?v=8'; return; }
+    if (name !== HOME && WS[name]) { location.href = '../w/' + WS[name] + '.html?v=9'; return; }
     var page = document.querySelector('.page:not(.bbmod)');
     if (name === HOME) { if (modEl) modEl.remove(); modEl = null; if (page) page.style.display = ''; setOn(name); return; }
     var m = MODS[name]; if (!m || !page) return;
@@ -301,7 +301,8 @@
 
   function start() {
     document.body.appendChild(shade); document.body.appendChild(panel); document.body.appendChild(fab); document.body.appendChild(toast);
-    wire(); bottomNav(); stack(); window.addEventListener('load', function () { stack(); });
+    wire(); bottomNav(); stack();
+    var gp = /[?&]go=(\w+)/.exec(location.search); if (gp && gp[1] !== HOME) go(gp[1]); window.addEventListener('load', function () { stack(); });
     var mq = window.matchMedia('(max-width:767px)'); if (mq.addEventListener) mq.addEventListener('change', function () { location.reload(); });
     window.BBcai = openCai;
     document.addEventListener('click', function (e) {
