@@ -39,44 +39,82 @@
   var tt;
   function showToast(t) { toast.textContent = t; toast.classList.add('on'); clearTimeout(tt); tt = setTimeout(function () { toast.classList.remove('on'); }, 2400); }
 
-  /* ---------- CAI panel ---------- */
+  /* ---------- Talk to CAI panel (same look as the Workspace design's CAI panel) ---------- */
+  var FACE = 'cai.webp';
+  var SV = function (p) { return '<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">' + p + '</svg>'; };
+  var IC = {
+    pen: SV('<path d="M12 3H5a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2v-7"/><path d="M18.375 2.625a1 1 0 0 1 3 3l-9.013 9.014a2 2 0 0 1-.853.505l-2.873.84a.5.5 0 0 1-.62-.62l.84-2.873a2 2 0 0 1 .506-.852z"/>'),
+    hide: SV('<rect width="18" height="18" x="3" y="3" rx="2"/><path d="M15 3v18"/><path d="m8 9 3 3-3 3"/>'),
+    up: SV('<path d="m5 12 7-7 7 7"/><path d="M12 19V5"/>'),
+    mic: SV('<path d="M12 2a3 3 0 0 0-3 3v7a3 3 0 0 0 6 0V5a3 3 0 0 0-3-3z"/><path d="M19 10v2a7 7 0 0 1-14 0v-2"/><path d="M12 19v3"/>'),
+    lock: SV('<rect width="18" height="11" x="3" y="11" rx="2" ry="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/>')
+  };
+  var NEEDS = [['bad', '2 invoices late', '£1,900 · Green Lane Dental, Kiran Builds', 'Which invoices are late?'],
+    ['wait', '2 enquiries waiting', 'From your website', 'Where do enquiries come from?'],
+    ['info', '4 prices waiting for an answer', '£18,400', 'Which prices are waiting?'],
+    ['good', 'Patel Homes paid £3,200', 'Say thank you', 'Tell me about Patel Homes'],
+    ['info', 'Next: site visit, Priya Shah', 'Fri 10:30', 'When is my next meeting?']];
+  var where = (document.querySelector('.rail .ri.on') || { textContent: 'Analytics' }).textContent.replace(/\d+/g, '').trim() || 'Analytics';
   var shade = el('div'); shade.id = 'cai-shade';
   var panel = el('aside'); panel.id = 'cai-panel'; panel.setAttribute('aria-label', 'Talk to CAI'); panel.setAttribute('aria-hidden', 'true');
-  panel.innerHTML = '<div class="cp-head"><img src="' + LOGO + '" alt=""><div><div class="t">CAI</div><div class="s">Your business assistant</div></div><button class="cp-x" type="button" aria-label="Close CAI">' + ICON.x + '</button></div>' +
-    '<div class="cp-body" aria-live="polite"></div><div class="cp-chips"></div>' +
-    '<form class="cp-form"><label for="cp-in">Message CAI</label><input id="cp-in" autocomplete="off" placeholder="Ask CAI anything…"><button class="cp-send" type="submit" aria-label="Send">' + ICON.send + '</button></form>';
-  var body = panel.querySelector('.cp-body'), chips = panel.querySelector('.cp-chips'), input = panel.querySelector('input');
-  CHIPS.forEach(function (c) { var b = el('button', 'cp-chip', c); b.type = 'button'; b.onclick = function () { ask(c); }; chips.appendChild(b); });
+  panel.innerHTML = '<div class="ccp-grab" aria-hidden="true"></div>' +
+    '<div class="ccp-head"><span class="ccp-face"><img src="' + FACE + '" alt=""></span><div class="ccp-who"><strong>Talk to CAI</strong><span>Looking at ' + where + '</span></div>' +
+    '<button type="button" class="ccp-ib ccp-new" aria-label="New chat">' + IC.pen + '</button><button type="button" class="ccp-ib cp-x" aria-label="Hide Talk to CAI">' + IC.hide + '</button></div>' +
+    '<div class="ccp-thread" role="log" aria-live="polite" aria-label="Conversation with CAI"></div>' +
+    '<div class="ccp-foot"><div class="ccp-chips" aria-label="Suggestions"></div>' +
+    '<form class="ccp-composer"><div class="ccp-cform"><label class="ccp-sr" for="cp-in">Talk to CAI</label><input id="cp-in" autocomplete="off" placeholder="Talk to CAI">' +
+    '<button type="button" class="ccp-ib ccp-mic" aria-label="Speak to CAI" aria-pressed="false">' + IC.mic + '</button><button type="submit" class="ccp-send" aria-label="Send">' + IC.up + '</button></div>' +
+    '<p class="ccp-hint">' + IC.lock + ' Nothing goes out without your yes</p></form></div>';
+  var body = panel.querySelector('.ccp-thread'), chips = panel.querySelector('.ccp-chips'), input = panel.querySelector('input');
+  function needsCard() {
+    var c = el('section', 'ccp-needs'); c.setAttribute('aria-label', 'Needs your attention');
+    c.innerHTML = '<h3>Needs your attention</h3>' + NEEDS.map(function (n) { return '<div class="ccp-nrow"><span class="ccp-dot ' + n[0] + '"></span><span class="ccp-nb">' + n[1] + ' <span class="ccp-mu">· ' + n[2] + '</span></span><button type="button" class="ccp-nbtn" data-say="' + n[3] + '">Ask CAI</button></div>'; }).join('') +
+      '<button type="button" class="ccp-all" data-say="What should I do today?">Go through it with CAI</button>';
+    c.addEventListener('click', function (e) { var b = e.target.closest('[data-say]'); if (b) ask(b.dataset.say); });
+    return c;
+  }
+  function fresh() { body.innerHTML = ''; body.appendChild(needsCard()); add('cp-ai', 'Hi Rajesh. I can see your numbers for December. What would you like to know?'); }
+  CHIPS.forEach(function (c) { var b = el('button', 'ccp-chip', c); b.type = 'button'; b.onclick = function () { ask(c); }; chips.appendChild(b); });
   var greeted = false;
-  function add(cls, text) { var m = el('div', 'cp-msg ' + cls); m.textContent = text; body.appendChild(m); body.scrollTop = body.scrollHeight; return m; }
+  function add(cls, text) {
+    var me = cls.indexOf('cp-me') >= 0;
+    var m = el('div', 'ccp-msg ' + (me ? 'ccp-me' : 'ccp-cai'));
+    var t = el('div', 'ccp-text'); t.textContent = text; m.appendChild(t);
+    body.appendChild(m); body.scrollTop = body.scrollHeight; return t;
+  }
   function reply(r) {
-    var t = add('cp-ai typing', 'CAI is thinking…');
+    var m = el('div', 'ccp-msg ccp-cai'); m.innerHTML = '<span class="ccp-typing" aria-label="CAI is typing"><i></i><i></i><i></i></span>'; body.appendChild(m); body.scrollTop = body.scrollHeight;
     setTimeout(function () {
-      t.classList.remove('typing'); t.textContent = r.a;
+      m.remove(); var t = add('cp-ai', r.a);
       if (r.act) {
-        var b = el('button', 'cp-do', r.act[0]); b.type = 'button';
-        b.onclick = function () { b.disabled = true; b.style.opacity = '.5'; add('cp-me', r.act[0]); setTimeout(function () { add('cp-ai', r.act[1]); showToast(r.act[1]); }, reduce ? 0 : 500); };
-        t.appendChild(document.createElement('br')); t.appendChild(b);
+        var o = el('div', 'ccp-opts'); var b = el('button', 'ccp-yes', r.act[0]); b.type = 'button';
+        var n = el('button', 'ccp-no', 'Not now'); n.type = 'button';
+        b.onclick = function () { o.remove(); add('cp-me', r.act[0]); setTimeout(function () { add('cp-ai', r.act[1]); showToast(r.act[1]); }, reduce ? 0 : 500); };
+        n.onclick = function () { o.remove(); add('cp-ai', 'Okay. I will keep it ready for later.'); };
+        o.appendChild(b); o.appendChild(n); t.appendChild(o);
       }
       body.scrollTop = body.scrollHeight;
-    }, reduce ? 0 : 650);
+    }, reduce ? 0 : 900);
   }
   function ask(q) { if (!q.trim()) return; add('cp-me', q); reply(answer(q)); }
   function tellParent(on) { try { if (window.parent !== window) window.parent.postMessage({ bbCai: on }, '*'); } catch (e) {} }
   function openCai(q) {
     tellParent(true);
     document.body.classList.add('cai-open'); panel.setAttribute('aria-hidden', 'false');
-    if (!greeted) { greeted = true; add('cp-ai', 'Hi Rajesh. I can see your numbers for December. What would you like to know?'); }
+    if (!greeted) { greeted = true; fresh(); }
     if (q) ask(q);
     setTimeout(function () { input.focus({ preventScroll: true }); }, 300);
   }
   function closeCai() { tellParent(false); document.body.classList.remove('cai-open'); panel.setAttribute('aria-hidden', 'true'); }
   panel.querySelector('.cp-x').onclick = closeCai; shade.onclick = closeCai;
+  panel.querySelector('.ccp-new').onclick = function () { fresh(); showToast('New chat started.'); };
+  var mic = panel.querySelector('.ccp-mic');
+  mic.onclick = function () { var on = mic.getAttribute('aria-pressed') !== 'true'; mic.setAttribute('aria-pressed', on); showToast(on ? 'Listening… (voice is not part of this preview, type instead)' : 'Stopped listening.'); };
   panel.querySelector('form').onsubmit = function (e) { e.preventDefault(); var v = input.value; input.value = ''; ask(v); };
   document.addEventListener('keydown', function (e) { if (e.key === 'Escape') closeCai(); });
 
   var fab = el('button'); fab.id = 'cai-fab'; fab.type = 'button'; fab.setAttribute('aria-label', 'Talk to CAI');
-  fab.innerHTML = '<img src="' + LOGO + '" alt=""><span>Talk to CAI</span>'; fab.onclick = function () { openCai(); };
+  fab.innerHTML = '<img src="' + FACE + '" alt=""><span>Talk to CAI</span>'; fab.onclick = function () { openCai(); };
 
   /* ---------- every menu item opens a screen (sample data) ---------- */
   var MODS = {
@@ -113,7 +151,10 @@
     Object.keys(RAIL).forEach(function (k) { RAIL[k].classList.toggle('on', k === name); if (k === name) RAIL[k].setAttribute('aria-current', 'page'); else RAIL[k].removeAttribute('aria-current'); });
     document.querySelectorAll('#bnav button').forEach(function (b) { var on = b.dataset.go === name || (b.dataset.go === 'More' && !document.querySelector('#bnav button[data-go="' + name + '"]')); b.classList.toggle('on', on); });
   }
+  var WS = { Today: 'WorkspaceToday', Customers: 'WorkspaceCustomers', Money: 'WorkspaceMoney', Business: 'WorkspaceBusiness', Marketing: 'WorkspaceMarketing', Workspace: 'WorkspaceCalendar', Apps: 'WorkspaceApps', Settings: 'WorkspaceAccount' };
+  try { var mk = /\/([A-Z])\.html/.exec(location.pathname); if (mk) sessionStorage.setItem('bbDesign', mk[1]); } catch (e) {}
   function go(name) {
+    if (name !== HOME && WS[name]) { location.href = '../w/' + WS[name] + '.html?v=8'; return; }
     var page = document.querySelector('.page:not(.bbmod)');
     if (name === HOME) { if (modEl) modEl.remove(); modEl = null; if (page) page.style.display = ''; setOn(name); return; }
     var m = MODS[name]; if (!m || !page) return;

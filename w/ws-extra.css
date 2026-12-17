@@ -1,0 +1,15 @@
+/* preview-only additions: scrim, the phone "More" sheet, CAI reply buttons */
+.ws-scrim{position:fixed;inset:0;background:var(--scrim);z-index:84;opacity:0;pointer-events:none;transition:opacity var(--t-micro) var(--ease-out)}
+body.ws-cai-open .ws-scrim,body.ws-more-open .ws-scrim{opacity:1;pointer-events:auto}
+.ws-more{position:fixed;left:0;right:0;bottom:0;z-index:86;background:var(--panel);border-radius:var(--r-xl) var(--r-xl) 0 0;padding:0 0 calc(16px + env(safe-area-inset-bottom));transform:translateY(100%);transition:transform var(--t-reveal) var(--ease-settle);visibility:hidden}
+body.ws-more-open .ws-more{transform:none;visibility:visible}
+.ws-more .grab{width:36px;height:4px;border-radius:2px;background:var(--edge-2);margin:10px auto 8px}
+.ws-more h2{font-size:16px;font-weight:500;padding:4px 16px 8px}
+.ws-more .row:first-of-type{border-top:0}
+.cai-panel .opts .btn{height:32px}
+.cai-fab{padding:0;overflow:hidden}
+.cai-fab .cai-face img{background:var(--blue)}
+.cai-panel .cai-head .btn svg,.topline .btn svg{stroke-width:1.5}
+.rail-item[data-analytics] svg{width:24px;height:24px}
+@media (min-width:1024px){.cai-panel[hidden]{display:none!important}}
+@media (max-width:1023px){.cai-panel .btn[data-act="cai-full"]{display:none}}
