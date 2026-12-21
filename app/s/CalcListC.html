@@ -1,0 +1,198 @@
+<!DOCTYPE html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><meta name="theme-color" content="#FFFFFF"><meta name="apple-mobile-web-app-capable" content="yes"><title>BossBuddy</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500&amp;display=swap">
+<style>
+body{margin:0}
+*{font-weight:300;box-sizing:border-box}
+button{font-family:Inter,sans-serif;cursor:pointer;color:#211D1A}
+input{font-family:Inter,sans-serif;color:#211D1A;font-weight:300}
+input:focus{outline:none;border-color:#1265DC !important;box-shadow:0 0 0 3px rgba(18,101,220,.15)}
+.row:hover{background:#F6F7F9}
+.tile:hover{filter:brightness(.97)}
+.scroll::-webkit-scrollbar{display:none}
+</style>
+<style>html,body{margin:0;height:100%;overflow:hidden;background:#E9EAEC}
+#app{height:100%;height:100dvh;max-width:440px;margin:0 auto;position:relative;overflow:hidden;background:#F7F7F8;box-shadow:0 0 40px rgba(0,0,0,.08)}
+#bbToast{position:fixed;left:50%;bottom:96px;transform:translate(-50%,12px);opacity:0;pointer-events:none;z-index:60;background:#211D1A;color:#fff;font:300 14px/1.4 Inter,sans-serif;padding:10px 16px;border-radius:12px;max-width:calc(100% - 32px);transition:.2s}
+#bbToast.on{opacity:1;transform:translate(-50%,0)}
+#bbPick{position:fixed;left:0;top:50%;transform:translateY(-50%);border-radius:0 999px 999px 0 !important;z-index:70;height:40px;padding:0 16px;border:none;border-radius:999px;background:#111214;color:#fff;font:400 13px Inter,sans-serif;cursor:pointer;box-shadow:0 6px 20px rgba(0,0,0,.25)}
+#bbSheet{position:fixed;left:50%;bottom:12px;transform:translateX(-50%);z-index:71;width:min(420px,calc(100% - 20px));max-height:calc(100% - 80px);overflow-y:auto;background:#fff;color:#211D1A;border-radius:20px;padding:16px;font:300 14px Inter,sans-serif;box-shadow:0 20px 60px rgba(0,0,0,.3);display:none}
+#bbSheet.on{display:block}
+#bbSheet .hd{display:flex;align-items:center;justify-content:space-between}#bbSheet .tt{font-size:17px;font-weight:500}
+#bbSheet .nt{margin:6px 0 10px;font-size:13px}
+#bbSheet .sec{padding:10px 0;border-top:1px solid #EFEFF1}#bbSheet .row{display:flex;align-items:center;justify-content:space-between;margin-bottom:8px}#bbSheet .lb{font-weight:500}
+#bbSheet .chips{display:flex;flex-wrap:wrap;gap:6px}
+#bbSheet button{font:inherit;cursor:pointer;color:#211D1A}
+#bbSheet .chip{min-width:44px;height:36px;padding:0 12px;border-radius:999px;border:1px solid #D9DEE6;background:#fff}
+#bbSheet .chip.on{background:#111214;border-color:#111214;color:#fff}
+#bbSheet .go,#bbSheet [data-x=close]{height:32px;padding:0 12px;border-radius:999px;border:1px solid #D9DEE6;background:#fff;font-size:13px}
+#bbSheet .ft{display:flex;flex-wrap:wrap;gap:8px;padding-top:12px;border-top:1px solid #EFEFF1}
+#bbSheet .ft button{height:40px;padding:0 14px;border-radius:999px;border:1px solid #D9DEE6;background:#fff}
+#bbSheet .ft .pri{background:#1265DC;border-color:#1265DC;color:#fff}
+</style></head><body><div id="app"></div><template id="tpl">
+
+<div style="width:390px;height:1160px;background:#F0F2F4;font-family:Inter,sans-serif;color:#211D1A;display:flex;flex-direction:column;overflow:hidden;position:relative">
+  <div style="background:#FFFFFF;padding:8px 12px;display:flex;align-items:center;gap:6px;flex:none">
+    <button type="button" aria-label="Back" onClick="{{back}}" style="width:44px;height:44px;border:none;background:none;display:flex;align-items:center;justify-content:center"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#211D1A" stroke-width="1.8" aria-hidden="true"><path d="M19 12H5M11 6l-6 6 6 6"/></svg></button>
+    <button type="button" style="height:40px;padding:0 16px 0 4px;border:none;border-radius:999px;background:#1265DC;color:#FFFFFF;display:flex;align-items:center;gap:8px;font-size:15px"><span style="width:32px;height:32px;border-radius:50%;background:#0B3B80;display:flex;align-items:center;justify-content:center"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#FFFFFF" stroke-width="1.7" aria-hidden="true"><circle cx="12" cy="8" r="4"/><path d="M4 21c0-4 4-6 8-6s8 2 8 6"/></svg></span>Talk to CAI</button>
+  </div>
+  <sc-if value="{{list}}" hint-placeholder-val="{{ true }}">
+  <div class="scroll" style="flex:1;overflow-y:auto">
+  <div style="background:#FFFFFF;padding:4px 16px 16px">
+    <div style="font-size:12px;letter-spacing:.08em;color:#5D554E">KNOWLEDGE HUB</div>
+    <h1 style="margin:4px 0 0;font-size:16px;font-weight:500">Business calculators &amp; tools</h1>
+    <p style="margin:6px 0 0;font-size:13px;line-height:19px">Quick answers to the sums every founder does. Type your own numbers and the answer updates as you go. Nothing you type is saved.</p>
+    <label style="margin-top:14px;height:44px;border-radius:999px;background:#F0F2F4;display:flex;align-items:center;gap:10px;padding:0 16px">
+      <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#211D1A" stroke-width="1.8" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="M20 20l-4-4"/></svg>
+      <input value="{{q}}" onInput="{{setQ}}" placeholder="Search the calculators" aria-label="Search the calculators" style="border:0;background:transparent;font-size:15px;flex:1;min-width:0">
+    </label>
+  </div>
+    <div style="background:#FFFFFF;margin-top:6px;padding:14px 0 16px">
+      <h2 style="margin:0;padding:0 16px;font-size:14px;font-weight:500">Most used</h2>
+      <div class="scroll" style="display:flex;gap:10px;overflow-x:auto;padding:10px 16px 0">
+        <sc-for list="{{most}}" as="m" hint-placeholder-count="3">
+          <button type="button" class="tile" onClick="{{m.open}}" aria-label="{{m.title}}" style="{{m.bigS}}">
+            <span style="{{m.dotS}}"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="{{m.d}}"/></svg></span>
+            <span style="font-size:15px;font-weight:500">{{m.short}}</span>
+            <span style="font-size:12px;line-height:16px">{{m.line}}</span>
+          </button>
+        </sc-for>
+      </div>
+    </div>
+    <sc-if value="{{none}}" hint-placeholder-val="{{ false }}"><div style="background:#FFFFFF;margin-top:6px;padding:20px 16px;font-size:13px">No calculator matches that. Try another word.</div></sc-if>
+    <div style="background:#FFFFFF;margin-top:6px;padding-bottom:8px">
+      <h2 style="margin:0;padding:14px 16px 0;font-size:14px;font-weight:500">All calculators</h2>
+      <sc-for list="{{groups}}" as="g" hint-placeholder-count="4">
+        <div style="padding:14px 16px 4px;font-size:12px;letter-spacing:.08em;color:#5D554E;text-transform:uppercase">{{g.title}}</div>
+        <sc-for list="{{g.items}}" as="i" hint-placeholder-count="3">
+          <button type="button" class="row" onClick="{{i.open}}" style="width:100%;min-height:52px;border:none;background:#FFFFFF;text-align:left;padding:0 16px;display:flex;align-items:center;gap:12px">
+            <span style="{{i.smallS}}"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="{{i.d}}"/></svg></span>
+            <span style="flex:1;min-width:0"><span style="display:block;font-size:14px;font-weight:500">{{i.short}}</span><span style="display:block;font-size:12px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis">{{i.line}}</span></span>
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#5D554E" stroke-width="1.8" aria-hidden="true" style="flex:none"><path d="M9 6l6 6-6 6"/></svg>
+          </button>
+        </sc-for>
+      </sc-for>
+    </div>
+    <div style="height:24px"></div>
+  </div>
+  </sc-if>
+  <sc-if value="{{calc}}" hint-placeholder-val="{{ false }}">
+  <div class="scroll" style="flex:1;overflow-y:auto;padding-bottom:110px">
+    <div style="background:#FFFFFF;padding:4px 16px 16px">
+      <div style="font-size:12px;letter-spacing:.08em;color:#5D554E">KNOWLEDGE HUB</div>
+      <h1 style="margin:4px 0 0;font-size:16px;font-weight:500">Break-even calculator</h1>
+      <p style="margin:6px 0 0;font-size:13px;line-height:19px">How many sales a month cover your costs.</p>
+    </div>
+    <div style="background:#FFFFFF;margin-top:6px;padding:16px 16px 18px">
+      <h2 style="margin:0;font-size:14px;font-weight:500">Your numbers</h2>
+      <div style="margin-top:14px">
+        <div style="font-size:13px">Fixed costs a month</div>
+        <label style="margin-top:6px;height:48px;border:1px solid #D0D5DD;border-radius:10px;display:flex;align-items:center;padding:0 14px;gap:8px;background:#FFFFFF"><span style="font-size:15px">₹</span><input inputmode="numeric" value="{{fixed}}" onInput="{{set_fixed}}" aria-label="Fixed costs a month" style="border:0;background:transparent;font-size:15px;flex:1;min-width:0;height:44px"></label>
+        <div style="font-size:12px;margin-top:6px;line-height:17px">Rent, salaries, software: what you pay whatever you sell.</div>
+      </div>
+      <div style="margin-top:14px">
+        <div style="font-size:13px">Price of one sale</div>
+        <label style="margin-top:6px;height:48px;border:1px solid #D0D5DD;border-radius:10px;display:flex;align-items:center;padding:0 14px;gap:8px;background:#FFFFFF"><span style="font-size:15px">₹</span><input inputmode="numeric" value="{{price}}" onInput="{{set_price}}" aria-label="Price of one sale" style="border:0;background:transparent;font-size:15px;flex:1;min-width:0;height:44px"></label>
+        
+      </div>
+      <div style="margin-top:14px">
+        <div style="font-size:13px">Cost of one sale</div>
+        <label style="margin-top:6px;height:48px;border:1px solid #D0D5DD;border-radius:10px;display:flex;align-items:center;padding:0 14px;gap:8px;background:#FFFFFF"><span style="font-size:15px">₹</span><input inputmode="numeric" value="{{cost}}" onInput="{{set_cost}}" aria-label="Cost of one sale" style="border:0;background:transparent;font-size:15px;flex:1;min-width:0;height:44px"></label>
+        <div style="font-size:12px;margin-top:6px;line-height:17px">Materials, delivery, payment fees: what each sale costs you.</div>
+      </div>
+    </div>
+    <div style="background:#FFFFFF;margin-top:6px;padding:16px">
+      <h2 style="margin:0;font-size:14px;font-weight:500">What if you sell</h2>
+      <div style="display:flex;gap:6px;margin-top:10px">
+        <sc-for list="{{sellOpts}}" as="o" hint-placeholder-count="5"><button type="button" onClick="{{o.pick}}" style="{{o.s}}">{{o.label}}</button></sc-for>
+      </div>
+      <div style="font-size:15px;font-weight:500;margin-top:14px">{{sellLine}}</div>
+      <div style="height:8px;border-radius:999px;background:#F0F2F4;margin-top:10px;overflow:hidden"><div style="{{barS}}"></div></div>
+      <div style="font-size:13px;margin-top:8px">{{sellSub}}</div>
+    </div>
+    <div style="margin-top:6px">
+      <button type="button" onClick="{{toggleHow}}" aria-expanded="{{howOpen}}" class="row" style="width:100%%;min-height:52px;border:none;background:#FFFFFF;display:flex;align-items:center;justify-content:space-between;padding:0 16px;font-size:14px;font-weight:500">How it is worked out<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#211D1A" stroke-width="1.8" aria-hidden="true" style="{{howTurn}}"><path d="M6 9l6 6 6-6"/></svg></button>
+      <sc-if value="{{how}}" hint-placeholder-val="{{ true }}">
+        <div style="background:#FFFFFF;padding:0 16px 14px;display:flex;flex-direction:column;gap:10px;font-size:13px;line-height:19px">
+          <div><div style="font-size:12px;color:#5D554E">Each sale leaves</div>{{eqEach}}</div>
+          <div><div style="font-size:12px;color:#5D554E">Sales to break even</div>{{eqSales}}</div>
+          <div><div style="font-size:12px;color:#5D554E">Revenue at break-even</div>{{eqRev}}</div>
+        </div>
+      </sc-if>
+    </div>
+      <div style="padding:14px 16px 24px;font-size:12px;line-height:17px">A quick guide to help you plan, not financial or tax advice.</div>
+  </div>
+  <div style="position:absolute;left:0;right:0;bottom:0;background:#FFFFFF;box-shadow:0 -6px 20px rgba(17,24,39,.10);padding:14px 16px 30px;display:flex;align-items:center;gap:12px">
+    <span style="width:44px;height:44px;border-radius:12px;background:#E8F0FD;color:#1265DC;display:flex;align-items:center;justify-content:center;flex:none"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 4v16M8 20h8M4 8h16M4 8l-2.5 6h5zM20 8l-2.5 6h5z"/></svg></span>
+    <sc-if value="{{ok}}" hint-placeholder-val="{{ true }}"><div style="flex:1"><div style="font-size:12px">Break even at</div><div style="font-size:17px;font-weight:500">{{sales}} sales a month</div><div style="font-size:12px">{{rev}} revenue · {{each}} from each sale</div></div></sc-if>
+    <sc-if value="{{bad}}" hint-placeholder-val="{{ false }}"><div style="flex:1;font-size:13px;line-height:18px">{{badMsg}}</div></sc-if>
+  </div>
+  </sc-if>
+</div>
+</template><script type="text/x-dc" id="logic" data-props='{"$preview":{"width":390,"height":1160}}'>
+class Component extends DCLogic {
+constructor(p){super(p);this.state={screen:'list',q:'',grp:'all',fixed:150000,price:2000,cost:800,how:false,sell:150};}
+renderVals(){
+const S=this.state;
+const tone=[['#E8F0FD','#1265DC'],['#FEF3E2','#B54708'],['#E6F6EE','#067647'],['#F1ECFD','#6941C6']];
+const groups=['Raising money','Cash and profit','Pricing and growth','Tax and people'];
+const C=[
+['valuation',0,'Startup valuation calculator','Valuation','What a round says your company is worth, before and after the money.','M3 17l6-6 4 4 8-8M15 7h6v6'],
+['dilution',0,'Equity dilution calculator','Dilution','How much of your company you keep after each funding round.','M12 3v9h9M21 12a9 9 0 1 1-9-9'],
+['runway',1,'Cash runway calculator','Cash runway','How many months your cash lasts at today\'s spending.','M12 7v5l3 2M21 12a9 9 0 1 1-18 0 9 9 0 0 1 18 0z'],
+['breakeven',1,'Break-even calculator','Break-even','How many sales a month cover your costs.','M12 4v16M8 20h8M4 8h16M4 8l-2.5 6h5zM20 8l-2.5 6h5z'],
+['margin',1,'Profit margin calculator','Profit margin','Your profit, margin and markup from what you sell and what it costs.','M19 5L5 19M7 9a2 2 0 1 0 0-4 2 2 0 0 0 0 4zM17 19a2 2 0 1 0 0-4 2 2 0 0 0 0 4z'],
+['pricing',2,'Pricing calculator','Pricing','The price to charge for the margin or markup you want, with tax on top.','M3 12V3h9l9 9-9 9zM7.5 7.5h.01'],
+['cac',2,'Customer acquisition cost calculator','Customer cost','What each new customer costs you, and how fast they pay it back.','M9 11a4 4 0 1 0 0-8 4 4 0 0 0 0 8zM2 21c0-4 3-6 7-6s7 2 7 6M19 8v6M16 11h6'],
+['saas',2,'SaaS revenue calculator','SaaS revenue','Monthly and yearly recurring revenue as customers join and leave.','M17 2l4 4-4 4M3 11V9a3 3 0 0 1 3-3h15M7 22l-4-4 4-4M21 13v2a3 3 0 0 1-3 3H3'],
+['vat',3,'VAT and GST calculator','VAT and GST','Add VAT or GST to a price, or take it out of one.','M5 3h14v18l-3-2-2 2-2-2-2 2-2-2-3 2zM9 8h6M9 12h6'],
+['employee',3,'Employee cost calculator','Employee cost','What one employee really costs you a year, on top of their pay.','M3 7h18v13H3zM8 7V4h8v3M3 13h18']];
+const words=S.q.toLowerCase().split(/\s+/).filter(Boolean);
+const open=()=>this.setState({screen:'calc'});
+const item=(c,i)=>({title:c[2],short:c[3],line:c[4],d:c[5],open,
+ sep:i>0?'border-top:1px solid #EEF0F3':'',
+ tileS:'width:40px;height:40px;border-radius:10px;flex:none;display:flex;align-items:center;justify-content:center;background:'+tone[c[1]][0]+';color:'+tone[c[1]][1],
+ smallS:'width:32px;height:32px;border-radius:8px;flex:none;display:flex;align-items:center;justify-content:center;background:'+tone[c[1]][0]+';color:'+tone[c[1]][1],
+ cardS:'border:none;border-radius:14px;padding:14px;text-align:left;display:flex;flex-direction:column;gap:8px;min-height:148px;background:'+tone[c[1]][0],
+ dotS:'width:40px;height:40px;border-radius:50%;background:#FFFFFF;display:flex;align-items:center;justify-content:center;color:'+tone[c[1]][1],
+ bigS:'flex:none;width:220px;border:none;border-radius:16px;padding:16px;text-align:left;display:flex;flex-direction:column;gap:8px;background:'+tone[c[1]][0]});
+const shown=C.filter(c=>words.every(w=>(c[2]+' '+c[4]+' '+groups[c[1]]).toLowerCase().includes(w))&&(S.grp==='all'||S.grp===groups[c[1]]));
+const gs=groups.map((g,gi)=>({title:g,items:shown.filter(c=>c[1]===gi).map(item)})).filter(g=>g.items.length>0);
+const chips=['all',...groups].map(g=>({label:g==='all'?'All':g,pick:()=>this.setState({grp:g}),
+ s:'flex:none;height:32px;padding:0 12px;border-radius:999px;font-size:12px;border:1px solid '+(S.grp===g?'#E9EAEC;background:#E9EAEC':'#E3E8F0;background:#FFFFFF')}));
+const most=['breakeven','runway','pricing'].map(k=>item(C.find(c=>c[0]===k),0));
+const r=n=>'₹'+Math.round(n).toLocaleString('en-IN');
+const each=S.price-S.cost; const ok=each>0&&S.fixed>0;
+const sales=ok?Math.ceil(S.fixed/each):0; const rev=sales*S.price;
+const num=v=>Math.max(0,parseInt(String(v).replace(/[^0-9]/g,''),10)||0);
+const step=(k,by)=>()=>this.setState({[k]:Math.max(0,S[k]+by)});
+const sellOpts=[50,100,150,200,300];
+const covered=S.fixed>0?Math.round(S.sell*each/S.fixed*100):0;
+const profit=S.sell*each-S.fixed;
+return {
+ list:S.screen==='list', calc:S.screen==='calc',
+ back:()=>this.setState(S.screen==='calc'?{screen:'list'}:{q:'',grp:'all'}),
+ q:S.q, setQ:e=>this.setState({q:e.target.value}), groups:gs, none:gs.length===0, chips, most,
+ fixed:String(S.fixed), price:String(S.price), cost:String(S.cost),
+ fixedR:r(S.fixed), priceR:r(S.price), costR:r(S.cost),
+ set_fixed:e=>this.setState({fixed:num(e.target.value)}),
+ set_price:e=>this.setState({price:num(e.target.value)}),
+ set_cost:e=>this.setState({cost:num(e.target.value)}),
+ fixedDown:step('fixed',-10000), fixedUp:step('fixed',10000),
+ priceDown:step('price',-100), priceUp:step('price',100),
+ costDown:step('cost',-50), costUp:step('cost',50),
+ ok, bad:!ok,
+ sales:ok?sales.toLocaleString('en-IN'):'–', rev:ok?r(rev):'–', each:r(Math.max(each,0)),
+ badMsg: each<=0?'Each sale costs as much as it brings in, so more sales never cover the costs. Raise the price or lower the cost of one sale.':'Type your fixed costs to see the answer.',
+ eqEach: r(S.price)+' − '+r(S.cost)+' = '+r(each),
+ eqSales: ok? r(S.fixed)+' ÷ '+r(each)+' = '+sales.toLocaleString('en-IN')+' a month, rounded up':'–',
+ eqRev: ok? sales.toLocaleString('en-IN')+' × '+r(S.price)+' = '+r(rev):'–',
+ how:S.how, howOpen:String(S.how), toggleHow:()=>this.setState({how:!S.how}),
+ howTurn:S.how?'transform:rotate(180deg)':'',
+ sellOpts:sellOpts.map(n=>({label:String(n),pick:()=>this.setState({sell:n}),
+  s:'flex:1;height:40px;border-radius:10px;font-size:14px;border:1px solid '+(S.sell===n?'#1265DC;background:#E8F0FD;color:#1265DC':'#E3E8F0;background:#FFFFFF')})),
+ sellLine: profit>=0? 'You make '+r(profit)+' a month' : 'You lose '+r(-profit)+' a month',
+ sellSub: 'Your sales cover '+covered+'% of your fixed costs.',
+ barS:'height:100%;border-radius:999px;width:'+Math.min(100,covered)+'%;background:'+(profit>=0?'#067647':'#B54708'),
+ sellIs:String(S.sell)
+};}}
+</script><script src="../sections.js"></script><script src="../nav.js"></script><script src="../dc.js"></script><script>DC.boot()</script></body></html>

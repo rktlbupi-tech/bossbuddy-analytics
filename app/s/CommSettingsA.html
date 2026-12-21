@@ -1,0 +1,115 @@
+<!DOCTYPE html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><meta name="theme-color" content="#FFFFFF"><meta name="apple-mobile-web-app-capable" content="yes"><title>BossBuddy</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500&amp;display=swap">
+<style>
+body{margin:0}
+*{font-weight:300;box-sizing:border-box}
+sc-if{display:contents}
+button{font-family:inherit;cursor:pointer;color:#211D1A}
+button:hover{filter:brightness(0.97)}
+input,textarea{font-family:inherit;color:#211D1A}
+.t{font-weight:500}
+.ph{width:390px;height:844px;background:#F8FAFC;font-family:Inter,sans-serif;color:#211D1A;display:flex;flex-direction:column;position:relative;overflow:hidden}
+.bar{display:flex;align-items:center;gap:4px;padding:8px 12px 8px 4px;border-bottom:1px solid #E3E8F0;flex-shrink:0;background:#FFFFFF}
+.ib{width:44px;height:44px;border:none;background:none;display:flex;align-items:center;justify-content:center}
+.band{height:6px;background:#F0F2F4;flex-shrink:0}
+.sec{padding:16px;background:#FFFFFF}
+.lbl{font-size:12px;color:#5D554E}
+.eye{font-size:11px;color:#5D554E;letter-spacing:.06em;text-transform:uppercase;padding:14px 16px 4px;background:#FFFFFF}
+.p13{font-size:13px;line-height:1.5}
+.pri{height:48px;border-radius:10px;background:#1265DC;color:#FFFFFF;border:none;font-size:14px;width:100%;display:flex;align-items:center;justify-content:center;gap:8px}
+.sec2{height:48px;border-radius:10px;background:#FFFFFF;border:1px solid #E3E8F0;font-size:14px;width:100%;display:flex;align-items:center;justify-content:center;gap:8px}
+.dng{height:48px;border-radius:10px;background:#E94235;color:#FFFFFF;border:none;font-size:14px;width:100%}
+.chip{height:36px;padding:0 14px;border-radius:999px;border:1px solid #E3E8F0;background:#FFFFFF;font-size:13px;white-space:nowrap}
+.scr{flex:1;overflow-y:auto}
+.row{display:flex;align-items:center;gap:12px;width:100%;min-height:60px;padding:10px 16px;border:none;background:#FFFFFF;text-align:left}
+.row+.row{border-top:1px solid #F0F2F4}
+.tile{width:36px;height:36px;border-radius:10px;display:flex;align-items:center;justify-content:center;flex-shrink:0}
+.sw{width:51px;height:31px;border-radius:999px;border:none;position:relative;flex-shrink:0;padding:0}
+.sw i{position:absolute;top:3px;width:25px;height:25px;border-radius:999px;background:#FFFFFF;box-shadow:0 1px 3px rgba(0,0,0,.2)}
+.fl{display:block;font-size:12px;color:#5D554E;margin:12px 0 6px}
+.in{width:100%;height:48px;border:1px solid #E3E8F0;border-radius:10px;padding:0 14px;font-size:14px;outline-color:#1265DC;background:#FFFFFF}
+.ta{width:100%;min-height:88px;border:1px solid #E3E8F0;border-radius:10px;padding:12px 14px;font-size:14px;outline-color:#1265DC;resize:none;line-height:1.45}
+.scrim{position:absolute;inset:0;background:rgba(17,24,39,0.45);z-index:5}
+.sheet{position:absolute;left:0;right:0;bottom:0;background:#FFFFFF;border-radius:16px 16px 0 0;box-shadow:0 -6px 24px rgba(0,0,0,0.12);z-index:6;display:flex;flex-direction:column;max-height:800px}
+.grab{width:36px;height:4px;border-radius:999px;background:#E9EAEC;margin:8px auto 0;flex-shrink:0}
+.toast{position:absolute;left:16px;right:16px;bottom:28px;background:#211D1A;color:#FFFFFF;border-radius:10px;padding:12px 14px;font-size:13px;box-shadow:0 6px 20px rgba(0,0,0,0.18);z-index:9}
+</style>
+<style>html,body{margin:0;height:100%;overflow:hidden;background:#E9EAEC}
+#app{height:100%;height:100dvh;max-width:440px;margin:0 auto;position:relative;overflow:hidden;background:#F7F7F8;box-shadow:0 0 40px rgba(0,0,0,.08)}
+#bbToast{position:fixed;left:50%;bottom:96px;transform:translate(-50%,12px);opacity:0;pointer-events:none;z-index:60;background:#211D1A;color:#fff;font:300 14px/1.4 Inter,sans-serif;padding:10px 16px;border-radius:12px;max-width:calc(100% - 32px);transition:.2s}
+#bbToast.on{opacity:1;transform:translate(-50%,0)}
+#bbPick{position:fixed;left:0;top:50%;transform:translateY(-50%);border-radius:0 999px 999px 0 !important;z-index:70;height:40px;padding:0 16px;border:none;border-radius:999px;background:#111214;color:#fff;font:400 13px Inter,sans-serif;cursor:pointer;box-shadow:0 6px 20px rgba(0,0,0,.25)}
+#bbSheet{position:fixed;left:50%;bottom:12px;transform:translateX(-50%);z-index:71;width:min(420px,calc(100% - 20px));max-height:calc(100% - 80px);overflow-y:auto;background:#fff;color:#211D1A;border-radius:20px;padding:16px;font:300 14px Inter,sans-serif;box-shadow:0 20px 60px rgba(0,0,0,.3);display:none}
+#bbSheet.on{display:block}
+#bbSheet .hd{display:flex;align-items:center;justify-content:space-between}#bbSheet .tt{font-size:17px;font-weight:500}
+#bbSheet .nt{margin:6px 0 10px;font-size:13px}
+#bbSheet .sec{padding:10px 0;border-top:1px solid #EFEFF1}#bbSheet .row{display:flex;align-items:center;justify-content:space-between;margin-bottom:8px}#bbSheet .lb{font-weight:500}
+#bbSheet .chips{display:flex;flex-wrap:wrap;gap:6px}
+#bbSheet button{font:inherit;cursor:pointer;color:#211D1A}
+#bbSheet .chip{min-width:44px;height:36px;padding:0 12px;border-radius:999px;border:1px solid #D9DEE6;background:#fff}
+#bbSheet .chip.on{background:#111214;border-color:#111214;color:#fff}
+#bbSheet .go,#bbSheet [data-x=close]{height:32px;padding:0 12px;border-radius:999px;border:1px solid #D9DEE6;background:#fff;font-size:13px}
+#bbSheet .ft{display:flex;flex-wrap:wrap;gap:8px;padding-top:12px;border-top:1px solid #EFEFF1}
+#bbSheet .ft button{height:40px;padding:0 14px;border-radius:999px;border:1px solid #D9DEE6;background:#fff}
+#bbSheet .ft .pri{background:#1265DC;border-color:#1265DC;color:#fff}
+</style></head><body><div id="app"></div><template id="tpl">
+
+<div class="ph">
+<div class="bar"><button type="button" class="ib" aria-label="Back" onClick="{{onBack}}"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#211D1A" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg></button><div class="t" style="font-size:17px">My community settings</div></div>
+<div class="scr">
+<div class="sec" style="display:flex;flex-direction:column;align-items:center;text-align:center;padding:24px 16px 20px">
+  <div style="position:relative"><div class="t" style="width:88px;height:88px;border-radius:999px;background:#E8F0FD;color:#0B3B80;display:flex;align-items:center;justify-content:center;font-size:32px;flex-shrink:0">R</div><button type="button" aria-label="Choose a photo" onClick="{{onPhoto}}" style="position:absolute;right:-2px;bottom:-2px;width:34px;height:34px;border-radius:999px;background:#1265DC;border:3px solid #FFFFFF;display:flex;align-items:center;justify-content:center"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#FFFFFF" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 8h3l2-3h6l2 3h3v11H4z"/><circle cx="12" cy="13" r="3.5"/></svg></button></div>
+  <div class="t" style="font-size:19px;margin-top:12px">{{name}}</div>
+  <div class="p13" style="margin-top:2px">{{headline}} · {{city}} · {{industry}}</div>
+  <div class="p13" style="margin-top:8px;max-width:300px">{{about}}</div>
+  <button type="button" class="chip" style="margin-top:14px;display:flex;align-items:center;gap:6px" onClick="{{onEdit}}"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#211D1A" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 20h4L19 9l-4-4L4 16z"/></svg>Edit profile</button>
+  <div class="lbl" style="margin-top:10px">What every member sees about you.</div>
+</div>
+<div class="band"></div>
+<div class="eye">Privacy</div>
+<div class="row" style="min-height:72px"><div class="tile" style="background:#E8F0FD"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#1265DC" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2 12s3.5-7 10-7 10 7 10 7-3.5 7-10 7S2 12 2 12z"/><circle cx="12" cy="12" r="3"/></svg></div><div style="flex:1"><div style="font-size:14px">Show when I'm active</div><div class="p13" style="font-size:12px;margin-top:2px">Members see "Active now" while you're here. Never a last-seen time.</div></div><sc-if value="{{active}}" hint-placeholder-val="{{ false }}"><button type="button" role="switch" aria-checked="true" aria-label="Show when I'm active" class="sw" style="background:#1265DC" onClick="{{onActive}}"><i style="left:23px"></i></button></sc-if><sc-if value="{{notActive}}" hint-placeholder-val="{{ true }}"><button type="button" role="switch" aria-checked="false" aria-label="Show when I'm active" class="sw" style="background:#E9EAEC" onClick="{{onActive}}"><i style="left:3px"></i></button></sc-if></div>
+<div class="band"></div>
+<div class="eye">Alerts and people</div>
+<button type="button" class="row" onClick="{{onHear}}"><div class="tile" style="background:#FFF1DB"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#B26A00" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 16V11a6 6 0 0112 0v5l1.5 2h-15z"/><path d="M10 20a2 2 0 004 0"/></svg></div><div style="flex:1"><div style="font-size:14px">What you hear about</div><div style="font-size:12px;margin-top:2px;line-height:1.45">Messages and mentions always reach the bell. Only messages reach your phone between 10pm and 7am.</div></div><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#5D554E" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 6l6 6-6 6"/></svg></button>
+<button type="button" class="row" onClick="{{onBlocked}}"><div class="tile" style="background:#E9EAEC"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#211D1A" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="8"/><path d="M6.5 6.5l11 11"/></svg></div><div style="flex:1"><div style="font-size:14px">People you blocked</div><div style="font-size:12px;margin-top:2px">You haven't blocked anyone.</div></div><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#5D554E" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 6l6 6-6 6"/></svg></button>
+<div class="band"></div>
+<button type="button" class="row" onClick="{{onAskLeave}}"><div class="tile" style="background:#FDE7E5"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#E94235" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 4h4a2 2 0 012 2v12a2 2 0 01-2 2h-4"/><path d="M9 8l-4 4 4 4M5 12h10"/></svg></div><div style="flex:1"><div style="font-size:14px;color:#E94235">Leave the community</div><div style="font-size:12px;margin-top:2px;line-height:1.45">Hidden from everyone at once. Join again any time.</div></div></button>
+<div style="height:40px"></div>
+</div>
+<sc-if value="{{editing}}" hint-placeholder-val="{{ false }}"><div class="scrim" onClick="{{onCloseEdit}}"></div><div class="sheet"><div class="grab"></div>
+<div style="display:flex;align-items:center;justify-content:space-between;padding:8px 8px 0 16px"><div class="t" style="font-size:17px">Edit profile</div><button type="button" class="ib" aria-label="Close" onClick="{{onCloseEdit}}"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#211D1A" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg></button></div>
+<div style="overflow-y:auto;padding:0 16px 8px">
+<label class="fl">Your name</label><input class="in" data-f="name" value="{{d_name}}" onChange="{{c_name}}">
+<label class="fl">Headline</label><input class="in" data-f="headline" value="{{d_headline}}" onChange="{{c_headline}}">
+<div style="display:flex;gap:10px"><div style="flex:1"><label class="fl">City</label><input class="in" data-f="city" value="{{d_city}}" onChange="{{c_city}}"></div><div style="flex:1"><label class="fl">Industry</label><input class="in" data-f="industry" value="{{d_industry}}" onChange="{{c_industry}}"></div></div>
+<label class="fl">About you</label><textarea class="ta" data-f="about" value="{{d_about}}" onChange="{{c_about}}"></textarea>
+</div>
+<div style="padding:10px 16px 28px;border-top:1px solid #E3E8F0"><button type="button" class="pri" onClick="{{onSave}}">Save my profile</button></div>
+</div></sc-if>
+<sc-if value="{{leaving}}" hint-placeholder-val="{{ false }}"><div class="scrim" onClick="{{onCloseLeave}}"></div><div class="sheet"><div class="grab"></div><div style="padding:16px 16px 28px"><div class="t" style="font-size:17px">Leave the community?</div><div class="p13" style="margin-top:6px">Your profile and posts are hidden from everyone at once. Join again any time and they come back.</div><button type="button" class="dng" style="margin-top:18px" onClick="{{onLeave}}">Leave the community</button><button type="button" class="sec2" style="margin-top:8px" onClick="{{onCloseLeave}}">Stay</button></div></div></sc-if>
+<sc-if value="{{hasToast}}" hint-placeholder-val="{{ false }}"><div role="status" class="toast">{{toast}}</div></sc-if>
+</div>
+</template><script type="text/x-dc" id="logic" data-props='{"$preview":{"width":390,"height":844}}'>
+class Component extends DCLogic {
+  constructor(props) { super(props); this.state = { name: 'Rajesh', headline: 'Founder', city: 'Lucknow', industry: 'Auto industry', about: 'This is all about myself', active: false, leaving: false, toast: '', editing: false, draft: {} }; }
+  binds() { const o = {}; ['name','headline','city','industry','about'].forEach(k => { o['d_' + k] = this.state.draft[k] || ''; o['c_' + k] = e => this.setState({ draft: { ...this.state.draft, [k]: e.target.value } }); }); return o; }
+  renderVals() {
+    const s = this.state;
+    return { name: s.name, headline: s.headline, city: s.city, industry: s.industry, about: s.about, editing: s.editing,
+      hasToast: !!s.toast, toast: s.toast, active: s.active, notActive: !s.active, leaving: s.leaving,
+      onBack: () => this.say('Back to the Community menu'),
+      onActive: () => { const a = !s.active; this.setState({ active: a }); this.say(a ? 'Members now see "Active now" while you\'re here' : 'Your activity is hidden'); },
+      onHear: () => this.say('What you hear about opens'),
+      onBlocked: () => this.say('People you blocked opens: you haven\'t blocked anyone'),
+      onPhoto: () => this.say('Choose a photo: a JPG or PNG, up to 5 MB'),
+      onAskLeave: () => this.setState({ leaving: true }), onCloseLeave: () => this.setState({ leaving: false }),
+      onLeave: () => { this.setState({ leaving: false }); this.say('You left the community. Join again any time.'); },
+      onEdit: () => this.setState({ editing: true, draft: { name: s.name, headline: s.headline, city: s.city, industry: s.industry, about: s.about } }), onCloseEdit: () => this.setState({ editing: false }),
+      onSave: () => { const d = s.draft; if (!d.name.trim()) { this.say('Add your name first'); return; } this.setState({ ...d, editing: false }); this.say('Profile saved'); },
+      ...this.binds(),
+    };
+  }
+  say(t) { this.setState({ toast: t }); clearTimeout(this.tm); this.tm = setTimeout(() => this.setState({ toast: '' }), 2400); }
+  v(k) { const e = document.querySelector('[data-f="' + k + '"]'); return e ? e.value.trim() : ''; }
+}
+</script><script src="../sections.js"></script><script src="../nav.js"></script><script src="../dc.js"></script><script>DC.boot()</script></body></html>

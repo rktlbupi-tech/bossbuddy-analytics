@@ -1,0 +1,112 @@
+<!DOCTYPE html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><meta name="theme-color" content="#FFFFFF"><meta name="apple-mobile-web-app-capable" content="yes"><title>BossBuddy</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500&amp;display=swap">
+<style>
+body{margin:0}
+*{font-weight:300;box-sizing:border-box}
+sc-if{display:contents}
+button{font-family:inherit;cursor:pointer;color:#211D1A}
+button:hover{filter:brightness(0.97)}
+textarea{font-family:inherit}
+.t{font-weight:500}
+.ph{width:390px;height:844px;background:#FFFFFF;font-family:Inter,sans-serif;color:#211D1A;display:flex;flex-direction:column;position:relative;overflow:hidden}
+.bar{display:flex;align-items:center;gap:4px;padding:8px 12px 8px 4px;border-bottom:1px solid #E3E8F0;flex-shrink:0}
+.ib{width:44px;height:44px;border:none;background:none;display:flex;align-items:center;justify-content:center}
+.band{height:6px;background:#F0F2F4;flex-shrink:0}
+.sec{padding:16px}
+.lbl{font-size:12px;color:#5D554E}
+.p13{font-size:13px;line-height:1.5}
+.pri{height:48px;border-radius:10px;background:#1265DC;color:#FFFFFF;border:none;font-size:14px;width:100%;display:flex;align-items:center;justify-content:center;gap:8px}
+.pri svg{stroke:#FFFFFF}
+.sec2{height:48px;border-radius:10px;background:#FFFFFF;border:1px solid #E3E8F0;font-size:14px;width:100%;display:flex;align-items:center;justify-content:center;gap:8px}
+.txt{height:44px;border:none;background:none;font-size:14px;width:100%}
+.chip{height:36px;padding:0 14px;border-radius:999px;border:1px solid #E3E8F0;background:#FFFFFF;font-size:13px;white-space:nowrap}
+.chip.on{background:#E8F0FD;border-color:#1265DC;color:#0B3B80}
+.scr{flex:1;overflow-y:auto}
+.scrim{position:absolute;inset:0;background:rgba(17,24,39,0.45);z-index:5}
+.sheet{position:absolute;left:0;right:0;bottom:0;background:#FFFFFF;border-radius:16px 16px 0 0;box-shadow:0 -6px 24px rgba(0,0,0,0.12);z-index:6}
+.grab{width:36px;height:4px;border-radius:999px;background:#E9EAEC;margin:8px auto 0}
+.toast{position:absolute;left:16px;right:16px;bottom:28px;background:#211D1A;color:#FFFFFF;border-radius:10px;padding:12px 14px;font-size:13px;box-shadow:0 6px 20px rgba(0,0,0,0.18);z-index:9}
+
+</style>
+<style>html,body{margin:0;height:100%;overflow:hidden;background:#E9EAEC}
+#app{height:100%;height:100dvh;max-width:440px;margin:0 auto;position:relative;overflow:hidden;background:#F7F7F8;box-shadow:0 0 40px rgba(0,0,0,.08)}
+#bbToast{position:fixed;left:50%;bottom:96px;transform:translate(-50%,12px);opacity:0;pointer-events:none;z-index:60;background:#211D1A;color:#fff;font:300 14px/1.4 Inter,sans-serif;padding:10px 16px;border-radius:12px;max-width:calc(100% - 32px);transition:.2s}
+#bbToast.on{opacity:1;transform:translate(-50%,0)}
+#bbPick{position:fixed;left:0;top:50%;transform:translateY(-50%);border-radius:0 999px 999px 0 !important;z-index:70;height:40px;padding:0 16px;border:none;border-radius:999px;background:#111214;color:#fff;font:400 13px Inter,sans-serif;cursor:pointer;box-shadow:0 6px 20px rgba(0,0,0,.25)}
+#bbSheet{position:fixed;left:50%;bottom:12px;transform:translateX(-50%);z-index:71;width:min(420px,calc(100% - 20px));max-height:calc(100% - 80px);overflow-y:auto;background:#fff;color:#211D1A;border-radius:20px;padding:16px;font:300 14px Inter,sans-serif;box-shadow:0 20px 60px rgba(0,0,0,.3);display:none}
+#bbSheet.on{display:block}
+#bbSheet .hd{display:flex;align-items:center;justify-content:space-between}#bbSheet .tt{font-size:17px;font-weight:500}
+#bbSheet .nt{margin:6px 0 10px;font-size:13px}
+#bbSheet .sec{padding:10px 0;border-top:1px solid #EFEFF1}#bbSheet .row{display:flex;align-items:center;justify-content:space-between;margin-bottom:8px}#bbSheet .lb{font-weight:500}
+#bbSheet .chips{display:flex;flex-wrap:wrap;gap:6px}
+#bbSheet button{font:inherit;cursor:pointer;color:#211D1A}
+#bbSheet .chip{min-width:44px;height:36px;padding:0 12px;border-radius:999px;border:1px solid #D9DEE6;background:#fff}
+#bbSheet .chip.on{background:#111214;border-color:#111214;color:#fff}
+#bbSheet .go,#bbSheet [data-x=close]{height:32px;padding:0 12px;border-radius:999px;border:1px solid #D9DEE6;background:#fff;font-size:13px}
+#bbSheet .ft{display:flex;flex-wrap:wrap;gap:8px;padding-top:12px;border-top:1px solid #EFEFF1}
+#bbSheet .ft button{height:40px;padding:0 14px;border-radius:999px;border:1px solid #D9DEE6;background:#fff}
+#bbSheet .ft .pri{background:#1265DC;border-color:#1265DC;color:#fff}
+</style></head><body><div id="app"></div><template id="tpl">
+
+<div class="ph">
+  <div class="bar"><button type="button" class="ib" aria-label="Back" onClick="{{onBack}}"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#211D1A" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 5l-7 7 7 7"></path></svg></button><div class="t" style="font-size:17px">Email settings</div></div>
+  <div class="scr">
+    <div class="sec" style="padding-bottom:4px"><div class="p13">Choose how your emails go out. Replies always come back to you.</div>
+      <div class="lbl" style="margin-top:12px">THREE WAYS, THE FIRST ONE READY IS USED</div></div>
+    <div style="margin:8px 16px 0;border:1px solid #E3E8F0;border-radius:10px">
+      <div style="display:flex;gap:12px;padding:16px"><div style="width:40px;height:40px;border-radius:10px;background:#E8F0FD;display:flex;align-items:center;justify-content:center;flex-shrink:0"><svg width="20" height="20" viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="5" width="11" height="14" rx="2" fill="#1265DC"></rect><path d="M14 8h6v8h-6" fill="none" stroke="#1265DC" stroke-width="1.6"></path><circle cx="8.5" cy="12" r="2.6" fill="none" stroke="#FFFFFF" stroke-width="1.6"></circle></svg></div>
+        <div style="flex:1"><div style="display:flex;align-items:center;gap:8px"><span class="t" style="font-size:15px">Your Outlook</span><sc-if value="{{outlook}}" hint-placeholder-val="{{ false }}"><span style="font-size:12px;padding:2px 10px;border-radius:999px;background:#E5F5EC;color:#1F6B3F">In use</span></sc-if></div>
+          <div class="p13" style="margin-top:2px">Send from your own mailbox and read your inbox here.</div><sc-if value="{{notOutlook}}" hint-placeholder-val="{{ true }}"><button type="button" class="pri" style="margin-top:10px;height:40px" onClick="{{onOutlook}}">Connect Outlook</button></sc-if><sc-if value="{{outlook}}" hint-placeholder-val="{{ false }}"><button type="button" class="txt" style="height:36px;width:auto;padding:0;color:#E94235;margin-top:4px" onClick="{{onDisconnect}}">Disconnect</button></sc-if></div></div>
+      <div style="height:1px;background:#E3E8F0;margin-left:68px"></div>
+      <div style="display:flex;gap:12px;padding:16px"><div style="width:40px;height:40px;border-radius:10px;background:#E8F0FD;display:flex;align-items:center;justify-content:center;flex-shrink:0"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#1265DC" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="4"></circle><path d="M16 12v1.5a2.5 2.5 0 005 0V12a9 9 0 10-3.5 7.1"></path></svg></div>
+        <div style="flex:1"><div style="display:flex;align-items:center;gap:8px"><span class="t" style="font-size:15px">Your own address</span></div>
+          <div class="p13" style="margin-top:2px">Add an address you own. We check it is yours first.</div><sc-if value="{{hasAddr}}" hint-placeholder-val="{{ false }}">
+        <div style="border:1px solid #E3E8F0;border-radius:10px;padding:12px 14px;margin-top:10px">
+          <div style="display:flex;align-items:center;gap:8px"><span style="flex:1;font-size:14px">{{addr}}</span><span style="font-size:12px;padding:3px 10px;border-radius:999px;background:#FDF1E1;color:#8A4B00">Waiting</span></div>
+          <div class="p13" style="margin-top:6px;color:#211D1A">Amazon, our sending service, has emailed this address. Click the link in it, then check again.</div>
+          <div style="display:flex;gap:8px;margin-top:10px"><button type="button" class="sec2" style="height:40px;flex:1" onClick="{{onCheck}}">Check again</button><button type="button" class="sec2" style="height:40px;width:auto;padding:0 14px;color:#E94235" onClick="{{onRemove}}">Remove</button></div>
+        </div>
+      </sc-if><button type="button" class="txt" style="height:36px;width:auto;padding:0;color:#1265DC;margin-top:4px;display:flex;align-items:center;gap:6px" onClick="{{onAdd}}"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#1265DC" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 5v14M5 12h14"></path></svg>Add an address</button></div></div>
+      <div style="height:1px;background:#E3E8F0;margin-left:68px"></div>
+      <div style="display:flex;gap:12px;padding:16px"><div style="width:40px;height:40px;border-radius:10px;background:#E8F0FD;display:flex;align-items:center;justify-content:center;flex-shrink:0"><img src="../a/56622b7e3d4cfc89e9c75ea0be8d5f01.svg" alt="" width="22" height="22" style="border-radius:999px"></div>
+        <div style="flex:1"><div style="display:flex;align-items:center;gap:8px"><span class="t" style="font-size:15px">BossBuddy</span><sc-if value="{{notOutlook}}" hint-placeholder-val="{{ true }}"><span style="font-size:12px;padding:2px 10px;border-radius:999px;background:#E5F5EC;color:#1F6B3F">In use</span></sc-if></div>
+          <div class="p13" style="margin-top:2px">From no-reply@bossbuddy.io, with Goddess &amp; Co on it.</div></div></div>
+    </div>
+    <div class="lbl" style="padding:12px 16px">Nothing has gone out yet.</div>
+  </div>
+  <sc-if value="{{sheet}}" hint-placeholder-val="{{ false }}">
+    <div class="scrim" onClick="{{onClose}}"></div>
+    <div class="sheet"><div class="grab"></div>
+      <div style="padding:12px 16px 24px">
+        <div class="t" style="font-size:17px">Add your own address</div>
+        <div class="p13" style="margin-top:6px">An email address, or a whole domain like goddessco.com. We send a link to check it is yours.</div>
+        <input data-addr="" aria-label="Email address or domain" placeholder="you@yourcompany.com" style="margin-top:14px;width:100%;height:48px;border:1px solid #E3E8F0;border-radius:10px;padding:0 14px;font-size:14px;font-family:inherit;outline-color:#1265DC">
+        <button type="button" class="pri" style="margin-top:14px" onClick="{{onSave}}">Add address</button>
+        <button type="button" class="txt" onClick="{{onClose}}">Not now</button>
+      </div></div>
+  </sc-if>
+  <sc-if value="{{hasToast}}" hint-placeholder-val="{{ false }}"><div role="status" class="toast">{{toast}}</div></sc-if>
+</div>
+</template><script type="text/x-dc" id="logic" data-props='{"$preview":{"width":390,"height":844}}'>
+class Component extends DCLogic {
+  constructor(props) { super(props); this.state = { outlook: false, sheet: false, addr: '', toast: '' }; }
+  renderVals() {
+    const s = this.state;
+    return {
+      outlook: s.outlook, notOutlook: !s.outlook, sheet: s.sheet, hasAddr: !!s.addr, noAddr: !s.addr, addr: s.addr,
+      hasToast: !!s.toast, toast: s.toast,
+      fromName: s.outlook ? 'Your Outlook' : 'BossBuddy',
+      fromLine: s.outlook ? 'asha@goddessco.com, from your own mailbox' : 'no-reply@bossbuddy.io, with Goddess & Co on it',
+      onBack: () => this.say('Back to Settings'),
+      onOutlook: () => { this.setState({ outlook: true }); this.say('Outlook connected. Your emails now go out from it.'); },
+      onDisconnect: () => { this.setState({ outlook: false }); this.say('Disconnected. Emails go out through BossBuddy again.'); },
+      onAdd: () => this.setState({ sheet: true }), onClose: () => this.setState({ sheet: false }),
+      onSave: () => { const f = document.querySelector('[data-addr]'); const v = (f && f.value.trim()) || 'asha@goddessco.com'; this.setState({ sheet: false, addr: v }); this.say('Amazon has emailed ' + v + '. Click the link in it.'); },
+      onCheck: () => this.say('Still waiting. Open the email and click the link, then check again.'),
+      onRemove: () => { this.setState({ addr: '' }); this.say('Address removed.'); },
+    };
+  }
+
+  say(t) { this.setState({ toast: t }); clearTimeout(this.tm); this.tm = setTimeout(() => this.setState({ toast: '' }), 2400); }
+}
+</script><script src="../sections.js"></script><script src="../nav.js"></script><script src="../dc.js"></script><script>DC.boot()</script></body></html>

@@ -1,0 +1,72 @@
+<!DOCTYPE html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><meta name="theme-color" content="#FFFFFF"><meta name="apple-mobile-web-app-capable" content="yes"><title>BossBuddy</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500&amp;display=swap">
+<style>
+body{margin:0}
+*{font-weight:300;box-sizing:border-box}
+</style>
+<style>html,body{margin:0;height:100%;overflow:hidden;background:#E9EAEC}
+#app{height:100%;height:100dvh;max-width:440px;margin:0 auto;position:relative;overflow:hidden;background:#F7F7F8;box-shadow:0 0 40px rgba(0,0,0,.08)}
+#bbToast{position:fixed;left:50%;bottom:96px;transform:translate(-50%,12px);opacity:0;pointer-events:none;z-index:60;background:#211D1A;color:#fff;font:300 14px/1.4 Inter,sans-serif;padding:10px 16px;border-radius:12px;max-width:calc(100% - 32px);transition:.2s}
+#bbToast.on{opacity:1;transform:translate(-50%,0)}
+#bbPick{position:fixed;left:0;top:50%;transform:translateY(-50%);border-radius:0 999px 999px 0 !important;z-index:70;height:40px;padding:0 16px;border:none;border-radius:999px;background:#111214;color:#fff;font:400 13px Inter,sans-serif;cursor:pointer;box-shadow:0 6px 20px rgba(0,0,0,.25)}
+#bbSheet{position:fixed;left:50%;bottom:12px;transform:translateX(-50%);z-index:71;width:min(420px,calc(100% - 20px));max-height:calc(100% - 80px);overflow-y:auto;background:#fff;color:#211D1A;border-radius:20px;padding:16px;font:300 14px Inter,sans-serif;box-shadow:0 20px 60px rgba(0,0,0,.3);display:none}
+#bbSheet.on{display:block}
+#bbSheet .hd{display:flex;align-items:center;justify-content:space-between}#bbSheet .tt{font-size:17px;font-weight:500}
+#bbSheet .nt{margin:6px 0 10px;font-size:13px}
+#bbSheet .sec{padding:10px 0;border-top:1px solid #EFEFF1}#bbSheet .row{display:flex;align-items:center;justify-content:space-between;margin-bottom:8px}#bbSheet .lb{font-weight:500}
+#bbSheet .chips{display:flex;flex-wrap:wrap;gap:6px}
+#bbSheet button{font:inherit;cursor:pointer;color:#211D1A}
+#bbSheet .chip{min-width:44px;height:36px;padding:0 12px;border-radius:999px;border:1px solid #D9DEE6;background:#fff}
+#bbSheet .chip.on{background:#111214;border-color:#111214;color:#fff}
+#bbSheet .go,#bbSheet [data-x=close]{height:32px;padding:0 12px;border-radius:999px;border:1px solid #D9DEE6;background:#fff;font-size:13px}
+#bbSheet .ft{display:flex;flex-wrap:wrap;gap:8px;padding-top:12px;border-top:1px solid #EFEFF1}
+#bbSheet .ft button{height:40px;padding:0 14px;border-radius:999px;border:1px solid #D9DEE6;background:#fff}
+#bbSheet .ft .pri{background:#1265DC;border-color:#1265DC;color:#fff}
+</style></head><body><div id="app"></div><template id="tpl">
+
+<div style="width:390px;height:844px;background:#FFFFFF;font-family:Inter,sans-serif;color:#211D1A;position:relative;overflow:hidden">
+<div style="height:54px"></div>
+<div style="height:56px;display:flex;align-items:center;gap:8px;padding:0 12px"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#211D1A" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 6l-6 6 6 6"></path></svg><span style="font-size:20px;font-weight:500;margin-left:6px">Settings</span></div>
+<div style="padding:18px 20px 10px;font-size:17px;font-weight:500">This app</div>
+<div style="margin:0 16px;border-radius:16px;background:#F3F5F8">
+<div style="height:68px;display:flex;align-items:center;padding:0 16px"><span style="flex:1;font-size:15px">Appearance</span>
+<span style="display:flex;gap:8px"><span style="width:38px;height:38px;border-radius:999px;border:1px solid #E3E8F0;background:#fff;display:flex;align-items:center;justify-content:center"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#211D1A" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3a9 9 0 1 0 0 18zM12 3a9 9 0 0 1 0 18"></path></svg></span><span style="width:38px;height:38px;border-radius:999px;background:#1265DC;display:flex;align-items:center;justify-content:center"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 8a4 4 0 1 0 0 8 4 4 0 0 0 0-8zM12 2v2M12 20v2M4 12H2M22 12h-2M5 5l1.4 1.4M17.6 17.6 19 19M5 19l1.4-1.4M17.6 6.4 19 5"></path></svg></span><span style="width:38px;height:38px;border-radius:999px;border:1px solid #E3E8F0;background:#fff;display:flex;align-items:center;justify-content:center"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#211D1A" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 14A8 8 0 1 1 10 4a6.5 6.5 0 0 0 10 10z"></path></svg></span></span></div>
+<div style="height:1px;background:#E3E8F0;margin:0 16px"></div>
+<div style="display:flex;align-items:center;gap:14px;padding:14px 16px"><span style="width:40px;height:40px;border-radius:999px;background:#E8F0FD;display:flex;align-items:center;justify-content:center;flex:none"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#1265DC" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 3h9l4 4v14H6zM9 11h7M9 15h7"></path></svg></span><div style="flex:1"><div style="font-size:15px;font-weight:500">The small print</div><div style="font-size:13px;margin-top:3px">Privacy and our terms, written to be read.</div></div><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#5D554E" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 6l6 6-6 6"></path></svg></div>
+</div>
+<div style="padding:26px 20px 10px;font-size:17px;font-weight:500">Signing out</div>
+<div style="margin:0 16px;border-radius:16px;background:#F3F5F8">
+<div onClick="{{ open_logout }}" style="display:flex;align-items:center;gap:14px;padding:14px 16px;cursor:pointer"><span style="width:40px;height:40px;border-radius:999px;background:#E8F0FD;display:flex;align-items:center;justify-content:center;flex:none"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#1265DC" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 4h3a2 2 0 0 1 2 2v12a2 2 0 0 1-2 2h-3M10 16l4-4-4-4M14 12H4"></path></svg></span><div style="flex:1;min-width:0"><div style="font-size:15px;font-weight:500;color:#211D1A">Logout</div><div style="font-size:13px;margin-top:3px">Only on this phone</div></div><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#5D554E" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 6l6 6-6 6"></path></svg></div><div style="height:1px;background:#E3E8F0;margin:0 16px 0 70px"></div><div onClick="{{ open_every }}" style="display:flex;align-items:center;gap:14px;padding:14px 16px;cursor:pointer"><span style="width:40px;height:40px;border-radius:999px;background:#E8F0FD;display:flex;align-items:center;justify-content:center;flex:none"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#1265DC" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 5h13v9H3zM1 17h16M19 9h3v10h-3z"></path></svg></span><div style="flex:1;min-width:0"><div style="font-size:15px;font-weight:500;color:#211D1A">Sign out everywhere</div><div style="font-size:13px;margin-top:3px">Every phone and computer, this one too</div></div><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#5D554E" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 6l6 6-6 6"></path></svg></div>
+</div>
+<div style="padding:22px 20px 8px;font-size:12px;letter-spacing:1.4px;color:#5D554E">DANGER ZONE</div>
+<div style="margin:0 16px;border-radius:16px;border:1px solid #F6C9C4;padding:14px 16px;display:flex;align-items:center;gap:12px">
+<div style="flex:1"><div style="font-size:15px;font-weight:500">Delete account</div><div style="font-size:13px;margin-top:3px;line-height:18px">Erases the business and everything in it after 30 days.</div></div>
+<div onClick="{{ open_del }}" style="height:44px;padding:0 16px;border-radius:10px;border:1px solid #E94235;color:#E94235;display:flex;align-items:center;font-size:14px;cursor:pointer;flex:none">Delete</div></div>
+<sc-if value="{{ sh_logout }}" hint-placeholder-val="{{ false }}"><div style="position:absolute;inset:0;background:rgba(17,24,39,.38)" onClick="{{ close }}"></div><div style="position:absolute;left:0;right:0;bottom:0;background:#fff;border-radius:20px 20px 0 0;padding:10px 20px 30px;box-shadow:0 -8px 30px rgba(17,24,39,.18)"><div style="width:36px;height:4px;border-radius:999px;background:#E3E8F0;margin:0 auto 18px"></div><div style="font-size:19px;font-weight:500">Log out of BossBuddy?</div><div style="font-size:14px;line-height:21px;margin-top:8px">You can log back in any time with your email.</div><div onClick="{{ ok_logout }}" style="margin-top:20px;height:48px;border-radius:10px;background:#211D1A;color:#fff;display:flex;align-items:center;justify-content:center;font-size:15px;cursor:pointer;{{ okst_logout }}">Logout</div><div onClick="{{ close }}" style="margin-top:8px;height:48px;border-radius:10px;display:flex;align-items:center;justify-content:center;font-size:15px;color:#211D1A;cursor:pointer">Cancel</div></div></sc-if><sc-if value="{{ sh_every }}" hint-placeholder-val="{{ false }}"><div style="position:absolute;inset:0;background:rgba(17,24,39,.38)" onClick="{{ close }}"></div><div style="position:absolute;left:0;right:0;bottom:0;background:#fff;border-radius:20px 20px 0 0;padding:10px 20px 30px;box-shadow:0 -8px 30px rgba(17,24,39,.18)"><div style="width:36px;height:4px;border-radius:999px;background:#E3E8F0;margin:0 auto 18px"></div><div style="font-size:19px;font-weight:500">Sign out everywhere</div><div style="font-size:14px;line-height:21px;margin-top:8px">Sign out on every phone and computer, this one too?</div><div onClick="{{ ok_every }}" style="margin-top:20px;height:48px;border-radius:10px;background:#211D1A;color:#fff;display:flex;align-items:center;justify-content:center;font-size:15px;cursor:pointer;{{ okst_every }}">Sign out everywhere</div><div onClick="{{ close }}" style="margin-top:8px;height:48px;border-radius:10px;display:flex;align-items:center;justify-content:center;font-size:15px;color:#211D1A;cursor:pointer">Keep me signed in</div></div></sc-if><sc-if value="{{ sh_del }}" hint-placeholder-val="{{ false }}"><div style="position:absolute;inset:0;background:rgba(17,24,39,.38)" onClick="{{ close }}"></div><div style="position:absolute;left:0;right:0;bottom:0;background:#fff;border-radius:20px 20px 0 0;padding:10px 20px 30px;box-shadow:0 -8px 30px rgba(17,24,39,.18)"><div style="width:36px;height:4px;border-radius:999px;background:#E3E8F0;margin:0 auto 18px"></div><div style="font-size:19px;font-weight:500">Delete account</div><div style="font-size:14px;line-height:21px;margin-top:8px">Signs you and your team out at once, stops a plan paid on the website, and erases the business and everything in it after 30 days.</div><div style="font-size:13px;margin-top:16px;color:#5D554E">Type DELETE to confirm</div><div onClick="{{ fill }}" style="margin-top:6px;height:48px;border-radius:10px;border:1px solid {{ fieldEdge }};display:flex;align-items:center;padding:0 14px;font-size:15px;letter-spacing:1px;cursor:text">{{ typed }}<span style="color:#9A938C;letter-spacing:0">{{ hintTxt }}</span></div><div onClick="{{ ok_del }}" style="margin-top:20px;height:48px;border-radius:10px;background:#E94235;color:#fff;display:flex;align-items:center;justify-content:center;font-size:15px;cursor:pointer;{{ okst_del }}">Delete account</div><div onClick="{{ close }}" style="margin-top:8px;height:48px;border-radius:10px;display:flex;align-items:center;justify-content:center;font-size:15px;color:#211D1A;cursor:pointer">Cancel</div></div></sc-if>
+<sc-if value="{{ toast }}" hint-placeholder-val="{{ false }}"><div style="position:absolute;left:16px;right:16px;bottom:28px;background:#211D1A;color:#fff;border-radius:10px;padding:12px 14px;font-size:14px;box-shadow:0 8px 24px rgba(17,24,39,.2)">{{ toastText }}</div></sc-if>
+</div>
+</template><script type="text/x-dc" id="logic" data-props='{"$preview":{"width":390,"height":844}}'>
+class Component extends DCLogic {
+  constructor(p) { super(p); this.state = { sh: '', typed: '', toast: '' }; }
+  renderVals() {
+    const s = this.state;
+    const done = (t) => { this.setState({ sh: '', typed: '', toast: t }); clearTimeout(this.t); this.t = setTimeout(() => this.setState({ toast: '' }), 1600); };
+    const ready = s.typed === 'DELETE';
+    return {
+      open_logout: () => this.setState({ sh: 'logout' }),
+      open_every: () => this.setState({ sh: 'every' }),
+      open_del: () => this.setState({ sh: 'del', typed: '' }),
+      close: () => this.setState({ sh: '', typed: '' }),
+      sh_logout: s.sh === 'logout', sh_every: s.sh === 'every', sh_del: s.sh === 'del',
+      ok_logout: () => done('Logged out'),
+      ok_every: () => done('Signed out on every device'),
+      ok_del: () => { if (ready) done('Account will be erased in 30 days'); },
+      okst_logout: '', okst_every: '', okst_del: ready ? '' : 'opacity:.4;cursor:default',
+      fill: () => this.setState({ typed: 'DELETE' }),
+      typed: s.typed, hintTxt: s.typed ? '' : 'DELETE',
+      fieldEdge: ready ? '#1265DC' : '#E3E8F0',
+      toast: !!s.toast, toastText: s.toast,
+    };
+  }
+}
+</script><script src="../sections.js"></script><script src="../nav.js"></script><script src="../dc.js"></script><script>DC.boot()</script></body></html>

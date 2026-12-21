@@ -1,0 +1,102 @@
+<!DOCTYPE html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><meta name="theme-color" content="#FFFFFF"><meta name="apple-mobile-web-app-capable" content="yes"><title>BossBuddy</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500&amp;display=swap">
+<style>
+body{margin:0}
+*{font-weight:300;box-sizing:border-box}
+sc-if{display:contents}
+button{font-family:inherit;cursor:pointer;color:#211D1A}
+button:hover{filter:brightness(0.97)}
+textarea{font-family:inherit}
+.t{font-weight:500}
+.ph{width:390px;height:844px;background:#FFFFFF;font-family:Inter,sans-serif;color:#211D1A;display:flex;flex-direction:column;position:relative;overflow:hidden}
+.bar{display:flex;align-items:center;gap:4px;padding:8px 12px 8px 4px;border-bottom:1px solid #E3E8F0;flex-shrink:0}
+.ib{width:44px;height:44px;border:none;background:none;display:flex;align-items:center;justify-content:center}
+.band{height:6px;background:#F0F2F4;flex-shrink:0}
+.sec{padding:16px}
+.lbl{font-size:12px;color:#5D554E}
+.p13{font-size:13px;line-height:1.5}
+.pri{height:48px;border-radius:10px;background:#1265DC;color:#FFFFFF;border:none;font-size:14px;width:100%;display:flex;align-items:center;justify-content:center;gap:8px}
+.pri svg{stroke:#FFFFFF}
+.sec2{height:48px;border-radius:10px;background:#FFFFFF;border:1px solid #E3E8F0;font-size:14px;width:100%;display:flex;align-items:center;justify-content:center;gap:8px}
+.txt{height:44px;border:none;background:none;font-size:14px;width:100%}
+.chip{height:36px;padding:0 14px;border-radius:999px;border:1px solid #E3E8F0;background:#FFFFFF;font-size:13px;white-space:nowrap}
+.chip.on{background:#E8F0FD;border-color:#1265DC;color:#0B3B80}
+.scr{flex:1;overflow-y:auto}
+.scrim{position:absolute;inset:0;background:rgba(17,24,39,0.45);z-index:5}
+.sheet{position:absolute;left:0;right:0;bottom:0;background:#FFFFFF;border-radius:16px 16px 0 0;box-shadow:0 -6px 24px rgba(0,0,0,0.12);z-index:6}
+.grab{width:36px;height:4px;border-radius:999px;background:#E9EAEC;margin:8px auto 0}
+.toast{position:absolute;left:16px;right:16px;bottom:28px;background:#211D1A;color:#FFFFFF;border-radius:10px;padding:12px 14px;font-size:13px;box-shadow:0 6px 20px rgba(0,0,0,0.18);z-index:9}
+
+</style>
+<style>html,body{margin:0;height:100%;overflow:hidden;background:#E9EAEC}
+#app{height:100%;height:100dvh;max-width:440px;margin:0 auto;position:relative;overflow:hidden;background:#F7F7F8;box-shadow:0 0 40px rgba(0,0,0,.08)}
+#bbToast{position:fixed;left:50%;bottom:96px;transform:translate(-50%,12px);opacity:0;pointer-events:none;z-index:60;background:#211D1A;color:#fff;font:300 14px/1.4 Inter,sans-serif;padding:10px 16px;border-radius:12px;max-width:calc(100% - 32px);transition:.2s}
+#bbToast.on{opacity:1;transform:translate(-50%,0)}
+#bbPick{position:fixed;left:0;top:50%;transform:translateY(-50%);border-radius:0 999px 999px 0 !important;z-index:70;height:40px;padding:0 16px;border:none;border-radius:999px;background:#111214;color:#fff;font:400 13px Inter,sans-serif;cursor:pointer;box-shadow:0 6px 20px rgba(0,0,0,.25)}
+#bbSheet{position:fixed;left:50%;bottom:12px;transform:translateX(-50%);z-index:71;width:min(420px,calc(100% - 20px));max-height:calc(100% - 80px);overflow-y:auto;background:#fff;color:#211D1A;border-radius:20px;padding:16px;font:300 14px Inter,sans-serif;box-shadow:0 20px 60px rgba(0,0,0,.3);display:none}
+#bbSheet.on{display:block}
+#bbSheet .hd{display:flex;align-items:center;justify-content:space-between}#bbSheet .tt{font-size:17px;font-weight:500}
+#bbSheet .nt{margin:6px 0 10px;font-size:13px}
+#bbSheet .sec{padding:10px 0;border-top:1px solid #EFEFF1}#bbSheet .row{display:flex;align-items:center;justify-content:space-between;margin-bottom:8px}#bbSheet .lb{font-weight:500}
+#bbSheet .chips{display:flex;flex-wrap:wrap;gap:6px}
+#bbSheet button{font:inherit;cursor:pointer;color:#211D1A}
+#bbSheet .chip{min-width:44px;height:36px;padding:0 12px;border-radius:999px;border:1px solid #D9DEE6;background:#fff}
+#bbSheet .chip.on{background:#111214;border-color:#111214;color:#fff}
+#bbSheet .go,#bbSheet [data-x=close]{height:32px;padding:0 12px;border-radius:999px;border:1px solid #D9DEE6;background:#fff;font-size:13px}
+#bbSheet .ft{display:flex;flex-wrap:wrap;gap:8px;padding-top:12px;border-top:1px solid #EFEFF1}
+#bbSheet .ft button{height:40px;padding:0 14px;border-radius:999px;border:1px solid #D9DEE6;background:#fff}
+#bbSheet .ft .pri{background:#1265DC;border-color:#1265DC;color:#fff}
+</style></head><body><div id="app"></div><template id="tpl">
+
+<div class="ph" style="background:#F8FAFC">
+  <div class="bar" style="padding:8px 8px 8px 12px"><button type="button" class="chip on" style="height:40px;display:flex;align-items:center;gap:6px" onClick="{{onOpen}}"><img src="../a/6cc77280ab2d1bd7b57b211fdf04bbd5.svg" alt="" width="22" height="22">Community</button><div style="flex:1"></div>
+    <button type="button" class="ib" aria-label="Search" onClick="{{onSearch}}"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#211D1A" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="11" cy="11" r="6"/><path d="M20 20l-4-4"/></svg></button><button type="button" class="ib" aria-label="Messages" onClick="{{onOpen}}"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#211D1A" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 5h16v11H9l-5 4z"/></svg></button></div>
+  <div class="scr" style="padding-bottom:96px">
+    <div style="background:#FFFFFF;padding:12px 16px 12px;display:flex;flex-direction:column;gap:10px;border-bottom:1px solid #E3E8F0">
+      <div style="display:flex;gap:8px;overflow-x:auto"><button type="button" class="chip" style="display:flex;align-items:center;gap:6px;flex-shrink:0" onClick="{{onCity}}"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#E94235" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 21s-6-5.5-6-11a6 6 0 0112 0c0 5.5-6 11-6 11z"/><circle cx="12" cy="10" r="2"/></svg>Lucknow</button><button type="button" class="{{f0}}" style="flex-shrink:0" onClick="{{pf0}}">All events</button><button type="button" class="{{f1}}" style="flex-shrink:0" onClick="{{pf1}}">Online · free</button><button type="button" class="{{f2}}" style="flex-shrink:0" onClick="{{pf2}}">In person</button><button type="button" class="{{f3}}" style="flex-shrink:0" onClick="{{pf3}}">By BossBuddy</button></div>
+      <div style="display:flex;gap:8px;overflow-x:auto"><button type="button" class="{{w0}}" style="flex-shrink:0" onClick="{{pw0}}">Any time</button><button type="button" class="{{w1}}" style="flex-shrink:0" onClick="{{pw1}}">Today</button><button type="button" class="{{w2}}" style="flex-shrink:0" onClick="{{pw2}}">This week</button><button type="button" class="{{w3}}" style="flex-shrink:0" onClick="{{pw3}}">This weekend</button></div>
+    </div>
+    <div class="lbl" style="padding:16px 16px 6px">Saturday 26 December</div><div style="background:#FFFFFF;border-top:1px solid #E3E8F0;border-bottom:1px solid #E3E8F0;margin-top:-1px;padding:14px 16px;display:flex;gap:12px" onClick="{{onOpen}}">
+      <div style="width:52px;flex-shrink:0"><div class="t" style="font-size:15px">9:30</div><div class="lbl">am</div></div>
+      <div style="flex:1;min-width:0"><div class="t" style="font-size:15px;line-height:1.35">Founders breakfast, Lucknow</div>
+        <div class="p13" style="margin-top:4px;display:flex;gap:10px;flex-wrap:wrap"><span style="display:inline-flex;align-items:center;gap:4px"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="#5D554E" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 21s-6-5.5-6-11a6 6 0 0112 0c0 5.5-6 11-6 11z"/><circle cx="12" cy="10" r="2"/></svg>Lucknow city centre</span><span style="color:#1F8A4C">Free</span></div>
+        <div style="display:flex;align-items:center;justify-content:space-between;margin-top:10px"><span class="lbl">12 going · Luma · Sample</span><sc-if value="{{ng0}}" hint-placeholder-val="{{ true }}"><button type="button" onClick="{{tg0}}" style="height:36px;padding:0 14px;border-radius:999px;border:1px solid #1265DC;background:#FFFFFF;color:#1265DC;font-size:13px;display:flex;align-items:center;gap:6px"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#1265DC" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg>I'm going</button></sc-if><sc-if value="{{g0}}" hint-placeholder-val="{{ false }}"><button type="button" onClick="{{tg0}}" style="height:36px;padding:0 14px;border-radius:999px;border:none;background:#1265DC;color:#FFFFFF;font-size:13px;display:flex;align-items:center;gap:6px"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#FFFFFF" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12l5 5 9-10"/></svg>Going</button></sc-if></div></div></div><div style="background:#FFFFFF;border-top:1px solid #E3E8F0;border-bottom:1px solid #E3E8F0;margin-top:-1px;padding:14px 16px;display:flex;gap:12px" onClick="{{onOpen}}">
+      <div style="width:52px;flex-shrink:0"><div class="t" style="font-size:15px">5:30</div><div class="lbl">pm</div></div>
+      <div style="flex:1;min-width:0"><div class="t" style="font-size:15px;line-height:1.35">Founders breakfast (online)</div>
+        <div class="p13" style="margin-top:4px;display:flex;gap:10px;flex-wrap:wrap"><span style="display:inline-flex;align-items:center;gap:4px"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="#5D554E" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="5" width="18" height="12" rx="2"/><path d="M9 21h6"/></svg>Online</span><span style="color:#1F8A4C">Free</span></div>
+        <div style="display:flex;align-items:center;justify-content:space-between;margin-top:10px"><span class="lbl">31 going · Luma · Sample</span><sc-if value="{{ng1}}" hint-placeholder-val="{{ true }}"><button type="button" onClick="{{tg1}}" style="height:36px;padding:0 14px;border-radius:999px;border:1px solid #1265DC;background:#FFFFFF;color:#1265DC;font-size:13px;display:flex;align-items:center;gap:6px"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#1265DC" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg>I'm going</button></sc-if><sc-if value="{{g1}}" hint-placeholder-val="{{ false }}"><button type="button" onClick="{{tg1}}" style="height:36px;padding:0 14px;border-radius:999px;border:none;background:#1265DC;color:#FFFFFF;font-size:13px;display:flex;align-items:center;gap:6px"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#FFFFFF" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12l5 5 9-10"/></svg>Going</button></sc-if></div></div></div><div class="lbl" style="padding:16px 16px 6px">Sunday 27 December</div><div style="background:#FFFFFF;border-top:1px solid #E3E8F0;border-bottom:1px solid #E3E8F0;margin-top:-1px;padding:14px 16px;display:flex;gap:12px" onClick="{{onOpen}}">
+      <div style="width:52px;flex-shrink:0"><div class="t" style="font-size:15px">9:30</div><div class="lbl">am</div></div>
+      <div style="flex:1;min-width:0"><div class="t" style="font-size:15px;line-height:1.35">Small business growth workshop, Lucknow</div>
+        <div class="p13" style="margin-top:4px;display:flex;gap:10px;flex-wrap:wrap"><span style="display:inline-flex;align-items:center;gap:4px"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="#5D554E" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 21s-6-5.5-6-11a6 6 0 0112 0c0 5.5-6 11-6 11z"/><circle cx="12" cy="10" r="2"/></svg>Lucknow city centre</span><span style="color:#211D1A">₹499</span></div>
+        <div style="display:flex;align-items:center;justify-content:space-between;margin-top:10px"><span class="lbl">4 going · Eventbrite · Sample</span><sc-if value="{{ng2}}" hint-placeholder-val="{{ true }}"><button type="button" onClick="{{tg2}}" style="height:36px;padding:0 14px;border-radius:999px;border:1px solid #1265DC;background:#FFFFFF;color:#1265DC;font-size:13px;display:flex;align-items:center;gap:6px"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#1265DC" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg>I'm going</button></sc-if><sc-if value="{{g2}}" hint-placeholder-val="{{ false }}"><button type="button" onClick="{{tg2}}" style="height:36px;padding:0 14px;border-radius:999px;border:none;background:#1265DC;color:#FFFFFF;font-size:13px;display:flex;align-items:center;gap:6px"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#FFFFFF" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12l5 5 9-10"/></svg>Going</button></sc-if></div></div></div><div class="lbl" style="padding:16px 16px 6px">Tuesday 29 December</div><div style="background:#FFFFFF;border-top:1px solid #E3E8F0;border-bottom:1px solid #E3E8F0;margin-top:-1px;padding:14px 16px;display:flex;gap:12px" onClick="{{onOpen}}">
+      <div style="width:52px;flex-shrink:0"><div class="t" style="font-size:15px">6:00</div><div class="lbl">pm</div></div>
+      <div style="flex:1;min-width:0"><div class="t" style="font-size:15px;line-height:1.35">Pitch practice night</div>
+        <div class="p13" style="margin-top:4px;display:flex;gap:10px;flex-wrap:wrap"><span style="display:inline-flex;align-items:center;gap:4px"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="#5D554E" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 21s-6-5.5-6-11a6 6 0 0112 0c0 5.5-6 11-6 11z"/><circle cx="12" cy="10" r="2"/></svg>Hazratganj co-work</span><span style="color:#1F8A4C">Free</span></div>
+        <div style="display:flex;align-items:center;justify-content:space-between;margin-top:10px"><span class="lbl">7 going · Meetup · Sample</span><sc-if value="{{ng3}}" hint-placeholder-val="{{ true }}"><button type="button" onClick="{{tg3}}" style="height:36px;padding:0 14px;border-radius:999px;border:1px solid #1265DC;background:#FFFFFF;color:#1265DC;font-size:13px;display:flex;align-items:center;gap:6px"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#1265DC" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg>I'm going</button></sc-if><sc-if value="{{g3}}" hint-placeholder-val="{{ false }}"><button type="button" onClick="{{tg3}}" style="height:36px;padding:0 14px;border-radius:999px;border:none;background:#1265DC;color:#FFFFFF;font-size:13px;display:flex;align-items:center;gap:6px"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#FFFFFF" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12l5 5 9-10"/></svg>Going</button></sc-if></div></div></div>
+  </div>
+  <div style="position:absolute;left:16px;right:16px;bottom:20px;display:flex;gap:10px;align-items:center">
+    <div style="flex:1;height:56px;border-radius:999px;background:#FFFFFF;box-shadow:0 6px 20px rgba(0,0,0,0.10);display:flex;align-items:center;justify-content:space-around;padding:0 6px">
+      <span class="lbl">Feed</span><span class="lbl">Leaders</span><span style="background:#E8F0FD;color:#0B3B80;border-radius:999px;padding:9px 14px;font-size:13px;display:flex;gap:6px;align-items:center"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#1265DC" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="4" y="5" width="16" height="15" rx="2"/><path d="M4 10h16M9 3v4M15 3v4"/></svg>Events</span><span class="lbl">Members</span></div>
+    <button type="button" aria-label="Suggest an event" onClick="{{onAdd}}" style="width:56px;height:56px;border-radius:999px;border:none;background:#1265DC;color:#FFFFFF;font-size:26px;box-shadow:0 6px 20px rgba(18,101,220,0.3)">+</button></div>
+  <sc-if value="{{hasToast}}" hint-placeholder-val="{{ false }}"><div role="status" class="toast" style="bottom:100px">{{toast}}</div></sc-if>
+</div>
+</template><script type="text/x-dc" id="logic" data-props='{"$preview":{"width":390,"height":844}}'>
+class Component extends DCLogic {
+  constructor(props) { super(props); this.state = { toast: '', f: 0, w: 0, g: [false,false,false,false] }; }
+  renderVals() {
+    const s = this.state; const v = { hasToast: !!s.toast, toast: s.toast,
+      onCity: () => this.say('Choose a city'), onSearch: () => this.say('Search events'), onOpen: () => this.say('The event page opens'),
+      onYours: () => this.say('Your events'), onAdd: () => this.say('Suggest an event') };
+    ['All events','Online · free','In person','By BossBuddy'].forEach((_, i) => { v['f' + i] = 'chip' + (s.f === i ? ' on' : ''); v['pf' + i] = () => this.setState({ f: i }); });
+    ['Any time','Today','This week','This weekend'].forEach((_, i) => { v['w' + i] = 'chip' + (s.w === i ? ' on' : ''); v['pw' + i] = () => this.setState({ w: i }); });
+    for (let i = 0; i < 4; i++) {
+      const on = s.g[i];
+      v['g' + i] = on; v['ng' + i] = !on;
+      v['tg' + i] = () => { const g = s.g.slice(); g[i] = !g[i]; this.setState({ g }); this.say(g[i] ? "You're going. Members can see you'll be there." : 'Taken off your events'); };
+    }
+    return v;
+  }
+
+  say(t) { this.setState({ toast: t }); clearTimeout(this.tm); this.tm = setTimeout(() => this.setState({ toast: '' }), 2400); }
+}
+</script><script src="../sections.js"></script><script src="../nav.js"></script><script src="../dc.js"></script><script>DC.boot()</script></body></html>

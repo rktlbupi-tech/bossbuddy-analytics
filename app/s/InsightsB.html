@@ -1,0 +1,136 @@
+<!DOCTYPE html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><meta name="theme-color" content="#FFFFFF"><meta name="apple-mobile-web-app-capable" content="yes"><title>BossBuddy</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:ital,wght@0,300;0,400;0,500;1,300&amp;display=swap">
+<style>
+body{margin:0}
+*{font-weight:300;box-sizing:border-box}
+button{font-family:Inter,sans-serif;cursor:pointer;color:#211D1A}
+input{font-family:Inter,sans-serif;color:#211D1A;font-weight:300}
+input::placeholder{color:#5D554E}
+.row:hover{background:#F6F7F9}
+.tile:hover{filter:brightness(.97)}
+.scroll::-webkit-scrollbar{display:none}
+</style>
+<style>html,body{margin:0;height:100%;overflow:hidden;background:#E9EAEC}
+#app{height:100%;height:100dvh;max-width:440px;margin:0 auto;position:relative;overflow:hidden;background:#F7F7F8;box-shadow:0 0 40px rgba(0,0,0,.08)}
+#bbToast{position:fixed;left:50%;bottom:96px;transform:translate(-50%,12px);opacity:0;pointer-events:none;z-index:60;background:#211D1A;color:#fff;font:300 14px/1.4 Inter,sans-serif;padding:10px 16px;border-radius:12px;max-width:calc(100% - 32px);transition:.2s}
+#bbToast.on{opacity:1;transform:translate(-50%,0)}
+#bbPick{position:fixed;left:0;top:50%;transform:translateY(-50%);border-radius:0 999px 999px 0 !important;z-index:70;height:40px;padding:0 16px;border:none;border-radius:999px;background:#111214;color:#fff;font:400 13px Inter,sans-serif;cursor:pointer;box-shadow:0 6px 20px rgba(0,0,0,.25)}
+#bbSheet{position:fixed;left:50%;bottom:12px;transform:translateX(-50%);z-index:71;width:min(420px,calc(100% - 20px));max-height:calc(100% - 80px);overflow-y:auto;background:#fff;color:#211D1A;border-radius:20px;padding:16px;font:300 14px Inter,sans-serif;box-shadow:0 20px 60px rgba(0,0,0,.3);display:none}
+#bbSheet.on{display:block}
+#bbSheet .hd{display:flex;align-items:center;justify-content:space-between}#bbSheet .tt{font-size:17px;font-weight:500}
+#bbSheet .nt{margin:6px 0 10px;font-size:13px}
+#bbSheet .sec{padding:10px 0;border-top:1px solid #EFEFF1}#bbSheet .row{display:flex;align-items:center;justify-content:space-between;margin-bottom:8px}#bbSheet .lb{font-weight:500}
+#bbSheet .chips{display:flex;flex-wrap:wrap;gap:6px}
+#bbSheet button{font:inherit;cursor:pointer;color:#211D1A}
+#bbSheet .chip{min-width:44px;height:36px;padding:0 12px;border-radius:999px;border:1px solid #D9DEE6;background:#fff}
+#bbSheet .chip.on{background:#111214;border-color:#111214;color:#fff}
+#bbSheet .go,#bbSheet [data-x=close]{height:32px;padding:0 12px;border-radius:999px;border:1px solid #D9DEE6;background:#fff;font-size:13px}
+#bbSheet .ft{display:flex;flex-wrap:wrap;gap:8px;padding-top:12px;border-top:1px solid #EFEFF1}
+#bbSheet .ft button{height:40px;padding:0 14px;border-radius:999px;border:1px solid #D9DEE6;background:#fff}
+#bbSheet .ft .pri{background:#1265DC;border-color:#1265DC;color:#fff}
+</style></head><body><div id="app"></div><template id="tpl">
+
+<div style="width:390px;height:844px;background:#F0F2F4;font-family:Inter,sans-serif;color:#211D1A;display:flex;flex-direction:column;overflow:hidden">
+  <div style="background:#FFFFFF;padding:8px 12px;display:flex;align-items:center;gap:6px;flex:none">
+    <button type="button" aria-label="Back" onClick="{{back}}" style="width:44px;height:44px;border:none;background:none;display:flex;align-items:center;justify-content:center"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#211D1A" stroke-width="1.8" aria-hidden="true"><path d="M19 12H5M11 6l-6 6 6 6"/></svg></button>
+    <button type="button" style="height:40px;padding:0 16px 0 4px;border:none;border-radius:999px;background:#1265DC;color:#FFFFFF;display:flex;align-items:center;gap:8px;font-size:15px"><span style="width:32px;height:32px;border-radius:50%;background:#0B3B80;display:flex;align-items:center;justify-content:center"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#FFFFFF" stroke-width="1.7" aria-hidden="true"><circle cx="12" cy="8" r="4"/><path d="M4 21c0-4 4-6 8-6s8 2 8 6"/></svg></span>Talk to CAI</button>
+  </div>
+
+  <sc-if value="{{list}}" hint-placeholder-val="{{ true }}">
+  <div class="scroll" style="flex:1;overflow-y:auto">
+    <div style="background:#FFFFFF;padding:4px 16px 12px">
+      <div style="font-size:12px;letter-spacing:.08em;color:#5D554E">KNOWLEDGE HUB</div>
+      <h1 style="margin:4px 0 0;font-size:16px;font-weight:500">Insights &amp; case studies</h1>
+      <p style="margin:6px 0 0;font-size:13px;line-height:19px">How other founders won, what went wrong for some, and ideas to grow your business. Written from public sources, with each one listed.</p>
+      <label style="margin-top:14px;height:44px;border-radius:999px;background:#F0F2F4;display:flex;align-items:center;gap:10px;padding:0 16px">
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#211D1A" stroke-width="1.8" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="M20 20l-4-4"/></svg>
+        <input value="{{q}}" onInput="{{setQ}}" placeholder="Search" aria-label="Search" style="border:0;background:transparent;font-size:15px;flex:1;min-width:0">
+      </label>
+    </div>
+    <div style="background:#FFFFFF;padding:2px 0 16px">
+      <h2 style="margin:0;padding:0 16px 10px;font-size:14px;font-weight:500">Browse by topic</h2>
+      <div class="scroll" style="display:flex;gap:10px;overflow-x:auto;padding:0 16px">
+        <sc-for list="{{tiles}}" as="t" hint-placeholder-count="4">
+          <button type="button" class="tile" onClick="{{t.pick}}" aria-pressed="{{t.on}}" style="{{t.s}}">
+            <span style="{{t.dotS}}"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="{{t.d}}"/></svg></span>
+            <span style="font-size:13px;line-height:17px;font-weight:500;margin-top:auto">{{t.label}}</span>
+            <span style="font-size:12px">{{t.count}}</span>
+          </button>
+        </sc-for>
+      </div>
+    </div>
+    <sc-if value="{{none}}" hint-placeholder-val="{{ false }}"><div style="background:#FFFFFF;margin-top:6px;padding:20px 16px;font-size:13px;line-height:19px">Nothing matches that. Try another word, or ask CAI in the chat.</div></sc-if>
+    <sc-if value="{{some}}" hint-placeholder-val="{{ true }}">
+    <div style="background:#FFFFFF;margin-top:6px;padding-top:14px">
+      <h2 style="margin:0;padding:0 16px 4px;font-size:14px;font-weight:500">{{heading}}</h2>
+      <sc-for list="{{items}}" as="a" hint-placeholder-count="4">
+        <button type="button" class="row" onClick="{{a.open}}" style="width:100%;border:none;background:#FFFFFF;text-align:left;padding:0 16px;display:flex;gap:12px;align-items:flex-start">
+          <span style="{{a.tileS}}"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="{{a.d}}"/></svg></span>
+          <span style="{{a.bodyS}}">
+            <span style="font-size:12px;color:#5D554E">{{a.cat}}</span>
+            <span style="font-size:14px;line-height:20px;font-weight:500">{{a.title}}</span>
+            <span style="font-size:13px;line-height:19px;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden">{{a.sum}}</span>
+            <span style="margin-top:2px;font-size:12px;color:#5D554E">{{a.mins}}</span>
+          </span>
+        </button>
+      </sc-for>
+    </div>
+    </sc-if>
+    <div style="height:24px"></div>
+  </div>
+  </sc-if>
+
+  <sc-if value="{{reading}}" hint-placeholder-val="{{ false }}">
+  <div class="scroll" style="flex:1;overflow-y:auto">
+    <div style="background:#FFFFFF;padding:4px 16px 18px">
+      <span style="{{cur.chipS}}"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="{{cur.d}}"/></svg>{{cur.cat}}</span>
+      <h1 style="margin:10px 0 0;font-size:20px;line-height:27px;font-weight:500">{{cur.title}}</h1>
+      <div style="margin-top:8px;display:flex;align-items:center;gap:6px;font-size:12px;color:#5D554E"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="#5D554E" stroke-width="1.8" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg>{{cur.mins}}</div>
+      <p style="margin:14px 0 0;font-size:15px;line-height:23px">{{cur.sum}}</p>
+      <div style="margin-top:14px;border-radius:10px;background:#E9EAEC;padding:16px;font-size:13px;line-height:19px">[The article text, as written in the admin panel]</div>
+    </div>
+    <div style="background:#FFFFFF;margin-top:6px;padding:16px">
+      <h2 style="margin:0;font-size:14px;font-weight:500">Sources</h2>
+      <div style="margin-top:8px;font-size:13px;line-height:19px">[Each public source, linked]</div>
+    </div>
+    <div style="padding:14px 16px 24px;font-size:12px;line-height:17px">Written from public sources. Not financial or legal advice.</div>
+  </div>
+  </sc-if>
+</div>
+</template><script type="text/x-dc" id="logic" data-props='{"$preview":{"width":390,"height":844}}'>
+class Component extends DCLogic {
+constructor(p){super(p);this.state={screen:'list',q:'',cat:'all',cur:0};}
+renderVals(){
+const S=this.state;
+const cats=['Startup case studies','Founder success stories','Lessons from failed startups','Business growth strategies','Industry research and trends','Emerging technology and AI','Business white papers'];
+const A=[
+[0,'Airbnb: from air mattresses and cereal boxes to a global brand','How three founders kept a struggling idea alive long enough to find what worked, and what a small business can take from it.',1],
+[0,'Zerodha: building a giant without outside investors','How an Indian stockbroker grew to millions of customers on low prices, its own technology and free education, without raising venture capital.',1],
+[1,'Sara Blakely and Spanx: an idea, savings and a lot of persistence','How a door-to-door fax machine saleswoman built a global brand from her own savings, and the habits that got her there.',1],
+[1,'Zoho: a global software company built from India without venture capital','How Sridhar Vembu grew Zoho from Chennai into software used around the world, and moved work to small towns and villages.',1],
+[2,'Juicero: when the product is more than the problem needs','A start-up raised about $120 million for a connected juice press, then closed within 18 months of launch. What went wrong and what to learn.',1],
+[2,'Quibi: $1.75 billion, six months','A short-form video app with star backers and huge funding closed six months after launch. The lessons are about customers, not money.',1],
+[3,'The four ways a business grows','Every growth plan is one of four moves: sell more of the same, find new customers, make new things, or both. How to choose, and the risk in each.',1],
+[4,'Where to find reliable data about your market','The free, official sources for market size, business numbers and trends in the UK and India, and how to use them in a plan.',1],
+[5,'How a small business can use AI today','Practical, low-risk ways to save time with AI in writing, customer service, research and admin, and the rules to keep you safe.',1],
+[6,'Pricing for small businesses: a practical white paper','The three ways to set a price, why most small businesses charge too little, and a step-by-step method to set and raise prices with confidence.',2]];
+const tone=[['#E8F0FD','#1265DC'],['#F1ECFD','#6941C6'],['#FDECEC','#B42318'],['#E6F6EE','#067647'],['#FEF3E2','#B54708'],['#E0F2F5','#0E7490'],['#EEF0F3','#344054']];
+const icon=['M3 21h18M5 21V7l7-4 7 4v14M9 21v-6h6v6','M12 3l2.6 5.3 5.9.9-4.3 4.1 1 5.8L12 16.4 6.8 19.1l1-5.8-4.3-4.1 5.9-.9z','M12 9v4M12 17h.01M10.3 3.9L2 18a2 2 0 0 0 1.7 3h16.6a2 2 0 0 0 1.7-3L13.7 3.9a2 2 0 0 0-3.4 0z','M3 17l6-6 4 4 8-8M15 7h6v6','M4 20V10M10 20V4M16 20v-7M22 20H2','M12 2v4M12 18v4M4.9 4.9l2.8 2.8M16.3 16.3l2.8 2.8M2 12h4M18 12h4M4.9 19.1l2.8-2.8M16.3 7.7l2.8-2.8','M14 3H6a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V9zM14 3v6h6M8 13h8M8 17h5'];
+const words=S.q.toLowerCase().split(/\s+/).filter(Boolean);
+const view=(a,i,first)=>({cat:cats[a[0]],title:a[1],sum:a[2],mins:a[3]+' min read',d:icon[a[0]],open:()=>this.setState({screen:'read',cur:i}),
+ tileS:'width:40px;height:40px;border-radius:10px;flex:none;margin-top:14px;display:flex;align-items:center;justify-content:center;background:'+tone[a[0]][0]+';color:'+tone[a[0]][1],
+ bodyS:'flex:1;min-width:0;display:flex;flex-direction:column;gap:3px;padding:14px 0;'+(first?'':'border-top:1px solid #EEF0F3'),
+ chipS:'display:inline-flex;align-items:center;gap:6px;height:28px;padding:0 10px;border-radius:999px;font-size:12px;background:'+tone[a[0]][0]+';color:'+tone[a[0]][1]});
+const hits=A.map((a,i)=>[a,i]).filter(([a])=>words.every(w=>(a[1]+' '+a[2]+' '+cats[a[0]]).toLowerCase().includes(w)));
+const items=hits.filter(([a])=>S.cat==='all'||S.cat===a[0]).map(([a,i],n)=>view(a,i,n===0));
+const n=k=>A.filter(a=>k==='all'||a[0]===k).length;
+const tiles=['all',0,1,2,3,4,5,6].map(k=>{const t=k==='all'?['#1265DC','#FFFFFF']:tone[k];const on=S.cat===k;
+ return {label:k==='all'?'All stories':cats[k],count:n(k)+(n(k)===1?' story':' stories'),on:String(on),d:k==='all'?'M4 6h16M4 12h16M4 18h10':icon[k],pick:()=>this.setState({cat:k}),
+ s:'flex:none;width:132px;height:112px;border-radius:14px;padding:12px;text-align:left;display:flex;flex-direction:column;gap:4px;background:'+t[0]+';color:'+(k==='all'?'#FFFFFF':'#211D1A')+';border:1.5px solid '+(on?(k==='all'?'#0B3B80':t[1]):'transparent'),
+ dotS:'width:32px;height:32px;border-radius:50%;display:flex;align-items:center;justify-content:center;background:'+(k==='all'?'rgba(255,255,255,.18)':'#FFFFFF')+';color:'+t[1]};});
+return {list:S.screen==='list',reading:S.screen==='read',
+ back:()=>this.setState(S.screen==='read'?{screen:'list'}:{q:'',cat:'all'}),
+ q:S.q,setQ:e=>this.setState({q:e.target.value}),tiles,items,none:items.length===0,some:items.length>0,
+ heading:S.cat==='all'?'Latest stories':cats[S.cat],cur:view(A[S.cur],S.cur,true)};
+}}
+</script><script src="../sections.js"></script><script src="../nav.js"></script><script src="../dc.js"></script><script>DC.boot()</script></body></html>

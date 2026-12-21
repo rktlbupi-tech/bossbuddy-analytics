@@ -1,0 +1,74 @@
+<!DOCTYPE html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><meta name="theme-color" content="#FFFFFF"><meta name="apple-mobile-web-app-capable" content="yes"><title>BossBuddy</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500&amp;display=swap">
+<style>
+body{margin:0}
+*{font-weight:300;box-sizing:border-box}
+button{font-family:inherit;cursor:pointer}
+.q:hover{background:#F6F7F9}
+.r:hover{background:#F6F7F9}
+</style>
+<style>html,body{margin:0;height:100%;overflow:hidden;background:#E9EAEC}
+#app{height:100%;height:100dvh;max-width:440px;margin:0 auto;position:relative;overflow:hidden;background:#F7F7F8;box-shadow:0 0 40px rgba(0,0,0,.08)}
+#bbToast{position:fixed;left:50%;bottom:96px;transform:translate(-50%,12px);opacity:0;pointer-events:none;z-index:60;background:#211D1A;color:#fff;font:300 14px/1.4 Inter,sans-serif;padding:10px 16px;border-radius:12px;max-width:calc(100% - 32px);transition:.2s}
+#bbToast.on{opacity:1;transform:translate(-50%,0)}
+#bbPick{position:fixed;left:0;top:50%;transform:translateY(-50%);border-radius:0 999px 999px 0 !important;z-index:70;height:40px;padding:0 16px;border:none;border-radius:999px;background:#111214;color:#fff;font:400 13px Inter,sans-serif;cursor:pointer;box-shadow:0 6px 20px rgba(0,0,0,.25)}
+#bbSheet{position:fixed;left:50%;bottom:12px;transform:translateX(-50%);z-index:71;width:min(420px,calc(100% - 20px));max-height:calc(100% - 80px);overflow-y:auto;background:#fff;color:#211D1A;border-radius:20px;padding:16px;font:300 14px Inter,sans-serif;box-shadow:0 20px 60px rgba(0,0,0,.3);display:none}
+#bbSheet.on{display:block}
+#bbSheet .hd{display:flex;align-items:center;justify-content:space-between}#bbSheet .tt{font-size:17px;font-weight:500}
+#bbSheet .nt{margin:6px 0 10px;font-size:13px}
+#bbSheet .sec{padding:10px 0;border-top:1px solid #EFEFF1}#bbSheet .row{display:flex;align-items:center;justify-content:space-between;margin-bottom:8px}#bbSheet .lb{font-weight:500}
+#bbSheet .chips{display:flex;flex-wrap:wrap;gap:6px}
+#bbSheet button{font:inherit;cursor:pointer;color:#211D1A}
+#bbSheet .chip{min-width:44px;height:36px;padding:0 12px;border-radius:999px;border:1px solid #D9DEE6;background:#fff}
+#bbSheet .chip.on{background:#111214;border-color:#111214;color:#fff}
+#bbSheet .go,#bbSheet [data-x=close]{height:32px;padding:0 12px;border-radius:999px;border:1px solid #D9DEE6;background:#fff;font-size:13px}
+#bbSheet .ft{display:flex;flex-wrap:wrap;gap:8px;padding-top:12px;border-top:1px solid #EFEFF1}
+#bbSheet .ft button{height:40px;padding:0 14px;border-radius:999px;border:1px solid #D9DEE6;background:#fff}
+#bbSheet .ft .pri{background:#1265DC;border-color:#1265DC;color:#fff}
+</style></head><body><div id="app"></div><template id="tpl">
+
+<div style="width:390px;height:844px;background:#F0F2F4;font-family:Inter,sans-serif;color:#211D1A;position:relative;overflow:hidden">
+  <div style="background:#FFFFFF;padding:8px 12px 8px 4px;display:flex;align-items:center;gap:4px;border-bottom:1px solid #E3E8F0">
+    <span style="width:44px;height:44px;display:flex;align-items:center;justify-content:center"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#211D1A" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M19 12H5M11 6l-6 6 6 6"/></svg></span>
+    <span style="font-size:16px;font-weight:500;flex:1">Video meetings</span>
+    <span style="height:36px;padding:0 14px 0 10px;border-radius:999px;background:#1265DC;color:#FFFFFF;display:flex;align-items:center;gap:6px;font-size:14px"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#FFFFFF" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 12a8 8 0 1 1 3.3 6.5L4 20l1.3-3.6A8 8 0 0 1 4 12z"/></svg>Talk to CAI</span>
+  </div>
+  <div style="background:#FFFFFF;margin-top:6px;padding:16px">
+    <div style="font-size:12px;color:#5D554E;letter-spacing:.06em">LINKS ON YOUR MEETINGS</div>
+    <sc-if value="{{off}}" hint-placeholder-val="{{ true }}"><div style="font-size:15px;font-weight:500;margin-top:6px">No video app yet</div>
+    <div style="font-size:14px;line-height:20px;margin-top:4px">Connect one and CAI puts its link on your meetings, bookings and invites.</div></sc-if>
+    <sc-if value="{{on}}" hint-placeholder-val="{{ false }}"><div style="font-size:15px;font-weight:500;margin-top:6px">Your meetings get Zoom links</div>
+    <div style="font-size:14px;line-height:20px;margin-top:4px">CAI adds one to every new meeting, booking and invite.</div></sc-if>
+  </div>
+  <div style="background:#FFFFFF;margin-top:6px">
+    <div style="padding:14px 16px 6px;font-size:12px;color:#5D554E;letter-spacing:.06em">YOUR VIDEO APPS</div>
+    <div style="display:flex;align-items:center;gap:12px;padding:12px 16px;border-bottom:1px solid #E3E8F0">
+      <span style="width:40px;height:40px;border-radius:10px;background:#E8F0FD;display:flex;align-items:center;justify-content:center;flex:none"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#1265DC" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="6" width="13" height="12" rx="2"/><path d="M16 10.5l5-3v9l-5-3"/></svg></span>
+      <div style="flex:1"><div style="font-size:15px;font-weight:500">Zoom</div>
+      <sc-if value="{{off}}" hint-placeholder-val="{{ true }}"><div style="font-size:13px;margin-top:2px">Not connected</div></sc-if>
+      <sc-if value="{{on}}" hint-placeholder-val="{{ false }}"><div style="font-size:13px;margin-top:2px;color:#067647;display:flex;align-items:center;gap:4px"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="#067647" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg>Connected</div></sc-if></div>
+      <sc-if value="{{off}}" hint-placeholder-val="{{ true }}"><button type="button" onClick="{{connect}}" style="height:40px;padding:0 16px;border:none;border-radius:10px;background:#1265DC;color:#FFFFFF;font-size:14px">Connect</button></sc-if>
+      <sc-if value="{{on}}" hint-placeholder-val="{{ false }}"><button type="button" class="q" onClick="{{undo}}" style="height:40px;padding:0 14px;border:1px solid #E3E8F0;border-radius:10px;background:#FFFFFF;font-size:14px">Manage</button></sc-if>
+    </div>
+    <div style="display:flex;align-items:center;gap:12px;padding:12px 16px">
+      <span style="width:40px;height:40px;border-radius:10px;background:#E9EAEC;display:flex;align-items:center;justify-content:center;flex:none"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#5D554E" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="6" width="13" height="12" rx="2"/><path d="M16 10.5l5-3v9l-5-3M9.5 9.5v5M7 12h5"/></svg></span>
+      <div style="flex:1"><div style="font-size:15px;font-weight:500">Google Meet</div><div style="font-size:13px;margin-top:2px">Not available yet</div></div>
+      <span style="height:28px;padding:0 10px;border-radius:999px;background:#E9EAEC;font-size:12px;display:flex;align-items:center">Soon</span>
+    </div>
+    <div style="margin:0 16px 16px;background:#E9EAEC;border-radius:10px;padding:12px 14px;display:flex;gap:10px;font-size:13px;line-height:19px">
+      <span style="flex:none;margin-top:1px"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#211D1A" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 11v6M12 7.5v.01"/></svg></span><span>Google Meet needs Google Calendar, and that isn't set up on this server yet. Zoom works today.</span>
+    </div>
+  </div>
+  <div style="background:#FFFFFF;margin-top:6px;padding:14px 16px;display:flex;align-items:center;gap:12px" class="r">
+    <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#211D1A" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M10 14a4 4 0 0 0 5.7 0l3-3a4 4 0 0 0-5.7-5.7l-1 1M14 10a4 4 0 0 0-5.7 0l-3 3a4 4 0 0 0 5.7 5.7l1-1"/></svg><span style="flex:1;font-size:14px">See all apps</span><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#5D554E" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 6l6 6-6 6"/></svg>
+  </div>
+</div>
+</template><script type="text/x-dc" id="logic" data-props='{"$preview":{"width":390,"height":844}}'>
+class Component extends DCLogic {
+constructor(p){super(p);this.state={zoom:false};}
+renderVals(){const s=this.state;return {
+ on:s.zoom, off:!s.zoom,
+ connect:()=>this.setState({zoom:true}),
+ undo:()=>this.setState({zoom:false})
+};}}
+</script><script src="../sections.js"></script><script src="../nav.js"></script><script src="../dc.js"></script><script>DC.boot()</script></body></html>

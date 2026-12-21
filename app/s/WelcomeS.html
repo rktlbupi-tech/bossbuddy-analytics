@@ -1,0 +1,70 @@
+<!DOCTYPE html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><meta name="theme-color" content="#FFFFFF"><meta name="apple-mobile-web-app-capable" content="yes"><title>BossBuddy</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500&amp;display=swap">
+<style>
+body{margin:0}
+*{font-weight:300;box-sizing:border-box}
+button{font-family:inherit;cursor:pointer}
+@keyframes up{0%{opacity:0;transform:translateY(18px)}100%{opacity:1;transform:none}}
+@keyframes card{0%{opacity:0;transform:translateY(40px) scale(.94)}100%{opacity:1;transform:none}}
+@keyframes rise{0%{opacity:0;transform:translateY(30px) scale(.96)}100%{opacity:1;transform:none}}
+@keyframes fill{from{width:0}to{width:100%}}
+@keyframes wave{0%,100%{transform:rotate(0)}20%{transform:rotate(18deg)}40%{transform:rotate(-10deg)}60%{transform:rotate(14deg)}80%{transform:rotate(0)}}
+@keyframes drift{0%,100%{transform:translate(0,0)}50%{transform:translate(10px,-12px)}}
+</style>
+<style>html,body{margin:0;height:100%;overflow:hidden;background:#E9EAEC}
+#app{height:100%;height:100dvh;max-width:440px;margin:0 auto;position:relative;overflow:hidden;background:#F7F7F8;box-shadow:0 0 40px rgba(0,0,0,.08)}
+#bbToast{position:fixed;left:50%;bottom:96px;transform:translate(-50%,12px);opacity:0;pointer-events:none;z-index:60;background:#211D1A;color:#fff;font:300 14px/1.4 Inter,sans-serif;padding:10px 16px;border-radius:12px;max-width:calc(100% - 32px);transition:.2s}
+#bbToast.on{opacity:1;transform:translate(-50%,0)}
+#bbPick{position:fixed;left:0;top:50%;transform:translateY(-50%);border-radius:0 999px 999px 0 !important;z-index:70;height:40px;padding:0 16px;border:none;border-radius:999px;background:#111214;color:#fff;font:400 13px Inter,sans-serif;cursor:pointer;box-shadow:0 6px 20px rgba(0,0,0,.25)}
+#bbSheet{position:fixed;left:50%;bottom:12px;transform:translateX(-50%);z-index:71;width:min(420px,calc(100% - 20px));max-height:calc(100% - 80px);overflow-y:auto;background:#fff;color:#211D1A;border-radius:20px;padding:16px;font:300 14px Inter,sans-serif;box-shadow:0 20px 60px rgba(0,0,0,.3);display:none}
+#bbSheet.on{display:block}
+#bbSheet .hd{display:flex;align-items:center;justify-content:space-between}#bbSheet .tt{font-size:17px;font-weight:500}
+#bbSheet .nt{margin:6px 0 10px;font-size:13px}
+#bbSheet .sec{padding:10px 0;border-top:1px solid #EFEFF1}#bbSheet .row{display:flex;align-items:center;justify-content:space-between;margin-bottom:8px}#bbSheet .lb{font-weight:500}
+#bbSheet .chips{display:flex;flex-wrap:wrap;gap:6px}
+#bbSheet button{font:inherit;cursor:pointer;color:#211D1A}
+#bbSheet .chip{min-width:44px;height:36px;padding:0 12px;border-radius:999px;border:1px solid #D9DEE6;background:#fff}
+#bbSheet .chip.on{background:#111214;border-color:#111214;color:#fff}
+#bbSheet .go,#bbSheet [data-x=close]{height:32px;padding:0 12px;border-radius:999px;border:1px solid #D9DEE6;background:#fff;font-size:13px}
+#bbSheet .ft{display:flex;flex-wrap:wrap;gap:8px;padding-top:12px;border-top:1px solid #EFEFF1}
+#bbSheet .ft button{height:40px;padding:0 14px;border-radius:999px;border:1px solid #D9DEE6;background:#fff}
+#bbSheet .ft .pri{background:#1265DC;border-color:#1265DC;color:#fff}
+</style></head><body><div id="app"></div><template id="tpl">
+
+<div style="width:390px;height:844px;font-family:Inter,sans-serif;color:#211D1A;position:relative;overflow:hidden;background:#FFFFFF">
+<div style="position:absolute;left:16px;right:16px;top:54px;display:flex;gap:6px">
+ <div style="flex:1;height:4px;border-radius:2px;background:#E3E8F0;overflow:hidden"><div style="height:4px;background:#211D1A;width:{{b0}};animation:{{a0}}"></div></div>
+ <div style="flex:1;height:4px;border-radius:2px;background:#E3E8F0;overflow:hidden"><div style="height:4px;background:#211D1A;width:{{b1}};animation:{{a1}}"></div></div>
+ <div style="flex:1;height:4px;border-radius:2px;background:#E3E8F0;overflow:hidden"><div style="height:4px;background:#211D1A;width:{{b2}};animation:{{a2}}"></div></div></div>
+<div style="position:absolute;left:16px;right:16px;top:70px;height:48px;display:flex;align-items:center;gap:8px"><div style="width:28px;height:28px;border-radius:50%;background:#1265DC;display:flex;align-items:center;justify-content:center;flex:none"><img src="../a/56622b7e3d4cfc89e9c75ea0be8d5f01.svg" alt="" style="width:18px;height:18px"></div><span style="font-size:15px;font-weight:500">Founders Community</span>
+ <button type="button" onClick="{{skip}}" style="margin-left:auto;border:none;background:none;height:44px;font-size:15px;color:#211D1A">Skip</button></div>
+<div style="position:absolute;left:16px;right:16px;top:128px;height:400px;border-radius:32px;background:{{panel}};overflow:hidden;transition:background .4s">
+ <div style="position:absolute;right:-60px;bottom:-60px;width:220px;height:220px;border-radius:50%;background:rgba(255,255,255,.4);animation:drift 7s ease-in-out infinite"></div>
+ <div style="position:absolute;left:-40px;top:-50px;width:150px;height:150px;border-radius:50%;background:rgba(255,255,255,.3);animation:drift 9s ease-in-out infinite reverse"></div>
+ <div style="position:absolute;left:20px;right:20px;top:60px">
+  <div style="display:{{d0}}"><div style="border-radius:20px;background:#FFFFFF;box-shadow:0 20px 44px rgba(17,24,39,.16);padding:16px;animation:rise .6s cubic-bezier(.2,.8,.2,1) .1s both"><div style="display:flex;align-items:center;gap:12px"><div style="width:44px;height:44px;border-radius:50%;background:#EDE7FB;color:#6941C6;display:flex;align-items:center;justify-content:center;font-size:15px;font-weight:500;flex:none;">MO</div><div style="flex:1"><div style="font-size:15px;font-weight:500">Meera Oak</div><div style="font-size:13px;color:#5D554E">Ledgerly · Pune</div></div><button type="button" onClick="{{f0}}" style="height:36px;padding:0 14px;border-radius:999px;border:none;background:{{fg0}};color:{{fc0}};font-size:14px">{{fl0}}</button></div></div>
+<div style="border-radius:20px;background:#FFFFFF;box-shadow:0 20px 44px rgba(17,24,39,.16);padding:16px;margin:12px 0 0 34px;animation:rise .6s cubic-bezier(.2,.8,.2,1) .25s both"><div style="display:flex;align-items:center;gap:12px"><div style="width:44px;height:44px;border-radius:50%;background:#FDEBD7;color:#B54708;display:flex;align-items:center;justify-content:center;font-size:15px;font-weight:500;flex:none;">DS</div><div style="flex:1"><div style="font-size:15px;font-weight:500">Dev Shah</div><div style="font-size:13px;color:#5D554E">Kulfi Co · Delhi</div></div><button type="button" onClick="{{f1}}" style="height:36px;padding:0 14px;border-radius:999px;border:none;background:{{fg1}};color:{{fc1}};font-size:14px">{{fl1}}</button></div></div></div><div style="display:{{d1}}"><div style="border-radius:20px;background:#FFFFFF;box-shadow:0 20px 44px rgba(17,24,39,.16);padding:16px;animation:rise .6s cubic-bezier(.2,.8,.2,1) .1s both"><div style="display:flex;align-items:center;gap:12px"><div style="width:32px;height:32px;border-radius:50%;background:#E8F0FD;color:#0B3B80;display:flex;align-items:center;justify-content:center;font-size:11px;font-weight:500;flex:none;">AS</div><div style="font-size:13px"><span style="font-weight:500">Asha Rao</span> <span style="color:#5D554E">asked · 2h</span></div></div>
+ <div style="margin-top:10px;font-size:17px;line-height:23px;font-weight:500">How did you price your first B2B plan?</div>
+ <div style="margin-top:10px;display:flex;gap:16px;font-size:13px;color:#5D554E"><span>12 answers</span><span>24 helpful</span></div></div>
+<div style="border-radius:20px;background:#FFFFFF;box-shadow:0 20px 44px rgba(17,24,39,.16);padding:16px;margin:12px 0 0 34px;animation:rise .6s cubic-bezier(.2,.8,.2,1) .3s both"><div style="display:flex;align-items:center;gap:12px;align-items:flex-start"><div style="width:28px;height:28px;border-radius:50%;background:#EDE7FB;color:#6941C6;display:flex;align-items:center;justify-content:center;font-size:10px;font-weight:500;flex:none;">MO</div><div style="font-size:14px;line-height:20px">Start high, then give your first 5 customers a founding price.</div></div></div></div><div style="display:{{d2}}"><div style="border-radius:20px;background:#FFFFFF;box-shadow:0 20px 44px rgba(17,24,39,.16);padding:16px;animation:rise .6s cubic-bezier(.2,.8,.2,1) .1s both"><div style="display:flex;align-items:center;gap:12px"><div style="width:52px;height:56px;border-radius:14px;background:#1265DC;color:#FFFFFF;display:flex;flex-direction:column;align-items:center;justify-content:center;flex:none"><span style="font-size:11px">DEC</span><span style="font-size:20px;font-weight:500;line-height:1">13</span></div>
+ <div style="flex:1"><div style="font-size:16px;font-weight:500">Founders breakfast</div><div style="font-size:13px;color:#5D554E">Sat 9:00 am · Bengaluru</div></div></div>
+ <div style="margin-top:14px;display:flex;align-items:center;gap:12px"><div style="display:flex"><div style="width:30px;height:30px;border-radius:50%;background:#E8F0FD;color:#0B3B80;display:flex;align-items:center;justify-content:center;font-size:10px;font-weight:500;flex:none;border:2px solid #FFFFFF">AS</div><div style="margin-left:-8px"><div style="width:30px;height:30px;border-radius:50%;background:#DDF3E6;color:#067647;display:flex;align-items:center;justify-content:center;font-size:10px;font-weight:500;flex:none;border:2px solid #FFFFFF">RO</div></div><div style="margin-left:-8px"><div style="width:30px;height:30px;border-radius:50%;background:#FFF4CC;color:#8A6100;display:flex;align-items:center;justify-content:center;font-size:10px;font-weight:500;flex:none;border:2px solid #FFFFFF">PK</div></div></div><span style="font-size:13px">14 going</span>
+ <button type="button" onClick="{{go}}" style="margin-left:auto;height:36px;padding:0 16px;border-radius:999px;border:none;background:{{gob}};color:{{goc}};font-size:14px">{{gol}}</button></div></div></div></div></div>
+<div style="position:absolute;left:24px;right:24px;top:556px">
+ <div style="display:{{d0}};animation:up .5s ease-out both"><div style="font-size:34px;line-height:40px;font-weight:500;letter-spacing:-.03em">Meet founders<br>like you</div><div style="margin-top:10px;font-size:15px;line-height:22px">Follow people building in your city and your industry.</div></div>
+ <div style="display:{{d1}};animation:up .5s ease-out both"><div style="font-size:34px;line-height:40px;font-weight:500;letter-spacing:-.03em">Ask, get<br>real answers</div><div style="margin-top:10px;font-size:15px;line-height:22px">From founders who have done it. No ads, no sellers.</div></div>
+ <div style="display:{{d2}};animation:up .5s ease-out both"><div style="font-size:34px;line-height:40px;font-weight:500;letter-spacing:-.03em">Meet up<br>in person</div><div style="margin-top:10px;font-size:15px;line-height:22px">Breakfasts and demo days near you, run by members.</div></div>
+</div>
+<button type="button" onClick="{{next}}" style="position:absolute;left:24px;right:24px;bottom:44px;height:56px;border:none;border-radius:999px;background:#211D1A;color:#FFFFFF;font-size:16px;display:flex;align-items:center;justify-content:space-between;padding:0 8px 0 24px"><span>{{cta}}</span><span style="width:40px;height:40px;border-radius:50%;background:#1265DC;display:flex;align-items:center;justify-content:center"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#FFFFFF" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span></button>
+</div>
+</template><script type="text/x-dc" id="logic" data-props='{"$preview":{"width":390,"height":844}}'>
+class Component extends DCLogic {
+constructor(p){super(p);this.state={i:0,f:{},go:false};}
+renderVals(){const i=this.state.i,v={};const P=['#DCE8FB','#EDE7FB','#DDF3E6'];
+for(let k=0;k<3;k++){v['d'+k]=k===i?'block':'none';v['b'+k]=k<i?'100%':'0';v['a'+k]=k===i?'fill 5s linear forwards':'none';}
+v.panel=P[i];
+for(let k=0;k<2;k++){const on=!!this.state.f[k];v['f'+k]=()=>this.setState({f:{...this.state.f,[k]:!on}});v['fl'+k]=on?'Following':'Follow';v['fg'+k]=on?'#E9EAEC':'#1265DC';v['fc'+k]=on?'#211D1A':'#FFFFFF';}
+const g=this.state.go;v.go=()=>this.setState({go:!g});v.gol=g?'Going':'Join';v.gob=g?'#E9EAEC':'#1265DC';v.goc=g?'#211D1A':'#FFFFFF';
+v.cta=i<2?'Next':'Enter the Community';
+v.next=()=>this.setState({i:(i+1)%3});v.skip=()=>this.setState({i:2});return v;}}
+</script><script src="../sections.js"></script><script src="../nav.js"></script><script src="../dc.js"></script><script>DC.boot()</script></body></html>

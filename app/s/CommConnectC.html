@@ -1,0 +1,117 @@
+<!DOCTYPE html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><meta name="theme-color" content="#FFFFFF"><meta name="apple-mobile-web-app-capable" content="yes"><title>BossBuddy</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500&amp;display=swap">
+<style>
+body{margin:0}
+*{font-weight:300;box-sizing:border-box}
+sc-if{display:contents}
+button{font-family:inherit;cursor:pointer;color:#211D1A}
+button:hover{filter:brightness(0.97)}
+input,textarea{font-family:inherit;color:#211D1A}
+.t{font-weight:500}
+.ph{width:390px;height:844px;background:#F8FAFC;font-family:Inter,sans-serif;color:#211D1A;display:flex;flex-direction:column;position:relative;overflow:hidden}
+.bar{display:flex;align-items:center;gap:4px;padding:8px 12px 8px 4px;border-bottom:1px solid #E3E8F0;flex-shrink:0;background:#FFFFFF}
+.ib{width:44px;height:44px;border:none;background:none;display:flex;align-items:center;justify-content:center}
+.band{height:6px;background:#F0F2F4;flex-shrink:0}
+.sec{padding:16px;background:#FFFFFF}
+.lbl{font-size:12px;color:#5D554E}
+.eye{font-size:11px;color:#5D554E;letter-spacing:.06em;text-transform:uppercase;padding:14px 16px 4px;background:#FFFFFF}
+.p13{font-size:13px;line-height:1.5}
+.pri{height:48px;border-radius:10px;background:#1265DC;color:#FFFFFF;border:none;font-size:14px;width:100%;display:flex;align-items:center;justify-content:center;gap:8px}
+.sec2{height:48px;border-radius:10px;background:#FFFFFF;border:1px solid #E3E8F0;font-size:14px;width:100%;display:flex;align-items:center;justify-content:center;gap:8px}
+.dng{height:48px;border-radius:10px;background:#E94235;color:#FFFFFF;border:none;font-size:14px;width:100%}
+.chip{height:36px;padding:0 14px;border-radius:999px;border:1px solid #E3E8F0;background:#FFFFFF;font-size:13px;white-space:nowrap}
+.scr{flex:1;overflow-y:auto}
+.row{display:flex;align-items:center;gap:12px;width:100%;min-height:60px;padding:10px 16px;border:none;background:#FFFFFF;text-align:left}
+.row+.row{border-top:1px solid #F0F2F4}
+.tile{width:36px;height:36px;border-radius:10px;display:flex;align-items:center;justify-content:center;flex-shrink:0}
+.sw{width:51px;height:31px;border-radius:999px;border:none;position:relative;flex-shrink:0;padding:0}
+.sw i{position:absolute;top:3px;width:25px;height:25px;border-radius:999px;background:#FFFFFF;box-shadow:0 1px 3px rgba(0,0,0,.2)}
+.fl{display:block;font-size:12px;color:#5D554E;margin:12px 0 6px}
+.in{width:100%;height:48px;border:1px solid #E3E8F0;border-radius:10px;padding:0 14px;font-size:14px;outline-color:#1265DC;background:#FFFFFF}
+.ta{width:100%;min-height:88px;border:1px solid #E3E8F0;border-radius:10px;padding:12px 14px;font-size:14px;outline-color:#1265DC;resize:none;line-height:1.45}
+.scrim{position:absolute;inset:0;background:rgba(17,24,39,0.45);z-index:5}
+.sheet{position:absolute;left:0;right:0;bottom:0;background:#FFFFFF;border-radius:16px 16px 0 0;box-shadow:0 -6px 24px rgba(0,0,0,0.12);z-index:6;display:flex;flex-direction:column;max-height:800px}
+.grab{width:36px;height:4px;border-radius:999px;background:#E9EAEC;margin:8px auto 0;flex-shrink:0}
+.toast{position:absolute;left:16px;right:16px;bottom:28px;background:#211D1A;color:#FFFFFF;border-radius:10px;padding:12px 14px;font-size:13px;box-shadow:0 6px 20px rgba(0,0,0,0.18);z-index:9}
+.pill{height:36px;padding:0 14px;border-radius:999px;border:1px solid #1265DC;background:#FFFFFF;color:#1265DC;font-size:13px;white-space:nowrap;display:flex;align-items:center;gap:6px}
+.pill.fill{background:#1265DC;color:#FFFFFF}
+.pill.done{border-color:#E3E8F0;color:#5D554E;background:#FFFFFF}
+.tab{flex:1;height:44px;border:none;background:none;font-size:14px;border-bottom:2px solid transparent}
+.tab.on{border-bottom-color:#1265DC;color:#0B3B80}
+.tag{display:inline-block;background:#E9EAEC;border-radius:999px;padding:3px 10px;font-size:12px;margin:4px 4px 0 0}
+.tag.m{background:#E8F0FD;color:#0B3B80}
+</style>
+<style>html,body{margin:0;height:100%;overflow:hidden;background:#E9EAEC}
+#app{height:100%;height:100dvh;max-width:440px;margin:0 auto;position:relative;overflow:hidden;background:#F7F7F8;box-shadow:0 0 40px rgba(0,0,0,.08)}
+#bbToast{position:fixed;left:50%;bottom:96px;transform:translate(-50%,12px);opacity:0;pointer-events:none;z-index:60;background:#211D1A;color:#fff;font:300 14px/1.4 Inter,sans-serif;padding:10px 16px;border-radius:12px;max-width:calc(100% - 32px);transition:.2s}
+#bbToast.on{opacity:1;transform:translate(-50%,0)}
+#bbPick{position:fixed;left:0;top:50%;transform:translateY(-50%);border-radius:0 999px 999px 0 !important;z-index:70;height:40px;padding:0 16px;border:none;border-radius:999px;background:#111214;color:#fff;font:400 13px Inter,sans-serif;cursor:pointer;box-shadow:0 6px 20px rgba(0,0,0,.25)}
+#bbSheet{position:fixed;left:50%;bottom:12px;transform:translateX(-50%);z-index:71;width:min(420px,calc(100% - 20px));max-height:calc(100% - 80px);overflow-y:auto;background:#fff;color:#211D1A;border-radius:20px;padding:16px;font:300 14px Inter,sans-serif;box-shadow:0 20px 60px rgba(0,0,0,.3);display:none}
+#bbSheet.on{display:block}
+#bbSheet .hd{display:flex;align-items:center;justify-content:space-between}#bbSheet .tt{font-size:17px;font-weight:500}
+#bbSheet .nt{margin:6px 0 10px;font-size:13px}
+#bbSheet .sec{padding:10px 0;border-top:1px solid #EFEFF1}#bbSheet .row{display:flex;align-items:center;justify-content:space-between;margin-bottom:8px}#bbSheet .lb{font-weight:500}
+#bbSheet .chips{display:flex;flex-wrap:wrap;gap:6px}
+#bbSheet button{font:inherit;cursor:pointer;color:#211D1A}
+#bbSheet .chip{min-width:44px;height:36px;padding:0 12px;border-radius:999px;border:1px solid #D9DEE6;background:#fff}
+#bbSheet .chip.on{background:#111214;border-color:#111214;color:#fff}
+#bbSheet .go,#bbSheet [data-x=close]{height:32px;padding:0 12px;border-radius:999px;border:1px solid #D9DEE6;background:#fff;font-size:13px}
+#bbSheet .ft{display:flex;flex-wrap:wrap;gap:8px;padding-top:12px;border-top:1px solid #EFEFF1}
+#bbSheet .ft button{height:40px;padding:0 14px;border-radius:999px;border:1px solid #D9DEE6;background:#fff}
+#bbSheet .ft .pri{background:#1265DC;border-color:#1265DC;color:#fff}
+</style></head><body><div id="app"></div><template id="tpl">
+
+<div class="ph">
+<div class="bar"><button type="button" class="ib" aria-label="Back" onClick="{{onBack}}"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#211D1A" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg></button><div class="t" style="font-size:17px">Connect</div></div>
+<div class="scr">
+<div class="sec">
+<div style="display:flex;align-items:center;gap:12px"><div class="t" style="width:44px;height:44px;border-radius:999px;background:#E8F0FD;color:#0B3B80;display:flex;align-items:center;justify-content:center;font-size:17px;flex-shrink:0">R</div><div style="flex:1"><div class="t" style="font-size:15px">Rajesh</div><div style="font-size:12px">Founder · Lucknow · Auto industry</div></div><button type="button" class="chip" onClick="{{editHelp}}">Edit</button></div>
+<div class="lbl" style="margin-top:14px">I can help with</div><div><span class="tag">Car repairs</span><span class="tag">Local ads</span><span class="tag">Suppliers</span></div>
+<div class="lbl" style="margin-top:12px">I'm looking for help with</div><div style="display:flex;flex-wrap:wrap"><sc-if value="{{n_Hiring}}" hint-placeholder-val="{{ true }}"><button type="button" class="chip" style="background:#E8F0FD;border-color:#1265DC;color:#0B3B80;margin:6px 6px 0 0" onClick="{{tn_Hiring}}">Hiring</button></sc-if><sc-if value="{{nn_Hiring}}" hint-placeholder-val="{{ false }}"><button type="button" class="chip" style="margin:6px 6px 0 0" onClick="{{tn_Hiring}}">Hiring</button></sc-if><sc-if value="{{n_Funding}}" hint-placeholder-val="{{ true }}"><button type="button" class="chip" style="background:#E8F0FD;border-color:#1265DC;color:#0B3B80;margin:6px 6px 0 0" onClick="{{tn_Funding}}">Funding</button></sc-if><sc-if value="{{nn_Funding}}" hint-placeholder-val="{{ false }}"><button type="button" class="chip" style="margin:6px 6px 0 0" onClick="{{tn_Funding}}">Funding</button></sc-if><sc-if value="{{n_Marketing}}" hint-placeholder-val="{{ false }}"><button type="button" class="chip" style="background:#E8F0FD;border-color:#1265DC;color:#0B3B80;margin:6px 6px 0 0" onClick="{{tn_Marketing}}">Marketing</button></sc-if><sc-if value="{{nn_Marketing}}" hint-placeholder-val="{{ true }}"><button type="button" class="chip" style="margin:6px 6px 0 0" onClick="{{tn_Marketing}}">Marketing</button></sc-if><sc-if value="{{n_Pricing}}" hint-placeholder-val="{{ false }}"><button type="button" class="chip" style="background:#E8F0FD;border-color:#1265DC;color:#0B3B80;margin:6px 6px 0 0" onClick="{{tn_Pricing}}">Pricing</button></sc-if><sc-if value="{{nn_Pricing}}" hint-placeholder-val="{{ true }}"><button type="button" class="chip" style="margin:6px 6px 0 0" onClick="{{tn_Pricing}}">Pricing</button></sc-if><sc-if value="{{n_Accounts}}" hint-placeholder-val="{{ false }}"><button type="button" class="chip" style="background:#E8F0FD;border-color:#1265DC;color:#0B3B80;margin:6px 6px 0 0" onClick="{{tn_Accounts}}">Accounts</button></sc-if><sc-if value="{{nn_Accounts}}" hint-placeholder-val="{{ true }}"><button type="button" class="chip" style="margin:6px 6px 0 0" onClick="{{tn_Accounts}}">Accounts</button></sc-if></div>
+</div>
+<div class="band"></div>
+<div class="sec" style="padding-bottom:4px"><div class="t" style="font-size:16px">Founders who can help</div><div class="p13">{{matchLine}}</div></div>
+<div style="background:#FFFFFF"><sc-if value="{{show_sk}}" hint-placeholder-val="{{ true }}"><div class="row" style="align-items:flex-start;padding:14px 16px"><div class="t" style="width:44px;height:44px;border-radius:999px;background:#FFF1DB;color:#8A5300;display:flex;align-items:center;justify-content:center;font-size:15px;flex-shrink:0">SK</div><div style="flex:1;min-width:0"><div class="t" style="font-size:14px">Sana Kapoor</div><div style="font-size:12px">Co-founder, Loom & Lane · Delhi</div><div class="lbl" style="margin-top:6px">Can help with</div><div><span class="tag m">Hiring</span><span class="tag">Fashion retail</span></div></div>
+<sc-if value="{{sk_none}}" hint-placeholder-val="{{ true }}"><button type="button" class="pill" onClick="{{sk_ask}}">Connect</button></sc-if>
+<sc-if value="{{sk_sent}}" hint-placeholder-val="{{ false }}"><button type="button" class="pill done"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="8"/><path d="M12 8v4l3 2"/></svg>Asked</button></sc-if></div></sc-if><sc-if value="{{show_vr}}" hint-placeholder-val="{{ true }}"><div class="row" style="align-items:flex-start;padding:14px 16px"><div class="t" style="width:44px;height:44px;border-radius:999px;background:#E8F0FD;color:#0B3B80;display:flex;align-items:center;justify-content:center;font-size:15px;flex-shrink:0">VR</div><div style="flex:1;min-width:0"><div class="t" style="font-size:14px">Vikram Rao</div><div style="font-size:12px">Founder, Ledgerly · Pune</div><div class="lbl" style="margin-top:6px">Can help with</div><div><span class="tag m">Funding</span><span class="tag m">Accounts</span><span class="tag">Pricing</span></div></div>
+<sc-if value="{{vr_none}}" hint-placeholder-val="{{ true }}"><button type="button" class="pill" onClick="{{vr_ask}}">Connect</button></sc-if>
+<sc-if value="{{vr_sent}}" hint-placeholder-val="{{ false }}"><button type="button" class="pill done"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="8"/><path d="M12 8v4l3 2"/></svg>Asked</button></sc-if></div></sc-if><sc-if value="{{show_dj}}" hint-placeholder-val="{{ true }}"><div class="row" style="align-items:flex-start;padding:14px 16px"><div class="t" style="width:44px;height:44px;border-radius:999px;background:#E6F4EA;color:#1E6B3A;display:flex;align-items:center;justify-content:center;font-size:15px;flex-shrink:0">DJ</div><div style="flex:1;min-width:0"><div class="t" style="font-size:14px">Dev Joshi</div><div style="font-size:12px">Founder, CargoMate · Kanpur</div><div class="lbl" style="margin-top:6px">Can help with</div><div><span class="tag m">Hiring</span><span class="tag">Logistics</span></div></div>
+<sc-if value="{{dj_none}}" hint-placeholder-val="{{ true }}"><button type="button" class="pill" onClick="{{dj_ask}}">Connect</button></sc-if>
+<sc-if value="{{dj_sent}}" hint-placeholder-val="{{ false }}"><button type="button" class="pill done"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="8"/><path d="M12 8v4l3 2"/></svg>Asked</button></sc-if></div></sc-if><sc-if value="{{show_pn}}" hint-placeholder-val="{{ true }}"><div class="row" style="align-items:flex-start;padding:14px 16px"><div class="t" style="width:44px;height:44px;border-radius:999px;background:#FBE3EC;color:#8A2D52;display:flex;align-items:center;justify-content:center;font-size:15px;flex-shrink:0">PN</div><div style="flex:1;min-width:0"><div class="t" style="font-size:14px">Priya Nair</div><div style="font-size:12px">Founder, Nair Bakes · Lucknow</div><div class="lbl" style="margin-top:6px">Can help with</div><div><span class="tag m">Marketing</span><span class="tag">Food</span></div></div>
+<sc-if value="{{pn_none}}" hint-placeholder-val="{{ true }}"><button type="button" class="pill" onClick="{{pn_ask}}">Connect</button></sc-if>
+<sc-if value="{{pn_sent}}" hint-placeholder-val="{{ false }}"><button type="button" class="pill done"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="8"/><path d="M12 8v4l3 2"/></svg>Asked</button></sc-if></div></sc-if></div>
+<sc-if value="{{noMatch}}" hint-placeholder-val="{{ false }}"><div class="sec" style="text-align:center;padding:32px 24px"><div class="p13">Pick what you need help with above to see who can help.</div></div></sc-if>
+<div class="band"></div>
+<div class="sec"><div style="display:flex;align-items:center;gap:12px"><div class="tile" style="background:#E8F0FD"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#1265DC" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="9" cy="9" r="3"/><circle cx="16" cy="15" r="3"/><path d="M11.5 10.5l2 2.5"/></svg></div><div style="flex:1"><div style="font-size:14px">12 connections</div><div style="font-size:12px">2 asked you for help this week</div></div><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#5D554E" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 6l6 6-6 6"/></svg></div></div>
+<div style="height:40px"></div>
+</div>
+<sc-if value="{{asking}}" hint-placeholder-val="{{ false }}"><div class="scrim" onClick="{{onClose}}"></div><div class="sheet"><div class="grab"></div><div style="padding:14px 16px 28px">
+<div class="t" style="font-size:17px">Ask {{askName}} to connect</div><div class="p13" style="margin-top:4px">About {{askTopic}}. Say what you need in one or two lines.</div>
+<textarea class="ta" style="margin-top:12px" maxlength="200" value="{{note}}" onChange="{{onNote}}"></textarea>
+<button type="button" class="pri" style="margin-top:12px" onClick="{{onSend}}">Send</button><button type="button" style="height:44px;border:none;background:none;width:100%;font-size:14px;margin-top:4px" onClick="{{onClose}}">Cancel</button></div></div></sc-if>
+<sc-if value="{{hasToast}}" hint-placeholder-val="{{ false }}"><div role="status" class="toast">{{toast}}</div></sc-if>
+</div>
+</template><script type="text/x-dc" id="logic" data-props='{"$preview":{"width":390,"height":844}}'>
+class Component extends DCLogic {
+  constructor(props) { super(props); this.state = { need: { Hiring: true, Funding: true }, st: {}, asking: '', note: '', toast: '' };
+    this.p = { sk: ['Sana Kapoor', ['Hiring']], vr: ['Vikram Rao', ['Funding', 'Accounts']], dj: ['Dev Joshi', ['Hiring']], pn: ['Priya Nair', ['Marketing']] }; }
+  renderVals() {
+    const s = this.state; const v = {};
+    ['Hiring', 'Funding', 'Marketing', 'Pricing', 'Accounts'].forEach(x => { v['n_' + x] = !!s.need[x]; v['nn_' + x] = !s.need[x]; v['tn_' + x] = () => this.setState({ need: { ...s.need, [x]: !s.need[x] } }); });
+    let shown = 0;
+    Object.keys(this.p).forEach(k => { const [name, tags] = this.p[k]; const on = tags.some(t => s.need[t]); if (on) shown++;
+      const topic = tags.find(t => s.need[t]) || tags[0];
+      v['show_' + k] = on; v[k + '_none'] = !s.st[k]; v[k + '_sent'] = !!s.st[k];
+      v[k + '_ask'] = () => this.setState({ asking: k, note: 'Hi ' + name.split(' ')[0] + ', I run a car service business in Lucknow and need help with ' + topic.toLowerCase() + '. Could I ask you a few things?' }); });
+    const picked = Object.keys(s.need).filter(x => s.need[x]);
+    const a = this.p[s.asking];
+    return { ...v, hasToast: !!s.toast, toast: s.toast, noMatch: shown === 0,
+      matchLine: picked.length ? shown + ' founders can help with ' + picked.join(' and ').toLowerCase() + '.' : 'Pick what you need help with.',
+      asking: !!s.asking, askName: a ? a[0].split(' ')[0] : '', askTopic: a ? (a[1].find(t => s.need[t]) || a[1][0]).toLowerCase() : '',
+      note: s.note, onNote: e => this.setState({ note: e.target.value }), onClose: () => this.setState({ asking: '' }),
+      onSend: () => { const k = s.asking; this.setState({ asking: '', st: { ...s.st, [k]: true } }); this.say('Sent. ' + this.p[k][0].split(' ')[0] + ' can accept and reply.'); },
+      editHelp: () => this.say('Change what you can help with'), onBack: () => this.say('Back to the Community menu') };
+  }
+  say(t) { this.setState({ toast: t }); clearTimeout(this.tm); this.tm = setTimeout(() => this.setState({ toast: '' }), 2400); }
+}
+</script><script src="../sections.js"></script><script src="../nav.js"></script><script src="../dc.js"></script><script>DC.boot()</script></body></html>

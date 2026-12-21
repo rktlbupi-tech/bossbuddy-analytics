@@ -1,0 +1,136 @@
+<!DOCTYPE html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><meta name="theme-color" content="#FFFFFF"><meta name="apple-mobile-web-app-capable" content="yes"><title>BossBuddy</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500&amp;display=swap">
+<style>
+body{margin:0}
+*{font-weight:300;box-sizing:border-box}
+sc-if{display:contents}
+button{font-family:inherit;cursor:pointer;color:#211D1A}
+button:hover{filter:brightness(0.97)}
+textarea{font-family:inherit}
+.t{font-weight:500}
+.ph{width:390px;height:844px;background:#FFFFFF;font-family:Inter,sans-serif;color:#211D1A;display:flex;flex-direction:column;position:relative;overflow:hidden}
+.bar{display:flex;align-items:center;gap:4px;padding:8px 12px 8px 4px;border-bottom:1px solid #E3E8F0;flex-shrink:0}
+.ib{width:44px;height:44px;border:none;background:none;display:flex;align-items:center;justify-content:center}
+.band{height:6px;background:#F0F2F4;flex-shrink:0}
+.sec{padding:16px}
+.lbl{font-size:12px;color:#5D554E}
+.p13{font-size:13px;line-height:1.5}
+.pri{height:48px;border-radius:10px;background:#1265DC;color:#FFFFFF;border:none;font-size:14px;width:100%;display:flex;align-items:center;justify-content:center;gap:8px}
+.pri svg{stroke:#FFFFFF}
+.sec2{height:48px;border-radius:10px;background:#FFFFFF;border:1px solid #E3E8F0;font-size:14px;width:100%;display:flex;align-items:center;justify-content:center;gap:8px}
+.txt{height:44px;border:none;background:none;font-size:14px;width:100%}
+.chip{height:36px;padding:0 14px;border-radius:999px;border:1px solid #E3E8F0;background:#FFFFFF;font-size:13px;white-space:nowrap}
+.chip.on{background:#E8F0FD;border-color:#1265DC;color:#0B3B80}
+.scr{flex:1;overflow-y:auto}
+.scrim{position:absolute;inset:0;background:rgba(17,24,39,0.45);z-index:5}
+.sheet{position:absolute;left:0;right:0;bottom:0;background:#FFFFFF;border-radius:16px 16px 0 0;box-shadow:0 -6px 24px rgba(0,0,0,0.12);z-index:6}
+.grab{width:36px;height:4px;border-radius:999px;background:#E9EAEC;margin:8px auto 0}
+.toast{position:absolute;left:16px;right:16px;bottom:28px;background:#211D1A;color:#FFFFFF;border-radius:10px;padding:12px 14px;font-size:13px;box-shadow:0 6px 20px rgba(0,0,0,0.18);z-index:9}
+
+.post{background:#FFFFFF}
+.gap{height:6px;background:#F0F2F4}
+.av{border-radius:999px;background:#E8F0FD;color:#0B3B80;display:flex;align-items:center;justify-content:center;flex-shrink:0;font-weight:500}
+.tag{font-size:12px;padding:3px 10px;border-radius:999px;display:inline-flex;align-items:center;gap:5px}
+.win{background:#E5F5EC;color:#1F6B3F}.ask{background:#FDF1E1;color:#8A4B00}.tipt{background:#E8F0FD;color:#0B3B80}
+.act{height:36px;padding:0 12px;border-radius:999px;border:1px solid #E3E8F0;background:#FFFFFF;font-size:13px;display:inline-flex;align-items:center;gap:6px}
+.act.on{background:#E8F0FD;border-color:#1265DC;color:#0B3B80}
+.ia{height:40px;min-width:44px;border:none;background:none;display:inline-flex;align-items:center;gap:6px;font-size:13px;color:#211D1A;padding:0 6px}
+.img{border-radius:10px;background:linear-gradient(160deg,#E9EAEC,#D9DCE1);display:flex;align-items:center;justify-content:center}
+.nav{position:absolute;left:16px;right:84px;bottom:16px;height:56px;border-radius:999px;background:#FFFFFF;border:1px solid #E3E8F0;display:flex;align-items:center;justify-content:space-around;box-shadow:0 4px 16px rgba(0,0,0,.08)}
+.fab{position:absolute;right:16px;bottom:14px;width:60px;height:60px;border-radius:999px;background:#1265DC;border:none;display:flex;align-items:center;justify-content:center;box-shadow:0 6px 18px rgba(18,101,220,.35)}
+.reply{background:#F0F2F4;border-radius:12px;padding:8px 12px;font-size:13px;line-height:1.45}
+
+</style>
+<style>html,body{margin:0;height:100%;overflow:hidden;background:#E9EAEC}
+#app{height:100%;height:100dvh;max-width:440px;margin:0 auto;position:relative;overflow:hidden;background:#F7F7F8;box-shadow:0 0 40px rgba(0,0,0,.08)}
+#bbToast{position:fixed;left:50%;bottom:96px;transform:translate(-50%,12px);opacity:0;pointer-events:none;z-index:60;background:#211D1A;color:#fff;font:300 14px/1.4 Inter,sans-serif;padding:10px 16px;border-radius:12px;max-width:calc(100% - 32px);transition:.2s}
+#bbToast.on{opacity:1;transform:translate(-50%,0)}
+#bbPick{position:fixed;left:0;top:50%;transform:translateY(-50%);border-radius:0 999px 999px 0 !important;z-index:70;height:40px;padding:0 16px;border:none;border-radius:999px;background:#111214;color:#fff;font:400 13px Inter,sans-serif;cursor:pointer;box-shadow:0 6px 20px rgba(0,0,0,.25)}
+#bbSheet{position:fixed;left:50%;bottom:12px;transform:translateX(-50%);z-index:71;width:min(420px,calc(100% - 20px));max-height:calc(100% - 80px);overflow-y:auto;background:#fff;color:#211D1A;border-radius:20px;padding:16px;font:300 14px Inter,sans-serif;box-shadow:0 20px 60px rgba(0,0,0,.3);display:none}
+#bbSheet.on{display:block}
+#bbSheet .hd{display:flex;align-items:center;justify-content:space-between}#bbSheet .tt{font-size:17px;font-weight:500}
+#bbSheet .nt{margin:6px 0 10px;font-size:13px}
+#bbSheet .sec{padding:10px 0;border-top:1px solid #EFEFF1}#bbSheet .row{display:flex;align-items:center;justify-content:space-between;margin-bottom:8px}#bbSheet .lb{font-weight:500}
+#bbSheet .chips{display:flex;flex-wrap:wrap;gap:6px}
+#bbSheet button{font:inherit;cursor:pointer;color:#211D1A}
+#bbSheet .chip{min-width:44px;height:36px;padding:0 12px;border-radius:999px;border:1px solid #D9DEE6;background:#fff}
+#bbSheet .chip.on{background:#111214;border-color:#111214;color:#fff}
+#bbSheet .go,#bbSheet [data-x=close]{height:32px;padding:0 12px;border-radius:999px;border:1px solid #D9DEE6;background:#fff;font-size:13px}
+#bbSheet .ft{display:flex;flex-wrap:wrap;gap:8px;padding-top:12px;border-top:1px solid #EFEFF1}
+#bbSheet .ft button{height:40px;padding:0 14px;border-radius:999px;border:1px solid #D9DEE6;background:#fff}
+#bbSheet .ft .pri{background:#1265DC;border-color:#1265DC;color:#fff}
+</style></head><body><div id="app"></div><template id="tpl">
+
+<div class="ph">
+  <div style="display:flex;align-items:center;gap:4px;padding:8px 8px 8px 12px;border-bottom:1px solid #E3E8F0;flex-shrink:0">
+    <button type="button" onClick="{{onTop}}" style="height:44px;border:none;border-radius:999px;background:#E8F0FD;display:flex;align-items:center;gap:8px;padding:0 14px 0 6px;font-size:16px;color:#1265DC" class="t"><img src="../a/56622b7e3d4cfc89e9c75ea0be8d5f01.svg" alt="" width="30" height="30" style="border-radius:999px;background:#1265DC">Community</button>
+    <div style="flex:1"></div><button type="button" class="ib" aria-label="Search" onClick="{{onSearch}}"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#211D1A" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="11" cy="11" r="6"/><path d="M20 20l-4.5-4.5"/></svg></button><button type="button" class="ib" aria-label="Messages" onClick="{{onDm}}"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#211D1A" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 5h16v11H9l-5 4z"/></svg></button><button type="button" class="ib" aria-label="Profile" onClick="{{onMe}}"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#211D1A" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="9" cy="8" r="3.5"/><path d="M3 20c0-3.3 2.7-6 6-6"/><circle cx="17" cy="17" r="2.5"/><path d="M17 12.5v2M17 19.5v2M12.5 17h2M19.5 17h2"/></svg></button></div>
+  <div class="scr" style="padding-bottom:90px">
+    <div class="post"><div style="display:flex;gap:8px;overflow-x:auto;padding:10px 12px"><button type="button" class="{{c_all}}" onClick="{{f_all}}">For you</button><button type="button" class="{{c_following}}" onClick="{{f_following}}">Following</button><button type="button" class="{{c_win}}" onClick="{{f_win}}">Wins</button><button type="button" class="{{c_ask}}" onClick="{{f_ask}}">Ask</button><button type="button" class="{{c_tip}}" onClick="{{f_tip}}">Tips</button></div><div style="display:flex;gap:10px;align-items:center;padding:0 12px 12px"><div class="av" style="width:36px;height:36px;font-size:13px;background:#F3D9D2;color:#8A3B2B">RK</div>
+      <button type="button" onClick="{{onCompose}}" style="flex:1;height:44px;border-radius:999px;border:1px solid #E3E8F0;background:#FFFFFF;text-align:left;padding:0 16px;font-size:14px;color:#5D554E">Share a win, a tip or a question</button></div></div>
+<sc-if value="{{show0}}" hint-placeholder-val="{{ true }}"><div class="gap"></div><div class="post"><div style="padding:14px 16px 0;display:flex;gap:10px;align-items:center">
+      <div class="av" style="width:40px;height:40px;font-size:13px">AN</div>
+      <div style="flex:1;min-width:0"><div class="t" style="font-size:14px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis">Ann</div><div class="lbl">Ann Test Foods · 7 Dec</div></div>
+      <span class="tag win"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="#1F6B3F" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8 4h8v5a4 4 0 01-8 0z"/><path d="M8 6H5a3 3 0 003 4M16 6h3a3 3 0 01-3 4M12 13v4M8 20h8"/></svg>Win</span><button type="button" class="ib" style="width:36px" aria-label="More" onClick="{{more0}}"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#211D1A" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="5" cy="12" r="1.3"/><circle cx="12" cy="12" r="1.3"/><circle cx="19" cy="12" r="1.3"/></svg></button></div>
+    <div style="margin:10px 16px 0;border-radius:10px;background:#E5F5EC;padding:10px 12px;display:flex;align-items:center;gap:10px"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#1F6B3F" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8 4h8v5a4 4 0 01-8 0z"/><path d="M8 6H5a3 3 0 003 4M16 6h3a3 3 0 01-3 4M12 13v4M8 20h8"/></svg><div><div class="t" style="font-size:17px;color:#1F6B3F">100 orders</div><div class="lbl" style="color:#1F6B3F">this week</div></div></div><button type="button" onClick="{{op0}}" style="border:none;background:none;padding:10px 16px 0;text-align:left;width:100%"><div style="font-size:15px;line-height:1.5">First 100 orders this week for Ann Test Foods! Thanks to everyone who shared tips here.</div></button>
+    <div style="padding:10px 16px 0"><div class="reply"><span class="t">Rishabh</span> Huge! What changed this week?</div>
+      <button type="button" class="txt" style="height:32px;text-align:left;color:#5D554E;font-size:12px;width:auto;padding:0" onClick="{{op0}}">See all 5 replies</button></div>
+    <div style="display:flex;align-items:center;gap:4px;padding:4px 10px 12px 16px">
+      <button type="button" onClick="{{rep0}}" style="flex:1;height:40px;border-radius:999px;border:1px solid #E3E8F0;background:#FFFFFF;text-align:left;padding:0 14px;font-size:13px;color:#5D554E">Write a reply</button>
+      <button type="button" class="ia" onClick="{{t0}}"><sc-if value="{{cheerOff0}}" hint-placeholder-val="{{ false }}"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#211D1A" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3l1.8 5.2L19 10l-5.2 1.8L12 17l-1.8-5.2L5 10l5.2-1.8z"/><path d="M19 15l.7 2 2 .7-2 .7-.7 2-.7-2-2-.7 2-.7z"/></svg></sc-if><sc-if value="{{cheerOn0}}" hint-placeholder-val="{{ true }}"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#1265DC" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3l1.8 5.2L19 10l-5.2 1.8L12 17l-1.8-5.2L5 10l5.2-1.8z"/><path d="M19 15l.7 2 2 .7-2 .7-.7 2-.7-2-2-.7 2-.7z"/></svg></sc-if>{{ch0}}</button>
+      <button type="button" class="ib" aria-label="Share" onClick="{{sh0}}"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#211D1A" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 12l16-8-6 16-3-7z"/></svg></button></div></div></sc-if>
+<sc-if value="{{show1}}" hint-placeholder-val="{{ true }}"><div class="gap"></div><div class="post"><div style="padding:14px 16px 0;display:flex;gap:10px;align-items:center">
+      <div class="av" style="width:40px;height:40px;font-size:13px">RV</div>
+      <div style="flex:1;min-width:0"><div class="t" style="font-size:14px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis">Rishabh Vishwakarma</div><div class="lbl">Founder · 4 Dec</div></div>
+      <span class="tag ask"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="#8A4B00" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="8"/><path d="M10 10a2 2 0 113 1.7c-.7.4-1 .8-1 1.6M12 16.5v.1"/></svg>Ask</span><button type="button" class="ib" style="width:36px" aria-label="More" onClick="{{more1}}"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#211D1A" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="5" cy="12" r="1.3"/><circle cx="12" cy="12" r="1.3"/><circle cx="19" cy="12" r="1.3"/></svg></button></div>
+    <button type="button" onClick="{{op1}}" style="border:none;background:none;padding:10px 16px 0;text-align:left;width:100%"><div style="font-size:15px;line-height:1.5">How do I add a team member? I want my sales person to see leads but not money.</div></button><div style="display:grid;grid-template-columns:1fr 1fr;gap:6px;margin-top:10px;padding:0 16px 4px"><div class="img" style="height:150px"><svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="#8A8F98" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2"/><circle cx="9" cy="10" r="2"/><path d="M21 16l-5-5-8 8"/></svg></div><div class="img" style="height:150px"><svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="#8A8F98" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2"/><circle cx="9" cy="10" r="2"/><path d="M21 16l-5-5-8 8"/></svg></div></div>
+    <div style="padding:10px 16px 0"><div class="reply"><span class="t">Meera</span> Settings, Team, Invite. Pick the Sales role.</div>
+      <button type="button" class="txt" style="height:32px;text-align:left;color:#5D554E;font-size:12px;width:auto;padding:0" onClick="{{op1}}">See all 1 reply</button></div>
+    <div style="display:flex;align-items:center;gap:4px;padding:4px 10px 12px 16px">
+      <button type="button" onClick="{{rep1}}" style="flex:1;height:40px;border-radius:999px;border:1px solid #E3E8F0;background:#FFFFFF;text-align:left;padding:0 14px;font-size:13px;color:#5D554E">Write an answer</button>
+      <button type="button" class="ia" onClick="{{t1}}"><sc-if value="{{cheerOff1}}" hint-placeholder-val="{{ false }}"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#211D1A" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3l1.8 5.2L19 10l-5.2 1.8L12 17l-1.8-5.2L5 10l5.2-1.8z"/><path d="M19 15l.7 2 2 .7-2 .7-.7 2-.7-2-2-.7 2-.7z"/></svg></sc-if><sc-if value="{{cheerOn1}}" hint-placeholder-val="{{ true }}"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#1265DC" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3l1.8 5.2L19 10l-5.2 1.8L12 17l-1.8-5.2L5 10l5.2-1.8z"/><path d="M19 15l.7 2 2 .7-2 .7-.7 2-.7-2-2-.7 2-.7z"/></svg></sc-if>{{ch1}}</button>
+      <button type="button" class="ib" aria-label="Share" onClick="{{sh1}}"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#211D1A" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 12l16-8-6 16-3-7z"/></svg></button></div></div></sc-if>
+<sc-if value="{{show2}}" hint-placeholder-val="{{ true }}"><div class="gap"></div><div class="post"><div style="padding:14px 16px 0;display:flex;gap:10px;align-items:center">
+      <div class="av" style="width:40px;height:40px;font-size:13px">MO</div>
+      <div style="flex:1;min-width:0"><div class="t" style="font-size:14px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis">Meera Oberoi</div><div class="lbl">Oberoi Studio · 2 Dec</div></div>
+      <span class="tag tipt"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="#0B3B80" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 18h6M10 21h4M12 3a6 6 0 00-3.5 10.9c.6.5 1 1.2 1 2.1h5c0-.9.4-1.6 1-2.1A6 6 0 0012 3z"/></svg>Tip</span><button type="button" class="ib" style="width:36px" aria-label="More" onClick="{{more2}}"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#211D1A" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="5" cy="12" r="1.3"/><circle cx="12" cy="12" r="1.3"/><circle cx="19" cy="12" r="1.3"/></svg></button></div>
+    <button type="button" onClick="{{op2}}" style="border:none;background:none;padding:10px 16px 0;text-align:left;width:100%"><div style="font-size:15px;line-height:1.5">Send the invoice the same day you finish the work. Mine get paid 9 days sooner on average.</div></button>
+    <div style="padding:10px 16px 0"><div class="reply"><span class="t">Ann</span> Doing this from today.</div>
+      <button type="button" class="txt" style="height:32px;text-align:left;color:#5D554E;font-size:12px;width:auto;padding:0" onClick="{{op2}}">See all 3 replies</button></div>
+    <div style="display:flex;align-items:center;gap:4px;padding:4px 10px 12px 16px">
+      <button type="button" onClick="{{rep2}}" style="flex:1;height:40px;border-radius:999px;border:1px solid #E3E8F0;background:#FFFFFF;text-align:left;padding:0 14px;font-size:13px;color:#5D554E">Write a reply</button>
+      <button type="button" class="ia" onClick="{{t2}}"><sc-if value="{{cheerOff2}}" hint-placeholder-val="{{ false }}"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#211D1A" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3l1.8 5.2L19 10l-5.2 1.8L12 17l-1.8-5.2L5 10l5.2-1.8z"/><path d="M19 15l.7 2 2 .7-2 .7-.7 2-.7-2-2-.7 2-.7z"/></svg></sc-if><sc-if value="{{cheerOn2}}" hint-placeholder-val="{{ true }}"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#1265DC" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3l1.8 5.2L19 10l-5.2 1.8L12 17l-1.8-5.2L5 10l5.2-1.8z"/><path d="M19 15l.7 2 2 .7-2 .7-.7 2-.7-2-2-.7 2-.7z"/></svg></sc-if>{{ch2}}</button>
+      <button type="button" class="ib" aria-label="Share" onClick="{{sh2}}"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#211D1A" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 12l16-8-6 16-3-7z"/></svg></button></div></div></sc-if>
+  </div>
+  <div class="nav"><button type="button" class="ib" onClick="{{onTop}}"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#1265DC" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="4" y="5" width="16" height="14" rx="2"/><path d="M8 9h8M8 13h5"/></svg></button><button type="button" class="ib" onClick="{{onTop}}"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#211D1A" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 20V10M12 20V4M19 20v-7"/></svg></button><button type="button" class="ib" onClick="{{onTop}}"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#211D1A" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="4" y="5" width="16" height="15" rx="2"/><path d="M4 10h16M9 3v4M15 3v4"/></svg></button><button type="button" class="ib" onClick="{{onTop}}"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#211D1A" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="9" cy="8" r="3.5"/><path d="M3 20c0-3.3 2.7-6 6-6s6 2.7 6 6M16 4.5a3.5 3.5 0 010 7M21 20c0-2.6-1.6-4.8-4-5.6"/></svg></button></div>
+  <button type="button" class="fab" aria-label="New post" onClick="{{onNew}}"><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="#FFFFFF" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg></button>
+  <sc-if value="{{hasToast}}" hint-placeholder-val="{{ false }}"><div role="status" class="toast" style="bottom:90px">{{toast}}</div></sc-if>
+</div>
+</template><script type="text/x-dc" id="logic" data-props='{"$preview":{"width":390,"height":844}}'>
+class Component extends DCLogic {
+  constructor(props) { super(props); this.state = { f: 'all', cheer: {0: true, 1: true}, saved: {}, toast: '' }; this.base = [1, 1, 12]; this.kind = ["win", "ask", "tip"]; }
+  renderVals() {
+    const s = this.state; const v = { hasToast: !!s.toast, toast: s.toast };
+    for (const f of ['all','following','win','ask','tip']) { v['c_' + f] = 'chip' + (s.f === f ? ' on' : ''); v['f_' + f] = () => this.setState({ f }); }
+    for (let i = 0; i < 3; i++) {
+      v['show' + i] = s.f === 'all' || s.f === 'following' || s.f === this.kind[i];
+      const on = !!s.cheer[i]; v['ch' + i] = this.base[i] + (on ? 1 : 0) - 1;
+      v['cc' + i] = on ? 'act on' : 'act'; v['cheerOn' + i] = on; v['cheerOff' + i] = !on;
+      v['cheerTxt' + i] = on ? 'Cheered' : 'Cheer'; const n = this.base[i] + (on ? 1 : 0) - 1; v['chw' + i] = n + (n === 1 ? ' cheer' : ' cheers');
+      v['t' + i] = () => this.setState({ cheer: Object.assign({}, s.cheer, { [i]: !on }) });
+      const sv = !!s.saved[i]; v['sv' + i] = sv; v['nsv' + i] = !sv;
+      v['save' + i] = () => { this.setState({ saved: Object.assign({}, s.saved, { [i]: !sv }) }); this.say(sv ? 'Removed from Saved' : 'Saved. Find it under Saved on your profile.'); };
+      v['rep' + i] = () => this.say('The post opens with the reply box ready');
+      v['sh' + i] = () => this.say('Send to a founder, copy the link, or share outside');
+      v['more' + i] = () => this.say('Follow, mute or report this founder');
+      v['op' + i] = () => this.say('The post opens with every reply');
+    }
+    v.onNew = () => this.say('New post: Win, Ask or Tip'); v.onCompose = v.onNew;
+    v.onTop = () => this.say('Switch between Company and Community');
+    v.onSearch = () => this.say('Search founders and posts'); v.onDm = () => this.say('Messages'); v.onMe = () => this.say('Your profile and settings');
+    return v;
+  }
+
+  say(t) { this.setState({ toast: t }); clearTimeout(this.tm); this.tm = setTimeout(() => this.setState({ toast: '' }), 2400); }
+}
+</script><script src="../sections.js"></script><script src="../nav.js"></script><script src="../dc.js"></script><script>DC.boot()</script></body></html>

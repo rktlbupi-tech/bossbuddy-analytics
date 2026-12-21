@@ -1,0 +1,92 @@
+<!DOCTYPE html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><meta name="theme-color" content="#FFFFFF"><meta name="apple-mobile-web-app-capable" content="yes"><title>BossBuddy</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500&amp;display=swap">
+<style>
+body{margin:0}
+*{font-weight:300;box-sizing:border-box}
+sc-if{display:contents}
+button{font-family:inherit;cursor:pointer;color:#211D1A}
+button:hover{filter:brightness(0.97)}
+textarea{font-family:inherit}
+.t{font-weight:500}
+.ph{width:390px;height:844px;background:#FFFFFF;font-family:Inter,sans-serif;color:#211D1A;display:flex;flex-direction:column;position:relative;overflow:hidden}
+.bar{display:flex;align-items:center;gap:4px;padding:8px 12px 8px 4px;border-bottom:1px solid #E3E8F0;flex-shrink:0}
+.ib{width:44px;height:44px;border:none;background:none;display:flex;align-items:center;justify-content:center}
+.band{height:6px;background:#F0F2F4;flex-shrink:0}
+.sec{padding:16px}
+.lbl{font-size:12px;color:#5D554E}
+.p13{font-size:13px;line-height:1.5}
+.pri{height:48px;border-radius:10px;background:#1265DC;color:#FFFFFF;border:none;font-size:14px;width:100%;display:flex;align-items:center;justify-content:center;gap:8px}
+.pri svg{stroke:#FFFFFF}
+.sec2{height:48px;border-radius:10px;background:#FFFFFF;border:1px solid #E3E8F0;font-size:14px;width:100%;display:flex;align-items:center;justify-content:center;gap:8px}
+.txt{height:44px;border:none;background:none;font-size:14px;width:100%}
+.chip{height:36px;padding:0 14px;border-radius:999px;border:1px solid #E3E8F0;background:#FFFFFF;font-size:13px;white-space:nowrap}
+.chip.on{background:#E8F0FD;border-color:#1265DC;color:#0B3B80}
+.scr{flex:1;overflow-y:auto}
+.scrim{position:absolute;inset:0;background:rgba(17,24,39,0.45);z-index:5}
+.sheet{position:absolute;left:0;right:0;bottom:0;background:#FFFFFF;border-radius:16px 16px 0 0;box-shadow:0 -6px 24px rgba(0,0,0,0.12);z-index:6}
+.grab{width:36px;height:4px;border-radius:999px;background:#E9EAEC;margin:8px auto 0}
+.toast{position:absolute;left:16px;right:16px;bottom:28px;background:#211D1A;color:#FFFFFF;border-radius:10px;padding:12px 14px;font-size:13px;box-shadow:0 6px 20px rgba(0,0,0,0.18);z-index:9}
+
+</style>
+<style>html,body{margin:0;height:100%;overflow:hidden;background:#E9EAEC}
+#app{height:100%;height:100dvh;max-width:440px;margin:0 auto;position:relative;overflow:hidden;background:#F7F7F8;box-shadow:0 0 40px rgba(0,0,0,.08)}
+#bbToast{position:fixed;left:50%;bottom:96px;transform:translate(-50%,12px);opacity:0;pointer-events:none;z-index:60;background:#211D1A;color:#fff;font:300 14px/1.4 Inter,sans-serif;padding:10px 16px;border-radius:12px;max-width:calc(100% - 32px);transition:.2s}
+#bbToast.on{opacity:1;transform:translate(-50%,0)}
+#bbPick{position:fixed;left:0;top:50%;transform:translateY(-50%);border-radius:0 999px 999px 0 !important;z-index:70;height:40px;padding:0 16px;border:none;border-radius:999px;background:#111214;color:#fff;font:400 13px Inter,sans-serif;cursor:pointer;box-shadow:0 6px 20px rgba(0,0,0,.25)}
+#bbSheet{position:fixed;left:50%;bottom:12px;transform:translateX(-50%);z-index:71;width:min(420px,calc(100% - 20px));max-height:calc(100% - 80px);overflow-y:auto;background:#fff;color:#211D1A;border-radius:20px;padding:16px;font:300 14px Inter,sans-serif;box-shadow:0 20px 60px rgba(0,0,0,.3);display:none}
+#bbSheet.on{display:block}
+#bbSheet .hd{display:flex;align-items:center;justify-content:space-between}#bbSheet .tt{font-size:17px;font-weight:500}
+#bbSheet .nt{margin:6px 0 10px;font-size:13px}
+#bbSheet .sec{padding:10px 0;border-top:1px solid #EFEFF1}#bbSheet .row{display:flex;align-items:center;justify-content:space-between;margin-bottom:8px}#bbSheet .lb{font-weight:500}
+#bbSheet .chips{display:flex;flex-wrap:wrap;gap:6px}
+#bbSheet button{font:inherit;cursor:pointer;color:#211D1A}
+#bbSheet .chip{min-width:44px;height:36px;padding:0 12px;border-radius:999px;border:1px solid #D9DEE6;background:#fff}
+#bbSheet .chip.on{background:#111214;border-color:#111214;color:#fff}
+#bbSheet .go,#bbSheet [data-x=close]{height:32px;padding:0 12px;border-radius:999px;border:1px solid #D9DEE6;background:#fff;font-size:13px}
+#bbSheet .ft{display:flex;flex-wrap:wrap;gap:8px;padding-top:12px;border-top:1px solid #EFEFF1}
+#bbSheet .ft button{height:40px;padding:0 14px;border-radius:999px;border:1px solid #D9DEE6;background:#fff}
+#bbSheet .ft .pri{background:#1265DC;border-color:#1265DC;color:#fff}
+</style></head><body><div id="app"></div><template id="tpl">
+
+<div class="ph" style="background:#F8FAFC">
+  <div class="bar"><button type="button" class="ib" aria-label="Back" onClick="{{onBack}}"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#211D1A" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg></button>
+    <button type="button" onClick="{{onProfile}}" style="display:flex;align-items:center;gap:10px;border:none;background:none;padding:0;flex:1;text-align:left"><div style="width:36px;height:36px;border-radius:999px;background:#FBE3EC;color:#8A2D52;display:flex;align-items:center;justify-content:center;font-size:13px;flex-shrink:0" class="t">PN</div><div><div class="t" style="font-size:15px">Priya Nair</div><div class="lbl">Founder · Lucknow</div></div></button></div>
+  <div class="scr" style="display:flex;flex-direction:column">
+    <div style="margin:16px;background:#FFFFFF;border:1px solid #E3E8F0;border-radius:12px;padding:14px;display:flex;gap:12px;align-items:center"><div style="width:48px;height:48px;border-radius:999px;background:#FBE3EC;color:#8A2D52;display:flex;align-items:center;justify-content:center;font-size:16px;flex-shrink:0" class="t">PN</div>
+      <div style="flex:1"><div class="t" style="font-size:15px">Priya Nair</div><div class="p13">Nair Bakes · Lucknow · 214 followers</div></div>
+      <button type="button" class="chip" onClick="{{onProfile}}">Profile</button></div>
+    <div style="display:flex;align-items:center;gap:6px;justify-content:center" class="lbl"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="#5D554E" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="5" y="11" width="14" height="9" rx="2"/><path d="M8 11V8a4 4 0 018 0v3"/></svg>Only you and Priya can see this chat</div>
+    <div style="flex:1"></div>
+    <sc-if value="{{hasSent}}" hint-placeholder-val="{{ false }}"><div style="display:flex;justify-content:flex-end;padding:0 16px 12px"><div style="max-width:78%;background:#1265DC;color:#FFFFFF;border-radius:18px 18px 4px 18px;padding:10px 14px;font-size:14px;line-height:1.45">{{sent}}</div></div><div class="lbl" style="text-align:right;padding:0 16px 12px">Just now · Sent</div></sc-if>
+    <sc-if value="{{empty}}" hint-placeholder-val="{{ true }}">
+      <div class="p13" style="text-align:center;margin-bottom:10px">Say hello to Priya.</div>
+      <div style="display:flex;gap:8px;overflow-x:auto;padding:0 16px 12px"><button type="button" class="chip" style="flex-shrink:0" onClick="{{o0}}">Hi Priya, nice to meet you here.</button><button type="button" class="chip" style="flex-shrink:0" onClick="{{o1}}">I saw your post. Can I ask you about it?</button><button type="button" class="chip" style="flex-shrink:0" onClick="{{o2}}">Would you like to have a quick call this week?</button></div>
+    </sc-if>
+  </div>
+  <div style="border-top:1px solid #E3E8F0;padding:8px 8px 24px;display:flex;align-items:flex-end;gap:6px;background:#FFFFFF">
+    <button type="button" class="ib" aria-label="Attach a file" onClick="{{onAttach}}"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#211D1A" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8 12.5l6.5-6.5a3 3 0 014.2 4.2l-8 8a5 5 0 01-7-7L11 4"/></svg></button>
+    <textarea data-box rows="1" aria-label="Write a message" placeholder="Write a message" style="flex:1;min-height:44px;max-height:110px;border:1px solid #E3E8F0;border-radius:22px;padding:11px 16px;font-size:14px;resize:none;outline-color:#1265DC;line-height:1.4"></textarea>
+    <button type="button" aria-label="Send" onClick="{{onSend}}" style="width:44px;height:44px;border-radius:999px;border:none;background:#1265DC;display:flex;align-items:center;justify-content:center"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#FFFFFF" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 12l16-8-6 16-2.5-6.5z"/></svg></button>
+  </div>
+  <sc-if value="{{hasToast}}" hint-placeholder-val="{{ false }}"><div role="status" class="toast" style="bottom:96px">{{toast}}</div></sc-if>
+</div>
+</template><script type="text/x-dc" id="logic" data-props='{"$preview":{"width":390,"height":844}}'>
+class Component extends DCLogic {
+  constructor(props) { super(props); this.state = { toast: '', sent: '', draft: '' }; this.o = ["Hi Priya, nice to meet you here.", "I saw your post. Can I ask you about it?", "Would you like to have a quick call this week?"]; }
+  box() { return document.querySelector('[data-box]'); }
+  fill(t) { const b = this.box(); if (b) { b.value = t; b.focus(); } this.setState({ draft: t }); }
+  renderVals() {
+    const s = this.state;
+    return { hasToast: !!s.toast, toast: s.toast, sent: s.sent, hasSent: !!s.sent, empty: !s.sent,
+      onBack: () => this.say('Back to Messages'),
+      onProfile: () => this.say('Priya\'s profile opens'),
+      o0: () => this.fill(this.o[0]), o1: () => this.fill(this.o[1]), o2: () => this.fill(this.o[2]),
+      onCai: () => this.fill('Hi Priya, I run a small bakery in Lucknow too. I liked your post on pricing. Could I ask how you set your first prices?'),
+      onAttach: () => this.say('Send a photo or a PDF'),
+      onSend: () => { const b = this.box(); const v = b && b.value.trim(); if (!v) { this.say('Write a message first'); return; } b.value = ''; this.setState({ sent: v }); },
+    };
+  }
+
+  say(t) { this.setState({ toast: t }); clearTimeout(this.tm); this.tm = setTimeout(() => this.setState({ toast: '' }), 2400); }
+}
+</script><script src="../sections.js"></script><script src="../nav.js"></script><script src="../dc.js"></script><script>DC.boot()</script></body></html>
