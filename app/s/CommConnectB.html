@@ -1,4 +1,4 @@
-<!DOCTYPE html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><meta name="theme-color" content="#FFFFFF"><meta name="apple-mobile-web-app-capable" content="yes"><title>BossBuddy</title>
+<!DOCTYPE html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><meta name="theme-color" content="#FFFFFF"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="BossBuddy"><link rel="manifest" href="../manifest.json"><link rel="apple-touch-icon" href="../a/icon-180.png"><link rel="icon" href="../a/icon-192.png"><title>BossBuddy</title>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500&amp;display=swap">
 <style>
 body{margin:0}
@@ -112,4 +112,4 @@ class Component extends DCLogic {
   }
   say(t) { this.setState({ toast: t }); clearTimeout(this.tm); this.tm = setTimeout(() => this.setState({ toast: '' }), 2400); }
 }
-</script><script src="../sections.js"></script><script src="../nav.js"></script><script src="../dc.js"></script><script>DC.boot()</script></body></html>
+</script><script src="../sections.js"></script><script src="../nav.js"></script><script src="../dc.js"></script><script>DC.boot();if("serviceWorker" in navigator)navigator.serviceWorker.register("../sw.js").catch(function(){})</script></body></html>
