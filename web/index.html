@@ -1,0 +1,91 @@
+<!DOCTYPE html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>BossBuddy</title>
+<meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="BossBuddy"><meta name="theme-color" content="#ffffff">
+<link rel="manifest" href="manifest.json"><link rel="apple-touch-icon" href="../app/a/icon-180.png"><link rel="icon" href="../app/a/icon-192.png">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500&amp;display=swap" rel="stylesheet">
+<style>
+html,body{margin:0;height:100%;overflow:hidden;font-family:Inter,sans-serif;font-weight:300;color:#211D1A}
+*{box-sizing:border-box}
+#frame{position:fixed;inset:0;width:100%;height:100%;border:0;display:block}
+#pill{all:unset;position:fixed;left:0;top:50%;transform:translateY(-50%);z-index:5;cursor:pointer;background:rgba(20,21,25,.92);color:#fff;font-size:13px;font-weight:500;padding:14px 8px;border-radius:0 12px 12px 0;writing-mode:vertical-rl;box-shadow:0 10px 30px rgba(0,0,0,.25)}
+#pill:focus-visible,#sheet button:focus-visible{outline:2px solid #1265DC;outline-offset:2px}
+#shade{position:fixed;inset:0;background:rgba(15,23,42,.4);z-index:6;opacity:0;pointer-events:none;transition:opacity .25s}
+#sheet{position:fixed;left:50%;bottom:16px;transform:translate(-50%,16px);opacity:0;pointer-events:none;z-index:7;width:min(760px,calc(100% - 24px));max-height:calc(100% - 32px);overflow-y:auto;background:#fff;border-radius:22px;padding:20px;box-shadow:0 20px 60px rgba(0,0,0,.25);transition:opacity .25s,transform .25s}
+body.menu #shade{opacity:1;pointer-events:auto}
+body.menu #sheet{opacity:1;pointer-events:auto;transform:translate(-50%,0)}
+h2{font-size:18px;font-weight:500;margin:0 0 4px}
+p{margin:0 0 14px;font-size:14px;line-height:1.5}
+.gl{font-size:12px;color:#5D554E;margin:14px 0 8px;letter-spacing:.02em}
+.gk{display:flex;flex-wrap:wrap;gap:8px}
+.gk button{all:unset;cursor:pointer;display:flex;align-items:center;gap:8px;min-height:44px;padding:0 14px;border:1px solid #E3E8F0;border-radius:999px;font-size:14px}
+.gk button b{font-weight:500}
+.gk button[aria-pressed="true"]{background:#E8F0FD;border-color:#1265DC;color:#0B3B80}
+.row{display:flex;flex-wrap:wrap;gap:8px;margin-top:18px;padding-top:16px;border-top:1px solid #E3E8F0}
+.btn{all:unset;cursor:pointer;height:44px;padding:0 16px;border-radius:10px;font-size:14px;display:inline-flex;align-items:center}
+.btn.pri{background:#1265DC;color:#fff}.btn.pri:hover{background:#0F57BB}
+.btn.sec{border:1px solid #E3E8F0}
+#link{width:100%;margin-top:12px;font:300 13px Inter,sans-serif;padding:10px 12px;border:1px solid #E3E8F0;border-radius:10px;color:#211D1A}
+#toast{position:fixed;left:50%;top:16px;transform:translateX(-50%);z-index:8;background:#211D1A;color:#fff;padding:10px 16px;border-radius:10px;font-size:14px;display:none}
+@media (prefers-reduced-motion:reduce){#sheet,#shade{transition:none}}
+</style></head><body>
+<iframe id="frame" title="BossBuddy website"></iframe>
+<div id="shade"></div>
+<div id="sheet" role="dialog" aria-label="Choose designs" aria-modal="true"></div>
+<div id="toast" role="status"></div>
+<script>
+/* BossBuddy website prototype: one link, the whole website, the chosen design per section.
+   Customer link: /web/?d=a:S,s:today   Rajesh's picker: /web/?edit=1   Sample data only. */
+var SECTIONS = [
+  { k: 'a', name: 'Analytics', def: 'S', opts: [['G','Four cards'],['H','Story'],['I','Two sides'],['J','Menu, colourful'],['K','Menu, blocks'],['L','Menu, greeting'],['M','Every module, rows'],['N','Every module, grid'],['O','Every module, side list'],['P','Every module, dark'],['Q','Health score'],['R','A column per module'],['S','Animated, light'],['T','Animated, dark'],['U','Animated, soft colour']] },
+  { k: 's', name: 'First page the customer sees', def: 'today', opts: [['today','Today'],['analytics','Analytics'],['calendar','Calendar'],['money','Money'],['customers','Customers'],['marketing','Marketing']] }
+];
+var START = { today: '../w/WorkspaceToday.html', calendar: '../w/WorkspaceCalendar.html', money: '../w/WorkspaceMoney.html', customers: '../w/WorkspaceCustomers.html', marketing: '../w/WorkspaceMarketing.html' };
+var $ = function (s) { return document.querySelector(s); };
+var q = new URLSearchParams(location.search), edit = q.get('edit') === '1', KEY = 'bbWebChoice';
+function parse(str) { var o = {}; (str || '').split(',').forEach(function (p) { var kv = p.split(':'); if (kv[1]) o[kv[0]] = kv[1]; }); return o; }
+function store(o) { try { localStorage.setItem(KEY, JSON.stringify(o)); } catch (e) {} }
+function saved() { try { return JSON.parse(localStorage.getItem(KEY) || '{}'); } catch (e) { return {}; } }
+/* a link with ?d= wins and is kept, so the installed app opens the same designs */
+var choice = q.get('d') ? parse(q.get('d')) : saved();
+if (q.get('d')) store(choice);
+SECTIONS.forEach(function (s) { if (!s.opts.some(function (o) { return o[0] === choice[s.k]; })) choice[s.k] = s.def; });
+function code() { return SECTIONS.map(function (s) { return s.k + ':' + choice[s.k]; }).join(','); }
+function custLink() { return location.origin + location.pathname + '?d=' + code(); }
+function startUrl() { return choice.s === 'analytics' ? '../d/' + choice.a + '.html?v=10' : START[choice.s] + '?v=10'; }
+function load() {
+  try { sessionStorage.setItem('bbDesign', choice.a); } catch (e) {}
+  $('#frame').src = startUrl();
+}
+function toast(t) { var e = $('#toast'); e.textContent = t; e.style.display = 'block'; clearTimeout(toast.t); toast.t = setTimeout(function () { e.style.display = 'none'; }, 2200); }
+function render() {
+  var h = '<h2>Designs for the website</h2><p>Pick a design for each section. The website uses it straight away, and the customer link below opens these exact designs.</p>';
+  SECTIONS.forEach(function (s) {
+    h += '<div class="gl">' + s.name + '</div><div class="gk">';
+    s.opts.forEach(function (o) { h += '<button type="button" data-s="' + s.k + '" data-v="' + o[0] + '" aria-pressed="' + (choice[s.k] === o[0]) + '">' + (s.k === 'a' ? '<b>' + o[0] + '</b>' : '') + '<span>' + o[1] + '</span></button>'; });
+    h += '</div>';
+  });
+  h += '<input id="link" readonly aria-label="Customer link" value="' + custLink() + '">';
+  h += '<div class="row"><button type="button" class="btn pri" id="copy">Copy customer link</button><button type="button" class="btn sec" id="cust">Open as customer</button><button type="button" class="btn sec" id="reset">Reset</button><button type="button" class="btn sec" id="close">Close</button></div>';
+  $('#sheet').innerHTML = h;
+}
+function menu(on) { document.body.classList.toggle('menu', on); if (on) render(); }
+if (edit) {
+  var pill = document.createElement('button'); pill.id = 'pill'; pill.type = 'button'; pill.textContent = 'Designs'; document.body.appendChild(pill);
+  pill.onclick = function () { menu(true); };
+  $('#shade').onclick = function () { menu(false); };
+  document.addEventListener('keydown', function (e) { if (e.key === 'Escape') menu(false); });
+  $('#sheet').addEventListener('click', function (e) {
+    var b = e.target.closest('.gk button');
+    if (b) { choice[b.dataset.s] = b.dataset.v; store(choice); load(); render(); return; }
+    var id = e.target.closest('button') && e.target.closest('button').id;
+    if (id === 'copy') { var l = custLink(); (navigator.clipboard ? navigator.clipboard.writeText(l) : Promise.reject()).then(function () { toast('Customer link copied'); }, function () { $('#link').select(); toast('Select the link and copy it'); }); }
+    if (id === 'cust') window.open(custLink(), '_blank');
+    if (id === 'reset') { choice = {}; SECTIONS.forEach(function (s) { choice[s.k] = s.def; }); store(choice); load(); render(); }
+    if (id === 'close') menu(false);
+  });
+  /* hide the pill while CAI chat is full screen */
+  window.addEventListener('message', function (e) { if (e.origin === location.origin && e.data && 'bbCai' in e.data) pill.style.display = e.data.bbCai ? 'none' : ''; });
+}
+load();
+if ('serviceWorker' in navigator) navigator.serviceWorker.register('sw.js').catch(function () {});
+</script></body></html>
