@@ -181,7 +181,8 @@
   function openMenu() {
     var o = optOf('menu');
     var el = h('div', 'drawer'), scrim = h('div', 'scrim');
-    if (o[1].charAt(0) === '@') { var d = SCREENS[o[1].slice(1)]; el.appendChild(renderScreen(o[1].slice(1), d, true)); }
+    if (o[1] === '@menuApp' && window.BB_DRAWER) { el.className = 'drawer app'; el.appendChild(window.BB_DRAWER({ ic: ic, run: run, esc: esc })); }
+    else if (o[1].charAt(0) === '@') { var d = SCREENS[o[1].slice(1)]; el.appendChild(renderScreen(o[1].slice(1), d, true)); }
     else el.appendChild(frame(o[1]));
     ph.appendChild(scrim); ph.appendChild(el);
     var e = { type: 'drawer', el: el, scrim: scrim };
