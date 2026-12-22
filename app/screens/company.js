@@ -3,114 +3,218 @@
 BB.screen('company', {
   title: 'Company',
   body: [
-    { t: 'card', icon: 'building-2', tone: 'brand', title: 'Bright Bakes Ltd', text: 'YOUR COMPANY', open: 'screen:companyRecord' },
-    { t: 'card', icon: 'map', title: 'Complete setup', text: 'SET UP MY BUSINESS · 6 of 8 done', open: 'screen:journey' },
+    {
+      t: 'card',
+      icon: 'building-2',
+      tone: 'brand',
+      title: 'Bright Bakes Ltd',
+      text: 'YOUR COMPANY',
+      open: 'screen:companyRecord'
+    },
+    {
+      t: 'card',
+      icon: 'map',
+      title: 'Complete setup',
+      text: 'SET UP MY BUSINESS · 6 of 8 done',
+      open: 'screen:journey'
+    },
     { t: 'section', title: 'YOUR BUSINESS' },
     {
-      t: 'rows',
-      items: [
-        { icon: 'building-2', title: 'Company', badge: { label: '1 left', tone: 'warning' }, chevron: true, open: 'screen:companyRecord' },
-        { title: 'Company details', chevron: true, open: 'screen:companyRecord' },
-        { title: 'Shareholding', chevron: true, open: 'screen:companyShares' },
-        { title: 'GST & Tax', chevron: true, open: 'screen:companyTax' },
-        { title: 'HMRC', chevron: true, open: 'screen:companyHmrc' },
-        { title: 'SEIS Advance Assurance', chevron: true, open: 'screen:companySeis' },
-        { title: 'Raise funds', chevron: true, open: 'screen:companyFunds' }
-      ]
+      t: 'fold',
+      title: 'Company',
+      body: [
+        {
+          t: 'rows',
+          items: [
+            { title: 'Company details', chevron: true, open: 'screen:companyRecord' },
+            { title: 'Shareholding', chevron: true, open: 'screen:companyShares' },
+            { title: 'GST & Tax', chevron: true, open: 'screen:companyTax' },
+            { title: 'HMRC', chevron: true, open: 'screen:companyHmrc' },
+            { title: 'SEIS Advance Assurance', chevron: true, open: 'screen:companySeis' },
+            { title: 'Raise funds', chevron: true, open: 'screen:companyFunds' }
+          ]
+        },
+        {
+          t: 'fold',
+          title: 'Pending items',
+          body: [
+            {
+              t: 'rows',
+              items: [
+                {
+                  icon: 'type',
+                  title: 'Name',
+                  badge: { label: 'Done', tone: 'success' },
+                  chevron: true,
+                  open: 'sheet:stepName'
+                },
+                {
+                  icon: 'building-2',
+                  title: 'Registration',
+                  badge: { label: 'Done', tone: 'success' },
+                  chevron: true,
+                  open: 'screen:stepCompany'
+                },
+                {
+                  icon: 'link',
+                  title: 'Web address',
+                  badge: { label: 'To finish', tone: 'warning' },
+                  chevron: true,
+                  open: 'screen:stepDomain'
+                },
+                {
+                  icon: 'palette',
+                  title: 'Logo',
+                  badge: { label: 'Done', tone: 'success' },
+                  chevron: true,
+                  open: 'screen:stepLogo'
+                },
+                {
+                  icon: 'chart-pie',
+                  title: 'Ownership',
+                  badge: { label: 'Done', tone: 'success' },
+                  chevron: true,
+                  open: 'screen:stepShares'
+                }
+              ]
+            }
+          ]
+        }
+      ],
+      icon: 'building-2',
+      badge: { label: '1 left', tone: 'warning' }
+    },
+    {
+      t: 'fold',
+      title: 'Marketing',
+      body: [
+        {
+          t: 'rows',
+          items: [
+            { title: 'Research', chevron: true, open: 'screen:research' },
+            { title: 'Social media', chevron: true, open: 'screen:marketing' },
+            { title: 'Build my app', chevron: true, open: 'screen:app' },
+            { title: 'Build my website', chevron: true, open: 'screen:website' },
+            { title: 'Launch my store', chevron: true, open: 'screen:store' }
+          ]
+        }
+      ],
+      icon: 'megaphone'
+    },
+    {
+      t: 'fold',
+      title: 'Sales',
+      body: [
+        {
+          t: 'rows',
+          items: [
+            { title: 'Find customers', chevron: true, open: 'screen:sales' },
+            { title: 'Manage customers', chevron: true, open: 'screen:customers' },
+            { title: 'Contracts', chevron: true, open: 'screen:contracts' }
+          ]
+        }
+      ],
+      icon: 'trending-up'
+    },
+    {
+      t: 'fold',
+      title: 'Show all',
+      body: [
+        {
+          t: 'fold',
+          title: 'Accounting',
+          body: [
+            {
+              t: 'rows',
+              items: [
+                { title: 'Invoicing', chevron: true, open: 'screen:invoicing' },
+                { title: 'Banking', chevron: true, open: 'screen:banking' },
+                { title: 'Xero', chevron: true, open: 'screen:accountingXero' },
+                { title: 'Zoho Books', chevron: true, open: 'screen:accountingZohoBooks' }
+              ]
+            }
+          ],
+          icon: 'calculator'
+        },
+        {
+          t: 'fold',
+          title: 'HR',
+          body: [
+            {
+              t: 'rows',
+              items: [
+                { title: 'Hire and payroll', chevron: true, open: 'screen:hr' },
+                { title: 'Manage team & roles', chevron: true, open: 'screen:team' },
+                { title: 'Templates & contracts', chevron: true, open: 'screen:hrTemplates' }
+              ]
+            }
+          ],
+          icon: 'users'
+        },
+        {
+          t: 'fold',
+          title: 'Legal Hub',
+          body: [
+            {
+              t: 'rows',
+              items: [
+                { title: 'Business structure', chevron: true, open: 'screen:legalStructure' },
+                { title: 'Privacy policy', chevron: true, open: 'screen:legalPrivacy' },
+                { title: 'Data protection fee', chevron: true, open: 'screen:legalIco' },
+                { title: 'Licences and permits', chevron: true, open: 'screen:legalLicences' },
+                { title: 'Cyber Essentials', chevron: true, open: 'screen:legalCyber' }
+              ]
+            }
+          ],
+          icon: 'scale'
+        },
+        {
+          t: 'fold',
+          title: 'Your workspace',
+          body: [
+            {
+              t: 'rows',
+              items: [
+                { icon: 'messages-square', title: 'Chat', chevron: true, open: 'screen:teamChat' },
+                { icon: 'mail', title: 'Email', chevron: true, open: 'screen:email' },
+                { icon: 'tag', title: 'Slack', chevron: true, open: 'screen:slack' },
+                { icon: 'video', title: 'Zoom', chevron: true, open: 'screen:zoom' },
+                { icon: 'calendar-days', title: 'Calendar', chevron: true, open: 'screen:calendar' },
+                { icon: 'chart-column', title: 'Reports', chevron: true, open: 'screen:reports' },
+                { icon: 'calendar-clock', title: 'Scheduler', chevron: true, open: 'screen:automations' },
+                { icon: 'folder-open', title: 'Documents', chevron: true, open: 'screen:documents' },
+                { icon: 'power', title: 'Apps', chevron: true, open: 'screen:appsMine' },
+                { title: 'My apps', chevron: true, open: 'screen:appsMine' },
+                { title: 'Available apps', chevron: true, open: 'screen:integration' }
+              ]
+            }
+          ]
+        },
+        {
+          t: 'fold',
+          title: 'Knowledge Hub',
+          body: [
+            {
+              t: 'rows',
+              items: [
+                { icon: 'circle-help', title: 'FAQs', chevron: true, open: 'screen:knowledgeFaq' },
+                { icon: 'square-play', title: 'Tutorial videos', badge: { label: 'Soon', tone: 'neutral' } },
+                { icon: 'file-text', title: 'Templates', chevron: true, open: 'screen:knowledgeTemplates' },
+                { icon: 'file-signature', title: 'Contracts', chevron: true, open: 'screen:knowledgeContracts' },
+                { icon: 'lightbulb', title: 'Insights & case studies', chevron: true, open: 'screen:knowledgeInsights' },
+                { icon: 'book-open', title: 'Business playbooks', chevron: true, open: 'screen:knowledgePlaybooks' },
+                { icon: 'hammer', title: 'Business calculators & tools', chevron: true, open: 'screen:knowledgeTools' }
+              ]
+            }
+          ]
+        }
+      ],
+      less: 'Show less'
     },
     {
       t: 'rows',
-      title: 'Pending items',
-      items: [
-        { icon: 'type', title: 'Name', badge: { label: 'Done', tone: 'success' }, chevron: true, open: 'sheet:stepName' },
-        { icon: 'building-2', title: 'Registration', badge: { label: 'Done', tone: 'success' }, chevron: true, open: 'screen:stepCompany' },
-        { icon: 'link', title: 'Web address', badge: { label: 'To finish', tone: 'warning' }, chevron: true, open: 'screen:stepDomain' },
-        { icon: 'palette', title: 'Logo', badge: { label: 'Done', tone: 'success' }, chevron: true, open: 'screen:stepLogo' },
-        { icon: 'chart-pie', title: 'Ownership', badge: { label: 'Done', tone: 'success' }, chevron: true, open: 'screen:stepShares' }
-      ]
-    },
-    {
-      t: 'rows',
-      items: [
-        { icon: 'megaphone', title: 'Marketing', chevron: true, open: 'screen:marketing' },
-        { title: 'Research', chevron: true, open: 'screen:research' },
-        { title: 'Social media', chevron: true, open: 'screen:marketing' },
-        { title: 'Build my app', chevron: true, open: 'screen:app' },
-        { title: 'Build my website', chevron: true, open: 'screen:website' },
-        { title: 'Launch my store', chevron: true, open: 'screen:store' }
-      ]
-    },
-    {
-      t: 'rows',
-      items: [
-        { icon: 'trending-up', title: 'Sales', chevron: true, open: 'screen:sales' },
-        { title: 'Find customers', chevron: true, open: 'screen:sales' },
-        { title: 'Manage customers', chevron: true, open: 'screen:customers' },
-        { title: 'Contracts', chevron: true, open: 'screen:contracts' }
-      ]
-    },
-    { t: 'text', text: 'Show all', muted: true },
-    {
-      t: 'rows',
-      items: [
-        { icon: 'calculator', title: 'Accounting', chevron: true, open: 'screen:invoicing' },
-        { title: 'Invoicing', chevron: true, open: 'screen:invoicing' },
-        { title: 'Banking', chevron: true, open: 'screen:banking' },
-        { title: 'Xero', chevron: true, open: 'screen:accountingXero' },
-        { title: 'Zoho Books', chevron: true, open: 'screen:accountingZohoBooks' }
-      ]
-    },
-    {
-      t: 'rows',
-      items: [
-        { icon: 'users', title: 'HR', chevron: true, open: 'screen:hr' },
-        { title: 'Hire and payroll', chevron: true, open: 'screen:hr' },
-        { title: 'Manage team & roles', chevron: true, open: 'screen:team' },
-        { title: 'Templates & contracts', chevron: true, open: 'screen:hrTemplates' }
-      ]
-    },
-    {
-      t: 'rows',
-      items: [
-        { icon: 'scale', title: 'Legal Hub', chevron: true, open: 'screen:legalStructure' },
-        { title: 'Business structure', chevron: true, open: 'screen:legalStructure' },
-        { title: 'Privacy policy', chevron: true, open: 'screen:legalPrivacy' },
-        { title: 'Data protection fee', chevron: true, open: 'screen:legalIco' },
-        { title: 'Licences and permits', chevron: true, open: 'screen:legalLicences' },
-        { title: 'Cyber Essentials', chevron: true, open: 'screen:legalCyber' }
-      ]
-    },
-    {
-      t: 'rows',
-      title: 'Your workspace',
-      items: [
-        { icon: 'messages-square', title: 'Chat', chevron: true, open: 'screen:teamChat' },
-        { icon: 'mail', title: 'Email', chevron: true, open: 'screen:email' },
-        { icon: 'tag', title: 'Slack', chevron: true, open: 'screen:slack' },
-        { icon: 'video', title: 'Zoom', chevron: true, open: 'screen:zoom' },
-        { icon: 'calendar-days', title: 'Calendar', chevron: true, open: 'screen:calendar' },
-        { icon: 'chart-column', title: 'Reports', chevron: true, open: 'screen:reports' },
-        { icon: 'calendar-clock', title: 'Scheduler', chevron: true, open: 'screen:automations' },
-        { icon: 'folder-open', title: 'Documents', chevron: true, open: 'screen:documents' },
-        { icon: 'power', title: 'Apps', chevron: true, open: 'screen:appsMine' },
-        { title: 'My apps', chevron: true, open: 'screen:appsMine' },
-        { title: 'Available apps', chevron: true, open: 'screen:integration' }
-      ]
-    },
-    {
-      t: 'rows',
-      title: 'Knowledge Hub',
-      items: [
-        { icon: 'circle-help', title: 'FAQs', chevron: true, open: 'screen:knowledgeFaq' },
-        { icon: 'square-play', title: 'Tutorial videos', badge: { label: 'Soon', tone: 'neutral' } },
-        { icon: 'file-text', title: 'Templates', chevron: true, open: 'screen:knowledgeTemplates' },
-        { icon: 'file-signature', title: 'Contracts', chevron: true, open: 'screen:knowledgeContracts' },
-        { icon: 'lightbulb', title: 'Insights & case studies', chevron: true, open: 'screen:knowledgeInsights' },
-        { icon: 'book-open', title: 'Business playbooks', chevron: true, open: 'screen:knowledgePlaybooks' },
-        { icon: 'hammer', title: 'Business calculators & tools', chevron: true, open: 'screen:knowledgeTools' }
-      ]
-    },
-    { t: 'rows', items: [   { avatar: 'RK', title: 'Rajesh Kumar', sub: 'rajesh@brightbakes.co.uk' } ] }
+      items: [ { avatar: 'RK', title: 'Rajesh Kumar', sub: 'rajesh@brightbakes.co.uk', chevron: true, open: 'settings' } ]
+    }
   ]
 });
 
@@ -119,7 +223,11 @@ BB.screen('companyRecord', {
   hub: 'Company Hub',
   actions: [
     { icon: 'pencil', label: 'Edit details', open: 'sheet:companyRecordEdit' },
-    { icon: 'external-link', label: 'View on Companies House', open: 'toast:Opens Companies House in the browser' }
+    {
+      icon: 'external-link',
+      label: 'View on Companies House',
+      open: 'toast:Opens Companies House in the browser'
+    }
   ],
   body: [
     { t: 'intro', text: 'Everything about your company in one place. Tap anything to change it.' },
@@ -132,71 +240,99 @@ BB.screen('companyRecord', {
         { label: 'Shares', value: '100 shares' }
       ]
     },
-    { t: 'chips', items: [   'The company',   'Addresses',   'Owners and shares',   'Tax',   'Money',   'The register' ], sel: 0 },
     {
-      t: 'rows',
-      title: 'The company',
-      items: [
-        { icon: 'id-card', title: 'Name', sub: 'Bright Bakes Ltd', chevron: true, open: 'sheet:companyRecordFieldName' },
-        {
-          icon: 'briefcase',
-          title: 'What it does',
-          sub: 'Afternoon tea cakes, baked to order and delivered across London',
-          chevron: true,
-          open: 'sheet:companyRecordFieldWhat'
-        },
-        { icon: 'globe', title: 'Registered in', sub: 'England and Wales', chevron: true, open: 'sheet:companyRecordFieldJurisdiction' },
-        { icon: 'tag', title: 'Company number', sub: '15234987' },
-        { icon: 'calendar', title: 'Incorporated on', sub: '3 March 2025' },
-        { icon: 'building', title: 'Company type', sub: 'Private limited company' },
-        { icon: 'shapes', title: 'Industry code', sub: '10710', chevron: true, open: 'sheet:companyRecordSic' }
-      ]
-    },
-    {
-      t: 'rows',
-      title: 'Addresses',
-      items: [
-        { icon: 'map-pin', title: 'Where you work', sub: 'London, United Kingdom', chevron: true, open: 'sheet:companyRecordLocation' },
-        {
-          icon: 'mailbox',
-          title: 'Registered address (public)',
-          sub: '14 Market Row, London SE15 4AB',
-          chevron: true,
-          open: 'sheet:companyRecordFieldAddress'
-        }
-      ]
-    },
-    {
-      t: 'rows',
-      title: 'Owners and shares',
-      items: [
-        { icon: 'chart-pie', title: 'Shares', sub: '100', chevron: true, open: 'sheet:companyRecordFieldShares' }
-      ]
-    },
-    {
-      t: 'rows',
-      title: 'Tax',
-      items: [
-        { icon: 'receipt', title: 'VAT registered', sub: 'Not added yet' },
-        { icon: 'calendar-days', title: 'VAT quarters', sub: 'Not added yet' }
-      ]
-    },
-    {
-      t: 'rows',
-      title: 'Money',
-      items: [
-        { icon: 'landmark', title: 'Bank', sub: 'Starling Bank' },
-        { icon: 'banknote', title: 'Paid into (on your invoices)', sub: 'Bright Bakes Ltd · 60-83-71 · 12345678' }
-      ]
-    },
-    {
-      t: 'rows',
-      title: 'The register',
-      items: [
-        { icon: 'calendar-check', title: 'Accounts made up to', sub: '31 March 2026' },
-        { icon: 'calendar-arrow-up', title: 'Accounts due', sub: '31 December 2027' },
-        { icon: 'notebook-text', title: 'Confirmation statement due', sub: '16 March 2027' },
-        { icon: 'clock', title: 'Last checked', sub: '20 December 2026' }
+      t: 'chips',
+      items: [ 'The company', 'Addresses', 'Owners and shares', 'Tax', 'Money', 'The register' ],
+      sel: 0,
+      bodies: [
+        [
+          {
+            t: 'rows',
+            items: [
+              {
+                icon: 'id-card',
+                title: 'Name',
+                sub: 'Bright Bakes Ltd',
+                chevron: true,
+                open: 'sheet:companyRecordFieldName'
+              },
+              {
+                icon: 'briefcase',
+                title: 'What it does',
+                sub: 'Afternoon tea cakes, baked to order and delivered across London',
+                chevron: true,
+                open: 'sheet:companyRecordFieldWhat'
+              },
+              {
+                icon: 'globe',
+                title: 'Registered in',
+                sub: 'England and Wales',
+                chevron: true,
+                open: 'sheet:companyRecordFieldJurisdiction'
+              },
+              { icon: 'tag', title: 'Company number', sub: '15234987' },
+              { icon: 'calendar', title: 'Incorporated on', sub: '3 March 2025' },
+              { icon: 'building', title: 'Company type', sub: 'Private limited company' },
+              { icon: 'shapes', title: 'Industry code', sub: '10710', chevron: true, open: 'sheet:companyRecordSic' }
+            ]
+          }
+        ],
+        [
+          {
+            t: 'rows',
+            items: [
+              {
+                icon: 'map-pin',
+                title: 'Where you work',
+                sub: 'London, United Kingdom',
+                chevron: true,
+                open: 'sheet:companyRecordLocation'
+              },
+              {
+                icon: 'mailbox',
+                title: 'Registered address (public)',
+                sub: '14 Market Row, London SE15 4AB',
+                chevron: true,
+                open: 'sheet:companyRecordFieldAddress'
+              }
+            ]
+          }
+        ],
+        [
+          {
+            t: 'rows',
+            items: [ { icon: 'chart-pie', title: 'Shares', sub: '100', chevron: true, open: 'sheet:companyRecordFieldShares' } ]
+          }
+        ],
+        [
+          {
+            t: 'rows',
+            items: [
+              { icon: 'receipt', title: 'VAT registered', sub: 'Not added yet' },
+              { icon: 'calendar-days', title: 'VAT quarters', sub: 'Not added yet' }
+            ]
+          }
+        ],
+        [
+          {
+            t: 'rows',
+            items: [
+              { icon: 'landmark', title: 'Bank', sub: 'Starling Bank' },
+              { icon: 'banknote', title: 'Paid into (on your invoices)', sub: 'Bright Bakes Ltd · 60-83-71 · 12345678' }
+            ]
+          }
+        ],
+        [
+          {
+            t: 'rows',
+            items: [
+              { icon: 'calendar-check', title: 'Accounts made up to', sub: '31 March 2026' },
+              { icon: 'calendar-arrow-up', title: 'Accounts due', sub: '31 December 2027' },
+              { icon: 'notebook-text', title: 'Confirmation statement due', sub: '16 March 2027' },
+              { icon: 'clock', title: 'Last checked', sub: '20 December 2026' }
+            ]
+          }
+        ]
       ]
     },
     { t: 'text', text: '**Bright Bakes Ltd**: company number 15234987.' },
@@ -205,8 +341,19 @@ BB.screen('companyRecord', {
     {
       t: 'rows',
       items: [
-        { icon: 'list-checks', title: 'Getting registered', sub: '8 of 8 done', chevron: true, open: 'screen:companyRecordSteps' },
-        { icon: 'users-round', title: 'Directors and who controls it', chevron: true, open: 'sheet:companyRecordPeople' },
+        {
+          icon: 'list-checks',
+          title: 'Getting registered',
+          sub: '8 of 8 done',
+          chevron: true,
+          open: 'screen:companyRecordSteps'
+        },
+        {
+          icon: 'users-round',
+          title: 'Directors and who controls it',
+          chevron: true,
+          open: 'sheet:companyRecordPeople'
+        },
         { icon: 'globe', title: 'We already have a website', chevron: true, open: 'sheet:companyRecordSiteImport' }
       ]
     },
@@ -220,11 +367,19 @@ BB.screen('stepCompany', {
   title: 'Company',
   actions: [
     { icon: 'pencil', label: 'Edit details', open: 'sheet:companyRecordEdit' },
-    { icon: 'external-link', label: 'View on Companies House', open: 'toast:Opens Companies House in the browser' },
+    {
+      icon: 'external-link',
+      label: 'View on Companies House',
+      open: 'toast:Opens Companies House in the browser'
+    },
     { icon: 'message-circle', label: 'Talk to CAI', open: 'chat' }
   ],
   body: [
-    { t: 'intro', title: 'Company details', text: 'Everything about your company in one place. Tap anything to change it.' },
+    {
+      t: 'intro',
+      title: 'Company details',
+      text: 'Everything about your company in one place. Tap anything to change it.'
+    },
     {
       t: 'stats',
       items: [
@@ -234,12 +389,22 @@ BB.screen('stepCompany', {
         { label: 'Shares', value: '100 shares' }
       ]
     },
-    { t: 'chips', items: [   'The company',   'Addresses',   'Owners and shares',   'Tax',   'Money',   'The register' ], sel: 0 },
+    {
+      t: 'chips',
+      items: [ 'The company', 'Addresses', 'Owners and shares', 'Tax', 'Money', 'The register' ],
+      sel: 0
+    },
     {
       t: 'rows',
       title: 'The company',
       items: [
-        { icon: 'id-card', title: 'Name', sub: 'Bright Bakes Ltd', chevron: true, open: 'sheet:companyRecordFieldName' },
+        {
+          icon: 'id-card',
+          title: 'Name',
+          sub: 'Bright Bakes Ltd',
+          chevron: true,
+          open: 'sheet:companyRecordFieldName'
+        },
         {
           icon: 'briefcase',
           title: 'What it does',
@@ -247,7 +412,13 @@ BB.screen('stepCompany', {
           chevron: true,
           open: 'sheet:companyRecordFieldWhat'
         },
-        { icon: 'globe', title: 'Registered in', sub: 'England and Wales', chevron: true, open: 'sheet:companyRecordFieldJurisdiction' },
+        {
+          icon: 'globe',
+          title: 'Registered in',
+          sub: 'England and Wales',
+          chevron: true,
+          open: 'sheet:companyRecordFieldJurisdiction'
+        },
         { icon: 'tag', title: 'Company number', sub: '15234987' },
         { icon: 'calendar', title: 'Incorporated on', sub: '3 March 2025' },
         { icon: 'building', title: 'Company type', sub: 'Private limited company' },
@@ -258,7 +429,13 @@ BB.screen('stepCompany', {
       t: 'rows',
       title: 'Addresses',
       items: [
-        { icon: 'map-pin', title: 'Where you work', sub: 'London, United Kingdom', chevron: true, open: 'sheet:companyRecordLocation' },
+        {
+          icon: 'map-pin',
+          title: 'Where you work',
+          sub: 'London, United Kingdom',
+          chevron: true,
+          open: 'sheet:companyRecordLocation'
+        },
         {
           icon: 'mailbox',
           title: 'Registered address (public)',
@@ -271,9 +448,7 @@ BB.screen('stepCompany', {
     {
       t: 'rows',
       title: 'Owners and shares',
-      items: [
-        { icon: 'chart-pie', title: 'Shares', sub: '100', chevron: true, open: 'sheet:companyRecordFieldShares' }
-      ]
+      items: [ { icon: 'chart-pie', title: 'Shares', sub: '100', chevron: true, open: 'sheet:companyRecordFieldShares' } ]
     },
     {
       t: 'rows',
@@ -307,8 +482,19 @@ BB.screen('stepCompany', {
     {
       t: 'rows',
       items: [
-        { icon: 'list-checks', title: 'Getting registered', sub: '8 of 8 done', chevron: true, open: 'screen:companyRecordSteps' },
-        { icon: 'users-round', title: 'Directors and who controls it', chevron: true, open: 'sheet:companyRecordPeople' },
+        {
+          icon: 'list-checks',
+          title: 'Getting registered',
+          sub: '8 of 8 done',
+          chevron: true,
+          open: 'screen:companyRecordSteps'
+        },
+        {
+          icon: 'users-round',
+          title: 'Directors and who controls it',
+          chevron: true,
+          open: 'sheet:companyRecordPeople'
+        },
         { icon: 'globe', title: 'We already have a website', chevron: true, open: 'sheet:companyRecordSiteImport' }
       ]
     },
@@ -339,13 +525,8 @@ BB.sheet('companyRecordEdit', {
 
 BB.sheet('companyRecordFieldName', {
   title: 'What is the company called?',
-  body: [
-    { t: 'field', label: 'Name', value: 'Bright Bakes Ltd', kind: 'text', placeholder: 'Kalpa Foods' }
-  ],
-  actions: [
-    { label: 'Save', style: 'primary', open: 'close' },
-    { label: 'Cancel', style: 'quiet', open: 'close' }
-  ]
+  body: [ { t: 'field', label: 'Name', value: 'Bright Bakes Ltd', kind: 'text', placeholder: 'Kalpa Foods' } ],
+  actions: [ { label: 'Save', style: 'primary', open: 'close' }, { label: 'Cancel', style: 'quiet', open: 'close' } ]
 });
 
 BB.sheet('companyRecordFieldWhat', {
@@ -359,22 +540,22 @@ BB.sheet('companyRecordFieldWhat', {
       placeholder: 'Small-batch jam, sold to cafés'
     }
   ],
-  actions: [
-    { label: 'Save', style: 'primary', open: 'close' },
-    { label: 'Cancel', style: 'quiet', open: 'close' }
-  ]
+  actions: [ { label: 'Save', style: 'primary', open: 'close' }, { label: 'Cancel', style: 'quiet', open: 'close' } ]
 });
 
 BB.sheet('companyRecordFieldAddress', {
   title: 'Where is the company registered?',
   body: [
     { t: 'text', text: 'This goes on the public register and stays there. Post has to reach you at it.' },
-    { t: 'field', label: 'Registered address (public)', value: '14 Market Row, London SE15 4AB', kind: 'text', placeholder: '12 Bridge Street, Leeds' }
+    {
+      t: 'field',
+      label: 'Registered address (public)',
+      value: '14 Market Row, London SE15 4AB',
+      kind: 'text',
+      placeholder: '12 Bridge Street, Leeds'
+    }
   ],
-  actions: [
-    { label: 'Save', style: 'primary', open: 'close' },
-    { label: 'Cancel', style: 'quiet', open: 'close' }
-  ]
+  actions: [ { label: 'Save', style: 'primary', open: 'close' }, { label: 'Cancel', style: 'quiet', open: 'close' } ]
 });
 
 BB.sheet('companyRecordFieldDirectors', {
@@ -383,10 +564,7 @@ BB.sheet('companyRecordFieldDirectors', {
     { t: 'text', text: 'Full legal names, as on a passport. Separate them with commas.' },
     { t: 'field', label: 'Directors', value: 'Rajesh Kumar, Asha Shah', kind: 'text', placeholder: 'Meera Shah' }
   ],
-  actions: [
-    { label: 'Save', style: 'primary', open: 'close' },
-    { label: 'Cancel', style: 'quiet', open: 'close' }
-  ]
+  actions: [ { label: 'Save', style: 'primary', open: 'close' }, { label: 'Cancel', style: 'quiet', open: 'close' } ]
 });
 
 BB.sheet('companyRecordFieldShares', {
@@ -395,22 +573,22 @@ BB.sheet('companyRecordFieldShares', {
     { t: 'text', text: 'Most first companies issue 100 ordinary shares at £1 each.' },
     { t: 'field', label: 'Shares', value: '100', kind: 'text', placeholder: '100' }
   ],
-  actions: [
-    { label: 'Save', style: 'primary', open: 'close' },
-    { label: 'Cancel', style: 'quiet', open: 'close' }
-  ]
+  actions: [ { label: 'Save', style: 'primary', open: 'close' }, { label: 'Cancel', style: 'quiet', open: 'close' } ]
 });
 
 BB.sheet('companyRecordFieldJurisdiction', {
   title: 'Which part of the UK are you registering in?',
   body: [
-    { t: 'text', text: 'It has to match your registered office. Getting it wrong is one of the commonest rejections.' },
-    { t: 'rows', items: [   { title: 'England and Wales', icon: 'check' },   { title: 'Scotland' },   { title: 'Northern Ireland' } ] }
+    {
+      t: 'text',
+      text: 'It has to match your registered office. Getting it wrong is one of the commonest rejections.'
+    },
+    {
+      t: 'rows',
+      items: [ { title: 'England and Wales', icon: 'check' }, { title: 'Scotland' }, { title: 'Northern Ireland' } ]
+    }
   ],
-  actions: [
-    { label: 'Save', style: 'primary', open: 'close' },
-    { label: 'Cancel', style: 'quiet', open: 'close' }
-  ]
+  actions: [ { label: 'Save', style: 'primary', open: 'close' }, { label: 'Cancel', style: 'quiet', open: 'close' } ]
 });
 
 BB.sheet('companyRecordSic', {
@@ -423,8 +601,16 @@ BB.sheet('companyRecordSic', {
       t: 'rows',
       items: [
         { title: '10710', sub: 'Manufacture of bread; manufacture of fresh pastry goods and cakes', open: 'close' },
-        { title: '10720', sub: 'Manufacture of rusks and biscuits; manufacture of preserved pastry goods and cakes', open: 'close' },
-        { title: '47240', sub: 'Retail sale of bread, cakes, flour confectionery and sugar confectionery in specialised stores', open: 'close' },
+        {
+          title: '10720',
+          sub: 'Manufacture of rusks and biscuits; manufacture of preserved pastry goods and cakes',
+          open: 'close'
+        },
+        {
+          title: '47240',
+          sub: 'Retail sale of bread, cakes, flour confectionery and sugar confectionery in specialised stores',
+          open: 'close'
+        },
         { title: '56103', sub: 'Take-away food shops and mobile food stands', open: 'close' }
       ]
     },
@@ -455,7 +641,12 @@ BB.sheet('companyRecordPeople', {
   full: true,
   body: [
     { t: 'text', text: 'From Companies House, checked 20 Dec 2026', muted: true },
-    { t: 'section', title: 'Directors and officers', action: { label: 'Change directors', open: 'sheet:companyRecordFieldDirectors' } },
+    {
+      t: 'section',
+      title: 'Directors and officers',
+      action: { label: 'Change directors', open: 'sheet:companyRecordFieldDirectors' }
+    },
+    { t: 'button', label: 'Check again', style: 'secondary', icon: 'refresh-cw', open: 'toast:Checking' },
     {
       t: 'rows',
       items: [
@@ -464,18 +655,30 @@ BB.sheet('companyRecordPeople', {
       ]
     },
     {
-      t: 'buttons',
-      items: [
-        { label: 'Show home addresses', style: 'quiet', open: 'toast:Show home addresses' },
-        { label: 'Check again', style: 'secondary', icon: 'refresh-cw', open: 'toast:Checking Companies House' }
-      ]
+      t: 'fold',
+      title: 'Show home addresses',
+      body: [
+        {
+          t: 'kv',
+          items: [ [ 'Rajesh Kumar', '22 Elm Grove, London SE15 5DE' ], [ 'Asha Shah', '7 Bellenden Road, London SE15 4QL' ] ]
+        }
+      ],
+      less: 'Hide home addresses'
     },
     { t: 'section', title: 'People with significant control' },
     {
       t: 'rows',
       items: [
-        { avatar: 'RK', title: 'Rajesh Kumar', sub: 'Ownership of shares: more than 50% but less than 75% · since 3 Mar 2025' },
-        { avatar: 'AS', title: 'Asha Shah', sub: 'Ownership of shares: more than 25% but not more than 50% · since 3 Mar 2025' }
+        {
+          avatar: 'RK',
+          title: 'Rajesh Kumar',
+          sub: 'Ownership of shares: more than 50% but less than 75% · since 3 Mar 2025'
+        },
+        {
+          avatar: 'AS',
+          title: 'Asha Shah',
+          sub: 'Ownership of shares: more than 25% but not more than 50% · since 3 Mar 2025'
+        }
       ]
     }
   ]
@@ -485,9 +688,23 @@ BB.sheet('companyRecordSiteImport', {
   title: 'We already have a website',
   full: true,
   body: [
-    { t: 'text', text: 'Shall I read it and fill in what I can? I\'ll put what I find on one card, and only what you keep is saved.' },
-    { t: 'field', label: 'What\'s the address?', value: 'brightbakes.co.uk', placeholder: 'like copperkettle.co.uk' },
-    { t: 'button', label: 'Yes, read it', style: 'primary', icon: 'globe-lock', open: 'close+screen:companyRecordSiteFound' }
+    {
+      t: 'text',
+      text: 'Shall I read it and fill in what I can? I\'ll put what I find on one card, and only what you keep is saved.'
+    },
+    {
+      t: 'field',
+      label: 'What\'s the address?',
+      value: 'brightbakes.co.uk',
+      placeholder: 'like copperkettle.co.uk'
+    },
+    {
+      t: 'button',
+      label: 'Yes, read it',
+      style: 'primary',
+      icon: 'globe-lock',
+      open: 'close+screen:companyRecordSiteFound'
+    }
   ]
 });
 
@@ -504,7 +721,11 @@ BB.screen('companyRecordSiteFound', {
       t: 'card',
       title: 'About the business',
       rows: [
-        { title: 'What it does', sub: 'Afternoon tea cakes, baked to order in Peckham', badge: { label: 'Keep', tone: 'success' } }
+        {
+          title: 'What it does',
+          sub: 'Afternoon tea cakes, baked to order in Peckham',
+          badge: { label: 'Keep', tone: 'success' }
+        }
       ],
       buttons: [
         { label: 'Keep', style: 'secondary', icon: 'check', open: 'toast:Kept.' },
@@ -523,16 +744,25 @@ BB.screen('companyRecordSiteFound', {
     {
       t: 'card',
       title: 'How people reach you',
-      rows: [
-        { title: 'Phone', sub: '020 7946 0321' },
-        { title: 'Email', sub: 'hello@brightbakes.co.uk' }
-      ]
+      rows: [ { title: 'Phone', sub: '020 7946 0321' }, { title: 'Email', sub: 'hello@brightbakes.co.uk' } ]
     },
-    { t: 'card', title: 'Your look', rows: [   { title: 'Colour', sub: '#C2410C' },   { title: 'Use this as your logo', toggle: true, on: false } ] },
-    { t: 'card', title: 'Things I can tell customers', rows: [   { title: 'Delivery', sub: 'Free delivery across South London' } ] }
+    {
+      t: 'card',
+      title: 'Your look',
+      rows: [ { title: 'Colour', sub: '#C2410C' }, { title: 'Use this as your logo', toggle: true, on: false } ]
+    },
+    {
+      t: 'card',
+      title: 'Things I can tell customers',
+      rows: [ { title: 'Delivery', sub: 'Free delivery across South London' } ]
+    }
   ],
   footer: [
-    { label: 'Save what I kept (4)', style: 'primary', open: 'toast:Saved. The ticked ones are in your workspace now.' }
+    {
+      label: 'Save what I kept (4)',
+      style: 'primary',
+      open: 'toast:Saved. The ticked ones are in your workspace now.'
+    }
   ]
 });
 
@@ -583,9 +813,12 @@ BB.sheet('companyRecordStep', {
   title: 'Make sure the name is free',
   text: 'No two companies can have the same name, and a few words need permission first.',
   body: [
-    { t: 'kv', items: [   [     'Status',     'Done'   ],   [     'How long',     'A minute'   ] ] },
+    { t: 'kv', items: [ [ 'Status', 'Done' ], [ 'How long', 'A minute' ] ] },
     { t: 'text', text: 'What to do', muted: true },
-    { t: 'text', text: 'Search the Companies House name checker for the name you want, and check it is not too like one that exists.' },
+    {
+      t: 'text',
+      text: 'Search the Companies House name checker for the name you want, and check it is not too like one that exists.'
+    },
     { t: 'text', text: 'Checked 19 Nov 2026', muted: true }
   ],
   actions: [
@@ -601,46 +834,37 @@ BB.sheet('companyRecordStepFile', {
     {
       t: 'kv',
       items: [
-        [
-          'Status',
-          'Done'
-        ],
-        [
-          'Cost',
-          '£100'
-        ],
-        [
-          'How long',
-          'About 15 minutes to fill in, usually approved within 24 hours'
-        ]
+        [ 'Status', 'Done' ],
+        [ 'Cost', '£100' ],
+        [ 'How long', 'About 15 minutes to fill in, usually approved within 24 hours' ]
       ]
     },
     { t: 'text', text: 'What to do', muted: true },
     { t: 'text', text: 'Open Companies House, copy each answer across and pay the fee.' },
     {
       t: 'button',
-      label: 'Register a private limited company (opens in your browser)',
+      label: 'Register a private limited company',
       style: 'link',
       icon: 'arrow-up-right',
       open: 'toast:Opens GOV.UK in the browser'
     }
   ],
-  actions: [
-    { label: 'Not done after all', style: 'secondary', open: 'close' }
-  ]
+  actions: [ { label: 'Not done after all', style: 'secondary', open: 'close' } ]
 });
 
 BB.sheet('companyRecordStepNumber', {
   title: 'Tell me the company number',
   text: 'Once it is approved, your company gets an 8-character number. Tell me, and I check it on the public register and set up your legal dates.',
   body: [
-    { t: 'intro', title: 'Your company number', text: 'Eight characters, on the email and the certificate. I will check it.' },
+    {
+      t: 'intro',
+      title: 'Your company number',
+      text: 'Eight characters, on the email and the certificate. I will check it.'
+    },
     { t: 'field', label: 'Company number', value: '15234987', placeholder: '12345678' },
     { t: 'button', label: 'That’s it', style: 'primary', open: 'close+sheet:journeyShareRegistered' }
   ],
-  actions: [
-    { label: 'Not done after all', style: 'secondary', open: 'close' }
-  ]
+  actions: [ { label: 'Not done after all', style: 'secondary', open: 'close' } ]
 });
 
 BB.screen('companyShares', {
@@ -720,7 +944,11 @@ BB.screen('stepShares', {
     { icon: 'message-circle', label: 'Talk to CAI', open: 'chat' }
   ],
   body: [
-    { t: 'intro', title: 'Shareholding', text: 'Who owns the company, and how much. The percentages follow the numbers, always.' },
+    {
+      t: 'intro',
+      title: 'Shareholding',
+      text: 'Who owns the company, and how much. The percentages follow the numbers, always.'
+    },
     {
       t: 'stats',
       items: [
@@ -735,12 +963,35 @@ BB.screen('stepShares', {
       title: 'The split of Bright Bakes Ltd',
       text: '100 shares in total · all ordinary, one vote each',
       rows: [
-        { avatar: 'RK', title: 'Rajesh Kumar', sub: '60 shares', value: '60%', chevron: true, open: 'sheet:sharesHolderChange' },
-        { avatar: 'AS', title: 'Asha Shah', sub: '40 shares', value: '40%', chevron: true, open: 'sheet:sharesHolderChange' },
-        { icon: 'info', title: 'Promise', sub: 'Nothing is filed here - the split goes on the papers you already approved.' }
+        {
+          avatar: 'RK',
+          title: 'Rajesh Kumar',
+          sub: '60 shares',
+          value: '60%',
+          chevron: true,
+          open: 'sheet:sharesHolderChange'
+        },
+        {
+          avatar: 'AS',
+          title: 'Asha Shah',
+          sub: '40 shares',
+          value: '40%',
+          chevron: true,
+          open: 'sheet:sharesHolderChange'
+        },
+        {
+          icon: 'info',
+          title: 'Promise',
+          sub: 'Nothing is filed here - the split goes on the papers you already approved.'
+        }
       ],
       buttons: [
-        { label: 'This is the split - settle it', style: 'primary', icon: 'check', open: 'toast:Split the ownership done! 7 of 8' },
+        {
+          label: 'This is the split - settle it',
+          style: 'primary',
+          icon: 'check',
+          open: 'toast:Split the ownership done! 7 of 8'
+        },
         { label: 'Undo my changes', style: 'quiet', open: 'toast:Undo my changes' }
       ]
     },
@@ -781,15 +1032,16 @@ BB.screen('stepShares', {
     },
     { t: 'button', label: 'This can wait', style: 'quiet', open: 'sheet:sharesSkip' }
   ],
-  footer: [
-    { label: 'Yes, that is the split', style: 'primary', open: 'toast:Split the ownership done! 7 of 8' }
-  ]
+  footer: [ { label: 'Yes, that is the split', style: 'primary', open: 'toast:Split the ownership done! 7 of 8' } ]
 });
 
 BB.sheet('sharesHolderAdd', {
   title: 'Add an owner',
   body: [
-    { t: 'text', text: 'Whole shares only. I work the percentage out for you - that way the table can never quietly add up to 97.' },
+    {
+      t: 'text',
+      text: 'Whole shares only. I work the percentage out for you - that way the table can never quietly add up to 97.'
+    },
     { t: 'field', label: 'Their name', value: '', placeholder: 'Asha Sharma' },
     { t: 'field', label: 'Shares they hold', value: '', placeholder: '50', hint: 'A whole number, at least 1.' }
   ],
@@ -802,9 +1054,18 @@ BB.sheet('sharesHolderAdd', {
 BB.sheet('sharesHolderChange', {
   title: 'Change an owner',
   body: [
-    { t: 'text', text: 'Whole shares only. I work the percentage out for you - that way the table can never quietly add up to 97.' },
+    {
+      t: 'text',
+      text: 'Whole shares only. I work the percentage out for you - that way the table can never quietly add up to 97.'
+    },
     { t: 'field', label: 'Their name', value: 'Asha Shah', placeholder: 'Asha Sharma' },
-    { t: 'field', label: 'Shares they hold', value: '40', placeholder: '50', hint: 'That would give them 40% of the company.' }
+    {
+      t: 'field',
+      label: 'Shares they hold',
+      value: '40',
+      placeholder: '50',
+      hint: 'That would give them 40% of the company.'
+    }
   ],
   actions: [
     { label: 'Save this line', style: 'primary', open: 'close' },
@@ -824,9 +1085,7 @@ BB.sheet('sharesChangeSplit', {
       text: 'Do that first, then upload the share certificate, SH01 or PAS-3 under "Issued new shares?". I will read it and show you the new split to check before anything changes.'
     }
   ],
-  actions: [
-    { label: 'Got it', style: 'primary', open: 'close' }
-  ]
+  actions: [ { label: 'Got it', style: 'primary', open: 'close' } ]
 });
 
 BB.sheet('sharesSkip', {
@@ -838,7 +1097,11 @@ BB.sheet('sharesSkip', {
     }
   ],
   actions: [
-    { label: 'Set it aside for now', style: 'primary', open: 'close+toast:Set aside for now. I will ask again later - nothing has been settled.' },
+    {
+      label: 'Set it aside for now',
+      style: 'primary',
+      open: 'close+toast:Set aside for now. I will ask again later - nothing has been settled.'
+    },
     { label: 'No, let us do it now', style: 'quiet', open: 'close' }
   ]
 });
@@ -852,8 +1115,18 @@ BB.sheet('sharesVestd', {
       title: 'Vestd',
       text: 'A cap table that files the share issue with Companies House for you. You sign up on their site. Check their price before you pay.'
     },
-    { t: 'button', label: 'Open Vestd', style: 'primary', icon: 'arrow-up-right', open: 'toast:Opens Vestd in the browser' },
-    { t: 'text', text: 'Vestd is a BossBuddy partner. We may earn a fee if you sign up, at no extra cost to you.', muted: true }
+    {
+      t: 'button',
+      label: 'Open Vestd',
+      style: 'primary',
+      icon: 'arrow-up-right',
+      open: 'toast:Opens Vestd in the browser'
+    },
+    {
+      t: 'text',
+      text: 'Vestd is a BossBuddy partner. We may earn a fee if you sign up, at no extra cost to you.',
+      muted: true
+    }
   ]
 });
 
@@ -865,10 +1138,28 @@ BB.sheet('sharesVestdReturn', {
       t: 'text',
       text: '**Upload the paperwork.** The share certificate, SH01 or PAS-3 from Vestd or anywhere else. I read it and show you who would own what. You check it first; nothing changes until you say yes.'
     },
-    { t: 'button', label: 'Upload the paperwork', style: 'primary', icon: 'paperclip', open: 'close+screen:sharesProposal' },
-    { t: 'button', label: 'Photograph it instead', style: 'secondary', icon: 'camera', open: 'close+screen:sharesProposal' },
+    {
+      t: 'button',
+      label: 'Upload the paperwork',
+      style: 'primary',
+      icon: 'paperclip',
+      open: 'close+screen:sharesProposal'
+    },
+    {
+      t: 'button',
+      label: 'Photograph it instead',
+      style: 'secondary',
+      icon: 'camera',
+      open: 'close+screen:sharesProposal'
+    },
     { t: 'text', text: '**Or enter it yourself.** Type in who owns how many shares.' },
-    { t: 'button', label: 'Enter who owns what', style: 'quiet', icon: 'pencil', open: 'close+screen:stepShares' }
+    {
+      t: 'button',
+      label: 'Enter who owns what',
+      style: 'quiet',
+      icon: 'pencil',
+      open: 'close+screen:stepShares'
+    }
   ]
 });
 
@@ -894,7 +1185,11 @@ BB.screen('sharesProposal', {
         { label: 'That\'s not right', style: 'quiet', open: 'back' }
       ]
     },
-    { t: 'text', text: 'Nothing has changed yet. Your record stays as it is until you say this is right.', muted: true }
+    {
+      t: 'text',
+      text: 'Nothing has changed yet. Your record stays as it is until you say this is right.',
+      muted: true
+    }
   ]
 });
 
@@ -940,9 +1235,24 @@ BB.screen('companySeis', {
 BB.sheet('companySeisPartner', {
   title: 'Look at SEIS with Vestd',
   body: [
-    { t: 'card', icon: 'handshake', title: 'Vestd', text: 'See what Vestd offers for SEIS on their own site, and check their price before you sign up.' },
-    { t: 'button', label: 'Open Vestd', style: 'primary', icon: 'arrow-up-right', open: 'toast:Opens Vestd in the browser' },
-    { t: 'text', text: 'Vestd is a BossBuddy partner. We may earn a fee if you sign up, at no extra cost to you.', muted: true }
+    {
+      t: 'card',
+      icon: 'handshake',
+      title: 'Vestd',
+      text: 'See what Vestd offers for SEIS on their own site, and check their price before you sign up.'
+    },
+    {
+      t: 'button',
+      label: 'Open Vestd',
+      style: 'primary',
+      icon: 'arrow-up-right',
+      open: 'toast:Opens Vestd in the browser'
+    },
+    {
+      t: 'text',
+      text: 'Vestd is a BossBuddy partner. We may earn a fee if you sign up, at no extra cost to you.',
+      muted: true
+    }
   ]
 });
 
@@ -953,7 +1263,13 @@ BB.sheet('companySeisReturn', {
       t: 'text',
       text: 'Upload HMRC\'s Advance Assurance letter, or anything Vestd sent you. I\'ll read the letter and keep your SEIS status up to date.'
     },
-    { t: 'button', label: 'Upload the letter', style: 'primary', icon: 'file-up', open: 'close+sheet:companySeisCheck' }
+    {
+      t: 'button',
+      label: 'Upload the letter',
+      style: 'primary',
+      icon: 'file-up',
+      open: 'close+sheet:companySeisCheck'
+    }
   ]
 });
 
@@ -962,16 +1278,7 @@ BB.sheet('companySeisCheck', {
   body: [
     {
       t: 'kv',
-      items: [
-        [
-          'Advance Assurance',
-          'approved on 18 December 2026'
-        ],
-        [
-          'HMRC\'s reference',
-          'SEIS/AA/2026/04417'
-        ]
-      ]
+      items: [ [ 'Advance Assurance', 'approved on 18 December 2026' ], [ 'HMRC\'s reference', 'SEIS/AA/2026/04417' ] ]
     },
     { t: 'text', text: 'From HMRC Small Company Enterprise Centre', muted: true },
     { t: 'text', text: 'Nothing is saved on your company until you say this is right.', muted: true }
@@ -989,9 +1296,16 @@ BB.sheet('companySeisCheck', {
 BB.screen('companySeisGuide1', {
   title: 'Get ready for SEIS Advance Assurance',
   body: [
-    { t: 'intro', text: 'Three quick questions, then the steps for your company, in order, with what to have ready. About two minutes.' },
+    {
+      t: 'intro',
+      text: 'Three quick questions, then the steps for your company, in order, with what to have ready. About two minutes.'
+    },
     { t: 'text', text: 'Question 1 of 3', muted: true },
-    { t: 'intro', title: 'How long has the company been trading?', text: 'SEIS is for young companies, and the clock starts when trading starts.' },
+    {
+      t: 'intro',
+      title: 'How long has the company been trading?',
+      text: 'SEIS is for young companies, and the clock starts when trading starts.'
+    },
     {
       t: 'rows',
       items: [
@@ -1007,18 +1321,24 @@ BB.screen('companySeisGuide1', {
         { label: 'Start again', style: 'quiet', icon: 'rotate-ccw', open: 'back' }
       ]
     },
-    { t: 'text', text: 'A guide, not advice. It follows the official pages, and the official pages decide.', muted: true }
+    {
+      t: 'text',
+      text: 'A guide, not advice. It follows the official pages, and the official pages decide.',
+      muted: true
+    }
   ],
-  actions: [
-    { icon: 'x', label: 'Close the guide', open: 'screen:companySeis' }
-  ]
+  actions: [ { icon: 'x', label: 'Close the guide', open: 'screen:companySeis' } ]
 });
 
 BB.screen('companySeisGuide2', {
   title: 'Get ready for SEIS Advance Assurance',
   body: [
     { t: 'text', text: 'Question 2 of 3', muted: true },
-    { t: 'intro', title: 'How much would SEIS investors put in?', text: 'There is a ceiling on what one company can raise through SEIS.' },
+    {
+      t: 'intro',
+      title: 'How much would SEIS investors put in?',
+      text: 'There is a ceiling on what one company can raise through SEIS.'
+    },
     {
       t: 'rows',
       items: [
@@ -1034,18 +1354,24 @@ BB.screen('companySeisGuide2', {
         { label: 'Start again', style: 'quiet', icon: 'rotate-ccw', open: 'back' }
       ]
     },
-    { t: 'text', text: 'A guide, not advice. It follows the official pages, and the official pages decide.', muted: true }
+    {
+      t: 'text',
+      text: 'A guide, not advice. It follows the official pages, and the official pages decide.',
+      muted: true
+    }
   ],
-  actions: [
-    { icon: 'x', label: 'Close the guide', open: 'screen:companySeis' }
-  ]
+  actions: [ { icon: 'x', label: 'Close the guide', open: 'screen:companySeis' } ]
 });
 
 BB.screen('companySeisGuide3', {
   title: 'Get ready for SEIS Advance Assurance',
   body: [
     { t: 'text', text: 'Question 3 of 3', muted: true },
-    { t: 'intro', title: 'Is the company small: fewer than 25 staff and under £350,000 in assets?', text: 'SEIS has a size limit on both.' },
+    {
+      t: 'intro',
+      title: 'Is the company small: fewer than 25 staff and under £350,000 in assets?',
+      text: 'SEIS has a size limit on both.'
+    },
     {
       t: 'rows',
       items: [
@@ -1061,11 +1387,13 @@ BB.screen('companySeisGuide3', {
         { label: 'Start again', style: 'quiet', icon: 'rotate-ccw', open: 'back' }
       ]
     },
-    { t: 'text', text: 'A guide, not advice. It follows the official pages, and the official pages decide.', muted: true }
+    {
+      t: 'text',
+      text: 'A guide, not advice. It follows the official pages, and the official pages decide.',
+      muted: true
+    }
   ],
-  actions: [
-    { icon: 'x', label: 'Close the guide', open: 'screen:companySeis' }
-  ]
+  actions: [ { icon: 'x', label: 'Close the guide', open: 'screen:companySeis' } ]
 });
 
 BB.screen('companySeisPlan', {
@@ -1084,7 +1412,12 @@ BB.screen('companySeisPlan', {
       title: 'Step 1 · Check the conditions against your company',
       text: 'HMRC lists them on the SEIS page: the age and size of the company, what it does, where it is based and who controls it. Read them with your company in mind. Only HMRC can say whether you qualify.',
       buttons: [
-        { label: 'SEIS conditions on GOV.UK (opens in your browser)', style: 'link', icon: 'arrow-up-right', open: 'toast:Opens GOV.UK in the browser' }
+        {
+          label: 'SEIS conditions on GOV.UK',
+          style: 'link',
+          icon: 'arrow-up-right',
+          open: 'toast:Opens GOV.UK in the browser'
+        }
       ]
     },
     {
@@ -1102,7 +1435,12 @@ BB.screen('companySeisPlan', {
       title: 'Step 4 · Apply to HMRC online',
       text: 'Use HMRC\'s online form for Advance Assurance. Each investment needs its own application, so a second round means applying again.',
       buttons: [
-        { label: 'Apply for Advance Assurance (opens in your browser)', style: 'link', icon: 'arrow-up-right', open: 'toast:Opens GOV.UK in the browser' }
+        {
+          label: 'Apply for Advance Assurance',
+          style: 'link',
+          icon: 'arrow-up-right',
+          open: 'toast:Opens GOV.UK in the browser'
+        }
       ]
     },
     {
@@ -1114,11 +1452,13 @@ BB.screen('companySeisPlan', {
       t: 'card',
       title: 'Step 6 · After you raise',
       text: 'If HMRC gives assurance and you then issue shares, you send HMRC a compliance statement, and you report changes that could affect the relief. Keep the share record in Shareholding.',
-      buttons: [
-        { label: 'Shareholding', style: 'link', icon: 'arrow-up-right', open: 'screen:companyShares' }
-      ]
+      buttons: [ { label: 'Shareholding', style: 'link', icon: 'arrow-up-right', open: 'screen:companyShares' } ]
     },
-    { t: 'text', text: 'A guide, not advice. It follows the official pages, and the official pages decide.', muted: true },
+    {
+      t: 'text',
+      text: 'A guide, not advice. It follows the official pages, and the official pages decide.',
+      muted: true
+    },
     { t: 'button', label: 'Ask CAI about this', style: 'primary', open: 'chat' },
     { t: 'text', text: 'CAI takes your answers with you, so you do not start again.', muted: true },
     { t: 'button', label: 'Start again', style: 'quiet', icon: 'rotate-ccw', open: 'screen:companySeisGuide1' }
@@ -1177,7 +1517,12 @@ BB.screen('companyFunds', {
     {
       t: 'rows',
       items: [
-        { icon: 'piggy-bank', title: 'Your own money, friends and family', chevron: true, open: 'sheet:companyFundsOwn' },
+        {
+          icon: 'piggy-bank',
+          title: 'Your own money, friends and family',
+          chevron: true,
+          open: 'sheet:companyFundsOwn'
+        },
         { icon: 'chart-pie', title: 'Selling shares', chevron: true, open: 'sheet:companyFundsShares' },
         { icon: 'landmark', title: 'Loans', chevron: true, open: 'sheet:companyFundsLoans' },
         { icon: 'gift', title: 'Grants', chevron: true, open: 'sheet:companyFundsGrants' }
@@ -1203,8 +1548,20 @@ BB.sheet('companyFundsShares', {
       t: 'text',
       text: 'An investor puts money in for a share of the company. Offering shares to people you do not know is regulated, so see a solicitor before you advertise an offer. When new shares are issued, Companies House has to be told.'
     },
-    { t: 'button', label: 'SEIS Advance Assurance', style: 'link', icon: 'arrow-up-right', open: 'close+screen:companySeis' },
-    { t: 'button', label: 'Return of allotment of shares (SH01)', style: 'link', icon: 'arrow-up-right', open: 'toast:Opens GOV.UK in the browser' }
+    {
+      t: 'button',
+      label: 'SEIS Advance Assurance',
+      style: 'link',
+      icon: 'arrow-up-right',
+      open: 'close+screen:companySeis'
+    },
+    {
+      t: 'button',
+      label: 'Return of allotment of shares (SH01)',
+      style: 'link',
+      icon: 'arrow-up-right',
+      open: 'toast:Opens GOV.UK in the browser'
+    }
   ]
 });
 
@@ -1215,7 +1572,13 @@ BB.sheet('companyFundsLoans', {
       t: 'text',
       text: 'Money you borrow and repay with interest. Start Up Loans are government-backed loans for new businesses, and banks lend too. Check the amount, the rate and the term on the lender\'s own page before you apply.'
     },
-    { t: 'button', label: 'Start Up Loans', style: 'link', icon: 'arrow-up-right', open: 'toast:Opens Start Up Loans in the browser' }
+    {
+      t: 'button',
+      label: 'Start Up Loans',
+      style: 'link',
+      icon: 'arrow-up-right',
+      open: 'toast:Opens Start Up Loans in the browser'
+    }
   ]
 });
 
@@ -1226,8 +1589,20 @@ BB.sheet('companyFundsGrants', {
       t: 'text',
       text: 'Money you do not repay, usually for a stated purpose and with rules about who can apply. Search what exists for a business like yours, and read the rules before you spend time on an application.'
     },
-    { t: 'button', label: 'Find a government grant', style: 'link', icon: 'arrow-up-right', open: 'toast:Opens GOV.UK in the browser' },
-    { t: 'button', label: 'GOV.UK business finance support finder', style: 'link', icon: 'arrow-up-right', open: 'toast:Opens GOV.UK in the browser' }
+    {
+      t: 'button',
+      label: 'Find a government grant',
+      style: 'link',
+      icon: 'arrow-up-right',
+      open: 'toast:Opens GOV.UK in the browser'
+    },
+    {
+      t: 'button',
+      label: 'GOV.UK business finance support finder',
+      style: 'link',
+      icon: 'arrow-up-right',
+      open: 'toast:Opens GOV.UK in the browser'
+    }
   ]
 });
 
@@ -1243,8 +1618,750 @@ BB.screen('companyTax', {
       t: 'note',
       tone: 'info',
       icon: 'info',
-      text: 'Your company\'s filings with HMRC and Companies House are on the HMRC page.',
-      action: { label: 'HMRC', open: 'screen:companyHmrc' }
+      text: 'Your company\'s filings with HMRC and Companies House are on the HMRC page.'
+    }
+  ]
+});
+
+BB.screen('companyTaxIndia', {
+  title: 'GST & Tax',
+  hub: 'Company Hub',
+  body: [
+    {
+      t: 'intro',
+      text: 'What your company files for GST, income tax and TDS, and when. I work out each date from your company\'s details and remind you ahead. You file each one yourself: I show you how, and I do not send anything to the GST portal or the Income Tax Department.'
+    },
+    { t: 'card', text: 'GST registered: GSTIN 27AABCB1234C1Z5, since 12 August 2025.' },
+    {
+      t: 'card',
+      title: 'Do you need a TAN?',
+      text: 'If your company pays salaries, or pays contractors or rent where tax has to be taken off first (TDS), it needs a TAN. Once you have one, your TDS dates appear here.'
+    },
+    { t: 'text', text: 'Get a TAN', muted: true },
+    {
+      t: 'steps',
+      items: [
+        { title: 'On the TIN portal, fill in Form 49B for a new TAN.' },
+        { title: 'Have the company PAN ready: the form asks for it.' },
+        { title: 'Pay the small fee and send the signed acknowledgement. It usually takes about a week.' }
+      ]
+    },
+    {
+      t: 'button',
+      label: 'Apply for a TAN',
+      style: 'link',
+      icon: 'arrow-up-right',
+      open: 'toast:Opens the TIN portal in the browser'
+    },
+    { t: 'text', text: 'Got your TAN letter? Upload it and I\'ll read it.' },
+    {
+      t: 'buttons',
+      items: [
+        {
+          label: 'Upload your TAN letter',
+          style: 'primary',
+          icon: 'file-up',
+          open: 'replace:companyTaxIndiaTanRead+toast:Reading…'
+        },
+        { label: 'Take a photo', style: 'secondary', icon: 'camera', open: 'sheet:companyTaxIndiaTanPhoto' }
+      ]
+    },
+    { t: 'section', title: 'How you file' },
+    { t: 'text', text: 'How often you file GST' },
+    {
+      t: 'segmented',
+      items: [ 'Every month', 'Every quarter (QRMP)' ],
+      sel: 0,
+      bodies: [
+        [ { t: 'text', text: 'Your GST returns are due every month: GSTR-1 by the 11th and GSTR-3B by the 20th.' } ],
+        [ { t: 'text', text: 'Open to turnover up to ₹5 crore: returns each quarter, with any tax paid monthly.' } ]
+      ]
+    },
+    { t: 'text', text: 'Last year\'s turnover' },
+    { t: 'text', text: 'Above ₹2 crore you owe the yearly GST return (GSTR-9).', muted: true },
+    { t: 'segmented', items: [ 'Up to ₹2 crore', '₹2 crore to ₹5 crore', 'Over ₹5 crore' ], sel: 0 },
+    { t: 'section', title: 'Get ready for this month\'s GST return' },
+    {
+      t: 'field',
+      label: 'Which month',
+      kind: 'select',
+      value: 'November 2026',
+      open: 'popup:companyTaxIndiaPeriod'
+    },
+    {
+      t: 'text',
+      text: 'From the 14 invoices you raised in BossBuddy in November 2026. Add any you raised elsewhere before you file.'
+    },
+    { t: 'text', text: 'Rate · Taxable value · CGST · SGST · IGST · Total tax', muted: true },
+    {
+      t: 'rows',
+      items: [
+        { title: '5%', sub: 'Taxable value 40,000 · CGST 1,000 · SGST 1,000 · IGST 0', value: '2,000' },
+        { title: '18%', sub: 'Taxable value 1,20,000 · CGST 10,800 · SGST 10,800 · IGST 0', value: '21,600' },
+        { title: 'Total', sub: 'Taxable value 1,60,000 · CGST 11,800 · SGST 11,800 · IGST 0', value: '23,600' }
+      ]
+    },
+    {
+      t: 'kv',
+      items: [ [ 'Sales to registered businesses (9)', '₹1,10,000' ], [ 'Sales to consumers (5)', '₹50,000' ] ]
+    },
+    {
+      t: 'button',
+      label: 'Download the summary (CSV)',
+      style: 'secondary',
+      icon: 'download',
+      open: 'toast:Opens gst-summary-2026-11.csv'
+    },
+    { t: 'text', text: 'I prepare these; you copy them into the GST portal and file.', muted: true },
+    { t: 'text', text: 'Checked 5 Nov 2026', muted: true },
+    { t: 'text', text: 'For anything unusual, check with a chartered accountant before you file.', muted: true }
+  ]
+});
+
+BB.screen('companyTaxIndiaTanRead', {
+  title: 'GST & Tax',
+  hub: 'Company Hub',
+  body: [
+    {
+      t: 'intro',
+      text: 'What your company files for GST, income tax and TDS, and when. I work out each date from your company\'s details and remind you ahead. You file each one yourself: I show you how, and I do not send anything to the GST portal or the Income Tax Department.'
+    },
+    { t: 'card', text: 'GST registered: GSTIN 27AABCB1234C1Z5, since 12 August 2025.' },
+    {
+      t: 'card',
+      title: 'Do you need a TAN?',
+      text: 'If your company pays salaries, or pays contractors or rent where tax has to be taken off first (TDS), it needs a TAN. Once you have one, your TDS dates appear here.'
+    },
+    { t: 'text', text: 'Get a TAN', muted: true },
+    {
+      t: 'steps',
+      items: [
+        { title: 'On the TIN portal, fill in Form 49B for a new TAN.' },
+        { title: 'Have the company PAN ready: the form asks for it.' },
+        { title: 'Pay the small fee and send the signed acknowledgement. It usually takes about a week.' }
+      ]
+    },
+    {
+      t: 'button',
+      label: 'Apply for a TAN',
+      style: 'link',
+      icon: 'arrow-up-right',
+      open: 'toast:Opens the TIN portal in the browser'
+    },
+    { t: 'text', text: 'Got your TAN letter? Upload it and I\'ll read it.' },
+    {
+      t: 'buttons',
+      items: [
+        {
+          label: 'Upload your TAN letter',
+          style: 'primary',
+          icon: 'file-up',
+          open: 'replace:companyTaxIndiaTanRead+toast:Reading…'
+        },
+        { label: 'Take a photo', style: 'secondary', icon: 'camera', open: 'sheet:companyTaxIndiaTanPhoto' }
+      ]
+    },
+    {
+      t: 'card',
+      title: 'Your TAN is MUMB12345C.',
+      text: 'From your TAN letter',
+      buttons: [
+        { label: 'That\'s right', style: 'primary', icon: 'check', open: 'replace:companyTaxIndiaTan' },
+        { label: 'Not quite', style: 'quiet', open: 'replace:companyTaxIndia' }
+      ]
+    },
+    { t: 'section', title: 'How you file' },
+    { t: 'text', text: 'How often you file GST' },
+    {
+      t: 'segmented',
+      items: [ 'Every month', 'Every quarter (QRMP)' ],
+      sel: 0,
+      bodies: [
+        [ { t: 'text', text: 'Your GST returns are due every month: GSTR-1 by the 11th and GSTR-3B by the 20th.' } ],
+        [ { t: 'text', text: 'Open to turnover up to ₹5 crore: returns each quarter, with any tax paid monthly.' } ]
+      ]
+    },
+    { t: 'text', text: 'Last year\'s turnover' },
+    { t: 'text', text: 'Above ₹2 crore you owe the yearly GST return (GSTR-9).', muted: true },
+    { t: 'segmented', items: [ 'Up to ₹2 crore', '₹2 crore to ₹5 crore', 'Over ₹5 crore' ], sel: 0 },
+    { t: 'section', title: 'Get ready for this month\'s GST return' },
+    {
+      t: 'field',
+      label: 'Which month',
+      kind: 'select',
+      value: 'November 2026',
+      open: 'popup:companyTaxIndiaPeriod'
+    },
+    {
+      t: 'text',
+      text: 'From the 14 invoices you raised in BossBuddy in November 2026. Add any you raised elsewhere before you file.'
+    },
+    { t: 'text', text: 'Rate · Taxable value · CGST · SGST · IGST · Total tax', muted: true },
+    {
+      t: 'rows',
+      items: [
+        { title: '5%', sub: 'Taxable value 40,000 · CGST 1,000 · SGST 1,000 · IGST 0', value: '2,000' },
+        { title: '18%', sub: 'Taxable value 1,20,000 · CGST 10,800 · SGST 10,800 · IGST 0', value: '21,600' },
+        { title: 'Total', sub: 'Taxable value 1,60,000 · CGST 11,800 · SGST 11,800 · IGST 0', value: '23,600' }
+      ]
+    },
+    {
+      t: 'kv',
+      items: [ [ 'Sales to registered businesses (9)', '₹1,10,000' ], [ 'Sales to consumers (5)', '₹50,000' ] ]
+    },
+    {
+      t: 'button',
+      label: 'Download the summary (CSV)',
+      style: 'secondary',
+      icon: 'download',
+      open: 'toast:Opens gst-summary-2026-11.csv'
+    },
+    { t: 'text', text: 'I prepare these; you copy them into the GST portal and file.', muted: true },
+    { t: 'text', text: 'Checked 5 Nov 2026', muted: true },
+    { t: 'text', text: 'For anything unusual, check with a chartered accountant before you file.', muted: true }
+  ]
+});
+
+BB.screen('companyTaxIndiaTan', {
+  title: 'GST & Tax',
+  hub: 'Company Hub',
+  body: [
+    {
+      t: 'intro',
+      text: 'What your company files for GST, income tax and TDS, and when. I work out each date from your company\'s details and remind you ahead. You file each one yourself: I show you how, and I do not send anything to the GST portal or the Income Tax Department.'
+    },
+    { t: 'card', text: 'GST registered: GSTIN 27AABCB1234C1Z5, since 12 August 2025.' },
+    { t: 'card', text: 'Your TAN is MUMB12345C. Allotted on 2 Dec 2026.' },
+    { t: 'section', title: 'How you file' },
+    { t: 'text', text: 'How often you file GST' },
+    {
+      t: 'segmented',
+      items: [ 'Every month', 'Every quarter (QRMP)' ],
+      sel: 0,
+      bodies: [
+        [ { t: 'text', text: 'Your GST returns are due every month: GSTR-1 by the 11th and GSTR-3B by the 20th.' } ],
+        [ { t: 'text', text: 'Open to turnover up to ₹5 crore: returns each quarter, with any tax paid monthly.' } ]
+      ]
+    },
+    { t: 'text', text: 'Last year\'s turnover' },
+    { t: 'text', text: 'Above ₹2 crore you owe the yearly GST return (GSTR-9).', muted: true },
+    { t: 'segmented', items: [ 'Up to ₹2 crore', '₹2 crore to ₹5 crore', 'Over ₹5 crore' ], sel: 0 },
+    { t: 'section', title: 'Get ready for this month\'s GST return' },
+    {
+      t: 'field',
+      label: 'Which month',
+      kind: 'select',
+      value: 'November 2026',
+      open: 'popup:companyTaxIndiaPeriod'
+    },
+    {
+      t: 'text',
+      text: 'From the 14 invoices you raised in BossBuddy in November 2026. Add any you raised elsewhere before you file.'
+    },
+    { t: 'text', text: 'Rate · Taxable value · CGST · SGST · IGST · Total tax', muted: true },
+    {
+      t: 'rows',
+      items: [
+        { title: '5%', sub: 'Taxable value 40,000 · CGST 1,000 · SGST 1,000 · IGST 0', value: '2,000' },
+        { title: '18%', sub: 'Taxable value 1,20,000 · CGST 10,800 · SGST 10,800 · IGST 0', value: '21,600' },
+        { title: 'Total', sub: 'Taxable value 1,60,000 · CGST 11,800 · SGST 11,800 · IGST 0', value: '23,600' }
+      ]
+    },
+    {
+      t: 'kv',
+      items: [ [ 'Sales to registered businesses (9)', '₹1,10,000' ], [ 'Sales to consumers (5)', '₹50,000' ] ]
+    },
+    {
+      t: 'button',
+      label: 'Download the summary (CSV)',
+      style: 'secondary',
+      icon: 'download',
+      open: 'toast:Opens gst-summary-2026-11.csv'
+    },
+    { t: 'text', text: 'I prepare these; you copy them into the GST portal and file.', muted: true },
+    { t: 'text', text: 'Checked 5 Nov 2026', muted: true },
+    { t: 'text', text: 'For anything unusual, check with a chartered accountant before you file.', muted: true }
+  ]
+});
+
+BB.popup('companyTaxIndiaPeriod', {
+  items: [
+    { label: 'November 2026', check: true },
+    { label: 'October 2026' },
+    { label: 'September 2026' },
+    { label: 'August 2026' },
+    { label: 'July 2026' },
+    { label: 'June 2026' }
+  ]
+});
+
+BB.screen('companyTaxIndiaStart', {
+  title: 'GST & Tax',
+  hub: 'Company Hub',
+  body: [
+    {
+      t: 'intro',
+      text: 'What your company files for GST, income tax and TDS, and when. I work out each date from your company\'s details and remind you ahead. You file each one yourself: I show you how, and I do not send anything to the GST portal or the Income Tax Department.'
+    },
+    {
+      t: 'card',
+      icon: 'circle-alert',
+      tone: 'warning',
+      title: 'Before you start',
+      text: 'bank account and IFSC',
+      open: 'sheet:companyTaxIndiaBefore'
+    },
+    { t: 'section', title: 'Do you need to register for GST?' },
+    { t: 'text', text: 'You need to register.' },
+    { t: 'text', text: 'Your turnover is over ₹40 lakh, the highest limit there is, so it\'s time to register.' },
+    { t: 'button', label: 'Show me the steps', style: 'primary', open: 'sheet:companyTaxIndiaWalk' },
+    {
+      t: 'button',
+      label: 'Register on the GST portal',
+      style: 'secondary',
+      icon: 'arrow-up-right',
+      open: 'toast:Opens the GST portal in the browser'
+    },
+    { t: 'button', label: 'Register for GST with me', style: 'quiet', open: 'chat' },
+    { t: 'text', text: 'Applied already? Tell me your ARN and I\'ll keep track.' },
+    { t: 'field', placeholder: 'AA270326001234X' },
+    { t: 'button', label: 'Save', style: 'secondary', open: 'replace:companyTaxIndiaApplied' },
+    { t: 'text', text: 'Registered already?' },
+    {
+      t: 'buttons',
+      items: [
+        {
+          label: 'Upload your GST certificate (REG-06)',
+          style: 'primary',
+          icon: 'file-up',
+          open: 'replace:companyTaxIndiaCertRead+toast:Reading…'
+        },
+        { label: 'Take a photo', style: 'secondary', icon: 'camera', open: 'sheet:companyTaxIndiaCertPhoto' }
+      ]
+    },
+    {
+      t: 'fold',
+      title: 'Answer the questions again',
+      body: [
+        {
+          t: 'text',
+          text: 'You must register once your turnover in a year goes over ₹40 lakh if you sell goods, or ₹20 lakh if you sell services. The limits are lower in some states. Some businesses must register whatever their turnover, such as those selling to other states or through online marketplaces.'
+        },
+        { t: 'text', text: 'Your turnover in a year' },
+        { t: 'segmented', items: [ 'Under ₹20 lakh', '₹20 lakh to ₹40 lakh', 'Over ₹40 lakh' ], sel: 2 },
+        { t: 'text', text: 'Do you sell to customers in other states?' },
+        { t: 'segmented', items: [ 'Yes', 'No' ], sel: 1 },
+        { t: 'text', text: 'Do you sell through online marketplaces, like Amazon or Flipkart?' },
+        { t: 'segmented', items: [ 'Yes', 'No' ], sel: 1 },
+        { t: 'button', label: 'Check', style: 'primary', open: 'fold:close' }
+      ]
+    },
+    {
+      t: 'card',
+      title: 'Do you need a TAN?',
+      text: 'If your company pays salaries, or pays contractors or rent where tax has to be taken off first (TDS), it needs a TAN. Once you have one, your TDS dates appear here.'
+    },
+    { t: 'text', text: 'Get a TAN', muted: true },
+    {
+      t: 'steps',
+      items: [
+        { title: 'On the TIN portal, fill in Form 49B for a new TAN.' },
+        { title: 'Have the company PAN ready: the form asks for it.' },
+        { title: 'Pay the small fee and send the signed acknowledgement. It usually takes about a week.' }
+      ]
+    },
+    {
+      t: 'button',
+      label: 'Apply for a TAN',
+      style: 'link',
+      icon: 'arrow-up-right',
+      open: 'toast:Opens the TIN portal in the browser'
+    },
+    { t: 'text', text: 'Got your TAN letter? Upload it and I\'ll read it.' },
+    {
+      t: 'buttons',
+      items: [
+        { label: 'Upload your TAN letter', style: 'primary', icon: 'file-up', open: 'toast:Reading…' },
+        { label: 'Take a photo', style: 'secondary', icon: 'camera', open: 'sheet:companyTaxIndiaTanPhotoStart' }
+      ]
+    },
+    { t: 'section', title: 'How you file' },
+    { t: 'text', text: 'How often you file GST' },
+    {
+      t: 'segmented',
+      items: [ 'Every month', 'Every quarter (QRMP)' ],
+      sel: 0,
+      bodies: [
+        [ { t: 'text', text: 'Your GST returns are due every month: GSTR-1 by the 11th and GSTR-3B by the 20th.' } ],
+        [ { t: 'text', text: 'Open to turnover up to ₹5 crore: returns each quarter, with any tax paid monthly.' } ]
+      ]
+    },
+    { t: 'text', text: 'Last year\'s turnover' },
+    { t: 'text', text: 'Above ₹2 crore you owe the yearly GST return (GSTR-9).', muted: true },
+    { t: 'segmented', items: [ 'Up to ₹2 crore', '₹2 crore to ₹5 crore', 'Over ₹5 crore' ], sel: 0 },
+    { t: 'text', text: 'Checked 5 Nov 2026', muted: true },
+    { t: 'text', text: 'For anything unusual, check with a chartered accountant before you file.', muted: true }
+  ]
+});
+
+BB.screen('companyTaxIndiaApplied', {
+  title: 'GST & Tax',
+  hub: 'Company Hub',
+  body: [
+    {
+      t: 'intro',
+      text: 'What your company files for GST, income tax and TDS, and when. I work out each date from your company\'s details and remind you ahead. You file each one yourself: I show you how, and I do not send anything to the GST portal or the Income Tax Department.'
+    },
+    {
+      t: 'card',
+      icon: 'circle-alert',
+      tone: 'warning',
+      title: 'Before you start',
+      text: 'bank account and IFSC',
+      open: 'sheet:companyTaxIndiaBefore'
+    },
+    { t: 'section', title: 'Your GST application' },
+    { t: 'text', text: 'Applied. Your ARN is AA270326001234X.' },
+    {
+      t: 'button',
+      label: 'Track my application',
+      style: 'link',
+      icon: 'arrow-up-right',
+      open: 'toast:Opens the GST portal in the browser'
+    },
+    { t: 'text', text: 'GST officers usually decide within 7 working days, or up to 30 if they visit.' },
+    { t: 'text', text: 'Once it is approved, upload your certificate and I\'ll read it.' },
+    {
+      t: 'buttons',
+      items: [
+        {
+          label: 'Upload your GST certificate (REG-06)',
+          style: 'primary',
+          icon: 'file-up',
+          open: 'replace:companyTaxIndiaCertRead+toast:Reading…'
+        },
+        { label: 'Take a photo', style: 'secondary', icon: 'camera', open: 'sheet:companyTaxIndiaCertPhoto' }
+      ]
+    },
+    {
+      t: 'card',
+      title: 'Do you need a TAN?',
+      text: 'If your company pays salaries, or pays contractors or rent where tax has to be taken off first (TDS), it needs a TAN. Once you have one, your TDS dates appear here.'
+    },
+    { t: 'text', text: 'Get a TAN', muted: true },
+    {
+      t: 'steps',
+      items: [
+        { title: 'On the TIN portal, fill in Form 49B for a new TAN.' },
+        { title: 'Have the company PAN ready: the form asks for it.' },
+        { title: 'Pay the small fee and send the signed acknowledgement. It usually takes about a week.' }
+      ]
+    },
+    {
+      t: 'button',
+      label: 'Apply for a TAN',
+      style: 'link',
+      icon: 'arrow-up-right',
+      open: 'toast:Opens the TIN portal in the browser'
+    },
+    { t: 'text', text: 'Got your TAN letter? Upload it and I\'ll read it.' },
+    {
+      t: 'buttons',
+      items: [
+        { label: 'Upload your TAN letter', style: 'primary', icon: 'file-up', open: 'toast:Reading…' },
+        { label: 'Take a photo', style: 'secondary', icon: 'camera', open: 'sheet:companyTaxIndiaTanPhotoStart' }
+      ]
+    },
+    { t: 'section', title: 'How you file' },
+    { t: 'text', text: 'How often you file GST' },
+    {
+      t: 'segmented',
+      items: [ 'Every month', 'Every quarter (QRMP)' ],
+      sel: 0,
+      bodies: [
+        [ { t: 'text', text: 'Your GST returns are due every month: GSTR-1 by the 11th and GSTR-3B by the 20th.' } ],
+        [ { t: 'text', text: 'Open to turnover up to ₹5 crore: returns each quarter, with any tax paid monthly.' } ]
+      ]
+    },
+    { t: 'text', text: 'Last year\'s turnover' },
+    { t: 'text', text: 'Above ₹2 crore you owe the yearly GST return (GSTR-9).', muted: true },
+    { t: 'segmented', items: [ 'Up to ₹2 crore', '₹2 crore to ₹5 crore', 'Over ₹5 crore' ], sel: 0 },
+    { t: 'text', text: 'Checked 5 Nov 2026', muted: true },
+    { t: 'text', text: 'For anything unusual, check with a chartered accountant before you file.', muted: true }
+  ]
+});
+
+BB.screen('companyTaxIndiaCertRead', {
+  title: 'GST & Tax',
+  hub: 'Company Hub',
+  body: [
+    {
+      t: 'intro',
+      text: 'What your company files for GST, income tax and TDS, and when. I work out each date from your company\'s details and remind you ahead. You file each one yourself: I show you how, and I do not send anything to the GST portal or the Income Tax Department.'
+    },
+    {
+      t: 'card',
+      icon: 'circle-alert',
+      tone: 'warning',
+      title: 'Before you start',
+      text: 'bank account and IFSC',
+      open: 'sheet:companyTaxIndiaBefore'
+    },
+    { t: 'section', title: 'Do you need to register for GST?' },
+    { t: 'text', text: 'You need to register.' },
+    { t: 'text', text: 'Your turnover is over ₹40 lakh, the highest limit there is, so it\'s time to register.' },
+    { t: 'button', label: 'Show me the steps', style: 'primary', open: 'sheet:companyTaxIndiaWalk' },
+    {
+      t: 'button',
+      label: 'Register on the GST portal',
+      style: 'secondary',
+      icon: 'arrow-up-right',
+      open: 'toast:Opens the GST portal in the browser'
+    },
+    { t: 'button', label: 'Register for GST with me', style: 'quiet', open: 'chat' },
+    { t: 'text', text: 'Applied already? Tell me your ARN and I\'ll keep track.' },
+    { t: 'field', placeholder: 'AA270326001234X' },
+    { t: 'button', label: 'Save', style: 'secondary', open: 'replace:companyTaxIndiaApplied' },
+    { t: 'text', text: 'Registered already?' },
+    {
+      t: 'buttons',
+      items: [
+        {
+          label: 'Upload your GST certificate (REG-06)',
+          style: 'primary',
+          icon: 'file-up',
+          open: 'replace:companyTaxIndiaCertRead+toast:Reading…'
+        },
+        { label: 'Take a photo', style: 'secondary', icon: 'camera', open: 'sheet:companyTaxIndiaCertPhoto' }
+      ]
+    },
+    {
+      t: 'card',
+      title: 'GST registered: GSTIN 27AABCB1234C1Z5, since 12 August 2025.',
+      text: 'Trade name: Bright Bakes\nState: Maharashtra\nFrom your GST certificate (REG-06)',
+      buttons: [
+        { label: 'That\'s right', style: 'primary', icon: 'check', open: 'replace:companyTaxIndia' },
+        { label: 'Not quite', style: 'quiet', open: 'replace:companyTaxIndiaStart' }
+      ]
+    },
+    {
+      t: 'fold',
+      title: 'Answer the questions again',
+      body: [
+        {
+          t: 'text',
+          text: 'You must register once your turnover in a year goes over ₹40 lakh if you sell goods, or ₹20 lakh if you sell services. The limits are lower in some states. Some businesses must register whatever their turnover, such as those selling to other states or through online marketplaces.'
+        },
+        { t: 'text', text: 'Your turnover in a year' },
+        { t: 'segmented', items: [ 'Under ₹20 lakh', '₹20 lakh to ₹40 lakh', 'Over ₹40 lakh' ], sel: 2 },
+        { t: 'text', text: 'Do you sell to customers in other states?' },
+        { t: 'segmented', items: [ 'Yes', 'No' ], sel: 1 },
+        { t: 'text', text: 'Do you sell through online marketplaces, like Amazon or Flipkart?' },
+        { t: 'segmented', items: [ 'Yes', 'No' ], sel: 1 },
+        { t: 'button', label: 'Check', style: 'primary', open: 'fold:close' }
+      ]
+    },
+    {
+      t: 'card',
+      title: 'Do you need a TAN?',
+      text: 'If your company pays salaries, or pays contractors or rent where tax has to be taken off first (TDS), it needs a TAN. Once you have one, your TDS dates appear here.'
+    },
+    { t: 'text', text: 'Get a TAN', muted: true },
+    {
+      t: 'steps',
+      items: [
+        { title: 'On the TIN portal, fill in Form 49B for a new TAN.' },
+        { title: 'Have the company PAN ready: the form asks for it.' },
+        { title: 'Pay the small fee and send the signed acknowledgement. It usually takes about a week.' }
+      ]
+    },
+    {
+      t: 'button',
+      label: 'Apply for a TAN',
+      style: 'link',
+      icon: 'arrow-up-right',
+      open: 'toast:Opens the TIN portal in the browser'
+    },
+    { t: 'text', text: 'Got your TAN letter? Upload it and I\'ll read it.' },
+    {
+      t: 'buttons',
+      items: [
+        { label: 'Upload your TAN letter', style: 'primary', icon: 'file-up', open: 'toast:Reading…' },
+        { label: 'Take a photo', style: 'secondary', icon: 'camera', open: 'sheet:companyTaxIndiaTanPhotoStart' }
+      ]
+    },
+    { t: 'section', title: 'How you file' },
+    { t: 'text', text: 'How often you file GST' },
+    {
+      t: 'segmented',
+      items: [ 'Every month', 'Every quarter (QRMP)' ],
+      sel: 0,
+      bodies: [
+        [ { t: 'text', text: 'Your GST returns are due every month: GSTR-1 by the 11th and GSTR-3B by the 20th.' } ],
+        [ { t: 'text', text: 'Open to turnover up to ₹5 crore: returns each quarter, with any tax paid monthly.' } ]
+      ]
+    },
+    { t: 'text', text: 'Last year\'s turnover' },
+    { t: 'text', text: 'Above ₹2 crore you owe the yearly GST return (GSTR-9).', muted: true },
+    { t: 'segmented', items: [ 'Up to ₹2 crore', '₹2 crore to ₹5 crore', 'Over ₹5 crore' ], sel: 0 },
+    { t: 'text', text: 'Checked 5 Nov 2026', muted: true },
+    { t: 'text', text: 'For anything unusual, check with a chartered accountant before you file.', muted: true }
+  ]
+});
+
+BB.sheet('companyTaxIndiaBefore', {
+  title: 'Before you start',
+  body: [
+    { t: 'text', text: 'Before you register for GST or file tax, add these to your Company details:' },
+    { t: 'rows', items: [ { icon: 'circle', title: 'bank account and IFSC' } ] }
+  ],
+  actions: [ { label: 'Complete Company details', style: 'primary', open: 'close+screen:companyRecord' } ]
+});
+
+BB.sheet('companyTaxIndiaWalk', {
+  title: 'Register for GST: the steps',
+  full: true,
+  body: [
+    { t: 'section', title: 'Your details, ready to copy' },
+    { t: 'text', text: 'Legal name', muted: true },
+    { t: 'text', text: 'Bright Bakes Pvt Ltd' },
+    { t: 'buttons', items: [ { label: 'Copy', icon: 'copy', flip: { label: 'Copied', icon: 'check' } } ] },
+    { t: 'text', text: 'Company PAN', muted: true },
+    { t: 'text', text: 'AABCB1234C' },
+    { t: 'buttons', items: [ { label: 'Copy', icon: 'copy', flip: { label: 'Copied', icon: 'check' } } ] },
+    { t: 'text', text: 'CIN', muted: true },
+    { t: 'text', text: 'U15490MH2025PTC412345' },
+    { t: 'buttons', items: [ { label: 'Copy', icon: 'copy', flip: { label: 'Copied', icon: 'check' } } ] },
+    { t: 'text', text: 'Date of incorporation', muted: true },
+    { t: 'text', text: '3 March 2025' },
+    { t: 'buttons', items: [ { label: 'Copy', icon: 'copy', flip: { label: 'Copied', icon: 'check' } } ] },
+    { t: 'text', text: 'Registered address', muted: true },
+    { t: 'text', text: '12 Hill Road, Bandra West, Mumbai 400050' },
+    { t: 'buttons', items: [ { label: 'Copy', icon: 'copy', flip: { label: 'Copied', icon: 'check' } } ] },
+    { t: 'text', text: 'State', muted: true },
+    { t: 'text', text: 'Maharashtra' },
+    { t: 'buttons', items: [ { label: 'Copy', icon: 'copy', flip: { label: 'Copied', icon: 'check' } } ] },
+    { t: 'text', text: 'Director', muted: true },
+    { t: 'text', text: 'Rajesh Kumar' },
+    { t: 'buttons', items: [ { label: 'Copy', icon: 'copy', flip: { label: 'Copied', icon: 'check' } } ] },
+    { t: 'text', text: 'HSN or SAC codes, from your invoices', muted: true },
+    { t: 'text', text: 'Afternoon tea cakes', muted: true },
+    { t: 'text', text: '1905' },
+    { t: 'buttons', items: [ { label: 'Copy', icon: 'copy', flip: { label: 'Copied', icon: 'check' } } ] },
+    {
+      t: 'card',
+      title: 'Get these together',
+      text: 'Nothing to press yet. Scan each one as a PDF or a JPEG: the portal takes files up to 1 MB, and the photo up to 100 KB.'
+    },
+    { t: 'text', text: 'Have ready', muted: true },
+    {
+      t: 'rows',
+      items: [
+        { icon: 'circle', title: 'The company PAN' },
+        { icon: 'circle', title: 'The certificate of incorporation' },
+        { icon: 'circle', title: 'The MOA and AOA' },
+        { icon: 'circle', title: 'A director\'s PAN, Aadhaar and photo' },
+        {
+          icon: 'circle',
+          title: 'Proof of the principal place of business, such as an electricity bill or rent agreement'
+        },
+        { icon: 'circle', title: 'A bank statement or a cancelled cheque for the company\'s account' }
+      ]
+    },
+    {
+      t: 'card',
+      title: 'Part A: get your TRN',
+      text: 'On gst.gov.in, go to Services, then Registration, then New Registration. Choose Taxpayer, your state, and type the company\'s legal name and PAN, and the director\'s email and mobile. Enter the codes sent to both. You get a Temporary Reference Number (TRN).'
+    },
+    { t: 'text', text: 'Have ready', muted: true },
+    {
+      t: 'rows',
+      items: [
+        { icon: 'circle', title: 'The company PAN' },
+        { icon: 'circle', title: 'The director\'s email and mobile' }
+      ]
+    },
+    {
+      t: 'card',
+      title: 'Part B: fill in GST REG-01',
+      text: 'On the same page choose Temporary Reference Number (TRN), enter it and the code sent to the mobile, and fill in each tab: business details, promoters (your directors), the authorised signatory, the principal place of business, the bank account, and the goods and services you sell. Copy each value from above.'
+    },
+    { t: 'text', text: 'Have ready', muted: true },
+    {
+      t: 'rows',
+      items: [
+        { icon: 'circle', title: 'The scans from step 1' },
+        { icon: 'circle', title: 'The HSN or SAC codes for what you sell' }
+      ]
+    },
+    {
+      t: 'card',
+      title: 'Verify and submit',
+      text: 'On the Verification tab, tick the declaration and choose the authorised signatory. A company signs with a director\'s digital signature (DSC). If you chose Aadhaar authentication, a code comes to the director\'s Aadhaar-linked mobile first.'
+    },
+    { t: 'text', text: 'Have ready', muted: true },
+    { t: 'rows', items: [ { icon: 'circle', title: 'A director\'s DSC, plugged in' } ] },
+    {
+      t: 'card',
+      title: 'Get your ARN',
+      text: 'Once it is submitted, the portal shows your Application Reference Number (ARN) and emails it to you. Tell me it on this page and I\'ll keep track of the application.'
+    },
+    {
+      t: 'card',
+      title: 'Wait for approval, then upload REG-06',
+      text: 'GST officers usually decide within 7 working days, or up to 30 if they visit. Once approved, download your certificate (REG-06) from Services, User Services, View or Download Certificates, and upload it on this page.'
+    },
+    {
+      t: 'button',
+      label: 'Open the GST portal',
+      style: 'link',
+      icon: 'arrow-up-right',
+      open: 'toast:Opens the GST portal in the browser'
+    }
+  ]
+});
+
+BB.sheet('companyTaxIndiaCertPhoto', {
+  title: 'Photograph your Upload your GST certificate (REG-06)',
+  text: 'A flat, well-lit photo of the whole page. I shrink it before it is sent, so a big photo is fine.',
+  body: [
+    { t: 'button', label: 'Take a photo', style: 'primary', icon: 'camera', open: 'close+toast:Reading…' },
+    {
+      t: 'button',
+      label: 'Choose an existing photo',
+      style: 'secondary',
+      icon: 'images',
+      open: 'close+toast:Reading…'
+    }
+  ]
+});
+
+BB.sheet('companyTaxIndiaTanPhoto', {
+  title: 'Photograph your Upload your TAN letter',
+  text: 'A flat, well-lit photo of the whole page. I shrink it before it is sent, so a big photo is fine.',
+  body: [
+    { t: 'button', label: 'Take a photo', style: 'primary', icon: 'camera', open: 'close+toast:Reading…' },
+    {
+      t: 'button',
+      label: 'Choose an existing photo',
+      style: 'secondary',
+      icon: 'images',
+      open: 'close+toast:Reading…'
+    }
+  ]
+});
+
+BB.sheet('companyTaxIndiaTanPhotoStart', {
+  title: 'Photograph your Upload your TAN letter',
+  text: 'A flat, well-lit photo of the whole page. I shrink it before it is sent, so a big photo is fine.',
+  body: [
+    { t: 'button', label: 'Take a photo', style: 'primary', icon: 'camera', open: 'close+toast:Reading…' },
+    {
+      t: 'button',
+      label: 'Choose an existing photo',
+      style: 'secondary',
+      icon: 'images',
+      open: 'close+toast:Reading…'
     }
   ]
 });
@@ -1267,7 +2384,11 @@ BB.screen('companyTaxRegister', {
       t: 'steps',
       items: [
         { title: 'First, check it is time', sub: 'Done', done: true, open: 'sheet:companyTaxRegisterStep' },
-        { title: 'Get your details together', sub: 'Do this next · A few minutes', open: 'sheet:companyTaxRegisterStep' }
+        {
+          title: 'Get your details together',
+          sub: 'Do this next · A few minutes',
+          open: 'sheet:companyTaxRegisterStep'
+        }
       ]
     },
     { t: 'section', title: 'Register, then tell me the number' },
@@ -1275,9 +2396,17 @@ BB.screen('companyTaxRegister', {
     {
       t: 'steps',
       items: [
-        { title: 'Fill in the VAT registration', sub: 'Comes later · About 20 minutes', open: 'sheet:companyTaxRegisterStep' },
+        {
+          title: 'Fill in the VAT registration',
+          sub: 'Comes later · About 20 minutes',
+          open: 'sheet:companyTaxRegisterStep'
+        },
         { title: 'Send me your VAT number', sub: 'Comes later · A minute', open: 'sheet:companyTaxRegisterNumber' },
-        { title: 'Set up your first VAT Return', sub: 'Comes later · A few minutes', open: 'sheet:companyTaxRegisterQuarters' }
+        {
+          title: 'Set up your first VAT Return',
+          sub: 'Comes later · A few minutes',
+          open: 'sheet:companyTaxRegisterQuarters'
+        }
       ]
     },
     { t: 'text', text: 'Work through them in your own time. I keep your place.' }
@@ -1287,9 +2416,7 @@ BB.screen('companyTaxRegister', {
 BB.sheet('companyTaxRegisterStep', {
   title: 'Get your details together',
   text: 'The form asks for a handful of facts about the company and its money, and it is quicker with them to hand.',
-  body: [
-    { t: 'kv', items: [   [     'Status',     'Do this next'   ],   [     'How long',     'A few minutes'   ] ] }
-  ],
+  body: [ { t: 'kv', items: [ [ 'Status', 'Do this next' ], [ 'How long', 'A few minutes' ] ] } ],
   actions: [
     { label: 'I have done this', style: 'primary', icon: 'check', open: 'close' },
     { label: 'Hide this step', style: 'quiet', open: 'close' }
@@ -1299,12 +2426,8 @@ BB.sheet('companyTaxRegisterStep', {
 BB.sheet('companyTaxRegisterNumber', {
   title: 'Send me your VAT number',
   text: 'HMRC sends a 9-digit VAT number, usually within about 30 working days. Give it to me and I will keep it on your record and put it on your invoices.',
-  body: [
-    { t: 'field', label: 'VAT number', value: '', placeholder: 'GB123456789' }
-  ],
-  actions: [
-    { label: 'Save it', style: 'primary', open: 'close' }
-  ]
+  body: [ { t: 'field', label: 'VAT number', value: '', placeholder: 'GB123456789' } ],
+  actions: [ { label: 'Save it', style: 'primary', open: 'close' } ]
 });
 
 BB.sheet('companyTaxRegisterQuarters', {
@@ -1319,7 +2442,11 @@ BB.sheet('companyTaxRegisterQuarters', {
         { title: 'I will check and come back', icon: 'check' }
       ]
     },
-    { t: 'text', text: 'It is on your VAT account at HMRC. Once you pick it, I will put each VAT Return date on your reminders.', muted: true }
+    {
+      t: 'text',
+      text: 'It is on your VAT account at HMRC. Once you pick it, I will put each VAT Return date on your reminders.',
+      muted: true
+    }
   ]
 });
 
@@ -1332,11 +2459,11 @@ BB.screen('companyHmrc', {
       text: 'What your company files with HMRC and Companies House, and when. I work out each date from the day you registered and remind you six weeks ahead. You file each one yourself: I show you how, and I do not send anything to HMRC or Companies House.'
     },
     {
-      t: 'note',
-      tone: 'warning',
+      t: 'card',
       icon: 'circle-alert',
+      tone: 'warning',
       text: '1 filing needs you now: due within six weeks, or already past.',
-      action: { label: 'Corporation Tax payment', open: 'screen:companyHmrcCtPay' }
+      open: 'screen:companyHmrcCtPay'
     },
     {
       t: 'rows',
@@ -1344,7 +2471,7 @@ BB.screen('companyHmrc', {
         {
           icon: 'landmark',
           title: 'Corporation Tax payment',
-          sub: 'HMRC · 1 January 2027',
+          sub: 'HMRC · 1 Jan 2027',
           badge: { label: 'Due soon', tone: 'warning' },
           chevron: true,
           open: 'screen:companyHmrcCtPay'
@@ -1352,7 +2479,7 @@ BB.screen('companyHmrc', {
         {
           icon: 'building',
           title: 'Confirmation statement',
-          sub: 'Companies House · 16 March 2027',
+          sub: 'Companies House · 16 Mar 2027',
           badge: { label: 'Coming up', tone: 'neutral' },
           chevron: true,
           open: 'screen:companyHmrcCs'
@@ -1360,7 +2487,7 @@ BB.screen('companyHmrc', {
         {
           icon: 'landmark',
           title: 'Company Tax Return (CT600)',
-          sub: 'HMRC · 31 March 2027',
+          sub: 'HMRC · 31 Mar 2027',
           badge: { label: 'Coming up', tone: 'neutral' },
           chevron: true,
           open: 'screen:companyHmrcCtReturn'
@@ -1368,7 +2495,7 @@ BB.screen('companyHmrc', {
         {
           icon: 'building',
           title: 'Annual accounts',
-          sub: 'Companies House · 31 December 2027',
+          sub: 'Companies House · 31 Dec 2027',
           badge: { label: 'Coming up', tone: 'neutral' },
           chevron: true,
           open: 'screen:companyHmrcAccounts'
@@ -1387,7 +2514,13 @@ BB.sheet('companyHmrcVat', {
       t: 'text',
       text: 'You must register if your taxable turnover for the last 12 months goes over £90,000, within 30 days of the end of the month you cross it. You must also register if you expect to go over it in the next 30 days alone. You can register sooner if you want to.'
     },
-    { t: 'button', label: 'When to register for VAT', style: 'link', icon: 'arrow-up-right', open: 'toast:Opens GOV.UK in the browser' },
+    {
+      t: 'button',
+      label: 'When to register for VAT',
+      style: 'link',
+      icon: 'arrow-up-right',
+      open: 'toast:Opens GOV.UK in the browser'
+    },
     {
       t: 'text',
       text: 'Once you are registered, tell me your VAT number and your VAT quarter months on your Company page, and your VAT Return dates appear here with the others.'
@@ -1400,30 +2533,48 @@ BB.screen('companyHmrcCtPay', {
   title: 'Corporation Tax payment',
   hub: 'HMRC',
   body: [
-    { t: 'intro', text: 'The tax on your company\'s profit for an accounting period, paid 9 months and 1 day after the period ends.' },
+    {
+      t: 'intro',
+      text: 'The tax on your company\'s profit for an accounting period, paid 9 months and 1 day after the period ends.'
+    },
     { t: 'text', text: 'Filed with HMRC', muted: true },
     {
-      t: 'rows',
-      items: [
-        {
-          title: 'Corporation Tax payment: 1 January 2027',
-          badge: { label: 'Due soon', tone: 'warning' },
-          sub: 'I have filed this',
-          open: 'toast:I have filed this'
-        }
+      t: 'card',
+      title: 'Corporation Tax payment: 1 Jan 2027',
+      badge: { label: 'Due soon', tone: 'warning' },
+      buttons: [
+        { label: 'I have filed this', icon: 'check', flip: { label: 'Not filed yet', style: 'quiet', icon: 'undo' } }
       ]
     },
-    { t: 'button', label: 'I\'ll do it myself', style: 'primary', icon: 'arrow-right', open: 'sheet:companyHmrcWalkCtPay' },
+    {
+      t: 'button',
+      label: 'I\'ll do it myself',
+      style: 'primary',
+      icon: 'arrow-right',
+      open: 'sheet:companyHmrcWalkCtPay'
+    },
     { t: 'section', title: 'How to file it' },
     {
       t: 'card',
       text: '1. Work out what you owe. Your accountant does this with your Company Tax Return.\n2. Pay HMRC so the money has arrived by the date. Allow time for it to clear.\n3. If you owe nothing, HMRC still needs to hear that by the same date.\n\nHave ready\n•  The amount from your tax calculation\n•  Your Corporation Tax payment reference, from HMRC',
       buttons: [
-        { label: 'Pay Corporation Tax (opens in your browser)', style: 'link', icon: 'arrow-up-right', open: 'toast:Opens GOV.UK in the browser' }
+        {
+          label: 'Pay Corporation Tax',
+          style: 'link',
+          icon: 'arrow-up-right',
+          open: 'toast:Opens GOV.UK in the browser'
+        }
       ]
     },
     { t: 'section', title: 'After that' },
-    { t: 'rows', items: [   { title: 'Corporation Tax payment: 1 January 2028', badge: { label: 'Coming up', tone: 'neutral' } } ] }
+    {
+      t: 'card',
+      title: 'Corporation Tax payment: 1 Jan 2028',
+      badge: { label: 'Coming up', tone: 'neutral' },
+      buttons: [
+        { label: 'I have filed this', icon: 'check', flip: { label: 'Not filed yet', style: 'quiet', icon: 'undo' } }
+      ]
+    }
   ]
 });
 
@@ -1434,24 +2585,27 @@ BB.screen('companyHmrcCs', {
     { t: 'intro', text: 'A yearly check that the details Companies House holds for your company are right.' },
     { t: 'text', text: 'Filed with Companies House', muted: true },
     {
-      t: 'rows',
-      items: [
-        {
-          title: 'Confirmation statement: 16 March 2027',
-          badge: { label: 'Coming up', tone: 'neutral' },
-          sub: 'I have filed this',
-          open: 'toast:I have filed this'
-        }
+      t: 'card',
+      title: 'Confirmation statement: 16 Mar 2027',
+      badge: { label: 'Coming up', tone: 'neutral' },
+      buttons: [
+        { label: 'I have filed this', icon: 'check', flip: { label: 'Not filed yet', style: 'quiet', icon: 'undo' } }
       ]
     },
-    { t: 'button', label: 'I\'ll do it myself', style: 'primary', icon: 'arrow-right', open: 'sheet:companyHmrcWalkCs' },
+    {
+      t: 'button',
+      label: 'I\'ll do it myself',
+      style: 'primary',
+      icon: 'arrow-right',
+      open: 'sheet:companyHmrcWalkCs'
+    },
     { t: 'section', title: 'How to file it' },
     {
       t: 'card',
       text: '1. Look at what Companies House holds: your directors, your registered office, who owns the shares and your business activity.\n2. Change anything that is out of date.\n3. File the confirmation statement online and pay the fee. It is due within 14 days of the end of the review period.\n\nHave ready\n•  Your company number\n•  Your company authentication code\n•  A list of who owns shares, and how many',
       buttons: [
         {
-          label: 'File your confirmation statement (opens in your browser)',
+          label: 'File your confirmation statement',
           style: 'link',
           icon: 'arrow-up-right',
           open: 'toast:Opens GOV.UK in the browser'
@@ -1460,14 +2614,15 @@ BB.screen('companyHmrcCs', {
     },
     { t: 'section', title: 'After that' },
     {
-      t: 'rows',
-      items: [
+      t: 'card',
+      title: 'Confirmation statement: 16 Mar 2026',
+      badge: { label: 'Filed', tone: 'success' },
+      buttons: [
         {
+          label: 'I have filed this',
           icon: 'check',
-          title: 'Confirmation statement: 16 March 2026',
-          badge: { label: 'Filed', tone: 'success' },
-          sub: 'Not filed yet',
-          open: 'toast:Not filed yet'
+          on: true,
+          flip: { label: 'Not filed yet', style: 'quiet', icon: 'undo' }
         }
       ]
     }
@@ -1478,26 +2633,37 @@ BB.screen('companyHmrcCtReturn', {
   title: 'Company Tax Return (CT600)',
   hub: 'HMRC',
   body: [
-    { t: 'intro', text: 'The return that tells HMRC your company\'s profit for an accounting period, filed 12 months after the period ends.' },
+    {
+      t: 'intro',
+      text: 'The return that tells HMRC your company\'s profit for an accounting period, filed 12 months after the period ends.'
+    },
     { t: 'text', text: 'Filed with HMRC', muted: true },
     {
-      t: 'rows',
-      items: [
-        {
-          title: 'Company Tax Return (CT600): 31 March 2027',
-          badge: { label: 'Coming up', tone: 'neutral' },
-          sub: 'I have filed this',
-          open: 'toast:I have filed this'
-        }
+      t: 'card',
+      title: 'Company Tax Return (CT600): 31 Mar 2027',
+      badge: { label: 'Coming up', tone: 'neutral' },
+      buttons: [
+        { label: 'I have filed this', icon: 'check', flip: { label: 'Not filed yet', style: 'quiet', icon: 'undo' } }
       ]
     },
-    { t: 'button', label: 'I\'ll do it myself', style: 'primary', icon: 'arrow-right', open: 'sheet:companyHmrcWalkCtReturn' },
+    {
+      t: 'button',
+      label: 'I\'ll do it myself',
+      style: 'primary',
+      icon: 'arrow-right',
+      open: 'sheet:companyHmrcWalkCtReturn'
+    },
     { t: 'section', title: 'How to file it' },
     {
       t: 'card',
       text: '1. Get your accounts and your tax calculation ready for the period.\n2. File the Company Tax Return online. Your accountant or your software can do it.\n3. Keep what HMRC sends back as proof it was filed.\n\nHave ready\n•  Your accounts for the period\n•  Your Corporation Tax calculation\n•  Your Unique Taxpayer Reference (UTR), from HMRC',
       buttons: [
-        { label: 'Company Tax Returns (opens in your browser)', style: 'link', icon: 'arrow-up-right', open: 'toast:Opens GOV.UK in the browser' }
+        {
+          label: 'Company Tax Returns',
+          style: 'link',
+          icon: 'arrow-up-right',
+          open: 'toast:Opens GOV.UK in the browser'
+        }
       ]
     }
   ]
@@ -1513,35 +2679,44 @@ BB.screen('companyHmrcAccounts', {
     },
     { t: 'text', text: 'Filed with Companies House', muted: true },
     {
-      t: 'rows',
-      items: [
-        {
-          title: 'Annual accounts: 31 December 2027',
-          badge: { label: 'Coming up', tone: 'neutral' },
-          sub: 'I have filed this',
-          open: 'toast:I have filed this'
-        }
+      t: 'card',
+      title: 'Annual accounts: 31 Dec 2027',
+      badge: { label: 'Coming up', tone: 'neutral' },
+      buttons: [
+        { label: 'I have filed this', icon: 'check', flip: { label: 'Not filed yet', style: 'quiet', icon: 'undo' } }
       ]
     },
-    { t: 'button', label: 'I\'ll do it myself', style: 'primary', icon: 'arrow-right', open: 'sheet:companyHmrcWalkAccounts' },
+    {
+      t: 'button',
+      label: 'I\'ll do it myself',
+      style: 'primary',
+      icon: 'arrow-right',
+      open: 'sheet:companyHmrcWalkAccounts'
+    },
     { t: 'section', title: 'How to file it' },
     {
       t: 'card',
       text: '1. Close the year: your sales, costs and bank balance up to your year end.\n2. Have the accounts prepared. Most companies use an accountant or accounting software.\n3. File them with Companies House by the date. Late accounts get an automatic fine, so start well before.\n\nHave ready\n•  Your records for the whole year\n•  Your bank statements\n•  Your company authentication code',
       buttons: [
-        { label: 'Prepare and file your accounts (opens in your browser)', style: 'link', icon: 'arrow-up-right', open: 'toast:Opens GOV.UK in the browser' }
+        {
+          label: 'Prepare and file your accounts',
+          style: 'link',
+          icon: 'arrow-up-right',
+          open: 'toast:Opens GOV.UK in the browser'
+        }
       ]
     },
     { t: 'section', title: 'After that' },
     {
-      t: 'rows',
-      items: [
+      t: 'card',
+      title: 'Annual accounts: 3 Dec 2026',
+      badge: { label: 'Filed', tone: 'success' },
+      buttons: [
         {
+          label: 'I have filed this',
           icon: 'check',
-          title: 'Annual accounts: 3 December 2026',
-          badge: { label: 'Filed', tone: 'success' },
-          sub: 'Not filed yet',
-          open: 'toast:Not filed yet'
+          on: true,
+          flip: { label: 'Not filed yet', style: 'quiet', icon: 'undo' }
         }
       ]
     }
@@ -1558,56 +2733,99 @@ BB.sheet('companyHmrcWalkCtPay', {
       title: 'Know what you owe',
       text: 'Your accountant works out your Corporation Tax for the period when they prepare your Company Tax Return. Ask them for the amount, and for the date it is due.\n\nIf you owe nothing, HMRC still needs to be told by the same date.'
     },
+    { t: 'text', text: 'Company name', muted: true },
+    { t: 'text', text: 'Bright Bakes Ltd' },
+    { t: 'buttons', items: [ { label: 'Copy', icon: 'copy', flip: { label: 'Copied', icon: 'check' } } ] },
+    { t: 'text', text: 'Due by', muted: true },
+    { t: 'text', text: '1 January 2027' },
+    { t: 'buttons', items: [ { label: 'Copy', icon: 'copy', flip: { label: 'Copied', icon: 'check' } } ] },
     {
-      t: 'kv',
+      t: 'buttons',
       items: [
-        [
-          'Company name',
-          'Bright Bakes Ltd'
-        ],
-        [
-          'Company number',
-          '15234987'
-        ],
-        [
-          'Due by',
-          '1 January 2027'
-        ]
+        { label: 'Ask CAI about this step', style: 'quiet', icon: 'message-circle', open: 'close+chat' },
+        { label: 'Next', style: 'primary', icon: 'arrow-right', open: 'close+sheet:companyHmrcWalkCtPay2' }
       ]
+    }
+  ]
+});
+
+BB.sheet('companyHmrcWalkCtPay2', {
+  title: 'Corporation Tax payment',
+  full: true,
+  body: [
+    { t: 'text', text: 'Step 2 of 4', muted: true },
+    {
+      t: 'intro',
+      title: 'Find your payment reference',
+      text: 'HMRC gives your company a payment reference for Corporation Tax. It is in the letters HMRC sent when the company was set up with them, and in your business tax account. BossBuddy does not hold it.'
     },
     {
-      t: 'steps',
+      t: 'buttons',
       items: [
-        { title: 'Know what you owe', sub: 'Step 1 of 4', done: true },
-        { title: 'Find your payment reference', sub: 'Step 2 of 4', done: false },
-        { title: 'Choose how to pay', sub: 'Step 3 of 4', done: false },
-        { title: 'Pay, and keep the proof', sub: 'Step 4 of 4', done: false }
+        { label: 'Back', style: 'quiet', icon: 'arrow-left', open: 'close+sheet:companyHmrcWalkCtPay' },
+        { label: 'Ask CAI about this step', style: 'quiet', icon: 'message-circle', open: 'close+chat' },
+        { label: 'Next', style: 'primary', icon: 'arrow-right', open: 'close+sheet:companyHmrcWalkCtPay3' }
       ]
+    }
+  ]
+});
+
+BB.sheet('companyHmrcWalkCtPay3', {
+  title: 'Corporation Tax payment',
+  full: true,
+  body: [
+    { t: 'text', text: 'Step 3 of 4', muted: true },
+    {
+      t: 'intro',
+      title: 'Choose how to pay',
+      text: 'The official page lists the ways to pay Corporation Tax. Allow time: the money has to have reached HMRC by the date, not just have been sent.'
     },
     {
       t: 'button',
-      label: 'Pay Corporation Tax (opens in your browser)',
+      label: 'Pay Corporation Tax',
       style: 'link',
       icon: 'arrow-up-right',
       open: 'toast:Opens GOV.UK in the browser'
     },
     {
-      t: 'text',
-      text: 'You file this yourself on the official site: CAI does not send anything to HMRC. When you have, say so below and I will stop reminding you about this date.',
-      muted: true
+      t: 'buttons',
+      items: [
+        { label: 'Back', style: 'quiet', icon: 'arrow-left', open: 'close+sheet:companyHmrcWalkCtPay2' },
+        { label: 'Ask CAI about this step', style: 'quiet', icon: 'message-circle', open: 'close+chat' },
+        { label: 'Next', style: 'primary', icon: 'arrow-right', open: 'close+sheet:companyHmrcWalkCtPay4' }
+      ]
+    }
+  ]
+});
+
+BB.sheet('companyHmrcWalkCtPay4', {
+  title: 'Corporation Tax payment',
+  full: true,
+  body: [
+    { t: 'text', text: 'Step 4 of 4', muted: true },
+    {
+      t: 'intro',
+      title: 'Pay, and keep the proof',
+      text: 'Pay the amount with your payment reference, and keep the receipt or confirmation with your company\'s records.'
+    },
+    {
+      t: 'card',
+      text: 'You file this yourself on the official site: CAI does not send anything to HMRC. When you have, say so below and I will stop reminding you about this date.'
     },
     {
       t: 'buttons',
       items: [
-        { label: 'Back', style: 'quiet', icon: 'arrow-left', open: 'close' },
-        { label: 'Ask CAI about this step', style: 'quiet', open: 'chat' },
-        { label: 'Next', style: 'primary', icon: 'arrow-right', open: 'toast:Step 2 of 4' }
+        { label: 'Back', style: 'quiet', icon: 'arrow-left', open: 'close+sheet:companyHmrcWalkCtPay3' },
+        { label: 'Ask CAI about this step', style: 'quiet', icon: 'message-circle', open: 'close+chat' }
+      ]
+    },
+    {
+      t: 'buttons',
+      items: [
+        { label: 'Not yet', style: 'secondary', open: 'close' },
+        { label: 'I have filed this', style: 'primary', icon: 'check', open: 'close' }
       ]
     }
-  ],
-  actions: [
-    { label: 'I have filed this', style: 'primary', icon: 'check', open: 'close+toast:I have filed this' },
-    { label: 'Not yet', style: 'secondary', open: 'close' }
   ]
 });
 
@@ -1621,73 +2839,141 @@ BB.sheet('companyHmrcWalkCs', {
       title: 'Get ready',
       text: 'You need your company number and your company authentication code. If you cannot find the code, Companies House can send you a new one.\n\nThis takes about 15 minutes if nothing has changed.'
     },
+    { t: 'text', text: 'Company name', muted: true },
+    { t: 'text', text: 'Bright Bakes Ltd' },
+    { t: 'buttons', items: [ { label: 'Copy', icon: 'copy', flip: { label: 'Copied', icon: 'check' } } ] },
+    { t: 'text', text: 'Company number', muted: true },
+    { t: 'text', text: '15234987' },
+    { t: 'buttons', items: [ { label: 'Copy', icon: 'copy', flip: { label: 'Copied', icon: 'check' } } ] },
+    { t: 'text', text: 'Due by', muted: true },
+    { t: 'text', text: '16 March 2027' },
+    { t: 'buttons', items: [ { label: 'Copy', icon: 'copy', flip: { label: 'Copied', icon: 'check' } } ] },
     {
-      t: 'kv',
+      t: 'buttons',
       items: [
-        [
-          'Company name',
-          'Bright Bakes Ltd'
-        ],
-        [
-          'Company number',
-          '15234987'
-        ],
-        [
-          'Registered office, as I have it',
-          '14 Market Row, London SE15 4AB'
-        ],
-        [
-          'Directors, as I have them',
-          'Rajesh Kumar, Asha Shah'
-        ],
-        [
-          'SIC codes, as I have them',
-          '10710'
-        ],
-        [
-          'Shareholders, as I have them',
-          'Rajesh Kumar: 60 shares, Asha Shah: 40 shares'
-        ],
-        [
-          'Due by',
-          '16 March 2027'
-        ]
+        { label: 'Ask CAI about this step', style: 'quiet', icon: 'message-circle', open: 'close+chat' },
+        { label: 'Next', style: 'primary', icon: 'arrow-right', open: 'close+sheet:companyHmrcWalkCs2' }
       ]
-    },
+    }
+  ]
+});
+
+BB.sheet('companyHmrcWalkCs2', {
+  title: 'Confirmation statement',
+  full: true,
+  body: [
+    { t: 'text', text: 'Step 2 of 5', muted: true },
     {
-      t: 'steps',
-      items: [
-        { title: 'Get ready', sub: 'Step 1 of 5', done: true },
-        { title: 'Open Companies House and sign in', sub: 'Step 2 of 5', done: false },
-        { title: 'Check what Companies House holds', sub: 'Step 3 of 5', done: false },
-        { title: 'Change anything that is out of date', sub: 'Step 4 of 5', done: false },
-        { title: 'Pay and file', sub: 'Step 5 of 5', done: false }
-      ]
+      t: 'intro',
+      title: 'Open Companies House and sign in',
+      text: 'Open the Companies House service below and sign in with your company number and authentication code. CAI cannot do this part for you, and nothing is sent until you press the final button there.'
     },
     {
       t: 'button',
-      label: 'File your confirmation statement (opens in your browser)',
+      label: 'File your confirmation statement',
       style: 'link',
       icon: 'arrow-up-right',
       open: 'toast:Opens GOV.UK in the browser'
     },
     {
-      t: 'text',
-      text: 'You file this yourself on the official site: CAI does not send anything to Companies House. When you have, say so below and I will stop reminding you about this date.',
-      muted: true
+      t: 'buttons',
+      items: [
+        { label: 'Back', style: 'quiet', icon: 'arrow-left', open: 'close+sheet:companyHmrcWalkCs' },
+        { label: 'Ask CAI about this step', style: 'quiet', icon: 'message-circle', open: 'close+chat' },
+        { label: 'Next', style: 'primary', icon: 'arrow-right', open: 'close+sheet:companyHmrcWalkCs3' }
+      ]
+    }
+  ]
+});
+
+BB.sheet('companyHmrcWalkCs3', {
+  title: 'Confirmation statement',
+  full: true,
+  body: [
+    { t: 'text', text: 'Step 3 of 5', muted: true },
+    {
+      t: 'intro',
+      title: 'Check what Companies House holds',
+      text: 'Companies House asks you to confirm that its record of your company is right. Go through each section it shows you, and compare it with these details.\n\nThe questions can change, so follow what its screens ask.'
+    },
+    { t: 'text', text: 'Registered office, as I have it', muted: true },
+    { t: 'text', text: '14 Market Row, London SE15 4AB' },
+    { t: 'buttons', items: [ { label: 'Copy', icon: 'copy', flip: { label: 'Copied', icon: 'check' } } ] },
+    { t: 'text', text: 'It has to match what Companies House shows.', muted: true },
+    { t: 'text', text: 'Directors, as I have them', muted: true },
+    { t: 'text', text: 'Rajesh Kumar, Asha Shah' },
+    { t: 'buttons', items: [ { label: 'Copy', icon: 'copy', flip: { label: 'Copied', icon: 'check' } } ] },
+    { t: 'text', text: 'Check each against Companies House.', muted: true },
+    { t: 'text', text: 'Shareholders, as I have them', muted: true },
+    { t: 'text', text: 'Rajesh Kumar: 60 shares\nAsha Shah: 40 shares' },
+    { t: 'buttons', items: [ { label: 'Copy', icon: 'copy', flip: { label: 'Copied', icon: 'check' } } ] },
+    { t: 'text', text: 'Check these against your share records.', muted: true },
+    { t: 'text', text: 'SIC codes, as I have them', muted: true },
+    { t: 'text', text: '10710' },
+    { t: 'buttons', items: [ { label: 'Copy', icon: 'copy', flip: { label: 'Copied', icon: 'check' } } ] },
+    {
+      t: 'buttons',
+      items: [
+        { label: 'Back', style: 'quiet', icon: 'arrow-left', open: 'close+sheet:companyHmrcWalkCs2' },
+        { label: 'Ask CAI about this step', style: 'quiet', icon: 'message-circle', open: 'close+chat' },
+        { label: 'Next', style: 'primary', icon: 'arrow-right', open: 'close+sheet:companyHmrcWalkCs4' }
+      ]
+    }
+  ]
+});
+
+BB.sheet('companyHmrcWalkCs4', {
+  title: 'Confirmation statement',
+  full: true,
+  body: [
+    { t: 'text', text: 'Step 4 of 5', muted: true },
+    {
+      t: 'intro',
+      title: 'Change anything that is out of date',
+      text: 'If something is wrong, for example a director who has left or a changed address, Companies House shows you how to put it right before you finish. Do not confirm details you know are wrong.'
     },
     {
       t: 'buttons',
       items: [
-        { label: 'Back', style: 'quiet', icon: 'arrow-left', open: 'close' },
-        { label: 'Ask CAI about this step', style: 'quiet', open: 'chat' },
-        { label: 'Next', style: 'primary', icon: 'arrow-right', open: 'toast:Step 2 of 5' }
+        { label: 'Back', style: 'quiet', icon: 'arrow-left', open: 'close+sheet:companyHmrcWalkCs3' },
+        { label: 'Ask CAI about this step', style: 'quiet', icon: 'message-circle', open: 'close+chat' },
+        { label: 'Next', style: 'primary', icon: 'arrow-right', open: 'close+sheet:companyHmrcWalkCs5' }
       ]
     }
-  ],
-  actions: [
-    { label: 'I have filed this', style: 'primary', icon: 'check', open: 'close+toast:I have filed this' },
-    { label: 'Not yet', style: 'secondary', open: 'close' }
+  ]
+});
+
+BB.sheet('companyHmrcWalkCs5', {
+  title: 'Confirmation statement',
+  full: true,
+  body: [
+    { t: 'text', text: 'Step 5 of 5', muted: true },
+    {
+      t: 'intro',
+      title: 'Pay and file',
+      text: 'Companies House asks for the fee, which is £50 online. Then it files. The statement is due within 14 days of the end of your review period.\n\nKeep the confirmation Companies House gives you.'
+    },
+    { t: 'text', text: 'Due by', muted: true },
+    { t: 'text', text: '16 March 2027' },
+    { t: 'buttons', items: [ { label: 'Copy', icon: 'copy', flip: { label: 'Copied', icon: 'check' } } ] },
+    {
+      t: 'card',
+      text: 'You file this yourself on the official site: CAI does not send anything to Companies House. When you have, say so below and I will stop reminding you about this date.'
+    },
+    {
+      t: 'buttons',
+      items: [
+        { label: 'Back', style: 'quiet', icon: 'arrow-left', open: 'close+sheet:companyHmrcWalkCs4' },
+        { label: 'Ask CAI about this step', style: 'quiet', icon: 'message-circle', open: 'close+chat' }
+      ]
+    },
+    {
+      t: 'buttons',
+      items: [
+        { label: 'Not yet', style: 'secondary', open: 'close' },
+        { label: 'I have filed this', style: 'primary', icon: 'check', open: 'close' }
+      ]
+    }
   ]
 });
 
@@ -1699,42 +2985,101 @@ BB.sheet('companyHmrcWalkCtReturn', {
     {
       t: 'intro',
       title: 'Gather what it needs',
-      text: 'The Company Tax Return needs your accounts for the period and your Corporation Tax calculation, and your company\'s Unique Taxpayer Reference (UTR) from HMRC.'
+      text: 'The Company Tax Return needs your accounts for the period and your Corporation Tax calculation, and your company\'s Unique Taxpayer Reference (UTR) from HMRC. BossBuddy does not hold the UTR: it is on HMRC\'s letters to your company.'
     },
-    { t: 'kv', items: [   [     'Company name',     'Bright Bakes Ltd'   ],   [     'Due by',     '31 March 2027'   ] ] },
+    { t: 'text', text: 'Company name', muted: true },
+    { t: 'text', text: 'Bright Bakes Ltd' },
+    { t: 'buttons', items: [ { label: 'Copy', icon: 'copy', flip: { label: 'Copied', icon: 'check' } } ] },
+    { t: 'text', text: 'Due by', muted: true },
+    { t: 'text', text: '31 March 2027' },
+    { t: 'buttons', items: [ { label: 'Copy', icon: 'copy', flip: { label: 'Copied', icon: 'check' } } ] },
     {
-      t: 'steps',
+      t: 'buttons',
       items: [
-        { title: 'Gather what it needs', sub: 'Step 1 of 4', done: true },
-        { title: 'Decide who files it', sub: 'Step 2 of 4', done: false },
-        { title: 'File it with HMRC', sub: 'Step 3 of 4', done: false },
-        { title: 'Keep what HMRC sends back', sub: 'Step 4 of 4', done: false }
+        { label: 'Ask CAI about this step', style: 'quiet', icon: 'message-circle', open: 'close+chat' },
+        { label: 'Next', style: 'primary', icon: 'arrow-right', open: 'close+sheet:companyHmrcWalkCtReturn2' }
       ]
+    }
+  ]
+});
+
+BB.sheet('companyHmrcWalkCtReturn2', {
+  title: 'Company Tax Return (CT600)',
+  full: true,
+  body: [
+    { t: 'text', text: 'Step 2 of 4', muted: true },
+    {
+      t: 'intro',
+      title: 'Decide who files it',
+      text: 'Most companies have their accountant file it with the accounts, or use software that files it. Your accounts and calculation go with the return in the format HMRC requires, which an accountant or filing software handles.'
+    },
+    {
+      t: 'buttons',
+      items: [
+        { label: 'Back', style: 'quiet', icon: 'arrow-left', open: 'close+sheet:companyHmrcWalkCtReturn' },
+        { label: 'Ask CAI about this step', style: 'quiet', icon: 'message-circle', open: 'close+chat' },
+        { label: 'Next', style: 'primary', icon: 'arrow-right', open: 'close+sheet:companyHmrcWalkCtReturn3' }
+      ]
+    }
+  ]
+});
+
+BB.sheet('companyHmrcWalkCtReturn3', {
+  title: 'Company Tax Return (CT600)',
+  full: true,
+  body: [
+    { t: 'text', text: 'Step 3 of 4', muted: true },
+    {
+      t: 'intro',
+      title: 'File it with HMRC',
+      text: 'The return is filed online with HMRC. Open the official page below for how to file a Company Tax Return, and follow its screens.'
     },
     {
       t: 'button',
-      label: 'Company Tax Returns (opens in your browser)',
+      label: 'Company Tax Returns',
       style: 'link',
       icon: 'arrow-up-right',
       open: 'toast:Opens GOV.UK in the browser'
     },
     {
-      t: 'text',
-      text: 'You file this yourself on the official site: CAI does not send anything to HMRC. When you have, say so below and I will stop reminding you about this date.',
-      muted: true
+      t: 'buttons',
+      items: [
+        { label: 'Back', style: 'quiet', icon: 'arrow-left', open: 'close+sheet:companyHmrcWalkCtReturn2' },
+        { label: 'Ask CAI about this step', style: 'quiet', icon: 'message-circle', open: 'close+chat' },
+        { label: 'Next', style: 'primary', icon: 'arrow-right', open: 'close+sheet:companyHmrcWalkCtReturn4' }
+      ]
+    }
+  ]
+});
+
+BB.sheet('companyHmrcWalkCtReturn4', {
+  title: 'Company Tax Return (CT600)',
+  full: true,
+  body: [
+    { t: 'text', text: 'Step 4 of 4', muted: true },
+    {
+      t: 'intro',
+      title: 'Keep what HMRC sends back',
+      text: 'Keep the confirmation from HMRC as proof it was filed. If a period is long, such as a first set of accounts, HMRC treats it as two periods, and each has its own return.'
+    },
+    {
+      t: 'card',
+      text: 'You file this yourself on the official site: CAI does not send anything to HMRC. When you have, say so below and I will stop reminding you about this date.'
     },
     {
       t: 'buttons',
       items: [
-        { label: 'Back', style: 'quiet', icon: 'arrow-left', open: 'close' },
-        { label: 'Ask CAI about this step', style: 'quiet', open: 'chat' },
-        { label: 'Next', style: 'primary', icon: 'arrow-right', open: 'toast:Step 2 of 4' }
+        { label: 'Back', style: 'quiet', icon: 'arrow-left', open: 'close+sheet:companyHmrcWalkCtReturn3' },
+        { label: 'Ask CAI about this step', style: 'quiet', icon: 'message-circle', open: 'close+chat' }
+      ]
+    },
+    {
+      t: 'buttons',
+      items: [
+        { label: 'Not yet', style: 'secondary', open: 'close' },
+        { label: 'I have filed this', style: 'primary', icon: 'check', open: 'close' }
       ]
     }
-  ],
-  actions: [
-    { label: 'I have filed this', style: 'primary', icon: 'check', open: 'close+toast:I have filed this' },
-    { label: 'Not yet', style: 'secondary', open: 'close' }
   ]
 });
 
@@ -1748,60 +3093,105 @@ BB.sheet('companyHmrcWalkAccounts', {
       title: 'Close the year',
       text: 'Your accounts cover your company\'s financial year, from your sales and costs to your bank balance on the last day. Make sure your records are complete up to that day.'
     },
+    { t: 'text', text: 'Registered on', muted: true },
+    { t: 'text', text: '3 March 2025' },
+    { t: 'buttons', items: [ { label: 'Copy', icon: 'copy', flip: { label: 'Copied', icon: 'check' } } ] },
+    { t: 'text', text: 'Due by', muted: true },
+    { t: 'text', text: '31 December 2027' },
+    { t: 'buttons', items: [ { label: 'Copy', icon: 'copy', flip: { label: 'Copied', icon: 'check' } } ] },
     {
-      t: 'kv',
+      t: 'buttons',
       items: [
-        [
-          'Company name',
-          'Bright Bakes Ltd'
-        ],
-        [
-          'Company number',
-          '15234987'
-        ],
-        [
-          'Registered on',
-          '3 March 2025'
-        ],
-        [
-          'Due by',
-          '31 December 2027'
-        ]
+        { label: 'Ask CAI about this step', style: 'quiet', icon: 'message-circle', open: 'close+chat' },
+        { label: 'Next', style: 'primary', icon: 'arrow-right', open: 'close+sheet:companyHmrcWalkAccounts2' }
       ]
+    }
+  ]
+});
+
+BB.sheet('companyHmrcWalkAccounts2', {
+  title: 'Annual accounts',
+  full: true,
+  body: [
+    { t: 'text', text: 'Step 2 of 4', muted: true },
+    {
+      t: 'intro',
+      title: 'Get the accounts prepared',
+      text: 'Most companies have an accountant prepare them, or use accounting software that does. Give them your records, your bank statements and your company details.\n\nStart well before the date: late accounts get an automatic fine.'
     },
+    { t: 'text', text: 'Company name', muted: true },
+    { t: 'text', text: 'Bright Bakes Ltd' },
+    { t: 'buttons', items: [ { label: 'Copy', icon: 'copy', flip: { label: 'Copied', icon: 'check' } } ] },
+    { t: 'text', text: 'Company number', muted: true },
+    { t: 'text', text: '15234987' },
+    { t: 'buttons', items: [ { label: 'Copy', icon: 'copy', flip: { label: 'Copied', icon: 'check' } } ] },
     {
-      t: 'steps',
+      t: 'buttons',
       items: [
-        { title: 'Close the year', sub: 'Step 1 of 4', done: true },
-        { title: 'Get the accounts prepared', sub: 'Step 2 of 4', done: false },
-        { title: 'File them with Companies House', sub: 'Step 3 of 4', done: false },
-        { title: 'Remember HMRC is separate', sub: 'Step 4 of 4', done: false }
+        { label: 'Back', style: 'quiet', icon: 'arrow-left', open: 'close+sheet:companyHmrcWalkAccounts' },
+        { label: 'Ask CAI about this step', style: 'quiet', icon: 'message-circle', open: 'close+chat' },
+        { label: 'Next', style: 'primary', icon: 'arrow-right', open: 'close+sheet:companyHmrcWalkAccounts3' }
       ]
+    }
+  ]
+});
+
+BB.sheet('companyHmrcWalkAccounts3', {
+  title: 'Annual accounts',
+  full: true,
+  body: [
+    { t: 'text', text: 'Step 3 of 4', muted: true },
+    {
+      t: 'intro',
+      title: 'File them with Companies House',
+      text: 'Accounts are filed with Companies House online, by your accountant or with software, using your company number and authentication code. Open the official page below for the ways to file.'
     },
     {
       t: 'button',
-      label: 'Prepare and file your accounts (opens in your browser)',
+      label: 'Prepare and file your accounts',
       style: 'link',
       icon: 'arrow-up-right',
       open: 'toast:Opens GOV.UK in the browser'
     },
     {
-      t: 'text',
-      text: 'You file this yourself on the official site: CAI does not send anything to Companies House. When you have, say so below and I will stop reminding you about this date.',
-      muted: true
+      t: 'buttons',
+      items: [
+        { label: 'Back', style: 'quiet', icon: 'arrow-left', open: 'close+sheet:companyHmrcWalkAccounts2' },
+        { label: 'Ask CAI about this step', style: 'quiet', icon: 'message-circle', open: 'close+chat' },
+        { label: 'Next', style: 'primary', icon: 'arrow-right', open: 'close+sheet:companyHmrcWalkAccounts4' }
+      ]
+    }
+  ]
+});
+
+BB.sheet('companyHmrcWalkAccounts4', {
+  title: 'Annual accounts',
+  full: true,
+  body: [
+    { t: 'text', text: 'Step 4 of 4', muted: true },
+    {
+      t: 'intro',
+      title: 'Remember HMRC is separate',
+      text: 'Filing your accounts with Companies House does not file your Company Tax Return, and it does not pay your Corporation Tax. Those go to HMRC and have their own dates, which are on this page.'
+    },
+    {
+      t: 'card',
+      text: 'You file this yourself on the official site: CAI does not send anything to Companies House. When you have, say so below and I will stop reminding you about this date.'
     },
     {
       t: 'buttons',
       items: [
-        { label: 'Back', style: 'quiet', icon: 'arrow-left', open: 'close' },
-        { label: 'Ask CAI about this step', style: 'quiet', open: 'chat' },
-        { label: 'Next', style: 'primary', icon: 'arrow-right', open: 'toast:Step 2 of 4' }
+        { label: 'Back', style: 'quiet', icon: 'arrow-left', open: 'close+sheet:companyHmrcWalkAccounts3' },
+        { label: 'Ask CAI about this step', style: 'quiet', icon: 'message-circle', open: 'close+chat' }
+      ]
+    },
+    {
+      t: 'buttons',
+      items: [
+        { label: 'Not yet', style: 'secondary', open: 'close' },
+        { label: 'I have filed this', style: 'primary', icon: 'check', open: 'close' }
       ]
     }
-  ],
-  actions: [
-    { label: 'I have filed this', style: 'primary', icon: 'check', open: 'close+toast:I have filed this' },
-    { label: 'Not yet', style: 'secondary', open: 'close' }
   ]
 });
 
@@ -1824,54 +3214,35 @@ BB.screen('legalStructure', {
     { t: 'text', text: 'This is a guide. CAI does not do these steps for you.', muted: true },
     { t: 'section', title: 'The three side by side' },
     {
-      t: 'card',
+      t: 'fold',
       title: 'Sole trader',
-      text: 'You, running your own business as yourself.',
-      rows: [
+      group: 'structure',
+      body: [
+        { t: 'text', text: 'You, running your own business as yourself.', muted: true },
+        { t: 'text', text: 'What it is', muted: true },
         {
-          title: 'What it is',
-          sub: 'A self-employed person running their own business. GOV.UK calls it the simplest business structure to set up and keep records for. You make the decisions and keep the profits after tax.'
+          t: 'text',
+          text: 'A self-employed person running their own business. GOV.UK calls it the simplest business structure to set up and keep records for. You make the decisions and keep the profits after tax.'
         },
-        { title: 'Who is responsible for the debts', sub: 'You are personally responsible for all of the debts of the business.' },
+        { t: 'text', text: 'Who is responsible for the debts', muted: true },
+        { t: 'text', text: 'You are personally responsible for all of the debts of the business.' },
+        { t: 'text', text: 'Setting it up', muted: true },
         {
-          title: 'Setting it up',
-          sub: 'You can start trading straight away without registering. You must register for Self Assessment if you earn more than £1,000 in a tax year.'
+          t: 'text',
+          text: 'You can start trading straight away without registering. You must register for Self Assessment if you earn more than £1,000 in a tax year.'
         },
+        { t: 'text', text: 'How it is taxed', muted: true },
         {
-          title: 'How it is taxed',
-          sub: 'You may pay Income Tax on your profits, and National Insurance. You do not pay Corporation Tax. You may need to register for VAT if you meet the requirements.'
+          t: 'text',
+          text: 'You may pay Income Tax on your profits, and National Insurance. You do not pay Corporation Tax. You may need to register for VAT if you meet the requirements.'
         },
-        { title: 'What you file', sub: 'A Self Assessment tax return, and you keep records of what you earn and spend.' },
-        { title: 'People you need', sub: 'Just you.' }
-      ],
-      buttons: [
-        { label: 'Become a sole trader (opens in your browser)', style: 'link', icon: 'arrow-up-right', open: 'toast:Opens GOV.UK in the browser' }
-      ]
-    },
-    {
-      t: 'card',
-      title: 'Limited company',
-      text: 'A company that is legally its own person, with you as director.',
-      rows: [
-        { title: 'What it is', sub: 'A company that is legally separate from the people who own it and is run by one or more directors.' },
-        { title: 'Who is responsible for the debts', sub: 'The owners are responsible for the company\'s debts only up to the value of their investment.' },
+        { t: 'text', text: 'What you file', muted: true },
+        { t: 'text', text: 'A Self Assessment tax return, and you keep records of what you earn and spend.' },
+        { t: 'text', text: 'People you need', muted: true },
+        { t: 'text', text: 'Just you.' },
         {
-          title: 'Setting it up',
-          sub: 'You must register it with Companies House before you start trading. It costs £100 to register online. You also identify who has significant control, anyone with more than 25% of the shares or votes.'
-        },
-        {
-          title: 'How it is taxed',
-          sub: 'The company pays Corporation Tax on its profits. Directors may pay Income Tax and National Insurance, depending on how they take money out, such as salary or dividends.'
-        },
-        {
-          title: 'What you file',
-          sub: 'A confirmation statement to Companies House, the company\'s accounts, and a company tax return. You also keep company and accounting records.'
-        },
-        { title: 'People you need', sub: 'At least one director, and at least one shareholder. They can be the same person.' }
-      ],
-      buttons: [
-        {
-          label: 'Set up a private limited company (opens in your browser)',
+          t: 'button',
+          label: 'Become a sole trader',
           style: 'link',
           icon: 'arrow-up-right',
           open: 'toast:Opens GOV.UK in the browser'
@@ -1879,28 +3250,81 @@ BB.screen('legalStructure', {
       ]
     },
     {
-      t: 'card',
+      t: 'fold',
+      title: 'Limited company',
+      group: 'structure',
+      body: [
+        { t: 'text', text: 'A company that is legally its own person, with you as director.', muted: true },
+        { t: 'text', text: 'What it is', muted: true },
+        {
+          t: 'text',
+          text: 'A company that is legally separate from the people who own it and is run by one or more directors.'
+        },
+        { t: 'text', text: 'Who is responsible for the debts', muted: true },
+        {
+          t: 'text',
+          text: 'The owners are responsible for the company\'s debts only up to the value of their investment.'
+        },
+        { t: 'text', text: 'Setting it up', muted: true },
+        {
+          t: 'text',
+          text: 'You must register it with Companies House before you start trading. It costs £100 to register online. You also identify who has significant control, anyone with more than 25% of the shares or votes.'
+        },
+        { t: 'text', text: 'How it is taxed', muted: true },
+        {
+          t: 'text',
+          text: 'The company pays Corporation Tax on its profits. Directors may pay Income Tax and National Insurance, depending on how they take money out, such as salary or dividends.'
+        },
+        { t: 'text', text: 'What you file', muted: true },
+        {
+          t: 'text',
+          text: 'A confirmation statement to Companies House, the company\'s accounts, and a company tax return. You also keep company and accounting records.'
+        },
+        { t: 'text', text: 'People you need', muted: true },
+        { t: 'text', text: 'At least one director, and at least one shareholder. They can be the same person.' },
+        {
+          t: 'button',
+          label: 'Set up a private limited company',
+          style: 'link',
+          icon: 'arrow-up-right',
+          open: 'toast:Opens GOV.UK in the browser'
+        }
+      ]
+    },
+    {
+      t: 'fold',
       title: 'Limited liability partnership (LLP)',
-      text: 'Two or more people, with the debts kept apart from them.',
-      rows: [
-        { title: 'What it is', sub: 'A business with two or more members. Members can be people or companies.' },
-        { title: 'Who is responsible for the debts', sub: 'Members are not personally liable for the business\'s unpaid debts.' },
+      group: 'structure',
+      body: [
+        { t: 'text', text: 'Two or more people, with the debts kept apart from them.', muted: true },
+        { t: 'text', text: 'What it is', muted: true },
+        { t: 'text', text: 'A business with two or more members. Members can be people or companies.' },
+        { t: 'text', text: 'Who is responsible for the debts', muted: true },
+        { t: 'text', text: 'Members are not personally liable for the business\'s unpaid debts.' },
+        { t: 'text', text: 'Setting it up', muted: true },
         {
-          title: 'Setting it up',
-          sub: 'You register it with Companies House, with a UK registered office address and an LLP agreement between the members. Online registration through commercial software costs £100.'
+          t: 'text',
+          text: 'You register it with Companies House, with a UK registered office address and an LLP agreement between the members. Online registration through commercial software costs £100.'
         },
+        { t: 'text', text: 'How it is taxed', muted: true },
         {
-          title: 'How it is taxed',
-          sub: 'Each member is taxed on their share of the profits, like an ordinary partnership, and must register for Self Assessment. The designated members also register the LLP.'
+          t: 'text',
+          text: 'Each member is taxed on their share of the profits, like an ordinary partnership, and must register for Self Assessment. The designated members also register the LLP.'
         },
+        { t: 'text', text: 'What you file', muted: true },
         {
-          title: 'What you file',
-          sub: 'The designated members send annual accounts and a confirmation statement to Companies House, keep accounting records, and report any changes.'
+          t: 'text',
+          text: 'The designated members send annual accounts and a confirmation statement to Companies House, keep accounting records, and report any changes.'
         },
-        { title: 'People you need', sub: 'At least two designated members at all times, and any number of ordinary members.' }
-      ],
-      buttons: [
-        { label: 'Set up and run an LLP (opens in your browser)', style: 'link', icon: 'arrow-up-right', open: 'toast:Opens GOV.UK in the browser' }
+        { t: 'text', text: 'People you need', muted: true },
+        { t: 'text', text: 'At least two designated members at all times, and any number of ordinary members.' },
+        {
+          t: 'button',
+          label: 'Set up and run an LLP',
+          style: 'link',
+          icon: 'arrow-up-right',
+          open: 'toast:Opens GOV.UK in the browser'
+        }
       ]
     },
     {
@@ -1909,24 +3333,34 @@ BB.screen('legalStructure', {
     },
     {
       t: 'button',
-      label: 'Set up a business partnership (opens in your browser)',
+      label: 'Set up a business partnership',
       style: 'link',
       icon: 'arrow-up-right',
       open: 'toast:Opens GOV.UK in the browser'
-    }
+    },
+    { t: 'text', text: 'Checked 19 Nov 2026', muted: true }
   ],
-  footer: [
-    { label: 'Start the guide', style: 'primary', open: 'screen:legalStructureGuide1' }
-  ]
+  footer: [ { label: 'Start the guide', style: 'primary', open: 'screen:legalStructureGuide1' } ]
 });
 
 BB.screen('legalStructureGuide1', {
   title: 'Business structure',
   body: [
     { t: 'text', text: 'Question 1 of 2', muted: true },
-    { t: 'intro', title: 'Who will own the business?', text: 'An LLP needs at least two members, so it is not an option for one person.' },
-    { t: 'rows', items: [   { icon: 'circle', title: 'Just me' },   { icon: 'circle-dot', title: 'Me and at least one other person' } ] },
-    { t: 'text', text: 'A guide, not advice. It follows the official pages, and the official pages decide.', muted: true }
+    {
+      t: 'intro',
+      title: 'Who will own the business?',
+      text: 'An LLP needs at least two members, so it is not an option for one person.'
+    },
+    {
+      t: 'rows',
+      items: [ { icon: 'circle', title: 'Just me' }, { icon: 'circle-dot', title: 'Me and at least one other person' } ]
+    },
+    {
+      t: 'text',
+      text: 'A guide, not advice. It follows the official pages, and the official pages decide.',
+      muted: true
+    }
   ],
   footer: [
     { label: 'Back', style: 'secondary', open: 'back' },
@@ -1951,7 +3385,11 @@ BB.screen('legalStructureGuide2', {
         { icon: 'circle', title: 'I am not sure' }
       ]
     },
-    { t: 'text', text: 'A guide, not advice. It follows the official pages, and the official pages decide.', muted: true }
+    {
+      t: 'text',
+      text: 'A guide, not advice. It follows the official pages, and the official pages decide.',
+      muted: true
+    }
   ],
   footer: [
     { label: 'Back', style: 'secondary', open: 'back' },
@@ -1978,16 +3416,19 @@ BB.screen('legalStructurePlan', {
       t: 'card',
       title: 'Step 1 · If you choose a limited company: register it before you trade',
       text: 'A limited company is legally separate from the people who own it and is run by one or more directors. The owners are responsible for its debts only up to the value of their investment. You must register it before you start trading, and you need at least one director and at least one shareholder, who can be the same person.',
-      buttons: [
-        { label: 'Make it official with CAI', style: 'link', icon: 'arrow-up-right', open: 'screen:companyRecord' }
-      ]
+      buttons: [ { label: 'Make it official with CAI', style: 'link', open: 'screen:companyRecord' } ]
     },
     {
       t: 'card',
       title: 'Step 2 · If you choose an LLP: you need two designated members and an agreement',
       text: 'An LLP has two or more members, and at least two of them must be designated members at all times. Members are not personally liable for its unpaid debts. You register it with Companies House, with a UK registered office address and an LLP agreement between the members.',
       buttons: [
-        { label: 'Set up and run an LLP (opens in your browser)', style: 'link', icon: 'arrow-up-right', open: 'toast:Opens GOV.UK in the browser' }
+        {
+          label: 'Set up and run an LLP',
+          style: 'link',
+          icon: 'arrow-up-right',
+          open: 'toast:Opens GOV.UK in the browser'
+        }
       ]
     },
     {
@@ -2000,7 +3441,11 @@ BB.screen('legalStructurePlan', {
       title: 'Step 4 · Ask CAI if you want to talk it through',
       text: 'This is a guide, not advice. CAI can go through your own situation with you, and an accountant or a solicitor can tell you which suits you best.'
     },
-    { t: 'text', text: 'A guide, not advice. It follows the official pages, and the official pages decide.', muted: true }
+    {
+      t: 'text',
+      text: 'A guide, not advice. It follows the official pages, and the official pages decide.',
+      muted: true
+    }
   ],
   footer: [
     { label: 'Start again', style: 'secondary', open: 'screen:legalStructureGuide1' },
@@ -2026,16 +3471,18 @@ BB.screen('legalPrivacy', {
     },
     { t: 'text', text: 'This is a guide. CAI does not do these steps for you.', muted: true }
   ],
-  footer: [
-    { label: 'Start the guide', style: 'primary', open: 'screen:legalPrivacyGuide1' }
-  ]
+  footer: [ { label: 'Start the guide', style: 'primary', open: 'screen:legalPrivacyGuide1' } ]
 });
 
 BB.screen('legalPrivacyGuide1', {
   title: 'Privacy policy',
   body: [
     { t: 'text', text: 'Question 1 of 1', muted: true },
-    { t: 'intro', title: 'Whose details does your business keep?', text: 'The ICO has a separate tool for customers and suppliers and one for staff.' },
+    {
+      t: 'intro',
+      title: 'Whose details does your business keep?',
+      text: 'The ICO has a separate tool for customers and suppliers and one for staff.'
+    },
     {
       t: 'rows',
       items: [
@@ -2044,7 +3491,11 @@ BB.screen('legalPrivacyGuide1', {
         { icon: 'circle', title: 'Both' }
       ]
     },
-    { t: 'text', text: 'A guide, not advice. It follows the official pages, and the official pages decide.', muted: true }
+    {
+      t: 'text',
+      text: 'A guide, not advice. It follows the official pages, and the official pages decide.',
+      muted: true
+    }
   ],
   footer: [
     { label: 'Back', style: 'secondary', open: 'back' },
@@ -2073,7 +3524,7 @@ BB.screen('legalPrivacyPlan', {
       text: 'The ICO says a privacy notice needs your contact details, the types of personal data you collect, the source of the data if it did not come from the person, why you hold it and what you do with it, your lawful basis, who you share it with, and how long you keep it before disposing of it securely.\n\nHave ready:\n•  Your business name and how people can contact you\n•  What details you collect, and from whom\n•  Why you collect them and what you do with them\n•  Who else sees them, such as your accountant or a software supplier\n•  How long you keep them',
       buttons: [
         {
-          label: 'How to write a privacy notice and what goes in it (opens in your browser)',
+          label: 'How to write a privacy notice and what goes in it',
           style: 'link',
           icon: 'arrow-up-right',
           open: 'toast:Opens the ICO in the browser'
@@ -2086,7 +3537,7 @@ BB.screen('legalPrivacyPlan', {
       text: 'The ICO\'s generator is built for sole traders and start-ups, as well as small and medium-sized businesses and charities. It asks you questions and writes a notice for you. The ICO updated it in July 2026.',
       buttons: [
         {
-          label: 'Create your own privacy notice (opens in your browser)',
+          label: 'Create your own privacy notice',
           style: 'link',
           icon: 'arrow-up-right',
           open: 'toast:Opens the ICO in the browser'
@@ -2104,7 +3555,7 @@ BB.screen('legalPrivacyPlan', {
       text: 'The ICO asks you to explain things in writing that is easy to understand, in simple language. If you use children\'s data, make sure children can understand it too. Cookies and similar tools on a website follow separate rules, which the ICO covers in its own guide.',
       buttons: [
         {
-          label: 'Cookies and privacy notices in detail (opens in your browser)',
+          label: 'Cookies and privacy notices in detail',
           style: 'link',
           icon: 'arrow-up-right',
           open: 'toast:Opens the ICO in the browser'
@@ -2121,10 +3572,19 @@ BB.screen('legalPrivacyPlan', {
       title: 'Step 6 · Check whether you also owe the data protection fee',
       text: 'Most businesses that use personal information must pay an annual fee to the ICO unless they are exempt. It is a separate step.',
       buttons: [
-        { label: 'Open the data protection fee guide', style: 'link', icon: 'arrow-up-right', open: 'screen:legalIco' }
+        {
+          label: 'Open the data protection fee guide',
+          style: 'link',
+          icon: 'arrow-up-right',
+          open: 'screen:legalIco'
+        }
       ]
     },
-    { t: 'text', text: 'A guide, not advice. It follows the official pages, and the official pages decide.', muted: true }
+    {
+      t: 'text',
+      text: 'A guide, not advice. It follows the official pages, and the official pages decide.',
+      muted: true
+    }
   ],
   footer: [
     { label: 'Start again', style: 'secondary', open: 'screen:legalPrivacyGuide1' },
@@ -2150,9 +3610,7 @@ BB.screen('legalIco', {
     },
     { t: 'text', text: 'This is a guide. CAI does not do these steps for you.', muted: true }
   ],
-  footer: [
-    { label: 'Start the guide', style: 'primary', open: 'screen:legalIcoGuide1' }
-  ]
+  footer: [ { label: 'Start the guide', style: 'primary', open: 'screen:legalIcoGuide1' } ]
 });
 
 BB.screen('legalIcoGuide1', {
@@ -2172,7 +3630,11 @@ BB.screen('legalIcoGuide1', {
         { icon: 'circle', title: 'No, none at all' }
       ]
     },
-    { t: 'text', text: 'A guide, not advice. It follows the official pages, and the official pages decide.', muted: true }
+    {
+      t: 'text',
+      text: 'A guide, not advice. It follows the official pages, and the official pages decide.',
+      muted: true
+    }
   ],
   footer: [
     { label: 'Back', style: 'secondary', open: 'back' },
@@ -2197,7 +3659,11 @@ BB.screen('legalIcoGuide2', {
         { icon: 'circle', title: 'Bigger than that' }
       ]
     },
-    { t: 'text', text: 'A guide, not advice. It follows the official pages, and the official pages decide.', muted: true }
+    {
+      t: 'text',
+      text: 'A guide, not advice. It follows the official pages, and the official pages decide.',
+      muted: true
+    }
   ],
   footer: [
     { label: 'Back', style: 'secondary', open: 'back' },
@@ -2215,7 +3681,10 @@ BB.screen('legalIcoPlan', {
       text: 'These are the ICO\'s published fees, and the self assessment confirms which applies to you. Paying by direct debit takes £5 off.'
     },
     { t: 'text', text: 'At your size the ICO fee is £52, or £47 by direct debit.' },
-    { t: 'text', text: 'The three fees are £52, £78 and £3,763. A business that meets neither of the first two pays the third.' },
+    {
+      t: 'text',
+      text: 'The three fees are £52, £78 and £3,763. A business that meets neither of the first two pays the third.'
+    },
     { t: 'section', title: 'Your steps' },
     { t: 'text', text: '0 of 4 done', muted: true },
     {
@@ -2224,7 +3693,7 @@ BB.screen('legalIcoPlan', {
       text: 'It takes about 10 minutes and tells you whether you need to pay the fee and how much. Not all organisations must pay: many can rely on an exemption, and the self assessment checks that for you.',
       buttons: [
         {
-          label: 'Data protection fee self assessment (opens in your browser)',
+          label: 'Data protection fee self assessment',
           style: 'link',
           icon: 'arrow-up-right',
           open: 'toast:Opens the ICO in the browser'
@@ -2237,7 +3706,7 @@ BB.screen('legalIcoPlan', {
       text: 'Count all your employees, workers, office holders and partners, using the average for your financial year. Each part-time person counts as one. Charities and small occupational pension schemes with no exemption pay only the first fee.',
       buttons: [
         {
-          label: 'Guide to the data protection fee (opens in your browser)',
+          label: 'Guide to the data protection fee',
           style: 'link',
           icon: 'arrow-up-right',
           open: 'toast:Opens the ICO in the browser'
@@ -2249,18 +3718,25 @@ BB.screen('legalIcoPlan', {
       title: 'Step 3 · Pay it, and keep the confirmation',
       text: 'Pay on the ICO\'s site by card or direct debit. The ICO does not send invoices, because registration is required by law. You usually get a confirmation by email the next working day.\n\nHave ready:\n•  Your business details\n•  A card, or your bank details for a direct debit',
       buttons: [
-        { label: 'Pay the data protection fee (opens in your browser)', style: 'link', icon: 'arrow-up-right', open: 'toast:Opens the ICO in the browser' }
+        {
+          label: 'Pay the data protection fee',
+          style: 'link',
+          icon: 'arrow-up-right',
+          open: 'toast:Opens the ICO in the browser'
+        }
       ]
     },
     {
       t: 'card',
       title: 'Step 4 · Set a reminder to renew it every year',
       text: 'The fee is annual. Add a yearly date in Reminders so it does not lapse.',
-      buttons: [
-        { label: 'Open Reminders', style: 'link', icon: 'arrow-up-right', open: 'screen:dates' }
-      ]
+      buttons: [ { label: 'Open Reminders', style: 'link', icon: 'arrow-up-right', open: 'screen:dates' } ]
     },
-    { t: 'text', text: 'A guide, not advice. It follows the official pages, and the official pages decide.', muted: true }
+    {
+      t: 'text',
+      text: 'A guide, not advice. It follows the official pages, and the official pages decide.',
+      muted: true
+    }
   ],
   footer: [
     { label: 'Start again', style: 'secondary', open: 'screen:legalIcoGuide1' },
@@ -2286,9 +3762,7 @@ BB.screen('legalLicences', {
     },
     { t: 'text', text: 'This is a guide. CAI does not do these steps for you.', muted: true }
   ],
-  footer: [
-    { label: 'Start the guide', style: 'primary', open: 'screen:legalLicencesGuide1' }
-  ]
+  footer: [ { label: 'Start the guide', style: 'primary', open: 'screen:legalLicencesGuide1' } ]
 });
 
 BB.screen('legalLicencesGuide1', {
@@ -2312,7 +3786,11 @@ BB.screen('legalLicencesGuide1', {
         { icon: 'circle', title: 'Something else, or I am not sure' }
       ]
     },
-    { t: 'text', text: 'A guide, not advice. It follows the official pages, and the official pages decide.', muted: true }
+    {
+      t: 'text',
+      text: 'A guide, not advice. It follows the official pages, and the official pages decide.',
+      muted: true
+    }
   ],
   footer: [
     { label: 'Back', style: 'secondary', open: 'back' },
@@ -2334,7 +3812,11 @@ BB.screen('legalLicencesGuide2', {
         { icon: 'circle', title: 'Northern Ireland' }
       ]
     },
-    { t: 'text', text: 'A guide, not advice. It follows the official pages, and the official pages decide.', muted: true }
+    {
+      t: 'text',
+      text: 'A guide, not advice. It follows the official pages, and the official pages decide.',
+      muted: true
+    }
   ],
   footer: [
     { label: 'Back', style: 'secondary', open: 'back' },
@@ -2358,7 +3840,12 @@ BB.screen('legalLicencesPlan', {
       title: 'Step 1 · Register your food business with your council',
       text: 'Anyone who handles food, including from home, a van or online, must register with their local authority. Register at least 28 days before you start trading. The official page advises against registering too early.',
       buttons: [
-        { label: 'Register a food business (opens in your browser)', style: 'link', icon: 'arrow-up-right', open: 'toast:Opens GOV.UK in the browser' }
+        {
+          label: 'Register a food business',
+          style: 'link',
+          icon: 'arrow-up-right',
+          open: 'toast:Opens GOV.UK in the browser'
+        }
       ]
     },
     {
@@ -2366,7 +3853,7 @@ BB.screen('legalLicencesPlan', {
       title: 'Step 2 · Search GOV.UK\'s licence finder for anything else',
       text: 'Search by what you will do, such as selling alcohol, and filter by your nation. GOV.UK warns that the list may not include all the licences you need, so treat it as a start.',
       buttons: [
-        { label: 'Find a licence (opens in your browser)', style: 'link', icon: 'arrow-up-right', open: 'toast:Opens GOV.UK in the browser' }
+        { label: 'Find a licence', style: 'link', icon: 'arrow-up-right', open: 'toast:Opens GOV.UK in the browser' }
       ]
     },
     {
@@ -2378,11 +3865,13 @@ BB.screen('legalLicencesPlan', {
       t: 'card',
       title: 'Step 4 · Put every renewal date in Reminders',
       text: 'A lapsed licence can stop you trading. When you get one, note when it runs out.',
-      buttons: [
-        { label: 'Open Reminders', style: 'link', icon: 'arrow-up-right', open: 'screen:dates' }
-      ]
+      buttons: [ { label: 'Open Reminders', style: 'link', icon: 'arrow-up-right', open: 'screen:dates' } ]
     },
-    { t: 'text', text: 'A guide, not advice. It follows the official pages, and the official pages decide.', muted: true }
+    {
+      t: 'text',
+      text: 'A guide, not advice. It follows the official pages, and the official pages decide.',
+      muted: true
+    }
   ],
   footer: [
     { label: 'Start again', style: 'secondary', open: 'screen:legalLicencesGuide1' },
@@ -2408,9 +3897,7 @@ BB.screen('legalCyber', {
     },
     { t: 'text', text: 'This is a guide. CAI does not do these steps for you.', muted: true }
   ],
-  footer: [
-    { label: 'Start the guide', style: 'primary', open: 'screen:legalCyberGuide1' }
-  ]
+  footer: [ { label: 'Start the guide', style: 'primary', open: 'screen:legalCyberGuide1' } ]
 });
 
 BB.screen('legalCyberGuide1', {
@@ -2430,7 +3917,11 @@ BB.screen('legalCyberGuide1', {
         { icon: 'circle-dot', title: 'Not yet, but it might come up' }
       ]
     },
-    { t: 'text', text: 'A guide, not advice. It follows the official pages, and the official pages decide.', muted: true }
+    {
+      t: 'text',
+      text: 'A guide, not advice. It follows the official pages, and the official pages decide.',
+      muted: true
+    }
   ],
   footer: [
     { label: 'Back', style: 'secondary', open: 'back' },
@@ -2443,8 +3934,15 @@ BB.screen('legalCyberGuide2', {
   body: [
     { t: 'text', text: 'Question 2 of 2', muted: true },
     { t: 'intro', title: 'Do you want to do it yourself or have help?' },
-    { t: 'rows', items: [   { icon: 'circle-dot', title: 'Do it myself' },   { icon: 'circle', title: 'Have help' } ] },
-    { t: 'text', text: 'A guide, not advice. It follows the official pages, and the official pages decide.', muted: true }
+    {
+      t: 'rows',
+      items: [ { icon: 'circle-dot', title: 'Do it myself' }, { icon: 'circle', title: 'Have help' } ]
+    },
+    {
+      t: 'text',
+      text: 'A guide, not advice. It follows the official pages, and the official pages decide.',
+      muted: true
+    }
   ],
   footer: [
     { label: 'Back', style: 'secondary', open: 'back' },
@@ -2468,7 +3966,12 @@ BB.screen('legalCyberPlan', {
       title: 'Step 1 · Know the five controls it checks',
       text: 'Cyber Essentials is built on five technical controls: firewalls, secure configuration, security update management, user access control, and malware protection.',
       buttons: [
-        { label: 'Cyber Essentials overview (opens in your browser)', style: 'link', icon: 'arrow-up-right', open: 'toast:Opens the NCSC in the browser' }
+        {
+          label: 'Cyber Essentials overview',
+          style: 'link',
+          icon: 'arrow-up-right',
+          open: 'toast:Opens the NCSC in the browser'
+        }
       ]
     },
     {
@@ -2491,7 +3994,11 @@ BB.screen('legalCyberPlan', {
       title: 'Step 5 · Use what you get',
       text: 'Some organisations require suppliers to be certified before they can bid. The NCSC also says certified UK organisations with turnover under £20 million that certify the whole organisation are entitled to Cyber Liability Insurance.'
     },
-    { t: 'text', text: 'A guide, not advice. It follows the official pages, and the official pages decide.', muted: true }
+    {
+      t: 'text',
+      text: 'A guide, not advice. It follows the official pages, and the official pages decide.',
+      muted: true
+    }
   ],
   footer: [
     { label: 'Start again', style: 'secondary', open: 'screen:legalCyberGuide1' },
@@ -2515,10 +4022,29 @@ BB.screen('idea', {
         { title: 'To start', sub: 'My estimate', value: '£1,500' },
         { title: 'First money in', sub: 'You told me', value: '4 to 6 weeks' },
         { title: 'Your week', sub: 'Worth checking', value: '25 hours' }
-      ],
-      buttons: [
-        { label: 'The full picture', style: 'quiet', icon: 'chevron-down', open: 'screen:ideaConcept' }
       ]
+    },
+    {
+      t: 'fold',
+      title: 'The full picture',
+      body: [
+        {
+          t: 'kv',
+          items: [
+            [ 'The problem it fixes', 'Offices want a proper treat on a Friday without someone queueing at a bakery.' ],
+            [ 'Who pays you', 'Office managers at small London firms, and people ordering gifts.' ],
+            [ 'What they get', 'A box of fresh afternoon tea cakes, delivered on the day they choose.' ],
+            [ 'What you charge', 'Afternoon tea cakes, monthly £180, or a one-off box.' ],
+            [ 'The money on each sale', 'You charge £180, it costs you £72. You keep about 60 out of every 100.' ],
+            [ 'When you break even', 'Around the eighth regular customer.' ],
+            [ 'Your first ten customers', 'Offices within two miles of your kitchen, starting with people you know.' ],
+            [ 'Why it is hard to copy', 'Your recipes and the regular slot each office books.' ]
+          ]
+        },
+        { t: 'text', text: 'What else could go wrong', muted: true },
+        { t: 'text', text: 'Food hygiene rules for a home kitchen. Late deliveries in traffic.' }
+      ],
+      less: 'Less'
     },
     {
       t: 'card',
@@ -2530,10 +4056,32 @@ BB.screen('idea', {
         { title: 'First money in', sub: 'My estimate', value: '2 weeks' },
         { title: 'Your week', sub: 'My estimate', value: '10 hours' }
       ],
-      buttons: [
-        { label: 'This is the one', style: 'primary', icon: 'check', open: 'toast:This is the one' },
-        { label: 'The full picture', style: 'quiet', icon: 'chevron-down', open: 'screen:ideaConcept' }
-      ]
+      buttons: [ { label: 'This is the one', style: 'primary', icon: 'check', open: 'replace:ideaPicked' } ]
+    },
+    {
+      t: 'fold',
+      title: 'The full picture',
+      body: [
+        {
+          t: 'kv',
+          items: [
+            [
+              'The problem it fixes',
+              'People want to make a cake that looks as good as a shop one, and do not know where to start.'
+            ],
+            [ 'Who pays you', 'Home bakers in south London, and friends booking a class together.' ],
+            [ 'What they get', 'A two-hour evening class and the cake they decorated to take home.' ],
+            [ 'What you charge', '£45 a seat, eight seats a class.' ],
+            [ 'The money on each sale', 'You charge £45, it costs you £18. You keep about 60 out of every 100.' ],
+            [ 'When you break even', 'Around the fourth full class.' ],
+            [ 'Your first ten customers', 'People who already buy your cakes, and local parent groups.' ],
+            [ 'Why it is hard to copy', 'Your own designs and the people who come back each month.' ]
+          ]
+        },
+        { t: 'text', text: 'What else could go wrong', muted: true },
+        { t: 'text', text: 'A half-empty class still pays for the room. Evenings clash with orders.' }
+      ],
+      less: 'Less'
     },
     { t: 'button', label: 'Two more', style: 'secondary', open: 'toast:Working up businesses for you' },
     { t: 'section', title: 'Not quite it?' },
@@ -2550,51 +4098,95 @@ BB.screen('idea', {
   ]
 });
 
-BB.screen('ideaConcept', {
-  title: 'Afternoon tea cakes, delivered',
-  hub: 'Idea Lab',
+BB.screen('ideaPicked', {
+  title: 'Idea Lab',
   body: [
-    { t: 'card', title: 'Afternoon tea cakes, delivered', badge: { label: 'Your pick', tone: 'success' }, text: 'Suits you well · Easy to start' },
+    { t: 'intro', text: 'Looking at your idea' },
+    { t: 'section', title: '2 businesses to look at' },
     {
-      t: 'kv',
+      t: 'card',
+      icon: 'lightbulb',
+      title: 'Afternoon tea cakes, delivered',
+      text: 'Suits you well · Easy to start\n\nWhy this suits you. You bake already and London has offices that order treats every week.\n\nWhat could kill it. Big bakeries already deliver to offices, so you win on taste and service or not at all.',
+      rows: [
+        { title: 'To start', sub: 'My estimate', value: '£1,500' },
+        { title: 'First money in', sub: 'You told me', value: '4 to 6 weeks' },
+        { title: 'Your week', sub: 'Worth checking', value: '25 hours' }
+      ],
+      buttons: [ { label: 'This is the one', style: 'primary', icon: 'check', open: 'replace:idea' } ]
+    },
+    {
+      t: 'fold',
+      title: 'The full picture',
+      body: [
+        {
+          t: 'kv',
+          items: [
+            [ 'The problem it fixes', 'Offices want a proper treat on a Friday without someone queueing at a bakery.' ],
+            [ 'Who pays you', 'Office managers at small London firms, and people ordering gifts.' ],
+            [ 'What they get', 'A box of fresh afternoon tea cakes, delivered on the day they choose.' ],
+            [ 'What you charge', 'Afternoon tea cakes, monthly £180, or a one-off box.' ],
+            [ 'The money on each sale', 'You charge £180, it costs you £72. You keep about 60 out of every 100.' ],
+            [ 'When you break even', 'Around the eighth regular customer.' ],
+            [ 'Your first ten customers', 'Offices within two miles of your kitchen, starting with people you know.' ],
+            [ 'Why it is hard to copy', 'Your recipes and the regular slot each office books.' ]
+          ]
+        },
+        { t: 'text', text: 'What else could go wrong', muted: true },
+        { t: 'text', text: 'Food hygiene rules for a home kitchen. Late deliveries in traffic.' }
+      ],
+      less: 'Less'
+    },
+    {
+      t: 'card',
+      icon: 'lightbulb',
+      title: 'Cake decorating classes',
+      text: 'Could work · Takes some doing\n\nWhy this suits you. You like explaining how things are made, and classes fill weekday evenings.\n\nWhat could kill it. A room costs money every week whether the class is full or not.',
+      rows: [
+        { title: 'To start', sub: 'My estimate', value: '£800' },
+        { title: 'First money in', sub: 'My estimate', value: '2 weeks' },
+        { title: 'Your week', sub: 'My estimate', value: '10 hours' }
+      ],
+      badge: { label: 'Your pick', tone: 'success' },
+      tone: 'brand'
+    },
+    {
+      t: 'fold',
+      title: 'The full picture',
+      body: [
+        {
+          t: 'kv',
+          items: [
+            [
+              'The problem it fixes',
+              'People want to make a cake that looks as good as a shop one, and do not know where to start.'
+            ],
+            [ 'Who pays you', 'Home bakers in south London, and friends booking a class together.' ],
+            [ 'What they get', 'A two-hour evening class and the cake they decorated to take home.' ],
+            [ 'What you charge', '£45 a seat, eight seats a class.' ],
+            [ 'The money on each sale', 'You charge £45, it costs you £18. You keep about 60 out of every 100.' ],
+            [ 'When you break even', 'Around the fourth full class.' ],
+            [ 'Your first ten customers', 'People who already buy your cakes, and local parent groups.' ],
+            [ 'Why it is hard to copy', 'Your own designs and the people who come back each month.' ]
+          ]
+        },
+        { t: 'text', text: 'What else could go wrong', muted: true },
+        { t: 'text', text: 'A half-empty class still pays for the room. Evenings clash with orders.' }
+      ],
+      less: 'Less'
+    },
+    { t: 'button', label: 'Two more', style: 'secondary', open: 'toast:Working up businesses for you' },
+    { t: 'section', title: 'Not quite it?' },
+    {
+      t: 'buttons',
       items: [
-        [
-          'The problem it fixes',
-          'Offices want a proper treat on a Friday without someone queueing at a bakery.'
-        ],
-        [
-          'Who pays you',
-          'Office managers at small London firms, and people ordering gifts.'
-        ],
-        [
-          'What they get',
-          'A box of fresh afternoon tea cakes, delivered on the day they choose.'
-        ],
-        [
-          'What you charge',
-          'Afternoon tea cakes, monthly £180, or a one-off box.'
-        ],
-        [
-          'The money on each sale',
-          'You charge £180, it costs you £72. You keep about 60 out of every 100.'
-        ],
-        [
-          'When you break even',
-          'Around the eighth regular customer.'
-        ],
-        [
-          'Your first ten customers',
-          'Offices within two miles of your kitchen, starting with people you know.'
-        ],
-        [
-          'Why it is hard to copy',
-          'Your recipes and the regular slot each office books.'
-        ]
+        { label: 'Cheaper to start', style: 'secondary', open: 'toast:Working up businesses for you' },
+        { label: 'Money sooner', style: 'secondary', open: 'toast:Working up businesses for you' },
+        { label: 'Something unusual', style: 'secondary', open: 'toast:Working up businesses for you' },
+        { label: 'Closer to what I know', style: 'secondary', open: 'toast:Working up businesses for you' }
       ]
     },
-    { t: 'text', text: 'What else could go wrong', muted: true },
-    { t: 'text', text: 'Food hygiene rules for a home kitchen. Late deliveries in traffic.' },
-    { t: 'button', label: 'Less', style: 'quiet', icon: 'chevron-up', open: 'back' }
+    { t: 'button', label: 'Answer a few questions', style: 'quiet', open: 'screen:ideaAsk1' }
   ]
 });
 
@@ -2655,7 +4247,11 @@ BB.screen('ideaAsk2', {
   title: 'Idea Lab',
   body: [
     { t: 'progress', label: 'Question 2 of 6', value: 0.3333333333333333 },
-    { t: 'intro', title: 'Where would you run it?', text: 'Your town is enough. It decides the prices, the customers and the paperwork.' },
+    {
+      t: 'intro',
+      title: 'Where would you run it?',
+      text: 'Your town is enough. It decides the prices, the customers and the paperwork.'
+    },
     { t: 'field', label: 'Where would you run it?', value: 'London', placeholder: 'Jaipur, or London' }
   ],
   footer: [
@@ -2669,7 +4265,11 @@ BB.screen('ideaAsk3', {
   title: 'Idea Lab',
   body: [
     { t: 'progress', label: 'Question 3 of 6', value: 0.5 },
-    { t: 'intro', title: 'What can you put in to start?', text: 'An honest number beats a hopeful one. You can change it later.' },
+    {
+      t: 'intro',
+      title: 'What can you put in to start?',
+      text: 'An honest number beats a hopeful one. You can change it later.'
+    },
     {
       t: 'rows',
       items: [
@@ -2734,7 +4334,7 @@ BB.screen('ideaAsk5', {
 BB.screen('ideaAsk6', {
   title: 'Idea Lab',
   body: [
-    { t: 'progress', label: 'Question 6 of 6', value: 1.0 },
+    { t: 'progress', label: 'Question 6 of 6', value: 1 },
     { t: 'intro', title: 'What do you want out of it?' },
     {
       t: 'rows',
@@ -2761,13 +4361,42 @@ BB.screen('journey', {
     {
       t: 'steps',
       items: [
-        { title: 'Find your idea', sub: 'Done · You marked this done on 2 Sep 2026', done: true, open: 'screen:idea' },
+        {
+          title: 'Find your idea',
+          sub: 'Done · You marked this done on 2 Sep 2026',
+          done: true,
+          open: 'screen:idea'
+        },
         { title: 'Name it', sub: 'Done · You marked this done on 4 Sep 2026', done: true, open: 'sheet:stepName' },
-        { title: 'Make it official', sub: 'Done · You marked this done on 12 Sep 2026', done: true, open: 'screen:stepCompany' },
-        { title: 'Get the web address', sub: 'Skipped for now · I will bring this back on 29 Dec 2026', open: 'screen:stepDomain' },
-        { title: 'Get a logo', sub: 'Done · You marked this done on 20 Sep 2026', done: true, open: 'screen:stepLogo' },
-        { title: 'See your brand', sub: 'Done · You marked this done on 20 Sep 2026', done: true, open: 'screen:stepBrand' },
-        { title: 'Split the ownership', sub: 'Done · You marked this done on 1 Oct 2026', done: true, open: 'screen:stepShares' },
+        {
+          title: 'Make it official',
+          sub: 'Done · You marked this done on 12 Sep 2026',
+          done: true,
+          open: 'screen:stepCompany'
+        },
+        {
+          title: 'Get the web address',
+          sub: 'Skipped for now · I will bring this back on 29 Dec 2026',
+          open: 'screen:stepDomain'
+        },
+        {
+          title: 'Get a logo',
+          sub: 'Done · You marked this done on 20 Sep 2026',
+          done: true,
+          open: 'screen:stepLogo'
+        },
+        {
+          title: 'See your brand',
+          sub: 'Done · You marked this done on 20 Sep 2026',
+          done: true,
+          open: 'screen:stepBrand'
+        },
+        {
+          title: 'Split the ownership',
+          sub: 'Done · You marked this done on 1 Oct 2026',
+          done: true,
+          open: 'screen:stepShares'
+        },
         { title: 'Complete setup', sub: 'Up next' }
       ]
     },
@@ -2791,7 +4420,11 @@ BB.screen('journey', {
 BB.screen('journeyFork', {
   title: 'How we get there',
   body: [
-    { t: 'intro', title: 'Where would you like to start?', text: 'Two doors. Either one is fine, and nothing here is locked in.' },
+    {
+      t: 'intro',
+      title: 'Where would you like to start?',
+      text: 'Two doors. Either one is fine, and nothing here is locked in.'
+    },
     {
       t: 'tiles',
       cols: 1,
@@ -2815,18 +4448,41 @@ BB.screen('journeyPending', {
     {
       t: 'rows',
       items: [
-        { icon: 'link', title: 'Web address', badge: { label: 'To finish', tone: 'warning' }, chevron: true, open: 'screen:stepDomain' },
-        { icon: 'puzzle', title: 'Your apps', badge: { label: 'Up next', tone: 'info' }, chevron: true, open: 'screen:integration' }
+        {
+          icon: 'link',
+          title: 'Web address',
+          badge: { label: 'To finish', tone: 'warning' },
+          chevron: true,
+          open: 'screen:stepDomain'
+        },
+        {
+          icon: 'puzzle',
+          title: 'Your apps',
+          badge: { label: 'Up next', tone: 'info' },
+          chevron: true,
+          open: 'screen:integration'
+        }
       ]
     },
-    { t: 'empty', icon: 'circle-check', title: 'Nothing pending. Your set-up is all done.', button: { label: 'Back to the chat', open: 'chat' } }
+    {
+      t: 'empty',
+      icon: 'circle-check',
+      title: 'Nothing pending. Your set-up is all done.',
+      button: { label: 'Back to the chat', open: 'chat' }
+    }
   ]
 });
 
 BB.sheet('journeyShareRegistered', {
   title: 'My company is registered',
   body: [
-    { t: 'card', icon: 'building-2', tone: 'brand', title: 'Bright Bakes Ltd', text: 'My company is registered\n\nMade with BossBuddy' },
+    {
+      t: 'card',
+      icon: 'building-2',
+      tone: 'brand',
+      title: 'Bright Bakes Ltd',
+      text: 'My company is registered\n\nMade with BossBuddy'
+    },
     { t: 'text', text: 'Bright Bakes Ltd is now a registered company. Made with BossBuddy.', muted: true }
   ],
   actions: [
@@ -2857,9 +4513,7 @@ BB.screen('dates', {
       text: 'Public liability cover for deliveries.',
       badge: { label: 'In 3 weeks', tone: 'info' },
       open: 'sheet:datesActionsYours',
-      rows: [
-        { title: 'Yours', badge: { label: 'Yours', tone: 'neutral' } }
-      ]
+      rows: [ { title: 'Yours', badge: { label: 'Yours', tone: 'neutral' } } ]
     },
     {
       t: 'card',
@@ -2902,11 +4556,15 @@ BB.sheet('datesAdd', {
   body: [
     { t: 'field', label: 'What is it?', value: '', placeholder: 'Insurance renewal' },
     { t: 'field', label: 'When is it?', value: '', placeholder: 'Pick a day', kind: 'date' },
-    { t: 'field', label: 'Why does it matter?', value: '', placeholder: 'So I can say why when I remind you', kind: 'area' }
+    {
+      t: 'field',
+      label: 'Why does it matter?',
+      value: '',
+      placeholder: 'So I can say why when I remind you',
+      kind: 'area'
+    }
   ],
-  actions: [
-    { label: 'Remember this date', style: 'primary', open: 'close' }
-  ]
+  actions: [ { label: 'Remember this date', style: 'primary', open: 'close' } ]
 });
 
 BB.sheet('datesActions', {
@@ -2954,12 +4612,13 @@ BB.sheet('stepName', {
       title: 'Bright Bakes Ltd',
       badge: { label: 'Your pick', tone: 'success' },
       text: 'Warm and plain, and it says what you sell.',
-      rows: [
-        { title: 'Register: free', icon: 'check' },
-        { title: 'brightbakes.co.uk free', icon: 'globe' }
-      ],
+      rows: [ { title: 'Register: free', icon: 'check' }, { title: 'brightbakes.co.uk free', icon: 'globe' } ],
       buttons: [
-        { label: 'Read from the UK companies register.', style: 'link', open: 'toast:Read from the UK companies register.' }
+        {
+          label: 'Read from the UK companies register.',
+          style: 'link',
+          open: 'toast:Read from the UK companies register.'
+        }
       ]
     },
     {
@@ -2984,16 +4643,12 @@ BB.sheet('stepName', {
     { t: 'field', label: 'Have a name in mind?', value: '', placeholder: 'Type a company name' },
     { t: 'button', label: 'Check it', style: 'secondary', open: 'toast:Checking' }
   ],
-  actions: [
-    { label: 'More', style: 'secondary', open: 'toast:Thinking of names' }
-  ]
+  actions: [ { label: 'More', style: 'secondary', open: 'toast:Thinking of names' } ]
 });
 
 BB.screen('stepDomain', {
   title: 'Web address',
-  actions: [
-    { icon: 'message-circle', label: 'Talk to CAI', open: 'chat' }
-  ],
+  actions: [ { icon: 'message-circle', label: 'Talk to CAI', open: 'chat' } ],
   body: [
     {
       t: 'intro',
@@ -3007,14 +4662,36 @@ BB.screen('stepDomain', {
     {
       t: 'rows',
       items: [
-        { icon: 'globe', title: 'brightbakes.co.uk', sub: 'Free to take · £8.99 a year', value: 'Choose', open: 'dialog:stepDomainChoose' },
-        { icon: 'globe', title: 'brightbakes.uk', sub: 'Free to take · £6.49 a year', value: 'Choose', open: 'dialog:stepDomainChoose' },
-        { icon: 'globe', title: 'brightbakes.london', sub: 'Free to take · £24.99 a year', value: 'Choose', open: 'dialog:stepDomainChoose' },
+        {
+          icon: 'globe',
+          title: 'brightbakes.co.uk',
+          sub: 'Free to take · £8.99 a year',
+          value: 'Choose',
+          open: 'dialog:stepDomainChoose'
+        },
+        {
+          icon: 'globe',
+          title: 'brightbakes.uk',
+          sub: 'Free to take · £6.49 a year',
+          value: 'Choose',
+          open: 'dialog:stepDomainChoose'
+        },
+        {
+          icon: 'globe',
+          title: 'brightbakes.london',
+          sub: 'Free to take · £24.99 a year',
+          value: 'Choose',
+          open: 'dialog:stepDomainChoose'
+        },
         { icon: 'x', title: 'brightbakes.com', sub: 'Taken' }
       ]
     },
     { t: 'text', text: 'This saves the web address as your choice, ready to buy.', muted: true },
-    { t: 'text', text: 'Checked just now, live. Choose one and I\'ll save it, then show you how to buy it.', muted: true },
+    {
+      t: 'text',
+      text: 'Checked just now, live. Choose one and I\'ll save it, then show you how to buy it.',
+      muted: true
+    },
     { t: 'section', title: 'How do you want to get your address?' },
     {
       t: 'rows',
@@ -3057,8 +4734,18 @@ BB.sheet('stepDomainHostinger', {
       title: 'Hostinger',
       text: 'The easy way to get your web address, hosting and professional email in one place. BossBuddy founders get a discount through our link.'
     },
-    { t: 'button', label: 'Open Hostinger', style: 'primary', icon: 'arrow-up-right', open: 'toast:Opens Hostinger in the browser' },
-    { t: 'text', text: 'Hostinger is a BossBuddy partner. We may earn a fee if you sign up, at no extra cost to you.', muted: true }
+    {
+      t: 'button',
+      label: 'Open Hostinger',
+      style: 'primary',
+      icon: 'arrow-up-right',
+      open: 'toast:Opens Hostinger in the browser'
+    },
+    {
+      t: 'text',
+      text: 'Hostinger is a BossBuddy partner. We may earn a fee if you sign up, at no extra cost to you.',
+      muted: true
+    }
   ]
 });
 
@@ -3076,18 +4763,41 @@ BB.screen('stepDomainChosen', {
       icon: 'check',
       text: 'brightbakes.co.uk is your web address. That\'s this step done. Buy it from one of the shops further down whenever you\'re ready.'
     },
-    { t: 'chips', items: [   'Chosen',   'Buy it when you\'re ready' ], sel: 0 },
+    { t: 'chips', items: [ 'Chosen', 'Buy it when you\'re ready' ], sel: 0 },
     { t: 'section', title: 'Other ideas' },
     { t: 'field', label: 'Search for a web address', value: 'brightbakes', placeholder: 'your company name' },
     { t: 'section', title: 'Buy brightbakes.co.uk from one of these' },
-    { t: 'text', text: 'Each opens with your address already searched. Check the renewal price, not just the first year.' },
+    {
+      t: 'text',
+      text: 'Each opens with your address already searched. Check the renewal price, not just the first year.'
+    },
     {
       t: 'rows',
       items: [
-        { icon: 'external-link', title: 'Namecheap', sub: 'Low first-year prices, privacy included', open: 'toast:Opens Namecheap in the browser' },
-        { icon: 'external-link', title: 'GoDaddy', sub: 'The biggest, with prices in your money', open: 'toast:Opens GoDaddy in the browser' },
-        { icon: 'external-link', title: 'Hostinger', sub: 'Simple checkout, popular in India', open: 'toast:Opens Hostinger in the browser' },
-        { icon: 'external-link', title: 'Cloudflare', sub: 'Sold at cost, the same price every year', open: 'toast:Opens Cloudflare in the browser' }
+        {
+          icon: 'external-link',
+          title: 'Namecheap',
+          sub: 'Low first-year prices, privacy included',
+          open: 'toast:Opens Namecheap in the browser'
+        },
+        {
+          icon: 'external-link',
+          title: 'GoDaddy',
+          sub: 'The biggest, with prices in your money',
+          open: 'toast:Opens GoDaddy in the browser'
+        },
+        {
+          icon: 'external-link',
+          title: 'Hostinger',
+          sub: 'Simple checkout, popular in India',
+          open: 'toast:Opens Hostinger in the browser'
+        },
+        {
+          icon: 'external-link',
+          title: 'Cloudflare',
+          sub: 'Sold at cost, the same price every year',
+          open: 'toast:Opens Cloudflare in the browser'
+        }
       ]
     },
     { t: 'text', text: 'That\'s your web address sorted. CAI is waiting to pick up where you left off.' },
@@ -3104,29 +4814,26 @@ BB.screen('stepDomainChosen', {
 BB.screen('stepLogo', {
   title: 'Your logo',
   hub: 'Brand',
-  actions: [
-    { icon: 'message-circle', label: 'Talk to CAI', open: 'chat' }
-  ],
+  actions: [ { icon: 'message-circle', label: 'Talk to CAI', open: 'chat' } ],
   body: [
-    { t: 'intro', text: 'Built from your name by our own engine: clean, yours, and free. Download it, or choose another whenever you like.' },
+    {
+      t: 'intro',
+      text: 'Built from your name by our own engine: clean, yours, and free. Download it, or choose another whenever you like.'
+    },
     {
       t: 'card',
       icon: 'award',
       tone: 'brand',
       title: 'That\'s your logo - Monogram',
       text: 'A real vector file, yours to keep - it stays sharp at any size, and there is no licence to worry about.',
-      buttons: [
-        { label: 'Change logo', style: 'secondary', icon: 'refresh-cw', open: 'screen:stepLogoPick' }
-      ]
+      buttons: [ { label: 'Change logo', style: 'secondary', icon: 'refresh-cw', open: 'screen:stepLogoPick' } ]
     },
     {
       t: 'card',
       icon: 'upload',
       title: 'Already have a logo?',
       text: 'Upload it and it becomes your logo everywhere: your card, your emails and your website. A PNG, JPG or WebP, under 1MB.',
-      buttons: [
-        { label: 'Upload your logo', style: 'secondary', icon: 'upload', open: 'toast:Saved as your logo.' }
-      ]
+      buttons: [ { label: 'Upload your logo', style: 'secondary', icon: 'upload', open: 'toast:Saved as your logo.' } ]
     },
     {
       t: 'card',
@@ -3146,15 +4853,29 @@ BB.screen('stepLogoPick', {
   title: 'Your logo',
   hub: 'Brand',
   body: [
-    { t: 'intro', title: 'Choose a different logo', text: 'You have Monogram now. Pick another and it takes its place, or keep the one you have.' },
+    {
+      t: 'intro',
+      title: 'Choose a different logo',
+      text: 'You have Monogram now. Pick another and it takes its place, or keep the one you have.'
+    },
     { t: 'button', label: 'Keep my current one', style: 'secondary', icon: 'check', open: 'back' },
     {
       t: 'tiles',
       cols: 2,
       items: [
-        { icon: 'hexagon', title: 'Monogram · Fraunces', text: 'Make it mine', open: 'toast:That\'s your logo - Monogram' },
+        {
+          icon: 'hexagon',
+          title: 'Monogram · Fraunces',
+          text: 'Make it mine',
+          open: 'toast:That\'s your logo - Monogram'
+        },
         { icon: 'hexagon', title: 'Badge · Inter', text: 'Make it mine', open: 'toast:That\'s your logo - Badge' },
-        { icon: 'hexagon', title: 'Wordmark · DM Serif', text: 'Make it mine', open: 'toast:That\'s your logo - Wordmark' },
+        {
+          icon: 'hexagon',
+          title: 'Wordmark · DM Serif',
+          text: 'Make it mine',
+          open: 'toast:That\'s your logo - Wordmark'
+        },
         { icon: 'hexagon', title: 'Stack · Manrope', text: 'Make it mine', open: 'toast:That\'s your logo - Stack' },
         { icon: 'hexagon', title: 'Seal · Playfair', text: 'Make it mine', open: 'toast:That\'s your logo - Seal' },
         { icon: 'hexagon', title: 'Leaf · Outfit', text: 'Make it mine', open: 'toast:That\'s your logo - Leaf' }
@@ -3166,9 +4887,7 @@ BB.screen('stepLogoPick', {
       icon: 'upload',
       title: 'Already have a logo?',
       text: 'Upload it and it becomes your logo everywhere: your card, your emails and your website. A PNG, JPG or WebP, under 1MB.',
-      buttons: [
-        { label: 'Upload your logo', style: 'secondary', icon: 'upload', open: 'toast:Saved as your logo.' }
-      ]
+      buttons: [ { label: 'Upload your logo', style: 'secondary', icon: 'upload', open: 'toast:Saved as your logo.' } ]
     },
     {
       t: 'card',
@@ -3184,11 +4903,13 @@ BB.screen('stepLogoPick', {
 
 BB.screen('stepBrand', {
   title: 'See your brand',
-  actions: [
-    { icon: 'message-circle', label: 'Talk to CAI', open: 'chat' }
-  ],
+  actions: [ { icon: 'message-circle', label: 'Talk to CAI', open: 'chat' } ],
   body: [
-    { t: 'intro', title: 'Your brand', text: 'Your logo\'s look in one place, and where it shows up first: a card and an email.' },
+    {
+      t: 'intro',
+      title: 'Your brand',
+      text: 'Your logo\'s look in one place, and where it shows up first: a card and an email.'
+    },
     {
       t: 'card',
       icon: 'award',
@@ -3199,18 +4920,28 @@ BB.screen('stepBrand', {
         { title: 'Colours and lettering', sub: 'Monogram · Fraunces' },
         { title: 'Web address', sub: 'Not chosen yet', chevron: true, open: 'screen:stepDomain' }
       ],
-      buttons: [
-        { label: 'Change logo', style: 'secondary', icon: 'refresh-cw', open: 'screen:stepLogo' }
-      ]
+      buttons: [ { label: 'Change logo', style: 'secondary', icon: 'refresh-cw', open: 'screen:stepLogo' } ]
     },
     { t: 'note', tone: 'success', icon: 'check', text: 'That\'s your company. The brand step is done.' },
     { t: 'section', title: 'Bright Bakes Ltd, in the real world' },
-    { t: 'text', text: 'Your name and logo on the two things every company hands out first - a card and an email.' },
+    {
+      t: 'text',
+      text: 'Your name and logo on the two things every company hands out first - a card and an email.'
+    },
     { t: 'card', icon: 'award', title: 'Rajesh Kumar', text: 'Founder\nrajesh@brightbakes.co.uk\nLondon' },
-    { t: 'card', icon: 'mail', title: 'Email signature', text: 'Warm wishes,\nRajesh Kumar\nFounder, Bright Bakes Ltd' }
+    {
+      t: 'card',
+      icon: 'mail',
+      title: 'Email signature',
+      text: 'Warm wishes,\nRajesh Kumar\nFounder, Bright Bakes Ltd'
+    }
   ],
   footer: [
-    { label: 'Save brand preview', style: 'primary', open: 'toast:That\'s your company. The brand step is done.' }
+    {
+      label: 'Save brand preview',
+      style: 'primary',
+      open: 'toast:That\'s your company. The brand step is done.'
+    }
   ]
 });
 
@@ -3226,17 +4957,45 @@ BB.screen('stepRegistration', {
       label: 'The form',
       body: [
         { t: 'text', text: 'Your answers, in your own words. I never write into a legal form for you.' },
-        { t: 'field', label: 'Registered address', value: '14 Market Row, London SE15 4AB', placeholder: '12 Rani Road, Jaipur 302001' },
-        { t: 'field', label: 'What the company does', value: 'Afternoon tea cakes, baked to order and delivered across London', kind: 'area' },
+        {
+          t: 'field',
+          label: 'Registered address',
+          value: '14 Market Row, London SE15 4AB',
+          placeholder: '12 Rani Road, Jaipur 302001'
+        },
+        {
+          t: 'field',
+          label: 'What the company does',
+          value: 'Afternoon tea cakes, baked to order and delivered across London',
+          kind: 'area'
+        },
         { t: 'section', title: 'Directors' },
         {
           t: 'rows',
           items: [
-            { avatar: 'RK', title: 'Rajesh Kumar', sub: '14 Market Row, London', chevron: true, open: 'sheet:stepRegistrationDirector' },
-            { avatar: 'AS', title: 'Asha Shah', sub: 'No address yet', chevron: true, open: 'sheet:stepRegistrationDirector' }
+            {
+              avatar: 'RK',
+              title: 'Rajesh Kumar',
+              sub: '14 Market Row, London',
+              chevron: true,
+              open: 'sheet:stepRegistrationDirector'
+            },
+            {
+              avatar: 'AS',
+              title: 'Asha Shah',
+              sub: 'No address yet',
+              chevron: true,
+              open: 'sheet:stepRegistrationDirector'
+            }
           ]
         },
-        { t: 'button', label: 'Add a director', style: 'secondary', icon: 'user-plus', open: 'sheet:stepRegistrationDirector' },
+        {
+          t: 'button',
+          label: 'Add a director',
+          style: 'secondary',
+          icon: 'user-plus',
+          open: 'sheet:stepRegistrationDirector'
+        },
         { t: 'text', text: 'Shares at the start: 100' },
         { t: 'text', text: 'Change this on your company record.', muted: true },
         { t: 'button', label: 'Save these answers', style: 'primary', open: 'toast:Save these answers' }
@@ -3245,7 +5004,10 @@ BB.screen('stepRegistration', {
     {
       label: 'Documents',
       body: [
-        { t: 'text', text: 'Photograph each one. I read it with real AI vision and tell you plainly what I could and could not see.' },
+        {
+          t: 'text',
+          text: 'Photograph each one. I read it with real AI vision and tell you plainly what I could and could not see.'
+        },
         {
           t: 'card',
           icon: 'circle-check',
@@ -3262,9 +5024,7 @@ BB.screen('stepRegistration', {
           icon: 'file-text',
           title: 'Proof of address',
           badge: { label: 'Not read yet', tone: 'neutral' },
-          buttons: [
-            { label: 'Add a photo', style: 'secondary', icon: 'camera', open: 'sheet:stepRegistrationPhoto' }
-          ]
+          buttons: [ { label: 'Add a photo', style: 'secondary', icon: 'camera', open: 'sheet:stepRegistrationPhoto' } ]
         }
       ]
     },
@@ -3274,14 +5034,8 @@ BB.screen('stepRegistration', {
         {
           t: 'kv',
           items: [
-            [
-              'Reference',
-              'BB-INC-2025-0312'
-            ],
-            [
-              'What happens next',
-              'Companies House reviews it, usually within 24 hours.'
-            ]
+            [ 'Reference', 'BB-INC-2025-0312' ],
+            [ 'What happens next', 'Companies House reviews it, usually within 24 hours.' ]
           ]
         },
         {
@@ -3289,37 +5043,41 @@ BB.screen('stepRegistration', {
           icon: 'clipboard',
           title: 'Every answer the form asks for',
           text: 'I do not file anything for you. This is the sheet of answers you copy into the government\'s own form.',
-          buttons: [
-            { label: 'Show me the answers', style: 'primary', icon: 'list', open: 'screen:stepRegistrationAnswers' }
-          ]
+          buttons: [ { label: 'Show me the answers', style: 'primary', icon: 'list', open: 'screen:stepRegistrationAnswers' } ]
         }
       ]
     },
     {
       label: 'Legal dates',
       body: [
-        { t: 'text', text: 'The dates the law starts counting the day your company is registered. I only show the ones the rules actually give me.' },
+        {
+          t: 'text',
+          text: 'The dates the law starts counting the day your company is registered. I only show the ones the rules actually give me.'
+        },
         {
           t: 'card',
           icon: 'calendar',
           title: 'Confirmation statement',
           badge: { label: 'Due 16 Mar 2027', tone: 'neutral' },
-          buttons: [
-            { label: 'I have done this', style: 'secondary', icon: 'check', open: 'toast:I have done this' }
-          ]
+          buttons: [ { label: 'I have done this', style: 'secondary', icon: 'check', open: 'toast:I have done this' } ]
         },
         {
           t: 'card',
           icon: 'calendar',
           title: 'Annual accounts',
           badge: { label: 'Due 31 Dec 2027', tone: 'neutral' },
-          buttons: [
-            { label: 'I have done this', style: 'secondary', icon: 'check', open: 'toast:I have done this' }
-          ]
+          buttons: [ { label: 'I have done this', style: 'secondary', icon: 'check', open: 'toast:I have done this' } ]
         },
         { t: 'section', title: 'Done' },
-        { t: 'rows', items: [   { icon: 'circle-check', title: 'First annual accounts', sub: 'You marked this done on 1 Dec 2026' } ] },
-        { t: 'text', text: 'Only you can mark a legal date done. I cannot see the registrar, so I will never mark one for you.', muted: true }
+        {
+          t: 'rows',
+          items: [ { icon: 'circle-check', title: 'First annual accounts', sub: 'You marked this done on 1 Dec 2026' } ]
+        },
+        {
+          t: 'text',
+          text: 'Only you can mark a legal date done. I cannot see the registrar, so I will never mark one for you.',
+          muted: true
+        }
       ]
     }
   ]
@@ -3328,19 +5086,33 @@ BB.screen('stepRegistration', {
 BB.screen('stepRegistrationAnswers', {
   title: 'Every answer the form asks for',
   body: [
-    { t: 'text', text: 'I do not file anything for you. This is the sheet of answers you copy into the government\'s own form.' },
-    { t: 'note', tone: 'success', icon: 'check', text: 'Nothing missing.' },
     {
-      t: 'rows',
-      items: [
-        { title: 'Company name', sub: 'Bright Bakes Ltd', value: 'Copy', open: 'toast:Copied Company name' },
-        { title: 'Registered office', sub: '14 Market Row, London SE15 4AB', value: 'Copy', open: 'toast:Copied Registered office' },
-        { title: 'SIC code', sub: '10710', value: 'Copy', open: 'toast:Copied SIC code' },
-        { title: 'Directors', sub: 'Rajesh Kumar, Asha Shah', value: 'Copy', open: 'toast:Copied Directors' },
-        { title: 'Shares', sub: '100 ordinary shares at £1', value: 'Copy', open: 'toast:Copied Shares' }
-      ]
+      t: 'text',
+      text: 'I do not file anything for you. This is the sheet of answers you copy into the government\'s own form.'
     },
-    { t: 'button', label: 'Bring them up to date', style: 'quiet', icon: 'refresh-cw', open: 'toast:Bring them up to date' }
+    { t: 'note', tone: 'success', icon: 'check', text: 'Nothing missing.' },
+    { t: 'text', text: 'Company name', muted: true },
+    { t: 'text', text: 'Bright Bakes Ltd' },
+    { t: 'buttons', items: [ { label: 'Copy', icon: 'copy-check', flip: { label: 'Copied', icon: 'check' } } ] },
+    { t: 'text', text: 'Registered office', muted: true },
+    { t: 'text', text: '14 Market Row, London SE15 4AB' },
+    { t: 'buttons', items: [ { label: 'Copy', icon: 'copy-check', flip: { label: 'Copied', icon: 'check' } } ] },
+    { t: 'text', text: 'SIC code', muted: true },
+    { t: 'text', text: '10710' },
+    { t: 'buttons', items: [ { label: 'Copy', icon: 'copy-check', flip: { label: 'Copied', icon: 'check' } } ] },
+    { t: 'text', text: 'Directors', muted: true },
+    { t: 'text', text: 'Rajesh Kumar, Asha Shah' },
+    { t: 'buttons', items: [ { label: 'Copy', icon: 'copy-check', flip: { label: 'Copied', icon: 'check' } } ] },
+    { t: 'text', text: 'Shares', muted: true },
+    { t: 'text', text: '100 ordinary shares at £1' },
+    { t: 'buttons', items: [ { label: 'Copy', icon: 'copy-check', flip: { label: 'Copied', icon: 'check' } } ] },
+    {
+      t: 'button',
+      label: 'Bring them up to date',
+      style: 'quiet',
+      icon: 'refresh-cw',
+      open: 'toast:Bring them up to date'
+    }
   ]
 });
 
@@ -3351,9 +5123,7 @@ BB.sheet('stepRegistrationDirector', {
     { t: 'field', label: 'Their full name', value: 'Asha Shah', placeholder: 'Meera Sharma' },
     { t: 'field', label: 'Their address', value: '', placeholder: '12 Rani Road, Jaipur' }
   ],
-  actions: [
-    { label: 'Keep this director', style: 'primary', open: 'close' }
-  ]
+  actions: [ { label: 'Keep this director', style: 'primary', open: 'close' } ]
 });
 
 BB.sheet('stepRegistrationPhoto', {
@@ -3361,6 +5131,12 @@ BB.sheet('stepRegistrationPhoto', {
   text: 'A flat, well-lit photo of the whole page. I shrink it before it is sent, so a big photo is fine.',
   body: [
     { t: 'button', label: 'Take a photo', style: 'primary', icon: 'camera', open: 'close+toast:Reading it' },
-    { t: 'button', label: 'Choose an existing photo', style: 'secondary', icon: 'images', open: 'close+toast:Reading it' }
+    {
+      t: 'button',
+      label: 'Choose an existing photo',
+      style: 'secondary',
+      icon: 'images',
+      open: 'close+toast:Reading it'
+    }
   ]
 });

@@ -52,8 +52,8 @@ BB.sheet('hrBackFromDeel', {
   title: 'Back from Deel?',
   text: 'Tell CAI who you took on there, and keep their contract or payslips with it. BossBuddy does not connect to Deel or run your payroll, so this is your own record of your people.',
   actions: [
-    { label: 'Add a person', style: 'primary', open: 'sheet:hrAddPerson' },
-    { label: 'Upload a contract or payslip', style: 'secondary', open: 'sheet:hrUpload' }
+    { label: 'Add a person', icon: 'user-plus', style: 'primary', open: 'close+sheet:hrAddPerson' },
+    { label: 'Upload a contract or payslip', icon: 'file-up', style: 'secondary', open: 'close+sheet:hrUpload' }
   ]
 });
 
@@ -203,23 +203,49 @@ BB.screen('hrTemplates', {
   body: [
     { t: 'intro', text: 'Ready to fill in for the United Kingdom. Choose one, make it yours, then download it or send it. These are templates only: a solicitor should approve one before you use it.' },
     { t: 'search', placeholder: 'Search templates' },
-    { t: 'chips', items: ['All', 'Hiring', 'Managing your team', 'Warnings and discipline', 'Leaving'], sel: 0 },
-    { t: 'card', title: 'Offer letter', text: 'Offer someone the job in writing: the role, pay, start date and any conditions.',
-      rows: [ { title: 'Checked 1 Dec 2026', sub: 'A template only. Have a solicitor check it before you use it.' } ],
-      buttons: [ { label: 'Use this template', style: 'primary', open: 'screen:hrTplUse' }, { label: 'Preview', icon: 'eye', style: 'quiet', open: 'sheet:hrTplPreview' } ] },
-    { t: 'card', title: 'Employment contract', text: 'The written statement of the main terms, given on or before the first day.',
-      rows: [ { title: 'Checked 1 Dec 2026', sub: 'A template only. Have a solicitor check it before you use it.' } ],
-      buttons: [ { label: 'Use this template', style: 'primary', open: 'screen:hrTplUse' }, { label: 'Preview', icon: 'eye', style: 'quiet', open: 'sheet:hrTplPreview' } ] },
-    { t: 'card', title: 'Holiday policy', text: 'How much holiday your team gets, how to book it and what happens at the end of the year.',
-      rows: [ { title: 'Checked 1 Dec 2026', sub: 'A template only. Have a solicitor check it before you use it.' } ],
-      buttons: [ { label: 'Use this template', style: 'primary', open: 'screen:hrTplUse' }, { label: 'Preview', icon: 'eye', style: 'quiet', open: 'sheet:hrTplPreview' } ] },
-    { t: 'card', title: 'First written warning', text: 'Put a conduct or performance concern in writing, with what must change and by when.',
-      rows: [ { title: 'Checked 1 Dec 2026', sub: 'A template only. Have a solicitor check it before you use it.' } ],
-      buttons: [ { label: 'Use this template', style: 'primary', open: 'screen:hrTplUse' }, { label: 'Preview', icon: 'eye', style: 'quiet', open: 'sheet:hrTplPreview' } ] },
-    { t: 'card', title: 'Resignation acceptance letter', text: 'Accept a resignation and confirm the last day, notice and final pay.',
-      rows: [ { title: 'Checked 1 Dec 2026', sub: 'A template only. Have a solicitor check it before you use it.' } ],
-      buttons: [ { label: 'Use this template', style: 'primary', open: 'screen:hrTplUse' }, { label: 'Preview', icon: 'eye', style: 'quiet', open: 'sheet:hrTplPreview' } ] },
-    { t: 'text', muted: true, text: 'When the search finds nothing: Nothing matches that. Try other words, or another stage.' },
+    { t: 'chips', items: ['All', 'Hiring', 'Managing your team', 'Warnings and discipline', 'Leaving'], sel: 0, bodies: [
+      [
+        { t: 'card', title: 'Offer letter', text: 'Offer someone the job in writing: the role, pay, start date and any conditions.',
+          rows: [ { title: 'Checked 1 Dec 2026', sub: 'A template only. Have a solicitor check it before you use it.' } ],
+          buttons: [ { label: 'Use this template', style: 'primary', open: 'screen:hrTplUse' }, { label: 'More actions', icon: 'ellipsis', style: 'quiet', open: 'popup:hrTplCardMenu' } ] },
+        { t: 'card', title: 'Employment contract', text: 'The written statement of the main terms, given on or before the first day.',
+          rows: [ { title: 'Checked 1 Dec 2026', sub: 'A template only. Have a solicitor check it before you use it.' } ],
+          buttons: [ { label: 'Use this template', style: 'primary', open: 'screen:hrTplUse' }, { label: 'More actions', icon: 'ellipsis', style: 'quiet', open: 'popup:hrTplCardMenu' } ] },
+        { t: 'card', title: 'Holiday policy', text: 'How much holiday your team gets, how to book it and what happens at the end of the year.',
+          rows: [ { title: 'Checked 1 Dec 2026', sub: 'A template only. Have a solicitor check it before you use it.' } ],
+          buttons: [ { label: 'Use this template', style: 'primary', open: 'screen:hrTplUse' }, { label: 'More actions', icon: 'ellipsis', style: 'quiet', open: 'popup:hrTplCardMenu' } ] },
+        { t: 'card', title: 'First written warning', text: 'Put a conduct or performance concern in writing, with what must change and by when.',
+          rows: [ { title: 'Checked 1 Dec 2026', sub: 'A template only. Have a solicitor check it before you use it.' } ],
+          buttons: [ { label: 'Use this template', style: 'primary', open: 'screen:hrTplUse' }, { label: 'More actions', icon: 'ellipsis', style: 'quiet', open: 'popup:hrTplCardMenu' } ] },
+        { t: 'card', title: 'Resignation acceptance letter', text: 'Accept a resignation and confirm the last day, notice and final pay.',
+          rows: [ { title: 'Checked 1 Dec 2026', sub: 'A template only. Have a solicitor check it before you use it.' } ],
+          buttons: [ { label: 'Use this template', style: 'primary', open: 'screen:hrTplUse' }, { label: 'More actions', icon: 'ellipsis', style: 'quiet', open: 'popup:hrTplCardMenu' } ] },
+        { t: 'text', muted: true, text: 'When the search finds nothing: Nothing matches that. Try other words, or another stage.' }
+      ],
+      [
+        { t: 'card', title: 'Offer letter', text: 'Offer someone the job in writing: the role, pay, start date and any conditions.',
+          rows: [ { title: 'Checked 1 Dec 2026', sub: 'A template only. Have a solicitor check it before you use it.' } ],
+          buttons: [ { label: 'Use this template', style: 'primary', open: 'screen:hrTplUse' }, { label: 'More actions', icon: 'ellipsis', style: 'quiet', open: 'popup:hrTplCardMenu' } ] },
+        { t: 'card', title: 'Employment contract', text: 'The written statement of the main terms, given on or before the first day.',
+          rows: [ { title: 'Checked 1 Dec 2026', sub: 'A template only. Have a solicitor check it before you use it.' } ],
+          buttons: [ { label: 'Use this template', style: 'primary', open: 'screen:hrTplUse' }, { label: 'More actions', icon: 'ellipsis', style: 'quiet', open: 'popup:hrTplCardMenu' } ] }
+      ],
+      [
+        { t: 'card', title: 'Holiday policy', text: 'How much holiday your team gets, how to book it and what happens at the end of the year.',
+          rows: [ { title: 'Checked 1 Dec 2026', sub: 'A template only. Have a solicitor check it before you use it.' } ],
+          buttons: [ { label: 'Use this template', style: 'primary', open: 'screen:hrTplUse' }, { label: 'More actions', icon: 'ellipsis', style: 'quiet', open: 'popup:hrTplCardMenu' } ] }
+      ],
+      [
+        { t: 'card', title: 'First written warning', text: 'Put a conduct or performance concern in writing, with what must change and by when.',
+          rows: [ { title: 'Checked 1 Dec 2026', sub: 'A template only. Have a solicitor check it before you use it.' } ],
+          buttons: [ { label: 'Use this template', style: 'primary', open: 'screen:hrTplUse' }, { label: 'More actions', icon: 'ellipsis', style: 'quiet', open: 'popup:hrTplCardMenu' } ] }
+      ],
+      [
+        { t: 'card', title: 'Resignation acceptance letter', text: 'Accept a resignation and confirm the last day, notice and final pay.',
+          rows: [ { title: 'Checked 1 Dec 2026', sub: 'A template only. Have a solicitor check it before you use it.' } ],
+          buttons: [ { label: 'Use this template', style: 'primary', open: 'screen:hrTplUse' }, { label: 'More actions', icon: 'ellipsis', style: 'quiet', open: 'popup:hrTplCardMenu' } ] }
+      ]
+    ] },
     { t: 'card', icon: 'briefcase', title: 'Paying a contractor? Read about IR35',
       text: 'If someone works for you through their own company, the off-payroll working rules can apply. Two quick questions tell you who decides, and what you must do.',
       buttons: [ { label: 'IR35 and contractors', style: 'secondary', open: 'screen:hrIr35' } ] },
@@ -235,6 +261,9 @@ BB.screen('hrTemplates', {
     { t: 'text', muted: true, text: 'Zoho Sign is a BossBuddy partner. We may earn a fee if you sign up, at no extra cost to you.' }
   ]
 });
+
+/* The card's "..." on a phone (CPopupMenuButton with one item, Preview). */
+BB.popup('hrTplCardMenu', { items: [ { icon: 'eye', label: 'Preview', open: 'sheet:hrTplPreview' } ] });
 
 BB.sheet('hrTplPreview', {
   title: 'Offer letter',
@@ -264,7 +293,7 @@ BB.screen('hrTplUse', {
     ] },
     { t: 'section', title: 'Who is it for?' },
     { t: 'text', text: 'Choose someone on your team and I\'ll fill in their name, job, pay and dates.' },
-    { t: 'field', label: 'The person', kind: 'select', value: 'Tom Reid, Marketing assistant', open: 'sheet:hrTplPickPerson' },
+    { t: 'field', label: 'The person', kind: 'select', value: 'Tom Reid, Marketing assistant', open: 'popup:hrTplPickPerson' },
     { t: 'button', label: 'Next: the details', style: 'primary', open: 'screen:hrTplUseDetails' },
     { t: 'gap' },
     { t: 'section', title: 'Need it signed?' },
@@ -276,16 +305,11 @@ BB.screen('hrTplUse', {
   ]
 });
 
-BB.sheet('hrTplPickPerson', {
-  title: 'The person',
-  body: [
-    { t: 'rows', items: [
-      { title: 'Someone not on the team yet', open: 'close' },
-      { title: 'Tom Reid, Marketing assistant', badge: { label: 'Chosen', tone: 'brand' }, open: 'close' },
-      { title: 'Asha Shah, Co-founder', open: 'close' }
-    ] }
-  ]
-});
+BB.popup('hrTplPickPerson', { items: [
+  { label: 'Someone not on the team yet' },
+  { label: 'Tom Reid, Marketing assistant', check: true },
+  { label: 'Asha Shah, Co-founder' }
+] });
 
 BB.screen('hrTplUseDetails', {
   title: 'Offer letter',
@@ -301,7 +325,7 @@ BB.screen('hrTplUseDetails', {
     { t: 'field', label: 'Job title *', value: 'Marketing assistant' },
     { t: 'field', label: 'Pay *', kind: 'money', value: '£28,000' },
     { t: 'field', label: 'Start date *', kind: 'date', value: '1 Dec 2026', placeholder: 'Pick a day' },
-    { t: 'field', label: 'Hours', kind: 'select', value: 'Full time', placeholder: 'Choose one', open: 'sheet:hrTplPickHours' },
+    { t: 'field', label: 'Hours', kind: 'select', value: 'Full time', placeholder: 'Choose one', open: 'popup:hrTplPickHours' },
     { t: 'field', label: 'Reply by', kind: 'date', placeholder: 'Pick a day' },
     { t: 'section', title: 'Clauses you can leave out' },
     { t: 'text', muted: true, text: 'Each one is on to start with. Switch one off to leave it out of the document.' },
@@ -317,14 +341,11 @@ BB.screen('hrTplUseDetails', {
   ]
 });
 
-BB.sheet('hrTplPickHours', {
-  title: 'Hours',
-  body: [ { t: 'rows', items: [
-    { title: 'Choose one', open: 'close' },
-    { title: 'Full time', badge: { label: 'Chosen', tone: 'brand' }, open: 'close' },
-    { title: 'Part time', open: 'close' }
-  ] } ]
-});
+BB.popup('hrTplPickHours', { items: [
+  { label: 'Choose one' },
+  { label: 'Full time', check: true },
+  { label: 'Part time' }
+] });
 
 BB.screen('hrTplUseRead', {
   title: 'Offer letter',
@@ -335,30 +356,14 @@ BB.screen('hrTplUseRead', {
       { title: '3. Read it through', sub: 'Now' }
     ] },
     { t: 'section', title: 'Read it through' },
-    { t: 'card', title: 'Offer of employment', text: 'Dear Tom Reid,\n\nWe are pleased to offer you the job of Marketing assistant at Bright Bakes Ltd, starting on 1 Dec 2026.',
-      buttons: [ { label: 'Edit this paragraph', icon: 'pencil', style: 'quiet', open: 'sheet:hrTplEditParagraph' } ] },
-    { t: 'card', text: 'Your pay will be £28,000 a year, paid monthly. This offer depends on a satisfactory right-to-work check.',
-      buttons: [ { label: 'Edit this paragraph', icon: 'pencil', style: 'quiet', open: 'sheet:hrTplEditParagraph' } ] },
-    { t: 'card', text: 'The first 3 months of your job are a probation period.',
-      buttons: [ { label: 'Edit this paragraph', icon: 'pencil', style: 'quiet', open: 'sheet:hrTplEditParagraph' } ] },
+    { t: 'inline', label: 'Offer of employment', kind: 'area', value: 'Dear Tom Reid,\n\nWe are pleased to offer you the job of Marketing assistant at Bright Bakes Ltd, starting on 1 Dec 2026.', hint: 'Edit this paragraph', save: 'Keep my words', cancel: 'Cancel' },
+    { t: 'inline', kind: 'area', value: 'Your pay will be £28,000 a year, paid monthly. This offer depends on a satisfactory right-to-work check.', hint: 'Edit this paragraph', save: 'Keep my words', cancel: 'Cancel' },
+    { t: 'inline', kind: 'area', value: 'The first 3 months of your job are a probation period.', hint: 'Edit this paragraph', save: 'Keep my words', cancel: 'Cancel' },
     { t: 'note', tone: 'warning', icon: 'info', text: 'A template only. Have a solicitor check it before you use it.' },
     { t: 'buttons', items: [
       { label: 'Back', style: 'secondary', open: 'back' },
       { label: 'Save to Documents', icon: 'check', style: 'primary', open: 'screen:hrTplSaved' }
     ] }
-  ]
-});
-
-BB.sheet('hrTplEditParagraph', {
-  title: 'Edit this paragraph',
-  body: [
-    { t: 'field', label: 'This paragraph, in your own words', kind: 'area', value: 'Your pay will be £28,000 a year, paid monthly on the last working day. This offer depends on a satisfactory right-to-work check.' },
-    { t: 'note', tone: 'warning', icon: 'triangle-alert', text: 'You\'ve changed the template\'s wording. Worth a solicitor\'s eye before it\'s signed.' }
-  ],
-  actions: [
-    { label: 'Keep my words', style: 'primary', open: 'close' },
-    { label: 'Cancel', style: 'secondary', open: 'close' },
-    { label: 'Use the template\'s words', style: 'quiet', open: 'close' }
   ]
 });
 
@@ -463,36 +468,44 @@ BB.screen('team', {
   large: true,
   actions: [
     { icon: 'search', label: 'Search your team', open: 'screen:teamSearch' },
-    { icon: 'ellipsis', label: 'More', open: 'sheet:teamMore' },
+    { icon: 'ellipsis', label: 'More', open: 'popup:teamMore' },
     { icon: 'user-plus', label: 'Invite your team', open: 'sheet:teamInvite' }
   ],
   body: [
     { t: 'text', text: 'Everyone who works on the business with you, in one place. Add everyone here, and choose what each person can see and do.' },
     { t: 'progress', label: '3 of 4 seats used · 1 free', value: 0.75 },
-    { t: 'chips', items: ['All', 'Active', 'Invited'], sel: 0 },
-    { t: 'rows', title: 'Owner', items: [
-      { avatar: 'RK', title: 'Rajesh Kumar', sub: 'rajesh@brightbakes.co.uk · Active · Last here just now', badge: { label: 'Owner', tone: 'info' } }
-    ] },
-    { t: 'rows', title: 'Members · 1', items: [
-      { avatar: 'AS', title: 'Asha Shah', sub: 'asha@brightbakes.co.uk · Active · Last here 2 hours ago', badge: { label: 'Admin' }, chevron: true, open: 'sheet:teamPerson' }
-    ] },
-    { t: 'rows', title: 'Invited · 1', items: [
-      { avatar: 'TR', title: 'Tom Reid', sub: 'tom@brightbakes.co.uk · Invited · invited 18 Dec 2026', badge: { label: 'Member', tone: 'warning' }, chevron: true, open: 'sheet:teamInviteDetail' },
-      { icon: 'plus', title: 'Invite a teammate', open: 'sheet:teamInvite' }
+    { t: 'chips', items: ['All', 'Active', 'Invited'], sel: 0, bodies: [
+      [ { t: 'rows', title: 'Owner', items: [
+        { avatar: 'RK', title: 'Rajesh Kumar', sub: 'rajesh@brightbakes.co.uk · Active · Last here just now', badge: { label: 'Owner', tone: 'info' } }
+      ] },
+        { t: 'rows', title: 'Members · 1', items: [
+        { avatar: 'AS', title: 'Asha Shah', sub: 'asha@brightbakes.co.uk · Active · Last here 2 hours ago', badge: { label: 'Admin' }, chevron: true, open: 'sheet:teamPerson' }
+      ] },
+        { t: 'rows', title: 'Invited · 1', items: [
+        { avatar: 'TR', title: 'Tom Reid', sub: 'tom@brightbakes.co.uk · Invited · invited 18 Dec 2026', badge: { label: 'Member', tone: 'warning' }, chevron: true, open: 'sheet:teamInviteDetail' },
+        { icon: 'plus', title: 'Invite a teammate', open: 'sheet:teamInvite' }
+      ] } ],
+      [ { t: 'rows', title: 'Owner', items: [
+        { avatar: 'RK', title: 'Rajesh Kumar', sub: 'rajesh@brightbakes.co.uk · Active · Last here just now', badge: { label: 'Owner', tone: 'info' } }
+      ] },
+        { t: 'rows', title: 'Members · 1', items: [
+        { avatar: 'AS', title: 'Asha Shah', sub: 'asha@brightbakes.co.uk · Active · Last here 2 hours ago', badge: { label: 'Admin' }, chevron: true, open: 'sheet:teamPerson' },
+        { icon: 'plus', title: 'Invite a teammate', open: 'sheet:teamInvite' }
+      ] } ],
+      [ { t: 'rows', title: 'Invited · 1', items: [
+        { avatar: 'TR', title: 'Tom Reid', sub: 'tom@brightbakes.co.uk · Invited · invited 18 Dec 2026', badge: { label: 'Member', tone: 'warning' }, chevron: true, open: 'sheet:teamInviteDetail' },
+        { icon: 'plus', title: 'Invite a teammate', open: 'sheet:teamInvite' }
+      ] } ]
     ] }
   ]
 });
 
-BB.sheet('teamMore', {
-  title: 'More',
-  body: [
-    { t: 'rows', items: [
-      { icon: 'shield-check', title: 'Roles', chevron: true, open: 'close+screen:teamRoles' },
-      { icon: 'arrow-up-down', title: 'Sort your team', open: 'sheet:teamSort' },
-      { icon: 'plus', title: 'Add seats', open: 'sheet:teamSeats' }
-    ] }
-  ]
-});
+/* The bar's "..." (CPopupMenuButton): Roles, Sort your team, Add seats. */
+BB.popup('teamMore', { items: [
+  { icon: 'shield-check', label: 'Roles', open: 'screen:teamRoles' },
+  { icon: 'arrow-up-down', label: 'Sort your team', open: 'sheet:teamSort' },
+  { icon: 'plus', label: 'Add seats', open: 'sheet:teamSeats' }
+] });
 
 BB.sheet('teamSort', {
   title: 'Sort your team',
@@ -526,34 +539,25 @@ BB.sheet('teamPerson', {
   body: [
     { t: 'card', avatar: 'AS', title: 'asha@brightbakes.co.uk', text: 'Last here 2 hours ago', badge: { label: 'Admin' } },
     { t: 'kv', items: [ ['Joined', 'October 14, 2026'] ] },
-    { t: 'button', label: 'Change role', icon: 'pencil', style: 'secondary', open: 'sheet:teamPersonRole' },
-    { t: 'button', label: 'Remove Asha', icon: 'trash-2', style: 'danger', open: 'sheet:teamRemove' }
+    { t: 'fold', title: 'Change role', body: [
+      { t: 'field', label: 'Asha\'s role', value: 'Admin', kind: 'select', open: 'popup:teamRolePick' },
+      { t: 'text', text: 'What each role can see and do is set on the Roles page.' },
+      { t: 'buttons', items: [
+        { label: 'Cancel', style: 'quiet', open: 'fold:close' },
+        { label: 'Save', style: 'primary', open: 'close+toast:Saved. Asha sees the change straight away.' }
+      ] }
+    ] },
+    { t: 'button', label: 'Remove Asha', icon: 'trash-2', style: 'danger', open: 'close+sheet:teamRemove' }
   ]
 });
 
-BB.sheet('teamPersonRole', {
-  title: 'Asha Shah',
-  body: [
-    { t: 'field', label: 'Asha\'s role', value: 'Admin', kind: 'select', open: 'sheet:teamRolePick' },
-    { t: 'text', text: 'What each role can see and do is set on the Roles page.' }
-  ],
-  actions: [
-    { label: 'Save', style: 'primary', open: 'close+toast:Saved. Asha sees the change straight away.' },
-    { label: 'Cancel', style: 'quiet', open: 'close' }
-  ]
-});
-
-BB.sheet('teamRolePick', {
-  title: 'Role',
-  body: [
-    { t: 'rows', items: [
-      { title: 'Admin', badge: { label: 'Chosen', tone: 'brand' }, open: 'close' },
-      { title: 'Member', open: 'close' },
-      { title: 'Viewer', open: 'close' },
-      { title: 'Sales team', open: 'close' }
-    ] }
-  ]
-});
+/* The role box is a CSelect (DropdownButton): a pop-up list. */
+BB.popup('teamRolePick', { items: [
+  { label: 'Admin', check: true },
+  { label: 'Member' },
+  { label: 'Viewer' },
+  { label: 'Sales team' }
+] });
 
 BB.sheet('teamRemove', {
   title: 'Remove Asha from the team?',
@@ -587,7 +591,7 @@ BB.sheet('teamInvite', {
   body: [
     { t: 'field', label: 'Name', placeholder: 'Full name', kind: 'text' },
     { t: 'field', label: 'Email', placeholder: 'name@example.com', kind: 'email' },
-    { t: 'field', label: 'Role', value: 'Admin', kind: 'select', open: 'sheet:teamRolePick' },
+    { t: 'field', label: 'Role', value: 'Admin', kind: 'select', open: 'popup:teamRolePick' },
     { t: 'text', text: 'The person you invite gets an email from BossBuddy with a link to join, and signs in with a code, so there\'s no password to share.' }
   ],
   actions: [
@@ -612,7 +616,7 @@ BB.sheet('teamSeats', {
     { t: 'text', muted: true, text: 'Charged to the card you pay your plan with. You can remove people any time from the next month.' }
   ],
   actions: [
-    { label: 'Pay £3.55', style: 'primary', open: 'sheet:teamSeatsPaid' }
+    { label: 'Pay £3.55', style: 'primary', open: 'close+sheet:teamSeatsPaid' }
   ]
 });
 
@@ -622,7 +626,7 @@ BB.sheet('teamSeatsPaid', {
     { t: 'note', tone: 'success', text: 'Paid £3.55. 1 more person can join your team now.' }
   ],
   actions: [
-    { label: 'Invite your team', style: 'primary', open: 'sheet:teamInvite' }
+    { label: 'Invite your team', style: 'primary', open: 'close+sheet:teamInvite' }
   ]
 });
 
@@ -639,7 +643,7 @@ BB.sheet('teamPitch', {
     { t: 'text', muted: true, text: 'Charged to the card you pay your plan with. You can remove people any time from the next month.' }
   ],
   actions: [
-    { label: 'Pay £3.55', style: 'primary', open: 'sheet:teamSeatsPaid' },
+    { label: 'Pay £3.55', style: 'primary', open: 'close+sheet:teamSeatsPaid' },
     { label: 'Not now', style: 'quiet', open: 'close' }
   ]
 });
@@ -650,7 +654,7 @@ BB.screen('teamEmpty', {
   large: true,
   actions: [
     { icon: 'search', label: 'Search your team', open: 'screen:teamSearch' },
-    { icon: 'ellipsis', label: 'More', open: 'sheet:teamMore' },
+    { icon: 'ellipsis', label: 'More', open: 'popup:teamMore' },
     { icon: 'tag', label: 'Team plans', open: 'sheet:teamPitch' },
     { icon: 'user-plus', label: 'Invite your team', open: 'sheet:teamSeats' }
   ],
@@ -897,29 +901,29 @@ BB.screen('teamJoinOtherAccount', {
 BB.screen('teamChat', {
   title: 'Chat',
   actions: [ { icon: 'search', label: 'Search chats and people', open: 'screen:teamChatSearch' } ],
-  tabs: [
-    { label: 'All', body: [
+  body: [ { t: 'chips', items: ['All', 'Unread · 2', 'Groups'], sel: 0, bodies: [
+    [
       { t: 'rows', items: [
         { avatar: 'AS', title: 'Asha Shah', sub: 'Patel Homes paid INV-0001 this morning', value: '09:12', badge: { label: '2', tone: 'brand' }, open: 'screen:teamChatRoom' },
         { icon: 'users', title: 'Christmas orders', sub: 'Tom Reid: Green Leaf Cafe wants 40 more boxes', value: 'Yesterday', badge: { label: '1', tone: 'brand' }, open: 'screen:teamChatGroup' },
         { avatar: 'TR', title: 'Tom Reid', sub: 'You: Thanks, see you at 9', value: 'Mon', open: 'screen:teamChatRoomTom' }
       ] },
       { t: 'text', text: 'Only the people in a chat can see it.', muted: true }
-    ] },
-    { label: 'Unread · 2', body: [
+    ],
+    [
       { t: 'rows', items: [
         { avatar: 'AS', title: 'Asha Shah', sub: 'Patel Homes paid INV-0001 this morning', value: '09:12', badge: { label: '2', tone: 'brand' }, open: 'screen:teamChatRoom' },
         { icon: 'users', title: 'Christmas orders', sub: 'Tom Reid: Green Leaf Cafe wants 40 more boxes', value: 'Yesterday', badge: { label: '1', tone: 'brand' }, open: 'screen:teamChatGroup' }
       ] },
       { t: 'text', text: 'Only the people in a chat can see it.', muted: true }
-    ] },
-    { label: 'Groups', body: [
+    ],
+    [
       { t: 'rows', items: [
         { icon: 'users', title: 'Christmas orders', sub: 'Tom Reid: Green Leaf Cafe wants 40 more boxes', value: 'Yesterday', badge: { label: '1', tone: 'brand' }, open: 'screen:teamChatGroup' }
       ] },
       { t: 'text', text: 'Only the people in a chat can see it.', muted: true }
-    ] }
-  ],
+    ]
+  ] } ],
   fab: { icon: 'pencil', label: 'New message', open: 'sheet:teamChatStart' }
 });
 
@@ -993,12 +997,12 @@ BB.screen('teamChatSearch', {
 
 BB.screen('teamChatRoom', {
   title: 'Asha Shah',
-  actions: [ { icon: 'ellipsis', label: 'More', open: 'sheet:teamChatMore' } ],
+  actions: [ { icon: 'ellipsis', label: 'More', open: 'popup:teamChatMore' } ],
   body: [
     { t: 'text', text: 'Yesterday', muted: true },
     { t: 'chat', items: [
       { from: 'other', name: 'Asha Shah', text: 'Did Oak & Co confirm the afternoon tea cakes for January?', time: '17:40' },
-      { from: 'me', text: 'Yes, monthly £180 from the 1st.', time: '17:52' }
+      { from: 'me', text: 'Yes, monthly £180 from the 1st.', time: '17:52', hold: 'sheet:teamChatMessageOptions' }
     ] },
     { t: 'text', text: 'Today', muted: true },
     { t: 'chat', items: [
@@ -1008,13 +1012,12 @@ BB.screen('teamChatRoom', {
     { t: 'card', icon: 'table', title: 'December orders.xlsx', text: 'Excel · 24 KB', buttons: [ { label: 'Download', icon: 'download', style: 'secondary', open: 'toast:Getting the file' } ] },
     { t: 'rows', items: [
       { icon: 'image', title: 'Photo', sub: 'Asha Shah, 09:12', chevron: true, open: 'sheet:teamChatPhoto' },
-      { icon: 'play', title: 'Play voice message, 0:42', sub: 'Voice message', open: 'toast:Playing voice message' },
-      { icon: 'ellipsis', title: 'Message options', sub: 'Yes, monthly £180 from the 1st. · Seen', open: 'sheet:teamChatMessageOptions' }
+      { icon: 'play', title: 'Play voice message, 0:42', sub: 'Voice message', open: 'toast:Playing voice message' }
     ] },
     { t: 'text', text: 'Asha Shah is typing...', muted: true },
     { t: 'buttons', items: [
-      { label: 'Add files', icon: 'plus', style: 'quiet', open: 'sheet:teamChatAddFiles' },
-      { label: 'Record a voice message', icon: 'mic', style: 'quiet', open: 'sheet:teamChatVoice' }
+      { label: 'Add files', icon: 'plus', style: 'quiet', open: 'sheet:teamChatRoomAddFiles' },
+      { label: 'Record a voice message', icon: 'mic', style: 'quiet', open: 'replace:teamChatRoomVoice' }
     ] },
     { t: 'composer', placeholder: 'Message Asha', open: 'toast:Sent' }
   ]
@@ -1022,7 +1025,7 @@ BB.screen('teamChatRoom', {
 
 BB.screen('teamChatRoomTom', {
   title: 'Tom Reid',
-  actions: [ { icon: 'ellipsis', label: 'More', open: 'sheet:teamChatMore' } ],
+  actions: [ { icon: 'ellipsis', label: 'More', open: 'popup:teamChatMore' } ],
   body: [
     { t: 'text', text: 'Mon', muted: true },
     { t: 'chat', items: [
@@ -1031,8 +1034,8 @@ BB.screen('teamChatRoomTom', {
     ] },
     { t: 'text', text: 'Seen', muted: true },
     { t: 'buttons', items: [
-      { label: 'Add files', icon: 'plus', style: 'quiet', open: 'sheet:teamChatAddFiles' },
-      { label: 'Record a voice message', icon: 'mic', style: 'quiet', open: 'sheet:teamChatVoice' }
+      { label: 'Add files', icon: 'plus', style: 'quiet', open: 'sheet:teamChatRoomTomAddFiles' },
+      { label: 'Record a voice message', icon: 'mic', style: 'quiet', open: 'replace:teamChatRoomTomVoice' }
     ] },
     { t: 'composer', placeholder: 'Message Tom', open: 'toast:Sent' }
   ]
@@ -1041,7 +1044,7 @@ BB.screen('teamChatRoomTom', {
 BB.screen('teamChatGroup', {
   title: 'Christmas orders',
   hub: '3 people: You, Asha, Tom',
-  actions: [ { icon: 'ellipsis', label: 'More', open: 'sheet:teamChatGroupMore' } ],
+  actions: [ { icon: 'ellipsis', label: 'More', open: 'popup:teamChatGroupMore' } ],
   body: [
     { t: 'text', text: 'Yesterday', muted: true },
     { t: 'chat', items: [
@@ -1051,8 +1054,8 @@ BB.screen('teamChatGroup', {
     ] },
     { t: 'text', text: 'Seen by 2', muted: true },
     { t: 'buttons', items: [
-      { label: 'Add files', icon: 'plus', style: 'quiet', open: 'sheet:teamChatAddFiles' },
-      { label: 'Record a voice message', icon: 'mic', style: 'quiet', open: 'sheet:teamChatVoice' }
+      { label: 'Add files', icon: 'plus', style: 'quiet', open: 'sheet:teamChatGroupAddFiles' },
+      { label: 'Record a voice message', icon: 'mic', style: 'quiet', open: 'replace:teamChatGroupVoice' }
     ] },
     { t: 'composer', placeholder: 'Message Christmas orders', open: 'toast:Sent' }
   ]
@@ -1060,83 +1063,112 @@ BB.screen('teamChatGroup', {
 
 BB.screen('teamChatReadOnly', {
   title: 'Sam Lee',
-  actions: [ { icon: 'ellipsis', label: 'More', open: 'sheet:teamChatMore' } ],
+  actions: [ { icon: 'ellipsis', label: 'More', open: 'popup:teamChatMore' } ],
   body: [
     { t: 'chat', items: [ { from: 'other', name: 'Sam Lee', text: 'Handing over the delivery rota today.', time: '14:00' } ] },
     { t: 'note', tone: 'info', icon: 'info', text: 'Sam Lee isn\'t on the team any more, so this chat is read-only.' }
   ]
 });
 
-BB.sheet('teamChatMore', {
-  title: 'More',
-  body: [ { t: 'rows', items: [ { icon: 'images', title: 'Media and files', chevron: true, open: 'close+screen:teamChatMedia' } ] } ]
-});
+BB.popup('teamChatMore', { items: [ { icon: 'images', label: 'Media and files', open: 'screen:teamChatMedia' } ] });
 
-BB.sheet('teamChatGroupMore', {
-  title: 'More',
-  body: [ { t: 'rows', items: [
-    { icon: 'images', title: 'Media and files', chevron: true, open: 'close+screen:teamChatMedia' },
-    { icon: 'sliders-horizontal', title: 'Group settings', chevron: true, open: 'close+screen:teamChatGroupSettings' }
-  ] } ]
-});
+BB.popup('teamChatGroupMore', { items: [
+  { icon: 'images', label: 'Media and files', open: 'screen:teamChatMedia' },
+  { icon: 'sliders-horizontal', label: 'Group settings', open: 'screen:teamChatGroupSettings' }
+] });
 
 BB.sheet('teamChatMessageOptions', {
   title: 'Message options',
   body: [ { t: 'rows', items: [
-    { icon: 'pencil', title: 'Edit', open: 'close+sheet:teamChatEdit' },
+    { icon: 'pencil', title: 'Edit', open: 'close+replace:teamChatRoomEdit' },
     { icon: 'trash-2', title: 'Delete', danger: true, open: 'close+sheet:teamChatDelete' }
   ] } ]
-});
-
-BB.sheet('teamChatEdit', {
-  title: 'Change your message',
-  body: [ { t: 'field', label: 'Change your message', value: 'Yes, monthly £180 from the 1st.', kind: 'area' } ],
-  actions: [
-    { label: 'Save', style: 'primary', open: 'close' },
-    { label: 'Cancel', style: 'quiet', open: 'close' }
-  ]
 });
 
 BB.sheet('teamChatDelete', {
   title: 'Delete this message?',
   text: 'Everyone in the chat will see "Message deleted".',
   actions: [
-    { label: 'Delete', style: 'danger', open: 'close+toast:Message deleted' },
+    { label: 'Delete', style: 'danger', open: 'close+replace:teamChatRoomDeleted' },
     { label: 'Keep it', style: 'quiet', open: 'close' }
   ]
 });
 
-BB.sheet('teamChatAddFiles', {
-  title: 'Add files',
-  body: [ { t: 'rows', items: [
-    { icon: 'image', title: 'Photos', open: 'close+sheet:teamChatFilesToSend' },
-    { icon: 'paperclip', title: 'Documents', open: 'close+sheet:teamChatFilesToSend' }
-  ] } ]
-});
-
-BB.sheet('teamChatFilesToSend', {
-  title: 'Files to send',
+/* Room states the app draws IN PLACE on the room page (no sheet): the edit box
+   in your bubble, the voice bar and the "Files to send" strip where the
+   composer was, and "Message deleted" where the bubble was. Each is drawn here
+   as a second state of Asha's room; Back (or Cancel / Send) returns to it. */
+BB.screen('teamChatRoomEdit', {
+  title: 'Asha Shah',
+  actions: [ { icon: 'ellipsis', label: 'More', open: 'popup:teamChatMore' } ],
   body: [
-    { t: 'rows', items: [
-      { icon: 'file-text', title: 'Patel Homes quote.pdf', sub: 'Uploading Patel Homes quote.pdf', open: 'toast:Remove Patel Homes quote.pdf' },
-      { icon: 'image', title: 'Cake box.jpg', sub: 'PDF · 180 KB', open: 'toast:Remove Cake box.jpg' }
+    { t: 'text', text: 'Yesterday', muted: true },
+    { t: 'chat', items: [ { from: 'other', name: 'Asha Shah', text: 'Did Oak & Co confirm the afternoon tea cakes for January?', time: '17:40' } ] },
+    { t: 'field', label: 'Change your message', value: 'Yes, monthly £180 from the 1st.', kind: 'area' },
+    { t: 'buttons', items: [
+      { label: 'Cancel', style: 'quiet', open: 'replace:teamChatRoom' },
+      { label: 'Save', style: 'primary', open: 'replace:teamChatRoom' }
     ] },
-    { t: 'text', text: 'You can send 10 files at a time, so only the first 10 were added.', muted: true }
-  ],
-  actions: [ { label: 'Send, once the files are up', style: 'primary', open: 'close+toast:Sent' } ]
+    { t: 'composer', placeholder: 'Message Asha' }
+  ]
 });
 
-BB.sheet('teamChatVoice', {
-  title: 'Voice message',
+BB.screen('teamChatRoomDeleted', {
+  title: 'Asha Shah',
+  actions: [ { icon: 'ellipsis', label: 'More', open: 'popup:teamChatMore' } ],
   body: [
-    { t: 'text', text: 'Recording.' },
-    { t: 'progress', label: 'Voice message, 0:12 of 5:00', value: 0.04 },
-    { t: 'text', text: 'A voice message can be up to 5 minutes.', muted: true }
-  ],
-  actions: [
-    { label: 'Send', style: 'primary', open: 'close+toast:Sending your voice message.' },
-    { label: 'Cancel', style: 'quiet', open: 'close' }
+    { t: 'text', text: 'Yesterday', muted: true },
+    { t: 'chat', items: [ { from: 'other', name: 'Asha Shah', text: 'Did Oak & Co confirm the afternoon tea cakes for January?', time: '17:40' } ] },
+    { t: 'note', tone: 'info', text: 'Message deleted' },
+    { t: 'composer', placeholder: 'Message Asha' }
   ]
+});
+
+/* Per room: the "Add files" sheet (a sheet in the app too), then the voice bar
+   and the "Files to send" strip, which the app draws where the composer was.
+   Each swaps the room in place (replace:) and Cancel / Send swaps it back. */
+[
+  ['teamChatRoom', 'Asha Shah', 'Message Asha', 'popup:teamChatMore', { from: 'other', name: 'Asha Shah', text: 'Patel Homes paid INV-0001 this morning', time: '09:10' }],
+  ['teamChatRoomTom', 'Tom Reid', 'Message Tom', 'popup:teamChatMore', { from: 'other', name: 'Tom Reid', text: 'I\'ll open the kitchen at 9 tomorrow.', time: '18:02' }],
+  ['teamChatGroup', 'Christmas orders', 'Message Christmas orders', 'popup:teamChatGroupMore', { from: 'other', name: 'Tom Reid', text: 'Green Leaf Cafe wants 40 more boxes', time: '16:30' }]
+].forEach(function (r) {
+  var room = r[0], title = r[1], hint = r[2], more = r[3], last = r[4];
+  BB.sheet(room + 'AddFiles', {
+    title: 'Add files',
+    body: [ { t: 'rows', items: [
+      { icon: 'image', title: 'Photos', open: 'close+replace:' + room + 'Files' },
+      { icon: 'paperclip', title: 'Documents', open: 'close+replace:' + room + 'Files' }
+    ] } ]
+  });
+  BB.screen(room + 'Voice', {
+    title: title,
+    actions: [ { icon: 'ellipsis', label: 'More', open: more } ],
+    body: [
+      { t: 'chat', items: [ last ] },
+      { t: 'text', text: 'Recording.' },
+      { t: 'progress', label: 'Voice message, 0:12 of 5:00', value: 0.04 },
+      { t: 'text', text: 'A voice message can be up to 5 minutes.', muted: true },
+      { t: 'buttons', items: [
+        { label: 'Cancel', icon: 'x', style: 'quiet', open: 'replace:' + room },
+        { label: 'Send the voice message', icon: 'send', style: 'primary', open: 'replace:' + room }
+      ] }
+    ]
+  });
+  BB.screen(room + 'Files', {
+    title: title,
+    actions: [ { icon: 'ellipsis', label: 'More', open: more } ],
+    body: [
+      { t: 'chat', items: [ last ] },
+      { t: 'section', title: 'Files to send' },
+      { t: 'rows', items: [
+        { icon: 'file-text', title: 'Patel Homes quote.pdf', sub: 'Uploading Patel Homes quote.pdf', value: 'Remove', open: 'remove' },
+        { icon: 'image', title: 'Cake box.jpg', sub: 'PDF · 180 KB', value: 'Remove', open: 'remove' }
+      ] },
+      { t: 'text', text: 'You can send 10 files at a time, so only the first 10 were added.', muted: true },
+      { t: 'composer', placeholder: hint },
+      { t: 'button', label: 'Send, once the files are up', style: 'primary', open: 'replace:' + room }
+    ]
+  });
 });
 
 BB.sheet('teamChatPhoto', {
@@ -1179,11 +1211,11 @@ BB.screen('teamChatGroupSettings', {
     { t: 'card', icon: 'users', title: 'Christmas orders', text: '3 people: You, Asha, Tom', open: 'sheet:teamChatRename' },
     { t: 'rows', items: [ { icon: 'images', title: 'Media and files', chevron: true, open: 'screen:teamChatMedia' } ] },
     { t: 'section', title: 'People' },
+    { t: 'fold', title: 'Add people', body: [ { t: 'text', text: 'Everyone on your team is in this group already.' } ] },
     { t: 'rows', items: [
-      { icon: 'user-plus', title: 'Add people', open: 'sheet:teamChatGroupAdd' },
       { avatar: 'RK', title: 'Rajesh Kumar', sub: 'Founder' },
-      { avatar: 'AS', title: 'Asha Shah', sub: 'Co-founder', open: 'toast:Remove Asha Shah' },
-      { avatar: 'TR', title: 'Tom Reid', sub: 'Member', open: 'toast:Remove Tom Reid' }
+      { avatar: 'AS', title: 'Asha Shah', sub: 'Co-founder', value: 'Remove', open: 'remove' },
+      { avatar: 'TR', title: 'Tom Reid', sub: 'Member', value: 'Remove', open: 'remove' }
     ] },
     { t: 'rows', items: [ { icon: 'log-out', title: 'Leave group', danger: true, open: 'sheet:teamChatLeave' } ] }
   ]
@@ -1195,16 +1227,11 @@ BB.sheet('teamChatRename', {
   actions: [ { label: 'Save', style: 'primary', open: 'close' } ]
 });
 
-BB.sheet('teamChatGroupAdd', {
-  title: 'Add people',
-  body: [ { t: 'text', text: 'Everyone on your team is in this group already.' } ]
-});
-
 BB.sheet('teamChatLeave', {
   title: 'Leave this group?',
   text: 'You\'ll stop getting its messages, and somebody in it would have to add you back.',
   actions: [
-    { label: 'Leave group', style: 'danger', open: 'close+screen:teamChat' },
+    { label: 'Leave group', style: 'danger', open: 'close+back+back' },
     { label: 'Stay in', style: 'quiet', open: 'close' }
   ]
 });
@@ -1222,19 +1249,33 @@ BB.screen('slack', {
       { avatar: 'RK', title: 'Rajesh Kumar', sub: 'Baking today' }
     ] },
     { t: 'search', placeholder: 'Jump to...' },
-    { t: 'chips', items: ['Everything', 'Unreads 3'], sel: 0 },
-    { t: 'rows', title: 'Channels', items: [
-      { icon: 'tag', title: 'general', value: '2', chevron: true, open: 'screen:slackChannel' },
-      { icon: 'tag', title: 'orders', value: '1', chevron: true, open: 'screen:slackChannel' },
-      { icon: 'lock', title: 'founders', chevron: true, open: 'screen:slackChannel' },
-      { icon: 'tag', title: 'random', chevron: true, open: 'screen:slackChannel' }
-    ] },
-    { t: 'rows', title: 'Direct messages', items: [
-      { avatar: 'AS', title: 'Asha Shah', value: '1', chevron: true, open: 'screen:slackDirect' },
-      { avatar: 'TR', title: 'Tom Reid', chevron: true, open: 'screen:slackDirect' }
-    ] },
-    { t: 'button', label: 'Show more', style: 'quiet', open: 'toast:Show more' },
-    { t: 'text', muted: true, text: 'You\'re all caught up.' }
+    { t: 'chips', items: ['Everything', 'Unreads 3'], sel: 0, bodies: [
+      [
+        { t: 'fold', title: 'Channels', open: true, body: [ { t: 'rows', items: [
+          { icon: 'tag', title: 'general', value: '2', chevron: true, open: 'screen:slackChannel' },
+          { icon: 'tag', title: 'orders', value: '1', chevron: true, open: 'screen:slackChannel' },
+          { icon: 'lock', title: 'founders', chevron: true, open: 'screen:slackChannel' },
+          { icon: 'tag', title: 'random', chevron: true, open: 'screen:slackChannel' }
+        ] } ] },
+        { t: 'fold', title: 'Direct messages', open: true, body: [ { t: 'rows', items: [
+          { avatar: 'AS', title: 'Asha Shah', value: '1', chevron: true, open: 'screen:slackDirect' },
+          { avatar: 'TR', title: 'Tom Reid', chevron: true, open: 'screen:slackDirect' }
+        ] } ] },
+        { t: 'fold', title: 'Show more', body: [ { t: 'rows', items: [
+          { icon: 'tag', title: 'deliveries', chevron: true, open: 'screen:slackChannel' }
+        ] } ] }
+      ],
+      [
+        { t: 'fold', title: 'Channels', open: true, body: [ { t: 'rows', items: [
+          { icon: 'tag', title: 'general', value: '2', chevron: true, open: 'screen:slackChannel' },
+          { icon: 'tag', title: 'orders', value: '1', chevron: true, open: 'screen:slackChannel' }
+        ] } ] },
+        { t: 'fold', title: 'Direct messages', open: true, body: [ { t: 'rows', items: [
+          { avatar: 'AS', title: 'Asha Shah', value: '1', chevron: true, open: 'screen:slackDirect' }
+        ] } ] },
+        { t: 'text', muted: true, text: 'You\'re all caught up.' }
+      ]
+    ] }
   ]
 });
 
@@ -1244,21 +1285,21 @@ BB.screen('slackChannel', {
   body: [
     { t: 'text', muted: true, text: 'Yesterday' },
     { t: 'chat', items: [
-      { from: 'other', name: 'Tom Reid', text: 'Oven 2 is fixed. Back to full batches tomorrow.', time: '16:40' }
+      { from: 'other', name: 'Tom Reid', text: 'Oven 2 is fixed. Back to full batches tomorrow.', time: '16:40', hold: 'sheet:slackMessageActions' }
     ] },
     { t: 'text', muted: true, text: 'Today' },
     { t: 'chat', items: [
-      { from: 'other', name: 'Asha Shah', text: 'Green Leaf Cafe want 40 scones for Friday. Can we do it? 👍 2', time: '09:12' }
+      { from: 'other', name: 'Asha Shah', text: 'Green Leaf Cafe want 40 scones for Friday. Can we do it? 👍 2', time: '09:12', hold: 'sheet:slackMessageActions' }
     ] },
     { t: 'rows', items: [
-      { icon: 'messages-square', title: '2 replies', sub: 'Last reply 1 hour ago', chevron: true, open: 'screen:slackThread' },
-      { icon: 'ellipsis', title: 'More', open: 'sheet:slackMessageActions' }
+      { icon: 'messages-square', title: '2 replies', sub: 'Last reply 1 hour ago', chevron: true, open: 'screen:slackThread' }
     ] },
     { t: 'text', muted: true, text: 'New' },
     { t: 'chat', items: [
-      { from: 'me', name: 'Rajesh Kumar', text: 'Yes, I\'ll add it to the Friday bake.', time: '10:05' }
+      { from: 'me', name: 'Rajesh Kumar', text: 'Yes, I\'ll add it to the Friday bake.', time: '10:05', hold: 'sheet:slackMessageActions' }
     ] },
-    { t: 'composer', placeholder: 'Message #general', open: 'sheet:slackComposerAdd' }
+    { t: 'button', label: 'Attach a file', icon: 'plus', style: 'quiet', open: 'popup:slackComposerAdd' },
+    { t: 'composer', placeholder: 'Message #general' }
   ]
 });
 
@@ -1268,13 +1309,11 @@ BB.screen('slackDirect', {
   body: [
     { t: 'text', muted: true, text: 'Today' },
     { t: 'chat', items: [
-      { from: 'other', name: 'Asha Shah', text: 'Patel Homes paid the deposit. Shall I chase INV-0001 too?', time: '11:20' },
-      { from: 'me', name: 'Rajesh Kumar', text: 'Please do, it\'s 9 days late. (edited)', time: '11:24' }
+      { from: 'other', name: 'Asha Shah', text: 'Patel Homes paid the deposit. Shall I chase INV-0001 too?', time: '11:20', hold: 'sheet:slackMessageActions' },
+      { from: 'me', name: 'Rajesh Kumar', text: 'Please do, it\'s 9 days late. (edited)', time: '11:24', hold: 'sheet:slackMessageActions' }
     ] },
-    { t: 'rows', items: [
-      { icon: 'ellipsis', title: 'More', open: 'sheet:slackMessageActions' }
-    ] },
-    { t: 'composer', placeholder: 'Message Asha Shah', open: 'sheet:slackComposerAdd' }
+    { t: 'button', label: 'Attach a file', icon: 'plus', style: 'quiet', open: 'popup:slackComposerAdd' },
+    { t: 'composer', placeholder: 'Message Asha Shah' }
   ]
 });
 
@@ -1282,15 +1321,13 @@ BB.screen('slackThread', {
   title: 'Thread',
   body: [
     { t: 'chat', items: [
-      { from: 'other', name: 'Asha Shah', text: 'Green Leaf Cafe want 40 scones for Friday. Can we do it?', time: '09:12' },
-      { from: 'other', name: 'Tom Reid', text: 'Yes if we start at 6.', time: '09:30' },
-      { from: 'me', name: 'Rajesh Kumar', text: 'Let\'s do it.', time: '09:41' }
-    ] },
-    { t: 'rows', items: [
-      { icon: 'ellipsis', title: 'More', open: 'sheet:slackMessageActions' }
+      { from: 'other', name: 'Asha Shah', text: 'Green Leaf Cafe want 40 scones for Friday. Can we do it?', time: '09:12', hold: 'sheet:slackMessageActions' },
+      { from: 'other', name: 'Tom Reid', text: 'Yes if we start at 6.', time: '09:30', hold: 'sheet:slackMessageActions' },
+      { from: 'me', name: 'Rajesh Kumar', text: 'Let\'s do it.', time: '09:41', hold: 'sheet:slackMessageActions' }
     ] },
     { t: 'checks', items: [ { title: 'Also send to #general', on: false } ] },
-    { t: 'composer', placeholder: 'Reply...', open: 'sheet:slackComposerAdd' }
+    { t: 'button', label: 'Attach a file', icon: 'plus', style: 'quiet', open: 'popup:slackComposerAdd' },
+    { t: 'composer', placeholder: 'Reply...' }
   ]
 });
 
@@ -1361,15 +1398,11 @@ BB.sheet('slackDelete', {
   ]
 });
 
-BB.sheet('slackComposerAdd', {
-  body: [
-    { t: 'rows', items: [
-      { icon: 'paperclip', title: 'Attach a file', open: 'close' },
-      { icon: 'at-sign', title: 'Mention someone', open: 'close+sheet:slackMention' },
-      { icon: 'smile', title: 'Add an emoji', open: 'close+sheet:slackEmoji' }
-    ] }
-  ]
-});
+BB.popup('slackComposerAdd', { items: [
+  { icon: 'paperclip', label: 'Attach a file', open: 'toast:Opens your files' },
+  { icon: 'at-sign', label: 'Mention someone', open: 'sheet:slackMention' },
+  { icon: 'smile', label: 'Add an emoji', open: 'sheet:slackEmoji' }
+] });
 
 BB.sheet('slackMention', {
   title: 'Mention someone',
@@ -1399,11 +1432,11 @@ BB.screen('zoom', {
     { icon: 'video', label: 'New meeting', open: 'sheet:zoomNewMeeting' },
     { icon: 'settings', label: 'Settings', open: 'sheet:zoomSettings' }
   ],
-  tabs: [
-    { label: 'Upcoming', body: [
-      { t: 'intro', text: 'Your Zoom meetings in one place. Book one here, or just ask me in the chat.' },
-      { t: 'button', label: 'Start now', icon: 'play', style: 'secondary', open: 'toast:Opens Zoom in the browser' },
-      { t: 'rows', title: 'TODAY', items: [
+  body: [
+    { t: 'intro', text: 'Your Zoom meetings in one place. Book one here, or just ask me in the chat.' },
+    { t: 'button', label: 'Start now', icon: 'play', style: 'primary', open: 'toast:Opens Zoom in the browser' },
+    { t: 'segmented', items: ['Upcoming', 'Past'], sel: 0, bodies: [
+      [ { t: 'rows', title: 'TODAY', items: [
         { icon: 'video', title: 'Catch-up with Asha', sub: '14:00 · 30 minutes · 1 guest · 1 said yes',
           badge: { label: 'Live now', tone: 'success' }, chevron: true, open: 'sheet:zoomMeeting' }
       ] },
@@ -1414,14 +1447,13 @@ BB.screen('zoom', {
         { icon: 'calendar', title: 'Green Leaf Cafe tasting', sub: '15:00 · 1 hour · 1 guest · 0 said yes · Made in Zoom', chevron: true, open: 'sheet:zoomMeeting' },
         { icon: 'calendar', title: 'Zoom meeting', sub: 'No fixed time · Made in Zoom', chevron: true, open: 'sheet:zoomMeeting' }
       ] },
-      { t: 'button', label: 'Show more', style: 'quiet', open: 'toast:Show more' }
-    ] },
-    { label: 'Past', body: [
-      { t: 'rows', title: 'DECEMBER 2026', items: [
+        { t: 'fold', title: 'Show more', body: [ { t: 'rows', title: 'JANUARY 2027', items: [
+          { icon: 'calendar', title: 'Monthly box planning', sub: '10:00 · 30 minutes · 1 guest · 0 said yes', chevron: true, open: 'sheet:zoomMeeting' }
+        ] } ] } ],
+      [ { t: 'rows', title: 'DECEMBER 2026', items: [
         { icon: 'video', title: 'Oak & Co contract call', sub: '11:00 · 30 minutes · 1 guest · 1 said yes', chevron: true, open: 'sheet:zoomMeetingPast' },
         { icon: 'video', title: 'Weekly team catch-up', sub: '09:00 · 45 minutes · 2 guests · 2 said yes', chevron: true, open: 'sheet:zoomMeetingPast' }
-      ] },
-      { t: 'empty', icon: 'video', title: 'No past meetings yet.' }
+      ] } ]
     ] }
   ]
 });
@@ -1491,7 +1523,7 @@ BB.sheet('zoomMeetingPast', {
 BB.sheet('zoomSettings', {
   title: 'Settings',
   body: [
-    { t: 'field', label: 'How long by default', kind: 'select', value: '30 minutes', open: 'sheet:zoomLengthPick' },
+    { t: 'field', label: 'How long by default', kind: 'select', value: '30 minutes', open: 'popup:zoomLengthPick' },
     { t: 'rows', items: [
       { title: 'Waiting room', sub: 'Guests wait until you let them in.', toggle: true, on: true },
       { title: 'Passcode', sub: 'Each meeting has a passcode. The invite carries it.', toggle: true, on: true },
@@ -1500,19 +1532,15 @@ BB.sheet('zoomSettings', {
   ]
 });
 
-BB.sheet('zoomLengthPick', {
-  title: 'How long by default',
-  body: [
-    { t: 'rows', items: [
-      { title: '15 minutes', open: 'close+toast:Saved.' },
-      { title: '30 minutes', badge: { label: '✓', tone: 'brand' }, open: 'close+toast:Saved.' },
-      { title: '45 minutes', open: 'close+toast:Saved.' },
-      { title: '1 hour', open: 'close+toast:Saved.' },
-      { title: '1 hour 30 minutes', open: 'close+toast:Saved.' },
-      { title: '2 hours', open: 'close+toast:Saved.' }
-    ] }
-  ]
-});
+/* How long by default is a DropdownButton: a pop-up list; each pick saves straight away. */
+BB.popup('zoomLengthPick', { items: [
+  { label: '15 minutes', open: 'toast:Saved.' },
+  { label: '30 minutes', check: true, open: 'toast:Saved.' },
+  { label: '45 minutes', open: 'toast:Saved.' },
+  { label: '1 hour', open: 'toast:Saved.' },
+  { label: '1 hour 30 minutes', open: 'toast:Saved.' },
+  { label: '2 hours', open: 'toast:Saved.' }
+] });
 
 BB.sheet('zoomNewMeeting', {
   title: 'New meeting',
@@ -1523,7 +1551,7 @@ BB.sheet('zoomNewMeeting', {
       { label: 'Tue 23 Dec', icon: 'calendar', style: 'secondary', open: 'toast:Pick a day' },
       { label: '14:30', icon: 'clock', style: 'secondary', open: 'toast:Pick a time' }
     ] },
-    { t: 'field', label: 'How long', kind: 'select', value: '30 minutes', open: 'sheet:zoomNewLength' },
+    { t: 'field', label: 'How long', kind: 'select', value: '30 minutes', open: 'popup:zoomNewLength' },
     { t: 'field', label: 'Agenda (optional)', placeholder: 'What you\'ll talk about', kind: 'area' }
   ],
   actions: [
@@ -1532,21 +1560,10 @@ BB.sheet('zoomNewMeeting', {
   ]
 });
 
-BB.sheet('zoomNewLength', {
-  title: 'How long',
-  body: [
-    { t: 'rows', items: [
-      { title: '15 minutes', open: 'close' },
-      { title: '30 minutes', badge: { label: '✓', tone: 'brand' }, open: 'close' },
-      { title: '45 minutes', open: 'close' },
-      { title: '1 hour', open: 'close' },
-      { title: '1 hour 30 minutes', open: 'close' },
-      { title: '2 hours', open: 'close' },
-      { title: '3 hours', open: 'close' },
-      { title: '4 hours', open: 'close' }
-    ] }
-  ]
-});
+BB.popup('zoomNewLength', { items: [
+  { label: '15 minutes' }, { label: '30 minutes', check: true }, { label: '45 minutes' }, { label: '1 hour' },
+  { label: '1 hour 30 minutes' }, { label: '2 hours' }, { label: '3 hours' }, { label: '4 hours' }
+] });
 
 /* -------------------------------- Calendly --------------------------------- */
 /* features/integration/calendly_screen.dart */
@@ -1574,10 +1591,11 @@ BB.screen('calendly', {
         { label: 'One-time link', icon: 'link', style: 'secondary', open: 'toast:One-time link copied. It works for one booking.' }
       ] },
     { t: 'section', title: 'BOOKED MEETINGS' },
-    { t: 'chips', items: ['Upcoming', 'Past'], sel: 0 },
-    { t: 'card', title: 'Tasting call', text: 'Wed 24 Dec, 11:00 · Booked by Priya Patel', open: 'sheet:calendlyBooking' },
-    { t: 'card', title: 'Wholesale order chat', text: 'Mon 29 Dec, 15:00 · Booked by Green Leaf Cafe and 1 other', open: 'sheet:calendlyBooking' },
-    { t: 'card', title: 'Tasting call', text: 'Fri 19 Dec, 10:00 · Booked by Oak & Co', badge: { label: 'Cancelled', tone: 'neutral' }, open: 'sheet:calendlyBookingCancelled' }
+    { t: 'chips', items: ['Upcoming', 'Past'], sel: 0, bodies: [
+      [ { t: 'card', title: 'Tasting call', text: 'Wed 24 Dec, 11:00 · Booked by Priya Patel', open: 'sheet:calendlyBooking' },
+        { t: 'card', title: 'Wholesale order chat', text: 'Mon 29 Dec, 15:00 · Booked by Green Leaf Cafe and 1 other', open: 'sheet:calendlyBooking' } ],
+      [ { t: 'card', title: 'Tasting call', text: 'Fri 19 Dec, 10:00 · Booked by Oak & Co', badge: { label: 'Cancelled', tone: 'neutral' }, open: 'sheet:calendlyBookingCancelled' } ]
+    ] }
   ]
 });
 
@@ -1646,7 +1664,7 @@ BB.sheet('calendlyCancel', {
   title: 'Cancel this meeting with Priya Patel?',
   text: 'Calendly will email them to say it\'s off.',
   actions: [
-    { label: 'Cancel meeting', style: 'danger', open: 'close+toast:Meeting cancelled. Calendly has emailed them.' },
+    { label: 'Cancel meeting', style: 'danger', open: 'close+close+toast:Meeting cancelled. Calendly has emailed them.' },
     { label: 'Keep it', style: 'quiet', open: 'close' }
   ]
 });
@@ -1660,16 +1678,16 @@ BB.screen('calendar', {
   ],
   tabs: [
     { label: 'Day', body: [
-      { t: 'section', title: 'December 2026', action: { label: 'Month', open: 'sheet:calendarView' } },
+      { t: 'section', title: 'December 2026', action: { label: 'Day', open: 'popup:calendarView' } },
       { t: 'chips', items: ['Mon 21', 'Tue 22', 'Wed 23', 'Thu 24', 'Fri 25', 'Sat 26', 'Sun 27'], sel: 1 },
       { t: 'rows', items: [
         { icon: 'banknote', title: 'INV-0001 · Patel Homes', sub: 'Invoices due' },
         { icon: 'bell', title: 'Chase Green Leaf Cafe', sub: 'Reminders' }
       ] },
       { t: 'rows', title: 'Tuesday 22 December', items: [
-        { icon: 'repeat', title: 'Stand-up with Asha', sub: '09:00 to 09:30 · Rajesh Kumar', chevron: true, open: 'sheet:calendarEventRepeating' },
-        { icon: 'calendar', title: 'Bakery suppliers meetup', sub: '11:00 to 12:00 · From Google Calendar', chevron: true, open: 'sheet:calendarEventInvite' },
-        { icon: 'video', title: 'Call with Patel Homes', sub: '14:00 to 14:30 · Join', chevron: true, open: 'sheet:calendarEvent' },
+        { icon: 'repeat', title: 'Stand-up with Asha', sub: '09:00 to 09:30 · Rajesh Kumar', chevron: true, hold: 'sheet:calendarEventActions', open: 'sheet:calendarEventRepeating' },
+        { icon: 'calendar', title: 'Bakery suppliers meetup', sub: '11:00 to 12:00 · From Google Calendar', chevron: true, hold: 'sheet:calendarEventActions', open: 'sheet:calendarEventInvite' },
+        { icon: 'video', title: 'Call with Patel Homes', sub: '14:00 to 14:30 · Join', chevron: true, hold: 'sheet:calendarEventActions', open: 'sheet:calendarEvent' },
         { title: 'Busy', sub: '16:00 to 17:00 · Asha Shah (busy only)' }
       ] },
       { t: 'buttons', items: [
@@ -1695,13 +1713,13 @@ BB.screen('calendar', {
     ] },
     { label: 'Agenda', body: [
       { t: 'rows', title: 'Tuesday 22 December', items: [
-        { icon: 'repeat', title: '09:00 Stand-up with Asha', sub: '09:00 to 09:30', chevron: true, open: 'sheet:calendarEventRepeating' },
-        { title: '11:00 Bakery suppliers meetup', sub: '11:00 to 12:00 · From Google Calendar', chevron: true, open: 'sheet:calendarEventInvite' },
-        { icon: 'video', title: '14:00 Call with Patel Homes', sub: '14:00 to 14:30', chevron: true, open: 'sheet:calendarEvent' },
+        { icon: 'repeat', title: '09:00 Stand-up with Asha', sub: '09:00 to 09:30', chevron: true, hold: 'sheet:calendarEventActions', open: 'sheet:calendarEventRepeating' },
+        { title: '11:00 Bakery suppliers meetup', sub: '11:00 to 12:00 · From Google Calendar', chevron: true, hold: 'sheet:calendarEventActions', open: 'sheet:calendarEventInvite' },
+        { icon: 'video', title: '14:00 Call with Patel Homes', sub: '14:00 to 14:30', chevron: true, hold: 'sheet:calendarEventActions', open: 'sheet:calendarEvent' },
         { icon: 'banknote', title: 'INV-0001 · Patel Homes', sub: 'Invoices due' }
       ] },
       { t: 'rows', title: 'Wednesday 23 December', items: [
-        { title: '10:00 Tasting with Oak & Co', sub: '10:00 to 11:00 · Oak & Co, Shoreditch', chevron: true, open: 'sheet:calendarEvent' }
+        { title: '10:00 Tasting with Oak & Co', sub: '10:00 to 11:00 · Oak & Co, Shoreditch', chevron: true, hold: 'sheet:calendarEventActions', open: 'sheet:calendarEvent' }
       ] },
       { t: 'rows', title: 'Wednesday 30 December', items: [
         { icon: 'flag', title: 'Confirmation statement', sub: 'Company deadlines' },
@@ -1712,16 +1730,12 @@ BB.screen('calendar', {
   ]
 });
 
-BB.sheet('calendarView', {
-  title: 'View',
-  body: [
-    { t: 'rows', items: [
-      { title: 'Day', icon: 'check', open: 'close' },
-      { title: 'Month', open: 'close' },
-      { title: 'Agenda', open: 'close' }
-    ] }
-  ]
-});
+/* View (PopupMenuButton): the chosen view has a tick; picking one switches the view in place. */
+BB.popup('calendarView', { items: [
+  { label: 'Day', check: true, open: 'tab:0' },
+  { label: 'Month', open: 'tab:1' },
+  { label: 'Agenda', open: 'tab:2' }
+] });
 
 BB.sheet('calendarCalendlyLinks', {
   title: 'Your Calendly links',
@@ -1751,21 +1765,24 @@ BB.sheet('calendarPanel', {
     ] },
     { t: 'text', text: 'Confirmation statement due 30 December 2026.' },
     { t: 'text', text: 'Times are shown by this phone\'s clock. Your calendar is kept in London.', muted: true },
-    { t: 'section', title: 'Google Calendar', action: { label: 'Connected', open: 'screen:calendarExternal' } },
+    { t: 'section', title: 'Google Calendar' },
     { t: 'text', text: 'rajesh@brightbakes.co.uk', muted: true },
     { t: 'text', text: 'Which of its calendars show here' },
     { t: 'checks', items: [
       { title: 'rajesh@brightbakes.co.uk', on: true },
       { title: 'UK holidays (view only)', on: true }
     ] },
-    { t: 'button', label: 'Disconnect', style: 'link', open: 'dialog:calendarExternalDisconnect' },
+    { t: 'button', label: 'Disconnect', style: 'link', open: 'sheet:calendarExternalDisconnect' },
     { t: 'section', title: 'Outlook Calendar' },
     { t: 'text', text: 'The Outlook calendar comes with the Outlook mailbox. Connect Outlook in Apps, then come back here and turn its calendar on.' },
     { t: 'button', label: 'Connect Outlook', style: 'secondary', open: 'toast:Opens Outlook in the browser' },
-    { t: 'section', title: 'Booking links', action: { label: 'See all', open: 'close+screen:calendarBookingLinks' } },
+    { t: 'section', title: 'Booking links' },
     { t: 'card', icon: 'link', title: '30 minute call', badge: { label: 'On', tone: 'success' }, text: '30 minutes, Mon to Fri, 09:00 to 17:00\nWith a Zoom link', buttons: [
-      { label: 'Copy link', icon: 'copy', style: 'secondary', open: 'toast:Copied' },
-      { label: 'Preview', icon: 'eye', style: 'quiet', open: 'sheet:calendarBookingPeek' }
+      { label: 'Copy link', icon: 'copy', style: 'quiet', open: 'toast:Copied' },
+      { label: 'Share', icon: 'share', style: 'quiet', open: 'toast:Opens the share sheet' },
+      { label: 'Preview', icon: 'eye', style: 'quiet', open: 'sheet:calendarBookingPeek' },
+      { label: 'Pause', icon: 'pause', style: 'quiet', open: 'toast:Paused. Nobody can book through it until you turn it back on.', flip: { label: 'Turn back on', icon: 'play', style: 'quiet', open: 'toast:It is taking bookings again.' } },
+      { label: 'End', icon: 'trash-2', style: 'danger', open: 'sheet:calendarBookingEnd' }
     ] },
     { t: 'button', label: 'New booking link', icon: 'plus', style: 'secondary', open: 'sheet:calendarBookingNew' }
   ]
@@ -1776,11 +1793,11 @@ BB.sheet('calendarDay', {
   body: [
     { t: 'rows', items: [
       { icon: 'repeat', title: 'Stand-up with Asha', sub: '09:00 to 09:30', chevron: true, open: 'close+sheet:calendarEventRepeating' },
-      { title: 'Bakery suppliers meetup', sub: '11:00 to 12:00', chevron: true, open: 'sheet:calendarEventInvite' },
-      { icon: 'video', title: 'Call with Patel Homes', sub: '14:00 to 14:30', chevron: true, open: 'sheet:calendarEvent' }
+      { title: 'Bakery suppliers meetup', sub: '11:00 to 12:00', chevron: true, open: 'close+sheet:calendarEventInvite' },
+      { icon: 'video', title: 'Call with Patel Homes', sub: '14:00 to 14:30', chevron: true, open: 'close+sheet:calendarEvent' }
     ] },
     { t: 'chips', items: ['INV-0001 · Patel Homes', 'Chase Green Leaf Cafe'] },
-    { t: 'button', label: 'Open the day view', icon: 'calendar-range', style: 'secondary', open: 'close' }
+    { t: 'button', label: 'Open the day view', icon: 'calendar-range', style: 'secondary', open: 'close+tab:0' }
   ]
 });
 
@@ -1788,7 +1805,7 @@ BB.sheet('calendarDayEmpty', {
   title: 'Friday 25 December',
   body: [
     { t: 'text', text: 'Nothing on this day.' },
-    { t: 'button', label: 'Open the day view', icon: 'calendar-range', style: 'secondary', open: 'close' }
+    { t: 'button', label: 'Open the day view', icon: 'calendar-range', style: 'secondary', open: 'close+tab:0' }
   ]
 });
 
@@ -1797,17 +1814,20 @@ BB.sheet('calendarEvent', {
   full: true,
   body: [
     { t: 'buttons', items: [
-      { label: 'Edit event', icon: 'pencil', style: 'quiet', open: 'sheet:calendarEventEdit' },
-      { label: 'Delete event', icon: 'trash-2', style: 'quiet', open: 'dialog:calendarRemoveConfirm' },
-      { label: 'More options', icon: 'ellipsis', style: 'quiet', open: 'sheet:calendarEventMore' }
+      { label: 'Edit event', icon: 'pencil', style: 'quiet', open: 'close+sheet:calendarEventEdit' },
+      { label: 'Delete event', icon: 'trash-2', style: 'quiet', open: 'close+sheet:calendarRemoveConfirm' },
+      { label: 'More options', icon: 'ellipsis', style: 'quiet', open: 'popup:calendarEventMore' }
     ] },
     { t: 'kv', items: [['Tuesday 22 December 2026', '14:00 to 14:30']] },
     { t: 'button', label: 'Join with Zoom', icon: 'video', style: 'primary', open: 'toast:Opens Zoom in the browser' },
     { t: 'rows', items: [
-      { title: 'Meeting ID', sub: '812 3456 7890', icon: 'copy', open: 'toast:Meeting ID copied' },
-      { title: 'Passcode', sub: 'bakes22', icon: 'copy', open: 'toast:Passcode copied' }
+      { title: 'Meeting ID', sub: '812 3456 7890', icon: 'copy', value: '', flip: { icon: 'check', value: 'Copied' } },
+      { title: 'Passcode', sub: 'bakes22', icon: 'copy', value: '', flip: { icon: 'check', value: 'Copied' } }
     ] },
-    { t: 'button', label: 'More ways to join', style: 'link', open: 'sheet:calendarEventJoinMore' },
+    { t: 'fold', title: 'More ways to join', less: 'Fewer ways to join', body: [
+      { t: 'rows', items: [ { icon: 'phone', title: '+44 20 3481 5237', sub: 'then 812 3456 7890#', open: 'toast:Opens your phone app' } ] },
+      { t: 'button', label: 'Meeting options and more numbers', style: 'link', open: 'toast:Opens Zoom in the browser' }
+    ] },
     { t: 'rows', title: '2 guests · 1 yes, 1 waiting', items: [
       { avatar: 'RK', title: 'Rajesh Kumar', sub: 'Organiser', icon: 'check' },
       { avatar: 'PH', title: 'Patel Homes', sub: 'hasn\'t answered', icon: 'circle-help' }
@@ -1817,25 +1837,14 @@ BB.sheet('calendarEvent', {
   ]
 });
 
-BB.sheet('calendarEventJoinMore', {
-  title: 'More ways to join',
-  body: [
-    { t: 'rows', items: [
-      { icon: 'phone', title: '+44 20 3481 5237', sub: 'then 812 3456 7890#', open: 'toast:Opens your phone app' }
-    ] },
-    { t: 'button', label: 'Meeting options and more numbers', style: 'link', open: 'toast:Opens Zoom in the browser' },
-    { t: 'button', label: 'Fewer ways to join', style: 'link', open: 'close' }
-  ]
-});
-
 BB.sheet('calendarEventRepeating', {
   title: 'Stand-up with Asha',
   full: true,
   body: [
     { t: 'buttons', items: [
-      { label: 'Edit event', icon: 'pencil', style: 'quiet', open: 'sheet:calendarEventEdit' },
-      { label: 'Delete event', icon: 'trash-2', style: 'quiet', open: 'sheet:calendarRemoveScope' },
-      { label: 'More options', icon: 'ellipsis', style: 'quiet', open: 'sheet:calendarEventMore' }
+      { label: 'Edit event', icon: 'pencil', style: 'quiet', open: 'close+sheet:calendarEventEdit' },
+      { label: 'Delete event', icon: 'trash-2', style: 'quiet', open: 'close+sheet:calendarRemoveScope' },
+      { label: 'More options', icon: 'ellipsis', style: 'quiet', open: 'popup:calendarEventMore' }
     ] },
     { t: 'kv', items: [['Tuesday 22 December 2026', '09:00 to 09:30']] },
     { t: 'note', icon: 'repeat', tone: 'info', text: 'Every weekday' },
@@ -1852,7 +1861,7 @@ BB.sheet('calendarEventInvite', {
   full: true,
   body: [
     { t: 'buttons', items: [
-      { label: 'More options', icon: 'ellipsis', style: 'quiet', open: 'sheet:calendarEventMore' }
+      { label: 'More options', icon: 'ellipsis', style: 'quiet', open: 'popup:calendarEventMore' }
     ] },
     { t: 'kv', items: [['Tuesday 22 December 2026', '11:00 to 12:00']] },
     { t: 'rows', items: [
@@ -1865,9 +1874,11 @@ BB.sheet('calendarEventInvite', {
       { avatar: 'OC', title: 'Oak & Co', sub: 'maybe', icon: 'circle-help' },
       { avatar: 'S', title: 'Someone', sub: 'going', icon: 'check' }
     ] },
-    { t: 'button', label: 'Show all 6', style: 'link', open: 'toast:Show all 6' },
+    { t: 'fold', title: 'Show all 6', body: [ { t: 'rows', items: [
+      { avatar: 'AS', title: 'Asha Shah', sub: 'hasn\'t answered', icon: 'circle-help' }
+    ] } ] },
     { t: 'text', text: 'Bring samples of the new range. Coffee from 10:45.' },
-    { t: 'button', label: 'Show more', style: 'link', open: 'toast:Show more' },
+    { t: 'fold', title: 'Show more', less: 'Show less', text: 'Park on Stoney Street. Tom has the stall plan and the price list for the new range.' },
     { t: 'text', text: 'rajesh@brightbakes.co.uk · Tentative\n30 minutes before', muted: true },
     { t: 'section', title: 'Going?' },
     { t: 'segmented', items: ['Yes', 'No', 'Maybe'], sel: 0 },
@@ -1875,22 +1886,18 @@ BB.sheet('calendarEventInvite', {
   ]
 });
 
-BB.sheet('calendarEventMore', {
-  title: 'More options',
-  body: [
-    { t: 'rows', items: [
-      { icon: 'copy', title: 'Duplicate', open: 'close+sheet:calendarEventAdd' },
-      { icon: 'external-link', title: 'Open in Google Calendar', open: 'close+toast:Opens Google Calendar in the browser' },
-      { icon: 'copy', title: 'Copy details', open: 'close+toast:Copied' }
-    ] }
-  ]
-});
+/* The details' "..." (CPopupMenuButton). Duplicate closes the details, then opens a new event filled in. */
+BB.popup('calendarEventMore', { items: [
+  { icon: 'copy', label: 'Duplicate', open: 'close+sheet:calendarEventAdd' },
+  { icon: 'external-link', label: 'Open in Google Calendar', open: 'toast:Opens Google Calendar in the browser' },
+  { icon: 'copy', label: 'Copy details', open: 'toast:Copied' }
+] });
 
 BB.sheet('calendarEventActions', {
   title: 'Call with Patel Homes',
   text: 'Tuesday 22 December, 14:00 to 14:30',
   actions: [
-    { label: 'Remove from the calendar', style: 'danger', open: 'dialog:calendarRemoveConfirm' },
+    { label: 'Remove from the calendar', style: 'danger', open: 'close+sheet:calendarRemoveConfirm' },
     { label: 'Cancel', style: 'secondary', open: 'close' }
   ]
 });
@@ -1898,19 +1905,19 @@ BB.sheet('calendarEventActions', {
 BB.sheet('calendarRemoveScope', {
   title: 'Remove a repeating event',
   actions: [
-    { label: 'This event', style: 'secondary', open: 'dialog:calendarRemoveConfirm' },
-    { label: 'This and following events', style: 'secondary', open: 'dialog:calendarRemoveConfirm' },
-    { label: 'All events', style: 'secondary', open: 'dialog:calendarRemoveConfirm' },
+    { label: 'This event', style: 'secondary', open: 'close+sheet:calendarRemoveConfirm' },
+    { label: 'This and following events', style: 'secondary', open: 'close+sheet:calendarRemoveConfirm' },
+    { label: 'All events', style: 'secondary', open: 'close+sheet:calendarRemoveConfirm' },
     { label: 'Cancel', style: 'quiet', open: 'close' }
   ]
 });
 
-BB.dialog('calendarRemoveConfirm', {
+BB.sheet('calendarRemoveConfirm', {
   title: 'Remove this event?',
   text: 'It comes off your calendar. This cannot be undone.',
   actions: [
-    { label: 'Cancel', open: 'close' },
-    { label: 'Remove', style: 'danger', open: 'close+toast:That\'s off your calendar.' }
+    { label: 'Remove', style: 'danger', open: 'close+toast:That\'s off your calendar.' },
+    { label: 'Cancel', style: 'quiet', open: 'close' }
   ]
 });
 
@@ -1922,10 +1929,25 @@ BB.sheet('calendarEventAdd', {
     { t: 'rows', items: [ { title: 'All day', toggle: true, on: false } ] },
     { t: 'field', label: 'Starts', kind: 'date', value: 'Tuesday 22 December 2026 · 09:00' },
     { t: 'field', label: 'Ends', kind: 'date', value: 'Tuesday 22 December 2026 · 10:00' },
-    { t: 'button', label: 'Find a time', icon: 'calendar-check', style: 'secondary', open: 'sheet:calendarFindTime' },
-    { t: 'field', label: 'Repeat', kind: 'select', value: 'Does not repeat', open: 'sheet:calendarEventRepeat' },
-    { t: 'field', label: 'Remind me', kind: 'select', value: '10 minutes before', open: 'sheet:calendarEventRemind' },
-    { t: 'field', label: 'Calendar', kind: 'select', value: 'Rajesh Kumar', open: 'sheet:calendarEventCalendar' },
+    { t: 'fold', title: 'Find a time', body: [
+      { t: 'text', text: 'Free for 60 minutes, inside your working hours, in the week from Monday 21 December:' },
+      { t: 'buttons', items: [
+        { label: 'Tue 22 Dec, 15:00', style: 'secondary', open: 'fold:close' },
+        { label: 'Wed 23 Dec, 13:00', style: 'secondary', open: 'fold:close' }
+      ] },
+      { t: 'buttons', items: [
+        { label: 'Thu 24 Dec, 10:00', style: 'secondary', open: 'fold:close' },
+        { label: 'Thu 24 Dec, 14:00', style: 'secondary', open: 'fold:close' }
+      ] },
+      { t: 'text', text: 'There were more free times that week than fit here.', muted: true },
+      { t: 'buttons', items: [
+        { label: 'Close', style: 'quiet', open: 'fold:close' },
+        { label: 'Next week', icon: 'chevron-right', style: 'quiet', open: 'toast:Looking for a time' }
+      ] }
+    ] },
+    { t: 'field', label: 'Repeat', kind: 'select', value: 'Does not repeat', open: 'popup:calendarEventRepeat' },
+    { t: 'field', label: 'Remind me', kind: 'select', value: '10 minutes before', open: 'popup:calendarEventRemind' },
+    { t: 'field', label: 'Calendar', kind: 'select', value: 'Rajesh Kumar', open: 'popup:calendarEventCalendar' },
     { t: 'field', label: 'Place' },
     { t: 'field', label: 'Video link', placeholder: 'https://meet.google.com/...' },
     { t: 'rows', items: [
@@ -1935,7 +1957,7 @@ BB.sheet('calendarEventAdd', {
     { t: 'field', label: 'Notes', kind: 'area' },
     { t: 'section', title: 'People' },
     { t: 'text', text: 'Save the event first, then add the people you want there.' },
-    { t: 'button', label: 'Save it and add people', icon: 'user-plus', style: 'secondary', open: 'sheet:calendarEventEdit' }
+    { t: 'button', label: 'Save it and add people', icon: 'user-plus', style: 'secondary', open: 'close+sheet:calendarEventEdit' }
   ],
   actions: [
     { label: 'Cancel', style: 'secondary', open: 'close' },
@@ -1943,61 +1965,17 @@ BB.sheet('calendarEventAdd', {
   ]
 });
 
-BB.sheet('calendarFindTime', {
-  title: 'Find a time',
-  body: [
-    { t: 'text', text: 'Free for 60 minutes, inside your working hours, in the week from Monday 21 December:' },
-    { t: 'buttons', items: [
-      { label: 'Tue 22 Dec, 15:00', style: 'secondary', open: 'close' },
-      { label: 'Wed 23 Dec, 13:00', style: 'secondary', open: 'close' }
-    ] },
-    { t: 'buttons', items: [
-      { label: 'Thu 24 Dec, 10:00', style: 'secondary', open: 'close' },
-      { label: 'Thu 24 Dec, 14:00', style: 'secondary', open: 'close' }
-    ] },
-    { t: 'text', text: 'There were more free times that week than fit here.', muted: true }
-  ],
-  actions: [
-    { label: 'Close', style: 'quiet', open: 'close' },
-    { label: 'Next week', style: 'secondary', open: 'toast:Looking for a time' }
-  ]
-});
+BB.popup('calendarEventRepeat', { items: [
+  { label: 'Does not repeat', check: true }, { label: 'Every day' }, { label: 'Every weekday' }, { label: 'Every week' }, { label: 'Every month' }
+] });
 
-BB.sheet('calendarEventRepeat', {
-  title: 'Repeat',
-  body: [
-    { t: 'rows', items: [
-      { title: 'Does not repeat', icon: 'check', open: 'close' },
-      { title: 'Every day', open: 'close' },
-      { title: 'Every weekday', open: 'close' },
-      { title: 'Every week', open: 'close' },
-      { title: 'Every month', open: 'close' }
-    ] }
-  ]
-});
+BB.popup('calendarEventRemind', { items: [
+  { label: 'No reminder' }, { label: '10 minutes before', check: true }, { label: '30 minutes before' }, { label: '1 hour before' }, { label: '1 day before' }
+] });
 
-BB.sheet('calendarEventRemind', {
-  title: 'Remind me',
-  body: [
-    { t: 'rows', items: [
-      { title: 'No reminder', open: 'close' },
-      { title: '10 minutes before', icon: 'check', open: 'close' },
-      { title: '30 minutes before', open: 'close' },
-      { title: '1 hour before', open: 'close' },
-      { title: '1 day before', open: 'close' }
-    ] }
-  ]
-});
-
-BB.sheet('calendarEventCalendar', {
-  title: 'Calendar',
-  body: [
-    { t: 'rows', items: [
-      { title: 'Rajesh Kumar', icon: 'check', open: 'close' },
-      { title: 'rajesh@brightbakes.co.uk', open: 'close' }
-    ] }
-  ]
-});
+BB.popup('calendarEventCalendar', { items: [
+  { label: 'Rajesh Kumar', check: true }, { label: 'rajesh@brightbakes.co.uk' }
+] });
 
 BB.sheet('calendarEventEdit', {
   title: 'Change the event',
@@ -2007,10 +1985,25 @@ BB.sheet('calendarEventEdit', {
     { t: 'rows', items: [ { title: 'All day', toggle: true, on: false } ] },
     { t: 'field', label: 'Starts', kind: 'date', value: 'Tuesday 22 December 2026 · 14:00' },
     { t: 'field', label: 'Ends', kind: 'date', value: 'Tuesday 22 December 2026 · 14:30' },
-    { t: 'button', label: 'Find a time', icon: 'calendar-check', style: 'secondary', open: 'sheet:calendarFindTime' },
-    { t: 'field', label: 'Repeat', kind: 'select', value: 'Does not repeat', open: 'sheet:calendarEventRepeat' },
-    { t: 'field', label: 'Remind me', kind: 'select', value: '10 minutes before', open: 'sheet:calendarEventRemind' },
-    { t: 'field', label: 'Calendar', kind: 'select', value: 'Rajesh Kumar', open: 'sheet:calendarEventCalendar' },
+    { t: 'fold', title: 'Find a time', body: [
+      { t: 'text', text: 'Free for 60 minutes, inside your working hours, in the week from Monday 21 December:' },
+      { t: 'buttons', items: [
+        { label: 'Tue 22 Dec, 15:00', style: 'secondary', open: 'fold:close' },
+        { label: 'Wed 23 Dec, 13:00', style: 'secondary', open: 'fold:close' }
+      ] },
+      { t: 'buttons', items: [
+        { label: 'Thu 24 Dec, 10:00', style: 'secondary', open: 'fold:close' },
+        { label: 'Thu 24 Dec, 14:00', style: 'secondary', open: 'fold:close' }
+      ] },
+      { t: 'text', text: 'There were more free times that week than fit here.', muted: true },
+      { t: 'buttons', items: [
+        { label: 'Close', style: 'quiet', open: 'fold:close' },
+        { label: 'Next week', icon: 'chevron-right', style: 'quiet', open: 'toast:Looking for a time' }
+      ] }
+    ] },
+    { t: 'field', label: 'Repeat', kind: 'select', value: 'Does not repeat', open: 'popup:calendarEventRepeat' },
+    { t: 'field', label: 'Remind me', kind: 'select', value: '10 minutes before', open: 'popup:calendarEventRemind' },
+    { t: 'field', label: 'Calendar', kind: 'select', value: 'Rajesh Kumar', open: 'popup:calendarEventCalendar' },
     { t: 'field', label: 'Place' },
     { t: 'field', label: 'Notes', kind: 'area', value: 'Talk through the January order and the late invoice INV-0001.' },
     { t: 'section', title: 'Video call' },
@@ -2031,7 +2024,7 @@ BB.sheet('calendarEventEdit', {
   actions: [
     { label: 'Cancel', style: 'secondary', open: 'close' },
     { label: 'Save', style: 'primary', open: 'close' },
-    { label: 'Delete', style: 'danger', open: 'dialog:calendarEventDelete' }
+    { label: 'Delete', style: 'danger', open: 'sheet:calendarEventDelete' }
   ]
 });
 
@@ -2048,12 +2041,12 @@ BB.sheet('calendarEventScope', {
   actions: [ { label: 'Cancel', style: 'secondary', open: 'close' } ]
 });
 
-BB.dialog('calendarEventDelete', {
+BB.sheet('calendarEventDelete', {
   title: 'Take this off your calendar?',
   text: 'It comes off your calendar. Nothing is sent to the people on it, so let them know yourself.',
   actions: [
-    { label: 'Cancel', open: 'close' },
-    { label: 'Delete', style: 'danger', open: 'close+toast:That\'s off your calendar.' }
+    { label: 'Delete', style: 'danger', open: 'close+close+toast:That\'s off your calendar.' },
+    { label: 'Cancel', style: 'quiet', open: 'close' }
   ]
 });
 
@@ -2066,10 +2059,10 @@ BB.screen('calendarExternal', {
     { t: 'text', text: 'Taking a tick off hides that calendar here and takes its events out of BossBuddy. Nothing in Google is touched, and ticking it again brings them back.', muted: true },
     { t: 'rows', items: [
       { title: 'rajesh@brightbakes.co.uk', toggle: true, on: true },
-      { title: 'Deliveries', toggle: true, on: true, open: 'dialog:calendarExternalHide' },
+      { title: 'Deliveries', toggle: true, on: true, openOff: 'sheet:calendarExternalHide', openOn: 'toast:Saved.' },
       { title: 'UK holidays (view only)', toggle: true, on: true }
     ] },
-    { t: 'button', label: 'Disconnect', style: 'link', open: 'dialog:calendarExternalDisconnect' },
+    { t: 'button', label: 'Disconnect', style: 'link', open: 'sheet:calendarExternalDisconnect' },
     { t: 'gap' },
     { t: 'card', icon: 'calendar', title: 'Outlook Calendar', text: 'The Outlook calendar comes with the Outlook mailbox. Connect Outlook in Apps, then come back here and turn its calendar on.', buttons: [
       { label: 'Connect Outlook', style: 'secondary', open: 'toast:Opens Outlook in the browser' }
@@ -2077,21 +2070,21 @@ BB.screen('calendarExternal', {
   ]
 });
 
-BB.dialog('calendarExternalHide', {
+BB.sheet('calendarExternalHide', {
   title: 'Hide "Deliveries"?',
   text: 'It stops showing here and its events are taken out of BossBuddy. Nothing in Google is touched, and ticking it again brings them back.',
   actions: [
-    { label: 'Keep it', open: 'close' },
-    { label: 'Hide it', style: 'danger', open: 'close+toast:Saved.' }
+    { label: 'Hide it', style: 'danger', open: 'close+toast:Saved.' },
+    { label: 'Keep it', style: 'quiet', open: 'close' }
   ]
 });
 
-BB.dialog('calendarExternalDisconnect', {
+BB.sheet('calendarExternalDisconnect', {
   title: 'Disconnect Google Calendar?',
   text: 'Google\'s events leave BossBuddy. Your own events stay, and nothing in Google is touched.',
   actions: [
-    { label: 'Keep it', open: 'close' },
-    { label: 'Disconnect', style: 'danger', open: 'close+toast:Disconnected. 14 Google events left BossBuddy; yours stay.' }
+    { label: 'Disconnect', style: 'danger', open: 'close+toast:Disconnected. 14 Google events left BossBuddy; yours stay.' },
+    { label: 'Keep it', style: 'quiet', open: 'close' }
   ]
 });
 
@@ -2105,8 +2098,8 @@ BB.screen('calendarBookingLinks', {
         { label: 'Copy link', icon: 'copy', style: 'quiet', open: 'toast:Copied' },
         { label: 'Share', icon: 'share', style: 'quiet', open: 'toast:Opens the share sheet' },
         { label: 'Preview', icon: 'eye', style: 'quiet', open: 'sheet:calendarBookingPeek' },
-        { label: 'Pause', icon: 'pause', style: 'quiet', open: 'toast:Paused. Nobody can book through it until you turn it back on.' },
-        { label: 'End', icon: 'trash-2', style: 'danger', open: 'dialog:calendarBookingEnd' }
+        { label: 'Pause', icon: 'pause', style: 'quiet', open: 'toast:Paused. Nobody can book through it until you turn it back on.', flip: { label: 'Turn back on', icon: 'play', style: 'quiet', open: 'toast:It is taking bookings again.' } },
+        { label: 'End', icon: 'trash-2', style: 'danger', open: 'sheet:calendarBookingEnd' }
       ] },
     { t: 'card', icon: 'link', title: 'Tasting session', badge: { label: 'Paused', tone: 'warning' },
       text: '1 hour, Tue, Thu, 10:00 to 16:00\nbossbuddy.app/book/bright-bakes/tasting-session',
@@ -2114,19 +2107,19 @@ BB.screen('calendarBookingLinks', {
         { label: 'Copy link', icon: 'copy', style: 'quiet', open: 'toast:Copied' },
         { label: 'Share', icon: 'share', style: 'quiet', open: 'toast:Opens the share sheet' },
         { label: 'Preview', icon: 'eye', style: 'quiet', open: 'sheet:calendarBookingPeekGone' },
-        { label: 'Turn back on', icon: 'play', style: 'quiet', open: 'toast:It is taking bookings again.' },
-        { label: 'End', icon: 'trash-2', style: 'danger', open: 'dialog:calendarBookingEnd' }
+        { label: 'Turn back on', icon: 'play', style: 'quiet', open: 'toast:It is taking bookings again.', flip: { label: 'Pause', icon: 'pause', style: 'quiet', open: 'toast:Paused. Nobody can book through it until you turn it back on.' } },
+        { label: 'End', icon: 'trash-2', style: 'danger', open: 'sheet:calendarBookingEnd' }
       ] },
     { t: 'button', label: 'New booking link', icon: 'plus', style: 'primary', open: 'sheet:calendarBookingNew' }
   ]
 });
 
-BB.dialog('calendarBookingEnd', {
+BB.sheet('calendarBookingEnd', {
   title: 'End "30 minute call"?',
   text: 'The link stops working for good, so anyone who has it can no longer book. Meetings already booked stay on your calendar.',
   actions: [
-    { label: 'Keep it', open: 'close' },
-    { label: 'End it', style: 'danger', open: 'close+toast:Ended. Meetings already booked stay on your calendar.' }
+    { label: 'End it', style: 'danger', open: 'close+toast:Ended. Meetings already booked stay on your calendar.' },
+    { label: 'Keep it', style: 'quiet', open: 'close' }
   ]
 });
 
@@ -2175,24 +2168,15 @@ BB.sheet('calendarBookingNew', {
       { title: 'Add a Zoom link to each booking', toggle: true, on: true },
       { title: 'Add a Google Meet link to each booking', toggle: true, on: false }
     ] },
-    { t: 'text', text: 'Times are kept in Europe/London. Each visitor sees them in their own.', muted: true }
+    { t: 'text', text: 'Times are kept in Europe/London. Each visitor sees them in their own.', muted: true },
+    { t: 'fold', title: 'See the confirmation', body: [
+      { t: 'section', title: 'What every booker gets, word for word' },
+      { t: 'article', text: 'Hi Priya,\n\nYou\'re booked in for 30 minute call with Rajesh Kumar on Wednesday 23 December at 09:00. A Zoom link is below.\n\nRajesh Kumar\nBright Bakes Ltd' },
+      { t: 'text', text: 'Only their name and the time they choose are filled in. Making the link is your yes to sending this to each person who books and proves their email.', muted: true },
+      { t: 'button', label: 'Make the link', style: 'primary', open: 'close+toast:"30 minute call" is ready. Copy the link and put it where people find you.' }
+    ] }
   ],
   actions: [
-    { label: 'See the confirmation', style: 'primary', open: 'sheet:calendarBookingConfirm' },
-    { label: 'Cancel', style: 'quiet', open: 'close' }
-  ]
-});
-
-BB.sheet('calendarBookingConfirm', {
-  title: 'New booking link',
-  full: true,
-  body: [
-    { t: 'section', title: 'What every booker gets, word for word' },
-    { t: 'article', text: 'Hi Priya,\n\nYou\'re booked in for 30 minute call with Rajesh Kumar on Wednesday 23 December at 09:00. A Zoom link is below.\n\nRajesh Kumar\nBright Bakes Ltd' },
-    { t: 'text', text: 'Only their name and the time they choose are filled in. Making the link is your yes to sending this to each person who books and proves their email.', muted: true }
-  ],
-  actions: [
-    { label: 'Make the link', style: 'primary', open: 'close+toast:"30 minute call" is ready. Copy the link and put it where people find you.' },
     { label: 'Cancel', style: 'quiet', open: 'close' }
   ]
 });
@@ -2203,13 +2187,10 @@ BB.screen('calendarVideo', {
     { t: 'intro', text: 'Zoom or Google Meet for the links on your meetings.' },
     { t: 'text', text: 'LINKS ON YOUR MEETINGS', muted: true },
     { t: 'section', title: 'Put meeting links on' },
-    { t: 'rows', items: [
-      { icon: 'circle-dot', title: 'Zoom', open: 'toast:Zoom' },
-      { icon: 'circle', title: 'Google Meet', open: 'toast:Google Meet' }
-    ] },
+    { t: 'segmented', items: ['Zoom', 'Google Meet'], sel: 0 },
     { t: 'rows', title: 'YOUR VIDEO APPS', items: [
       { icon: 'video', title: 'Zoom', badge: { label: 'Connected', tone: 'success' }, value: 'Manage', chevron: true, open: 'screen:integration' },
-      { icon: 'video', title: 'Google Meet', badge: { label: 'Connected', tone: 'success' }, value: 'Turn off', open: 'toast:Turn off' }
+      { icon: 'video', title: 'Google Meet', badge: { label: 'Connected', tone: 'success' }, value: 'Turn off', flip: { value: 'Connect' } }
     ] },
     { t: 'note', icon: 'info', tone: 'info', text: 'Uses your Google Calendar connection. Disconnect any time; Google Calendar stays connected.' },
     { t: 'rows', items: [

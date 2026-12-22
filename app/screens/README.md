@@ -112,6 +112,40 @@ store, use `toast:Opens <name> in the browser`.
 { t: 'gap' }
 ```
 
+## In-place behaviour (use these wherever the app does it in place — NOT a sheet)
+
+```js
+BB.popup('invoiceMenu', { items: [ { icon: 'pencil', label: 'Edit', open: 'screen:x' }, '-', { icon: 'trash-2', label: 'Delete', danger: true, open: 'sheet:y' } ] });
+// open it with  open: 'popup:invoiceMenu'  — drops down from the tapped button (the app's PopupMenuButton / showMenu / long-press menu)
+{ t: 'fold', title: 'How do I…?', text: 'answer', body: [ /* optional blocks */ ], open: false }   // opens in place (FAQ answers, ExpansionTile, "Show more")
+{ t: 'inline', label: 'Headline', value: 'Fresh cakes…', hint: '…', kind: 'text|area', toast: 'Saved' } // tap → edit box + Save/Cancel on the page
+{ t: 'chips', items: ['All','Unread'], sel: 0, bodies: [ [ /* blocks for All */ ], [ /* blocks for Unread */ ] ] } // switches the list below in place (same for t:'segmented')
+{ t: 'poll', question: '…', options: [ { label: 'Yes', votes: 12 } ], voted: -1, foot: '24 votes' }    // tap to vote, bars fill
+{ t: 'video', title: 'Welcome to BossBuddy', length: '1:24' }   // poster; tap opens the full-screen player (also open: 'video:<title>')
+```
+
+More in-place taps:
+- `open: 'fold:close'` (or `'fold:close+toast:Saved'`) on a button inside a fold shuts that fold.
+- `open: 'remove'` (or `'remove+toast:Removed'`) takes the tapped row/card off the page.
+- `hold: 'popup:x'` on a row, card or chat bubble (`chat.items[]`) is the long-press (450 ms); the plain tap still does `open`.
+- Buttons that change in place: `{ t:'button', label:'Follow', style:'secondary', flip:{ label:'Following', style:'primary' }, open:'toast:…' }` — each tap swaps the label/style; `open` runs on the first flip, `flip.open` on the flip back. Works in `buttons` too. Start flipped with `on:true`.
+- Rows that change their words in place: `{ title:'Meeting ID', value:'812 4471 9902', icon:'copy', flip:{ icon:'check' } }` (flip can set title, sub, value, icon). Buttons take `hold` too (Like: tap likes, hold opens the reactions).
+- `disabled:true` on a button draws the app's greyed-out, untappable button.
+- Fold extras: `less:'Show less'` (title while open), `icon`, `badge`, `group:'x'` (opening one closes the others of that group on the page).
+- Any open can end in `+toast:Words`: it does the first thing, then shows the toast (e.g. `'screen:community+toast:You left the space.'`).
+- `open: 'tab:2'` switches the top page's tab (top tabs or bottom bar, counting from 0) — e.g. a view menu.
+- `open: 'replace:<screenId>'` swaps the top page for another state of the same page, without stacking (Back goes to the page before). Use when the app changes the page in place (editing mode, deleted state).
+- switch rows: `{ toggle: true, on: true, rowOpen: 'sheet:task', openOn: 'sheet:yes', openOff: 'toast:Turned off.' }` — row tap and switch flip do different things; openOn/openOff differ by direction.
+- chat suggestion chips: `{ t:'chips', sel:-1, items: [ { label: 'Chase INV-0001', say: 'Chase INV-0001', reply: 'CAI reply words' } ] }` — sends into the chat on the page.
+- inline editors: `question: 'What should the big line say?'` is shown above the edit box.
+
+Screen with the app's own bottom bar (tabs at the foot instead of the top):
+```js
+BB.screen('community', { title: 'Community', tabs: [ { label: 'Feed', title: 'Feed', body: [...] }, ... ],
+  bottomBar: [ { icon: 'house', label: 'Feed', tab: 0 }, { icon: 'trophy', label: 'Ranks', tab: 1 },
+               { icon: 'plus', label: 'Post', primary: true, open: 'sheet:communityCompose' }, { icon: 'calendar', label: 'Events', tab: 2 }, { icon: 'users', label: 'Members', tab: 3 } ] });
+```
+
 ## Rules (Rajesh's design rules for this app)
 
 - **Words come from the app**: `cerebera-build-mobile/lib/l10n/app_en.arb`. Use the exact

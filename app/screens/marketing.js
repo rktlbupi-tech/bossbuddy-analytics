@@ -4,45 +4,116 @@
 /* SOCIAL MEDIA (marketing_screen.dart, phone: day strip)                 */
 /* ===================================================================== */
 
-BB.screen('marketing', {
+(function () {
+  /* One post as the phone's day card (_DayPostCard): a tap opens that post's own sheet.
+     "I posted it" marks it posted in place, with no toast, as the app does (haptic only). */
+  function card(p) {
+    return { t: 'card', icon: 'megaphone', title: p.ch, text: p.meta + '\n\n' + p.head + '\n' + p.desc,
+      badge: p.late ? { label: 'Late', tone: 'warning' } : undefined, open: 'sheet:' + p.id,
+      buttons: [ { label: 'Copy post', style: 'secondary', icon: 'copy', open: 'toast:Copied' },
+                 { label: 'I posted it', style: 'primary', icon: 'check', flip: { label: 'Posted', style: 'secondary' } } ] };
+  }
+  /* The post's own sheet (post_sheet.dart). "Post to …" only for Instagram and Facebook (PostToSocial);
+     "Open …" only where a share link exists (shareIntentUrl: Facebook with a published site, never Instagram or WhatsApp). */
+  function sheet(p) {
+    var tiles = [ { icon: 'copy-check', title: 'Copy both', open: 'toast:Copied' },
+                  { icon: 'share', title: 'Send it to another app', open: 'toast:Opens your phone\'s share sheet' } ];
+    if (p.ch === 'Facebook') tiles.push({ icon: 'external-link', title: 'Open Facebook', open: 'toast:Opens Facebook in the browser' });
+    tiles.push({ icon: 'pencil', title: 'Edit', open: 'sheet:marketingEdit' });
+    var body = [
+      { t: 'chips', items: [p.theme], sel: 0 },
+      { t: 'card', title: p.head, text: p.desc, buttons: [
+        { label: 'Copy the header', style: 'quiet', icon: 'copy', open: 'toast:Copied' },
+        { label: 'Copy the description', style: 'quiet', icon: 'copy', open: 'toast:Copied' } ] },
+      { t: 'note', icon: 'lock', tone: 'info', text: 'CAI never posts anything. You do, on your own account.' },
+      { t: 'tiles', cols: 2, items: tiles }
+    ];
+    if (p.ch === 'Instagram' || p.ch === 'Facebook') body.push({ t: 'button', label: 'Post to ' + p.ch, style: 'primary', icon: 'send', open: 'sheet:marketingPostTo' });
+    body.push({ t: 'button', label: 'I posted this', style: 'secondary', icon: 'check', flip: { label: 'I did not post this after all', style: 'quiet', icon: 'undo' } });
+    body.push({ t: 'button', label: 'Drop this post', style: 'danger', icon: 'trash-2', open: 'close' });
+    BB.sheet(p.id, { title: p.ch, text: 'Planned for ' + p.when, full: true, body: body });
+  }
+  var POSTS = {
+    late: { id: 'marketingPostLate', ch: 'WhatsApp', late: true, meta: 'Sat 19 Dec at 10:00 · Christmas orders', when: 'Saturday 19 December at 10:00', theme: 'Christmas orders',
+      head: 'Order your Christmas box', desc: 'Our afternoon tea boxes for Christmas week are filling up. Reply with how many you need and I will hold them for you.' },
+    tue1: { id: 'marketingPost', ch: 'Instagram', meta: '12:00 · Behind the scenes', when: 'Tuesday 22 December at 12:00', theme: 'Behind the scenes',
+      head: 'Fresh out of the oven at 6am', desc: 'Every afternoon tea cake starts before sunrise in our London kitchen. Which one would you pick first?' },
+    tue2: { id: 'marketingPostTue', ch: 'WhatsApp', meta: '17:30 · Christmas orders', when: 'Tuesday 22 December at 17:30', theme: 'Christmas orders',
+      head: 'Last collections before Christmas', desc: 'Our afternoon tea boxes can be collected until Wednesday 23 December. Reply here and I will put one aside for you.' },
+    wed: { id: 'marketingPostWed', ch: 'WhatsApp', meta: '08:00 · Christmas orders', when: 'Wednesday 23 December at 08:00', theme: 'Christmas orders',
+      head: 'Last collection day is today', desc: 'The kitchen is open until 5. Pop in for your afternoon tea box, or reply and I will keep one back.' },
+    thu: { id: 'marketingPostThu', ch: 'Instagram', meta: '11:00 · Behind the scenes', when: 'Thursday 24 December at 11:00', theme: 'Behind the scenes',
+      head: 'The last bake before Christmas', desc: 'One more tray of mince pie cakes, then the ovens rest until Monday.' },
+    sat: { id: 'marketingPostSat', ch: 'WhatsApp', meta: '10:00 · Meet the team', when: 'Saturday 26 December at 10:00', theme: 'Meet the team',
+      head: 'Back on Monday', desc: 'Thank you for a lovely year. Bright Bakes Ltd opens again on Monday 28 December.' }
+  };
+  for (var k in POSTS) sheet(POSTS[k]);
+
+  var LATE = [ { t: 'text', text: 'Late · 1 post' }, card(POSTS.late) ];
+  function none(day) { return [ { t: 'text', text: day }, { t: 'note', tone: 'info', text: 'Nothing planned for this day.' } ]; }
+  var NAMES = ['Monday', 'Tuesday', 'Wednesday', 'Thursday', 'Friday', 'Saturday', 'Sunday'];
+  var SHORT = ['Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat', 'Sun'];
+
+  /* The day strip (_DayStrip): the month, the late chip, the previous / next week arrows, then the seven days.
+     A day shows its posts in place; the arrows move the strip a week at a time (another state of the same page). */
+  function socialPage(id, month, firstDay, sel, bodies, prev, next) {
+    var items = ['1 late'];
+    for (var i = 0; i < 7; i++) items.push(SHORT[i] + ' ' + firstDay[i]);
+    BB.screen(id, {
+      hub: 'Marketing',
+      title: 'Social media',
+      actions: [
+        { icon: 'pencil', label: 'Write one', open: 'sheet:marketingCompose' },
+        { icon: 'ellipsis', label: 'More ways to add posts', open: 'popup:marketingMore' }
+      ],
+      body: [
+        { t: 'text', text: month },
+        { t: 'buttons', items: [
+          { label: 'Previous week', style: 'quiet', icon: 'chevron-left', open: 'replace:' + prev },
+          { label: 'Next week', style: 'quiet', icon: 'chevron-right', open: 'replace:' + next } ] },
+        { t: 'chips', sel: sel, items: items, bodies: [LATE].concat(bodies) }
+      ],
+      footer: [ { label: 'Plan a week', style: 'primary', icon: 'sparkles', open: 'sheet:marketingPlan' } ]
+    });
+  }
+  function emptyWeek() { return NAMES.map(function (n) { return none(n); }); }
+
+  /* This week: opens on today (Tue 22). */
+  socialPage('marketing', 'December 2026', [21, 22, 23, 24, 25, 26, 27], 2, [
+    [ { t: 'text', text: 'Monday · 1 post' },
+      { t: 'card', icon: 'megaphone', title: 'Facebook', text: "09:00 · Meet the team\n\nMeet Asha, our co-founder\nAsha tastes every batch before it leaves the kitchen. Say hello next time you collect.", badge: { label: 'Posted', tone: 'success' }, open: 'sheet:marketingPostPosted' } ],
+    [ { t: 'text', text: 'Today · 2 posts' }, card(POSTS.tue1), card(POSTS.tue2) ],
+    [ { t: 'text', text: 'Wednesday · 1 post' }, card(POSTS.wed) ],
+    [ { t: 'text', text: 'Thursday · 1 post' }, card(POSTS.thu) ],
+    none('Friday'),
+    [ { t: 'text', text: 'Saturday · 1 post' }, card(POSTS.sat) ],
+    none('Sunday')
+  ], 'marketingWeekPrev', 'marketingWeekNext');
+  /* Other weeks have nothing planned in the sample world. The farthest weeks' outer arrow redraws the same week. */
+  socialPage('marketingWeekPrev2', 'December 2026', [7, 8, 9, 10, 11, 12, 13], 1, emptyWeek(), 'marketingWeekPrev2', 'marketingWeekPrev');
+  socialPage('marketingWeekPrev', 'December 2026', [14, 15, 16, 17, 18, 19, 20], 1, emptyWeek(), 'marketingWeekPrev2', 'marketing');
+  socialPage('marketingWeekNext', 'December 2026', [28, 29, 30, 31, 1, 2, 3], 1, emptyWeek(), 'marketing', 'marketingWeekNext2');
+  socialPage('marketingWeekNext2', 'January 2027', [4, 5, 6, 7, 8, 9, 10], 1, emptyWeek(), 'marketingWeekNext', 'marketingWeekNext2');
+})();
+
+/* The "..." in the bar is a pop-up menu in the app (CPopupMenuButton), not a sheet. */
+BB.popup('marketingMore', { items: [
+  { icon: 'image-plus', label: 'Add your design', open: 'sheet:marketingDesignTools' },
+  { icon: 'bell-ring', label: 'Remind me when to post', open: 'toast:5 reminders set. I will email you at each post\'s time, with the words ready to copy.' },
+  { icon: 'notebook-text', label: 'This week\'s plan', open: 'sheet:marketingStrategy' },
+  { icon: 'users', label: 'Your accounts', open: 'sheet:marketingAccounts' }
+] });
+
+/* Social media with no posts yet (_MarketingEmpty). The app shows it on the Social media page itself, so it is URL only here. */
+BB.screen('marketingEmpty', {
   hub: 'Marketing',
   title: 'Social media',
-  actions: [
-    { icon: 'pencil', label: 'Write one', open: 'sheet:marketingCompose' },
-    { icon: 'ellipsis', label: 'More ways to add posts', open: 'sheet:marketingMore' }
-  ],
   body: [
-    { t: 'section', title: 'December 2026' },
-    { t: 'chips', items: ['Mon 21', 'Tue 22', 'Wed 23', 'Thu 24', 'Fri 25', 'Sat 26', 'Sun 27'], sel: 1 },
-    { t: 'text', text: 'Today · 2 posts' },
-    { t: 'card', icon: 'megaphone', title: 'Instagram', text: '12:00 · Behind the scenes\n\nFresh out of the oven at 6am\nEvery afternoon tea cake starts before sunrise in our London kitchen. Which one would you pick first?',
-      open: 'sheet:marketingPost',
-      buttons: [
-        { label: 'Copy post', style: 'secondary', icon: 'copy', open: 'toast:Copied' },
-        { label: 'I posted it', style: 'primary', icon: 'check', open: 'toast:Posted' }
-      ] },
-    { t: 'card', icon: 'megaphone', title: 'WhatsApp', text: '17:30 · Christmas orders\n\nLast collections before Christmas\nOur afternoon tea boxes can be collected until Wednesday 23 December. Reply here and I will put one aside for you.',
-      open: 'sheet:marketingPost',
-      buttons: [
-        { label: 'Copy post', style: 'secondary', icon: 'copy', open: 'toast:Copied' },
-        { label: 'I posted it', style: 'primary', icon: 'check', open: 'toast:Posted' }
-      ] },
-    { t: 'text', text: 'Monday · 1 post', muted: true },
-    { t: 'card', icon: 'megaphone', title: 'Facebook', text: '09:00 · Meet the team\n\nMeet Asha, our co-founder\nAsha tastes every batch before it leaves the kitchen. Say hello next time you collect.',
-      badge: { label: 'Posted', tone: 'success' }, open: 'sheet:marketingPostPosted' }
-  ],
-  footer: [ { label: 'Plan a week', style: 'primary', icon: 'sparkles', open: 'sheet:marketingPlan' } ]
-});
-
-BB.sheet('marketingMore', {
-  title: 'More ways to add posts',
-  body: [
-    { t: 'rows', items: [
-      { icon: 'image-plus', title: 'Add your design', open: 'close+sheet:marketingDesignTools' },
-      { icon: 'bell-ring', title: 'Remind me when to post', open: 'close+toast:6 reminders set. I will email you at each post\'s time, with the words ready to copy.' },
-      { icon: 'notebook-text', title: 'This week\'s plan', open: 'close+sheet:marketingStrategy' },
-      { icon: 'users', title: 'Your accounts', open: 'close+sheet:marketingAccounts' }
-    ] }
+    { t: 'empty', icon: 'megaphone', title: 'Let\'s tell the world about Bright Bakes Ltd', text: 'I will plan your week: 2 Instagram, 2 Facebook and 4 WhatsApp posts, each a header and a description ready to copy. You post them yourself, and mark each one done.' },
+    { t: 'button', label: 'Plan my week', style: 'primary', icon: 'sparkles', open: 'sheet:marketingPlan' },
+    { t: 'button', label: 'Write one myself', style: 'secondary', icon: 'pencil', open: 'sheet:marketingCompose' },
+    { t: 'button', label: 'Add your design', style: 'secondary', icon: 'image-plus', open: 'sheet:marketingDesignTools' },
+    { t: 'text', text: 'Made a design in Canva or anywhere else? Add it here and I will write the header and description for it. For more polish, ask me for high-quality posts in the chat.', muted: true }
   ]
 });
 
@@ -95,7 +166,7 @@ BB.sheet('marketingPlan', {
     { t: 'text', text: 'Anything this week is about?' },
     { t: 'text', text: 'Optional. Each one gets a post of its own. I will only use what you have told me, so I will not invent an offer or a date to fit one.', muted: true },
     { t: 'field', label: 'This week', value: 'Last Christmas collections on Wednesday', placeholder: 'e.g. we are open Sunday' },
-    { t: 'button', label: 'Add another', style: 'quiet', icon: 'plus', open: 'toast:Add another' },
+    { t: 'fold', title: 'Add another', icon: 'plus', body: [ { t: 'field', label: 'This week', placeholder: 'e.g. we are open Sunday' } ] },
     { t: 'text', text: 'CAI never posts anything. You do, on your own account.', muted: true }
   ],
   actions: [ { label: 'Plan 8 posts', style: 'primary', icon: 'sparkles', open: 'close+toast:Writing your week. This takes about a minute.' } ]
@@ -127,30 +198,6 @@ BB.sheet('marketingEdit', {
   actions: [ { label: 'Put it on the calendar', style: 'primary', open: 'close+toast:Put it on the calendar' } ]
 });
 
-BB.sheet('marketingPost', {
-  title: 'Instagram',
-  text: 'Planned for Tuesday 22 December at 12:00',
-  full: true,
-  body: [
-    { t: 'chips', items: ['Behind the scenes'], sel: 0 },
-    { t: 'card', title: 'Fresh out of the oven at 6am', text: 'Every afternoon tea cake starts before sunrise in our London kitchen. Which one would you pick first?',
-      buttons: [
-        { label: 'Copy the header', style: 'quiet', icon: 'copy', open: 'toast:Copied' },
-        { label: 'Copy the description', style: 'quiet', icon: 'copy', open: 'toast:Copied' }
-      ] },
-    { t: 'note', icon: 'lock', tone: 'info', text: 'CAI never posts anything. You do, on your own account.' },
-    { t: 'tiles', cols: 2, items: [
-      { icon: 'copy-check', title: 'Copy both', open: 'toast:Copied' },
-      { icon: 'share', title: 'Send it to another app', open: 'toast:Opens your phone\'s share sheet' },
-      { icon: 'external-link', title: 'Open Instagram', open: 'toast:Opens Instagram in the browser' },
-      { icon: 'pencil', title: 'Edit', open: 'sheet:marketingEdit' }
-    ] },
-    { t: 'button', label: 'Post to Instagram', style: 'primary', icon: 'send', open: 'sheet:marketingPostTo' },
-    { t: 'button', label: 'I posted this', style: 'secondary', icon: 'check', open: 'close+toast:Posted' },
-    { t: 'button', label: 'Drop this post', style: 'danger', icon: 'trash-2', open: 'close+toast:Drop this post' }
-  ]
-});
-
 BB.sheet('marketingPostPosted', {
   title: 'Facebook',
   text: 'You posted this on Monday 21 December',
@@ -167,8 +214,8 @@ BB.sheet('marketingPostPosted', {
       { icon: 'copy-check', title: 'Copy both', open: 'toast:Copied' },
       { icon: 'share', title: 'Send it to another app', open: 'toast:Opens your phone\'s share sheet' }
     ] },
-    { t: 'button', label: 'I did not post this after all', style: 'secondary', icon: 'undo', open: 'close+toast:Not posted yet' },
-    { t: 'button', label: 'Drop this post', style: 'danger', icon: 'trash-2', open: 'close+toast:Drop this post' }
+    { t: 'button', label: 'I did not post this after all', style: 'quiet', icon: 'undo', flip: { label: 'I posted this', style: 'primary', icon: 'check' } },
+    { t: 'button', label: 'Drop this post', style: 'danger', icon: 'trash-2', open: 'close' }
   ]
 });
 
@@ -260,8 +307,7 @@ BB.sheet('researchCustomers', {
     { t: 'card', title: 'Independent cafe, Kentish Town', text: 'A cafe that sells cake but lists no bakery of its own.\n\nReach them yourself: in person' },
     { t: 'card', title: 'Event planner, Primrose Hill', text: 'Plans weddings and parties and lists dessert tables among its services.\n\nReach them yourself: their website contact form' },
     { t: 'note', icon: 'info', tone: 'info', text: 'I hold no phone numbers and no email addresses for any of these, and I contact nobody.' },
-    { t: 'text', text: 'Some listings come from OpenStreetMap contributors.', muted: true },
-    { t: 'empty', icon: 'globe-lock', title: '', text: 'I have not found anybody around you yet. Sales is where I go looking, and whatever I find turns up here.', button: { label: 'Go to Sales', open: 'close+screen:sales' } }
+    { t: 'text', text: 'Some listings come from OpenStreetMap contributors.', muted: true }
   ]
 });
 
@@ -290,7 +336,33 @@ BB.screen('app', {
       { icon: 'lock', title: 'Basket', text: 'Comes with PRO', open: 'sheet:appLookBasket' }
     ] }
   ],
-  footer: [ { label: 'Contact us', style: 'primary', icon: 'message-circle', open: 'toast:Brilliant, Rajesh. One of our team will be in touch at rajesh@brightbakes.co.uk. I\'ve passed it on.' } ]
+  footer: [ { label: 'Contact us', style: 'primary', icon: 'message-circle', open: 'replace:appAsked' } ]
+});
+
+/* After "Contact us": the team's reply sits on the page in a green box (_Said), and the button can no longer be pressed. */
+BB.screen('appAsked', {
+  title: 'Build my app',
+  large: true,
+  body: [
+    { t: 'intro', text: 'Your app is not built yet. Look through the example looks below for ideas, then get in touch and our team builds a real one with you.' },
+    { t: 'note', tone: 'success', icon: 'check', text: 'Brilliant, Rajesh. One of our team will be in touch at rajesh@brightbakes.co.uk. I\'ve passed it on.' },
+    { t: 'section', title: 'How your app can look' },
+    { t: 'text', text: '2 of 10 on Free', muted: true },
+    { t: 'text', text: '10 example looks, each for a different kind of business. They are examples to point at, not your app - yours will wear your name, your colours and your words. Two are yours on Free; every look comes with PRO.' },
+    { t: 'tiles', cols: 2, items: [
+      { icon: 'smartphone', title: 'Crumb', text: 'Stamps · Rewards · See it bigger', open: 'sheet:appLookCrumb' },
+      { icon: 'smartphone', title: 'Brew', text: 'Order ahead · Pickup · See it bigger', open: 'sheet:appLookBrew' },
+      { icon: 'lock', title: 'Pulse', text: 'Comes with PRO', open: 'sheet:appLookPulse' },
+      { icon: 'lock', title: 'Atelier', text: 'Comes with PRO', open: 'sheet:appLookAtelier' },
+      { icon: 'lock', title: 'Bloom', text: 'Comes with PRO', open: 'sheet:appLookBloom' },
+      { icon: 'lock', title: 'Sweep', text: 'Comes with PRO', open: 'sheet:appLookSweep' },
+      { icon: 'lock', title: 'Clinic', text: 'Comes with PRO', open: 'sheet:appLookClinic' },
+      { icon: 'lock', title: 'Stay', text: 'Comes with PRO', open: 'sheet:appLookStay' },
+      { icon: 'lock', title: 'Tutor', text: 'Comes with PRO', open: 'sheet:appLookTutor' },
+      { icon: 'lock', title: 'Basket', text: 'Comes with PRO', open: 'sheet:appLookBasket' }
+    ] }
+  ],
+  footer: [ { label: 'Contact us', style: 'primary', icon: 'message-circle' } ]
 });
 
 BB.sheet('appLookCrumb', {
@@ -303,7 +375,7 @@ BB.sheet('appLookCrumb', {
     { t: 'card', icon: 'smartphone', title: 'Crumb', text: 'Three example phone screens, side by side.' },
     { t: 'text', text: '10 example looks, each for a different kind of business. They are examples to point at, not your app - yours will wear your name, your colours and your words.' }
   ],
-  actions: [ { label: 'Contact us', style: 'primary', icon: 'message-circle', open: 'close+toast:Brilliant, Rajesh. One of our team will be in touch at rajesh@brightbakes.co.uk. I\'ve passed it on.' } ]
+  actions: [ { label: 'Contact us', style: 'primary', icon: 'message-circle', open: 'close+replace:appAsked' } ]
 });
 
 BB.sheet('appLookBrew', {
@@ -316,7 +388,7 @@ BB.sheet('appLookBrew', {
     { t: 'card', icon: 'smartphone', title: 'Brew', text: 'Three example phone screens, side by side.' },
     { t: 'text', text: '10 example looks, each for a different kind of business. They are examples to point at, not your app - yours will wear your name, your colours and your words.' }
   ],
-  actions: [ { label: 'Contact us', style: 'primary', icon: 'message-circle', open: 'close+toast:Brilliant, Rajesh. One of our team will be in touch at rajesh@brightbakes.co.uk. I\'ve passed it on.' } ]
+  actions: [ { label: 'Contact us', style: 'primary', icon: 'message-circle', open: 'close+replace:appAsked' } ]
 });
 
 BB.sheet('appLookPulse', {
@@ -397,8 +469,11 @@ BB.screen('website', {
   ],
   body: [
     { t: 'rows', items: [
-      { icon: 'globe', title: 'https://bright-bakes.bossbuddy.site', badge: { label: 'Live', tone: 'success' } },
-      { icon: 'copy', title: 'Copy link', open: 'toast:Link copied.' }
+      { icon: 'globe', title: 'https://bright-bakes.bossbuddy.site', badge: { label: 'Live', tone: 'success' } }
+    ] },
+    { t: 'buttons', items: [
+      { label: 'Copy link', style: 'quiet', icon: 'copy', open: 'toast:Link copied.' },
+      { label: 'Share', style: 'quiet', icon: 'share-2', open: 'toast:Opens your phone\'s share sheet' }
     ] },
     { t: 'card', icon: 'globe', title: 'Fresh cakes for London afternoons', text: 'Baked every morning in our London kitchen and delivered to your door.\n\nWhat we do · About us · Questions · Contact' },
     { t: 'segmented', items: ['Desktop', 'Tablet', 'Phone'], sel: 2 },
@@ -409,13 +484,56 @@ BB.screen('website', {
     { t: 'buttons', items: [
       { label: 'Open live', style: 'secondary', icon: 'external-link', open: 'toast:Opens your website in the browser' },
       { label: 'Share', style: 'secondary', icon: 'share', open: 'toast:Opens your phone\'s share sheet' },
-      { label: 'Take it down', style: 'danger', icon: 'trash-2', open: 'toast:Take it down' }
+      { label: 'Take it down', style: 'danger', icon: 'trash-2', open: 'replace:websiteDown' }
     ] },
     { t: 'rows', items: [
       { icon: 'handshake', title: 'Get it with our partner', sub: 'Hostinger', chevron: true, open: 'sheet:websitePartner' }
     ] }
   ],
-  footer: [ { label: 'Published', style: 'secondary', open: 'toast:Published' } ]
+  /* "Published" is greyed out while nothing changed since it went live (_PublishBar), so it has no tap. */
+  footer: [ { label: 'Published', style: 'secondary' } ]
+});
+
+/* After "Take it down" (cubit.unpublish): the same page, now a draft nobody can see. Publishing swaps it back. */
+BB.screen('websiteDown', {
+  hub: 'Website',
+  title: 'Your website',
+  actions: [
+    { icon: 'inbox', label: 'Messages', open: 'screen:websiteMessages' },
+    { icon: 'fullscreen', label: 'Full size', open: 'screen:websiteFull' }
+  ],
+  body: [
+    { t: 'rows', items: [
+      { icon: 'globe', title: 'https://bright-bakes.bossbuddy.site', badge: { label: 'Draft', tone: 'warning' } }
+    ] },
+    { t: 'card', icon: 'globe', title: 'Fresh cakes for London afternoons', text: 'Baked every morning in our London kitchen and delivered to your door.\n\nWhat we do · About us · Questions · Contact' },
+    { t: 'segmented', items: ['Desktop', 'Tablet', 'Phone'], sel: 2 },
+    { t: 'buttons', items: [
+      { label: 'Edit', style: 'primary', icon: 'pencil', open: 'sheet:websiteEdit' },
+      { label: 'Template', style: 'secondary', icon: 'palette', open: 'sheet:websiteLook' }
+    ] },
+    { t: 'rows', items: [
+      { icon: 'handshake', title: 'Get it with our partner', sub: 'Hostinger', chevron: true, open: 'sheet:websitePartner' }
+    ] }
+  ],
+  footer: [ { label: 'Publish my website', style: 'primary', open: 'replace:website' } ]
+});
+
+/* No site yet (_NoSite). The app shows these on the Your website page itself before a site exists, so they are URL only here. */
+BB.screen('websiteNoSite', {
+  hub: 'Website',
+  title: 'Your website',
+  body: [
+    { t: 'note', tone: 'info', icon: 'info', text: 'The site needs a company name first. Want to pick one on Company, then I will draft the page?', action: { label: 'Open your company', open: 'screen:companyRecord' } }
+  ]
+});
+
+BB.screen('websiteBuilding', {
+  hub: 'Website',
+  title: 'Your website',
+  body: [
+    { t: 'empty', icon: 'loader', title: 'Building your website', text: 'I\'m putting it together from what you\'ve told me about your business. It only takes a few seconds.' }
+  ]
 });
 
 BB.sheet('websitePartner', {
@@ -447,8 +565,7 @@ BB.screen('websiteMessages', {
     { t: 'text', text: 'What visitors wrote from your contact form.', muted: true },
     { t: 'card', icon: 'mail', title: 'Priya Patel', text: 'priya@patelhomes.co.uk · 07700 900412\n\nDo you deliver to Wembley? We would like cakes for an office party of 30 on 8 January.', value: '21 Dec' },
     { t: 'card', icon: 'mail', title: 'Someone', text: 'Are your celebration cakes nut free?', value: '17 Dec' },
-    { t: 'card', icon: 'mail', title: 'Green Leaf Cafe', text: 'hello@greenleafcafe.co.uk\n\nCan we move our January box to the 5th instead of the 2nd?', value: '12 Dec' },
-    { t: 'empty', icon: 'inbox', title: 'No messages yet', text: 'When someone writes to you from your website\'s contact form, it lands here.' }
+    { t: 'card', icon: 'mail', title: 'Green Leaf Cafe', text: 'hello@greenleafcafe.co.uk\n\nCan we move our January box to the 5th instead of the 2nd?', value: '12 Dec' }
   ]
 });
 
@@ -456,6 +573,7 @@ BB.sheet('websiteEdit', {
   title: 'Edit your site',
   full: true,
   body: [
+    /* Every field edits in place in the app (_FieldRow): tap it, the box opens under it with Save and Cancel. */
     { t: 'section', title: 'Picture' },
     { t: 'text', text: 'One photo across the top. Your own work, your shop, your team. Without one, you get a drawing instead.', muted: true },
     { t: 'card', icon: 'image-off', text: 'No picture yet, so the top of your site shows a drawing.', buttons: [ { label: 'Add a picture', style: 'secondary', icon: 'image', open: 'sheet:websitePhoto' } ] },
@@ -463,17 +581,13 @@ BB.sheet('websiteEdit', {
 
     { t: 'section', title: 'Header' },
     { t: 'text', text: 'The first thing a visitor reads.', muted: true },
-    { t: 'rows', items: [
-      { title: 'Headline', sub: 'Fresh cakes for London afternoons', icon: 'pencil', open: 'sheet:websiteEditHeadline' },
-      { title: 'Under it', sub: 'Baked every morning in our London kitchen and delivered to your door.', icon: 'pencil', open: 'sheet:websiteEditSubhead' },
-      { title: 'Button', sub: 'Get in touch', icon: 'pencil', open: 'sheet:websiteEditButton' }
-    ] },
+    { t: 'inline', label: 'Headline', question: 'What should the big line say?', value: "Fresh cakes for London afternoons", save: 'Save', cancel: 'Cancel' },
+    { t: 'inline', label: 'Under it', question: 'And the line under it?', value: "Baked every morning in our London kitchen and delivered to your door.", save: 'Save', cancel: 'Cancel' },
+    { t: 'inline', label: 'Button', question: 'What should the button say?', value: "Get in touch", hint: "This labels the button on your contact section. A few words: 'Message me', 'Get in touch'.", save: 'Save', cancel: 'Cancel' },
 
     { t: 'section', title: 'About' },
-    { t: 'rows', items: [
-      { title: 'Section heading', sub: 'About us', icon: 'pencil', open: 'sheet:websiteEditAboutTitle' },
-      { title: 'About you', sub: 'Bright Bakes Ltd is a small London bakery started by Rajesh Kumar and Asha Shah…', icon: 'pencil', open: 'sheet:websiteEditAbout' }
-    ] },
+    { t: 'inline', label: 'Section heading', question: 'What should that section be called?', value: "About us", save: 'Save', cancel: 'Cancel' },
+    { t: 'inline', label: 'About you', question: 'What should the About bit say?', value: "Bright Bakes Ltd is a small London bakery started by Rajesh Kumar and Asha Shah. We bake every morning and deliver the same day.", hint: "Write as much as you like - this is the one place to tell your story in full.", kind: 'area', save: 'Save', cancel: 'Cancel' },
 
     { t: 'section', title: 'What you do' },
     { t: 'text', text: 'Two or three things you offer. Keep each one short.', muted: true },
@@ -482,17 +596,27 @@ BB.sheet('websiteEdit', {
       { title: 'Celebration cakes', sub: 'Birthdays, weddings and everything in between.' },
       { title: 'Office deliveries', sub: 'Fresh to your door across London.' }
     ] },
-    { t: 'button', label: 'Edit these', style: 'secondary', icon: 'pencil', open: 'sheet:websiteEditServices' },
+    { t: 'fold', title: 'Edit these', body: [
+      { t: 'field', label: 'Thing 1', value: 'Afternoon tea cakes', placeholder: 'What it\'s called' },
+      { t: 'field', label: 'Thing 1 description', value: 'A monthly box of seasonal cakes for your office or cafe.', placeholder: 'One short line about it (optional)' },
+      { t: 'button', label: 'Remove thing 1', style: 'quiet', icon: 'x', open: 'toast:Remove thing 1' },
+      { t: 'field', label: 'Thing 2', value: 'Celebration cakes', placeholder: 'What it\'s called' },
+      { t: 'field', label: 'Thing 2 description', value: 'Birthdays, weddings and everything in between.', placeholder: 'One short line about it (optional)' },
+      { t: 'field', label: 'Thing 3', value: 'Office deliveries', placeholder: 'What it\'s called' },
+      { t: 'field', label: 'Thing 3 description', value: 'Fresh to your door across London.', placeholder: 'One short line about it (optional)' },
+      { t: 'fold', title: 'Add another', icon: 'plus', body: [
+        { t: 'field', label: 'Thing 4', placeholder: 'What it\'s called' },
+        { t: 'field', label: 'Thing 4 description', placeholder: 'One short line about it (optional)' } ] },
+      { t: 'buttons', items: [ { label: 'Save', style: 'primary', open: 'fold:close' }, { label: 'Cancel', style: 'quiet', open: 'fold:close' } ] }
+    ] },
 
     { t: 'section', title: 'Contact' },
     { t: 'text', text: 'How people reach you. The law needs an email and an address. · 4 of 5 added', muted: true },
-    { t: 'rows', items: [
-      { title: 'Email', sub: 'hello@brightbakes.co.uk', icon: 'pencil', open: 'sheet:websiteEditEmail' },
-      { title: 'Phone', sub: '020 7946 0321', icon: 'pencil', open: 'sheet:websiteEditPhone' },
-      { title: 'When you are open', sub: 'Monday to Saturday, 8 to 5', icon: 'pencil', open: 'sheet:websiteEditHours' },
-      { title: 'What it costs', sub: 'Afternoon tea cakes from £180 a month', icon: 'pencil', open: 'sheet:websiteEditPrice' },
-      { title: 'Reviews link', sub: 'Add this', icon: 'pencil', open: 'sheet:websiteEditReviews' }
-    ] },
+    { t: 'inline', label: 'Email', question: 'Which email should go on the site?', value: "hello@brightbakes.co.uk", hint: "This goes on a public page. Use one you are happy for strangers to have - not necessarily the one you sign in with.", save: 'Save', cancel: 'Cancel' },
+    { t: 'inline', label: 'Phone', question: 'A number people can ring?', value: "020 7946 0321", hint: "Optional. It becomes a tap-to-call button on a phone.", save: 'Save', cancel: 'Cancel' },
+    { t: 'inline', label: 'When you are open', question: 'When are you open?', value: "Monday to Saturday, 8 to 5", hint: "Optional. Plain words are fine: Tuesday to Saturday, 9 to 5.", save: 'Save', cancel: 'Cancel' },
+    { t: 'inline', label: 'What it costs', question: 'Roughly what does it cost?', value: "Afternoon tea cakes from £180 a month", hint: "Optional, and a rough answer helps: people leave a site that hides its prices.", save: 'Save', cancel: 'Cancel' },
+    { t: 'inline', label: 'Reviews link', question: 'A link to your reviews?', value: '', placeholder: 'Add this', hint: 'Optional. A Google or Trustpilot page, so people can read what others said.', save: 'Save', cancel: 'Cancel' },
 
     { t: 'section', title: 'Questions people ask' },
     { t: 'text', text: 'Six to start you off. Answer the ones that fit, reword them, or delete what does not apply.', muted: true },
@@ -502,68 +626,23 @@ BB.sheet('websiteEdit', {
       { title: 'Do you cater for allergies?', sub: 'Waiting for your answer, so it is not on your site.' },
       { title: 'Can I change my monthly box?', sub: 'Waiting for your answer, so it is not on your site.' }
     ] },
-    { t: 'button', label: 'Edit the questions', style: 'secondary', icon: 'pencil', open: 'sheet:websiteEditFaqs' },
+    { t: 'fold', title: 'Edit the questions', body: [
+      { t: 'field', label: 'Question 1', value: 'Do you deliver?', placeholder: 'The question, as people ask it' },
+      { t: 'field', label: 'Answer to question 1', kind: 'area', value: 'Yes, across London, Monday to Saturday.', placeholder: 'Your answer, in your own words' },
+      { t: 'field', label: 'Question 2', value: 'How far ahead should I order?', placeholder: 'The question, as people ask it' },
+      { t: 'field', label: 'Answer to question 2', kind: 'area', value: 'Two days for a box, a week for a celebration cake.', placeholder: 'Your answer, in your own words' },
+      { t: 'field', label: 'Question 3', value: 'Do you cater for allergies?', placeholder: 'The question, as people ask it' },
+      { t: 'field', label: 'Answer to question 3', kind: 'area', placeholder: 'Your answer, in your own words', hint: 'Only you can answer this one. It stays off your site until you do.' },
+      { t: 'button', label: 'Remove question 3', style: 'quiet', icon: 'x', open: 'toast:Remove question 3' },
+      { t: 'fold', title: 'Add another', icon: 'plus', body: [
+        { t: 'field', label: 'Question 4', placeholder: 'The question, as people ask it' },
+        { t: 'field', label: 'Answer to question 4', kind: 'area', placeholder: 'Your answer, in your own words' } ] },
+      { t: 'buttons', items: [ { label: 'Save', style: 'primary', open: 'fold:close' }, { label: 'Cancel', style: 'quiet', open: 'fold:close' } ] }
+    ] },
 
     { t: 'section', title: 'Closing' },
-    { t: 'rows', items: [
-      { title: 'Closing line', sub: 'Thank you for choosing a small London bakery.', icon: 'pencil', open: 'sheet:websiteEditClosing' }
-    ] }
+    { t: 'inline', label: 'Closing line', question: 'Anything to end on?', value: "Thank you for choosing a small London bakery.", hint: "Optional. One warm sentence.", save: 'Save', cancel: 'Cancel' }
   ]
-});
-
-BB.sheet('websiteEditHeadline', { title: 'What should the big line say?', body: [ { t: 'field', label: 'Headline', value: 'Fresh cakes for London afternoons' } ],
-  actions: [ { label: 'Save', style: 'primary', open: 'close+toast:Saving…' }, { label: 'Cancel', style: 'quiet', open: 'close' } ] });
-BB.sheet('websiteEditSubhead', { title: 'And the line under it?', body: [ { t: 'field', label: 'Under it', value: 'Baked every morning in our London kitchen and delivered to your door.' } ],
-  actions: [ { label: 'Save', style: 'primary', open: 'close+toast:Saving…' }, { label: 'Cancel', style: 'quiet', open: 'close' } ] });
-BB.sheet('websiteEditButton', { title: 'What should the button say?', body: [ { t: 'field', label: 'Button', value: 'Get in touch', placeholder: 'Get in touch', hint: 'This labels the button on your contact section. A few words: \'Message me\', \'Get in touch\'.' } ],
-  actions: [ { label: 'Save', style: 'primary', open: 'close+toast:Saving…' }, { label: 'Cancel', style: 'quiet', open: 'close' } ] });
-BB.sheet('websiteEditAboutTitle', { title: 'What should that section be called?', body: [ { t: 'field', label: 'Section heading', value: 'About us' } ],
-  actions: [ { label: 'Save', style: 'primary', open: 'close+toast:Saving…' }, { label: 'Cancel', style: 'quiet', open: 'close' } ] });
-BB.sheet('websiteEditAbout', { title: 'What should the About bit say?', full: true, body: [ { t: 'field', label: 'About you', kind: 'area', value: 'Bright Bakes Ltd is a small London bakery started by Rajesh Kumar and Asha Shah. We bake every morning and deliver the same day.', hint: 'Write as much as you like - this is the one place to tell your story in full.' } ],
-  actions: [ { label: 'Save', style: 'primary', open: 'close+toast:Saving…' }, { label: 'Cancel', style: 'quiet', open: 'close' } ] });
-BB.sheet('websiteEditEmail', { title: 'Which email should go on the site?', body: [ { t: 'field', label: 'Email', kind: 'email', value: 'hello@brightbakes.co.uk', placeholder: 'hello@yourbusiness.co.uk', hint: 'This goes on a public page. Use one you are happy for strangers to have - not necessarily the one you sign in with.' } ],
-  actions: [ { label: 'Save', style: 'primary', open: 'close+toast:Saving…' }, { label: 'Cancel', style: 'quiet', open: 'close' } ] });
-BB.sheet('websiteEditPhone', { title: 'A number people can ring?', body: [ { t: 'field', label: 'Phone', kind: 'phone', value: '020 7946 0321', hint: 'Optional. It becomes a tap-to-call button on a phone.' } ],
-  actions: [ { label: 'Save', style: 'primary', open: 'close+toast:Saving…' }, { label: 'Cancel', style: 'quiet', open: 'close' } ] });
-BB.sheet('websiteEditHours', { title: 'When are you open?', body: [ { t: 'field', label: 'When you are open', value: 'Monday to Saturday, 8 to 5', hint: 'Optional. Plain words are fine: Tuesday to Saturday, 9 to 5.' } ],
-  actions: [ { label: 'Save', style: 'primary', open: 'close+toast:Saving…' }, { label: 'Cancel', style: 'quiet', open: 'close' } ] });
-BB.sheet('websiteEditPrice', { title: 'Roughly what does it cost?', body: [ { t: 'field', label: 'What it costs', value: 'Afternoon tea cakes from £180 a month', hint: 'Optional, and a rough answer helps: people leave a site that hides its prices.' } ],
-  actions: [ { label: 'Save', style: 'primary', open: 'close+toast:Saving…' }, { label: 'Cancel', style: 'quiet', open: 'close' } ] });
-BB.sheet('websiteEditReviews', { title: 'A link to your reviews?', body: [ { t: 'field', label: 'Reviews link', placeholder: 'https://', hint: 'Optional. A Google or Trustpilot page, so people can read what others said.' } ],
-  actions: [ { label: 'Save', style: 'primary', open: 'close+toast:Saving…' }, { label: 'Cancel', style: 'quiet', open: 'close' } ] });
-BB.sheet('websiteEditClosing', { title: 'Anything to end on?', body: [ { t: 'field', label: 'Closing line', value: 'Thank you for choosing a small London bakery.', hint: 'Optional. One warm sentence.' } ],
-  actions: [ { label: 'Save', style: 'primary', open: 'close+toast:Saving…' }, { label: 'Cancel', style: 'quiet', open: 'close' } ] });
-
-BB.sheet('websiteEditServices', {
-  title: 'What you do',
-  full: true,
-  body: [
-    { t: 'field', label: 'Thing 1', value: 'Afternoon tea cakes', placeholder: 'What it\'s called' },
-    { t: 'field', label: 'Thing 1 description', value: 'A monthly box of seasonal cakes for your office or cafe.', placeholder: 'One short line about it (optional)' },
-    { t: 'button', label: 'Remove thing 1', style: 'quiet', icon: 'x', open: 'toast:Remove thing 1' },
-    { t: 'field', label: 'Thing 2', value: 'Celebration cakes', placeholder: 'What it\'s called' },
-    { t: 'field', label: 'Thing 2 description', value: 'Birthdays, weddings and everything in between.', placeholder: 'One short line about it (optional)' },
-    { t: 'field', label: 'Thing 3', value: 'Office deliveries', placeholder: 'What it\'s called' },
-    { t: 'field', label: 'Thing 3 description', value: 'Fresh to your door across London.', placeholder: 'One short line about it (optional)' },
-    { t: 'button', label: 'Add another', style: 'quiet', icon: 'plus', open: 'toast:Add another' }
-  ],
-  actions: [ { label: 'Save', style: 'primary', open: 'close+toast:Saving…' }, { label: 'Cancel', style: 'quiet', open: 'close' } ]
-});
-
-BB.sheet('websiteEditFaqs', {
-  title: 'Questions people ask',
-  full: true,
-  body: [
-    { t: 'field', label: 'Question 1', value: 'Do you deliver?', placeholder: 'The question, as people ask it' },
-    { t: 'field', label: 'Answer to question 1', kind: 'area', value: 'Yes, across London, Monday to Saturday.', placeholder: 'Your answer, in your own words' },
-    { t: 'field', label: 'Question 2', value: 'How far ahead should I order?', placeholder: 'The question, as people ask it' },
-    { t: 'field', label: 'Answer to question 2', kind: 'area', value: 'Two days for a box, a week for a celebration cake.', placeholder: 'Your answer, in your own words' },
-    { t: 'field', label: 'Question 3', value: 'Do you cater for allergies?', placeholder: 'The question, as people ask it' },
-    { t: 'field', label: 'Answer to question 3', kind: 'area', placeholder: 'Your answer, in your own words', hint: 'Only you can answer this one. It stays off your site until you do.' },
-    { t: 'button', label: 'Remove question 3', style: 'quiet', icon: 'x', open: 'toast:Remove question 3' },
-    { t: 'button', label: 'Add another', style: 'quiet', icon: 'plus', open: 'toast:Add another' }
-  ],
-  actions: [ { label: 'Save', style: 'primary', open: 'close+toast:Saving…' }, { label: 'Cancel', style: 'quiet', open: 'close' } ]
 });
 
 BB.sheet('websitePhoto', {
@@ -592,18 +671,23 @@ BB.sheet('websiteLook', {
 });
 
 BB.sheet('websiteLookClean', { title: 'Clean', body: [
+  { t: 'text', text: 'Crisp, light and precise. Suits trades, services and anything professional.' },
   { t: 'text', text: 'Put your site in any look, and switch as often as you like. Your words stay exactly as they are. Clean is one of them, and it comes with PRO. Your site keeps the look it has until you choose.' },
   { t: 'card', icon: 'sparkles', tone: 'brand', title: 'PRO', text: 'You pay through the App Store, never here. Nothing you’ve made is ever lost.', buttons: [ { label: 'Upgrade to PRO', style: 'primary', open: 'close+screen:plan' }, { label: 'Skip for now', style: 'quiet', open: 'close' } ] } ] });
 BB.sheet('websiteLookWarm', { title: 'Warm', body: [
+  { t: 'text', text: 'Soft and friendly, with a proper serif. Suits food, craft and care.' },
   { t: 'text', text: 'Put your site in any look, and switch as often as you like. Your words stay exactly as they are. Warm is one of them, and it comes with PRO. Your site keeps the look it has until you choose.' },
   { t: 'card', icon: 'sparkles', tone: 'brand', title: 'PRO', text: 'You pay through the App Store, never here. Nothing you’ve made is ever lost.', buttons: [ { label: 'Upgrade to PRO', style: 'primary', open: 'close+screen:plan' }, { label: 'Skip for now', style: 'quiet', open: 'close' } ] } ] });
 BB.sheet('websiteLookNight', { title: 'Night', body: [
+  { t: 'text', text: 'Dark and confident, lit by your colour. Suits studios and agencies.' },
   { t: 'text', text: 'Put your site in any look, and switch as often as you like. Your words stay exactly as they are. Night is one of them, and it comes with PRO. Your site keeps the look it has until you choose.' },
   { t: 'card', icon: 'sparkles', tone: 'brand', title: 'PRO', text: 'You pay through the App Store, never here. Nothing you’ve made is ever lost.', buttons: [ { label: 'Upgrade to PRO', style: 'primary', open: 'close+screen:plan' }, { label: 'Skip for now', style: 'quiet', open: 'close' } ] } ] });
 BB.sheet('websiteLookEditorial', { title: 'Editorial', body: [
+  { t: 'text', text: 'Big type laid out like a magazine. Suits writers, coaches and consultants.' },
   { t: 'text', text: 'Put your site in any look, and switch as often as you like. Your words stay exactly as they are. Editorial is one of them, and it comes with PRO. Your site keeps the look it has until you choose.' },
   { t: 'card', icon: 'sparkles', tone: 'brand', title: 'PRO', text: 'You pay through the App Store, never here. Nothing you’ve made is ever lost.', buttons: [ { label: 'Upgrade to PRO', style: 'primary', open: 'close+screen:plan' }, { label: 'Skip for now', style: 'quiet', open: 'close' } ] } ] });
 BB.sheet('websiteLookShopfront', { title: 'Shopfront', body: [
+  { t: 'text', text: 'Bright and bold, built around what you sell. Suits shops and makers.' },
   { t: 'text', text: 'Put your site in any look, and switch as often as you like. Your words stay exactly as they are. Shopfront is one of them, and it comes with PRO. Your site keeps the look it has until you choose.' },
   { t: 'card', icon: 'sparkles', tone: 'brand', title: 'PRO', text: 'You pay through the App Store, never here. Nothing you’ve made is ever lost.', buttons: [ { label: 'Upgrade to PRO', style: 'primary', open: 'close+screen:plan' }, { label: 'Skip for now', style: 'quiet', open: 'close' } ] } ] });
 
@@ -619,7 +703,7 @@ BB.screen('store', {
     { t: 'section', title: 'How do you want to launch your store?' },
     { t: 'card', icon: 'map', title: 'Set it up on a platform you choose', badge: { label: 'Your way', tone: 'brand' },
       text: 'Answer two quick questions and get the steps in order: where it lives, what you must tell customers, the privacy policy, and when VAT starts. You do each step yourself.\n\nThis is a guide. It builds nothing and sends nobody anything.',
-      buttons: [ { label: 'I\'ll do it myself', style: 'secondary', icon: 'arrow-down', open: 'screen:storeGuide' } ] },
+      buttons: [ { label: 'I\'ll do it myself', style: 'primary', icon: 'arrow-down', open: 'screen:storeGuide' } ] },
     { t: 'card', icon: 'store', title: 'Build and launch it with Shopify', badge: { label: 'Our partner', tone: 'info' },
       text: 'Build an online shop to sell your products, with a cart and a way to be paid. BossBuddy does not build shops, so this is the way to get one.\n\nShopify is a BossBuddy partner. We may earn a fee if you sign up, at no extra cost to you.',
       buttons: [ { label: 'Open Shopify', style: 'primary', icon: 'external-link', open: 'toast:Opens Shopify in the browser' } ] }
@@ -634,9 +718,9 @@ BB.screen('storeGuide', {
     { t: 'section', title: 'What kind of business will run the shop?' },
     { t: 'text', text: 'A limited company has to show more on its website.', muted: true },
     { t: 'rows', items: [
-      { title: 'A limited company', chevron: true, open: 'screen:storeGuideSell' },
-      { title: 'A sole trader or a partnership', chevron: true, open: 'screen:storeGuideSell' },
-      { title: 'I have not set the business up yet', chevron: true, open: 'screen:storeGuideSell' }
+      { title: 'A limited company', chevron: true, open: 'replace:storeGuideSell' },
+      { title: 'A sole trader or a partnership', chevron: true, open: 'replace:storeGuideSell' },
+      { title: 'I have not set the business up yet', chevron: true, open: 'replace:storeGuideSell' }
     ] },
     { t: 'button', label: 'Close the guide', style: 'quiet', open: 'back' },
     { t: 'text', text: 'A guide, not advice. It follows the official pages, and the official pages decide.', muted: true }
@@ -650,10 +734,10 @@ BB.screen('storeGuideSell', {
     { t: 'section', title: 'What will you sell?' },
     { t: 'text', text: 'The rules on delivery and cancelling are written for goods you send to customers.', muted: true },
     { t: 'rows', items: [
-      { title: 'Goods I send to customers', chevron: true, open: 'screen:storeGuidePlan' },
-      { title: 'Services, bookings or downloads', chevron: true, open: 'screen:storeGuidePlan' }
+      { title: 'Goods I send to customers', chevron: true, open: 'replace:storeGuidePlan' },
+      { title: 'Services, bookings or downloads', chevron: true, open: 'replace:storeGuidePlan' }
     ] },
-    { t: 'button', label: 'Back', style: 'quiet', open: 'back' },
+    { t: 'button', label: 'Back', style: 'quiet', open: 'replace:storeGuide' },
     { t: 'text', text: 'A guide, not advice. It follows the official pages, and the official pages decide.', muted: true }
   ]
 });
@@ -681,7 +765,7 @@ BB.screen('storeGuidePlan', {
       buttons: [ { label: 'Register for VAT (opens in your browser)', style: 'link', open: 'toast:Opens GOV.UK in the browser' } ] },
     { t: 'button', label: 'Ask CAI about this', style: 'primary', icon: 'message-circle', open: 'chat' },
     { t: 'text', text: 'CAI takes your answers with you, so you do not start again.', muted: true },
-    { t: 'button', label: 'Start again', style: 'quiet', open: 'screen:storeGuide' },
+    { t: 'button', label: 'Start again', style: 'quiet', open: 'replace:storeGuide' },
     { t: 'text', text: 'A guide, not advice. It follows the official pages, and the official pages decide.', muted: true }
   ]
 });
@@ -698,44 +782,80 @@ BB.screen('email', {
   ],
   tabs: [
     { label: 'Sent by BossBuddy', body: [
-      { t: 'chips', items: ['All', 'Drafts', 'Sent', 'Not sent'], sel: 0 },
-      { t: 'rows', title: 'WAITING TO SEND', items: [
-        { avatar: 'PH', title: 'Patel Homes', sub: 'Invoice INV-0001 is 9 days late · Draft - not sent yet', value: 'Draft', open: 'screen:emailLetterDraft' }
-      ] },
-      { t: 'buttons', items: [
-        { label: 'Later', style: 'secondary', icon: 'calendar-clock', open: 'sheet:emailSchedule' },
-        { label: 'Send', style: 'primary', icon: 'send', open: 'toast:Sent' }
-      ] },
-      { t: 'rows', title: 'DECEMBER 2026', items: [
-        { avatar: 'GL', title: 'Green Leaf Cafe', sub: 'Your afternoon tea cakes for January · Delivered', value: '18 Dec', open: 'screen:emailLetter' },
-        { avatar: 'OC', title: 'Oak & Co', sub: 'Thank you for your order · Delivered', value: '15 Dec', open: 'screen:emailLetter' },
-        { avatar: 'AS', title: 'Asha Shah', sub: 'Christmas rota for the kitchen · Sent', value: '9 Dec', open: 'screen:emailLetter' }
-      ] },
-      { t: 'rows', title: 'NOVEMBER 2026', items: [
-        { avatar: 'PH', title: 'Patel Homes', sub: 'Invoice INV-0001 from Bright Bakes Ltd · Delivered', value: '13 Nov', open: 'screen:emailLetter' }
-      ] },
-      { t: 'text', text: '5 emails · page 1 of 1', muted: true },
-      { t: 'buttons', items: [
-        { label: 'Newer', style: 'quiet', open: 'toast:Newer' },
-        { label: 'Older', style: 'quiet', open: 'toast:Older' }
+      /* The folder chips refetch the list for that folder (EmailCubit.pickFolder), so each chip has its own list here. */
+      { t: 'chips', sel: 0, items: ['All', 'Drafts', 'Sent', 'Not sent'], bodies: [
+        [ { t: 'text', text: 'WAITING TO SEND', muted: true },
+        /* Send: the list reloads and the draft leaves "Waiting to send" (EmailCubit.sendDraft). No toast in the app. */
+        { t: 'card', rows: [ { avatar: 'PH', title: 'Patel Homes', sub: 'Invoice INV-0001 is 9 days late · Draft - not sent yet', value: 'Draft', open: 'screen:emailLetterDraft' } ],
+          buttons: [ { label: 'Later', style: 'secondary', icon: 'calendar-clock', open: 'sheet:emailSchedule' }, { label: 'Send', style: 'primary', icon: 'send', open: 'remove' } ] },
+        { t: 'rows', title: 'DECEMBER 2026', items: [
+          { avatar: 'GL', title: 'Green Leaf Cafe', sub: 'Your afternoon tea cakes for January · Delivered', value: '18 Dec', open: 'screen:emailLetter' },
+          { avatar: 'OC', title: 'Oak & Co', sub: 'Thank you for your order · Delivered', value: '15 Dec', open: 'screen:emailLetter' },
+          { avatar: 'AS', title: 'Asha Shah', sub: 'Christmas rota for the kitchen · Sent', value: '9 Dec', open: 'screen:emailLetter' }
+        ] },
+        { t: 'rows', title: 'NOVEMBER 2026', items: [
+          { avatar: 'PH', title: 'Patel Homes', sub: 'Invoice INV-0001 from Bright Bakes Ltd · Delivered', value: '13 Nov', open: 'screen:emailLetter' }
+        ] },
+        { t: 'text', text: '5 emails · page 1 of 1', muted: true },
+        { t: 'buttons', items: [ { label: 'Newer', style: 'quiet', open: 'toast:Newer' }, { label: 'Older', style: 'quiet', open: 'toast:Older' } ] } ],
+        [ { t: 'text', text: 'WAITING TO SEND', muted: true },
+        /* Send: the list reloads and the draft leaves "Waiting to send" (EmailCubit.sendDraft). No toast in the app. */
+        { t: 'card', rows: [ { avatar: 'PH', title: 'Patel Homes', sub: 'Invoice INV-0001 is 9 days late · Draft - not sent yet', value: 'Draft', open: 'screen:emailLetterDraft' } ],
+          buttons: [ { label: 'Later', style: 'secondary', icon: 'calendar-clock', open: 'sheet:emailSchedule' }, { label: 'Send', style: 'primary', icon: 'send', open: 'remove' } ] },
+        { t: 'text', text: '1 email · page 1 of 1', muted: true },
+        { t: 'buttons', items: [ { label: 'Newer', style: 'quiet', open: 'toast:Newer' }, { label: 'Older', style: 'quiet', open: 'toast:Older' } ] } ],
+        [ { t: 'rows', title: 'DECEMBER 2026', items: [
+          { avatar: 'GL', title: 'Green Leaf Cafe', sub: 'Your afternoon tea cakes for January · Delivered', value: '18 Dec', open: 'screen:emailLetter' },
+          { avatar: 'OC', title: 'Oak & Co', sub: 'Thank you for your order · Delivered', value: '15 Dec', open: 'screen:emailLetter' },
+          { avatar: 'AS', title: 'Asha Shah', sub: 'Christmas rota for the kitchen · Sent', value: '9 Dec', open: 'screen:emailLetter' }
+        ] },
+        { t: 'rows', title: 'NOVEMBER 2026', items: [
+          { avatar: 'PH', title: 'Patel Homes', sub: 'Invoice INV-0001 from Bright Bakes Ltd · Delivered', value: '13 Nov', open: 'screen:emailLetter' }
+        ] },
+        { t: 'text', text: '4 emails · page 1 of 1', muted: true },
+        { t: 'buttons', items: [ { label: 'Newer', style: 'quiet', open: 'toast:Newer' }, { label: 'Older', style: 'quiet', open: 'toast:Older' } ] } ],
+        [ { t: 'empty', icon: 'circle-check', title: 'Nothing stuck', text: 'Every email went through. If one ever fails to send, it shows up here so you can try again.' } ]
       ] }
     ] },
     { label: 'Outlook inbox', body: [
       { t: 'text', text: 'Read live from rajesh@brightbakes.co.uk. Nothing here is kept by BossBuddy.', muted: true },
-      { t: 'text', text: 'Show', muted: true },
-      { t: 'chips', items: ['All', 'Unread', 'Flagged'], sel: 0 },
-      { t: 'text', text: 'Which inbox', muted: true },
-      { t: 'segmented', items: ['Everything', 'Focused', 'Other'], sel: 0 },
-      { t: 'rows', items: [
-        { avatar: 'GL', title: 'Green Leaf Cafe', sub: 'Re: Your afternoon tea cakes for January · Can we move the box to the 5th?', value: '09:12', badge: { label: 'Unread', tone: 'brand' }, open: 'screen:emailOutlookRead' },
-        { avatar: 'TR', title: 'Tom Reid', sub: 'Oven service on Monday · The engineer comes at 7am, so…', value: 'Yesterday', open: 'screen:emailOutlookRead' },
-        { avatar: 'PH', title: 'Patel Homes', sub: 'Re: Invoice INV-0001 · Sorry for the delay, paying this week', value: '19 Dec', open: 'screen:emailOutlookRead' },
-        { avatar: 'AS', title: 'Asha Shah', sub: 'Christmas rota for the kitchen · Has files', value: '9 Dec', open: 'screen:emailOutlookRead' }
+      /* Phone: the folder button, then All / Unread / Flagged as chips that refilter the list; Everything / Focused / Other sit in a pop-up behind the filter icon. */
+      { t: 'chips', sel: 1, items: [ { label: 'Inbox', open: 'sheet:emailOutlookFolders' }, 'All', 'Unread', 'Flagged' ], bodies: [
+        [],
+        [ { t: 'rows', items: [
+            { avatar: 'GL', title: 'Green Leaf Cafe', sub: 'Re: Your afternoon tea cakes for January · Can we move the box to the 5th?', value: '09:12', badge: { label: 'Unread', tone: 'brand' }, open: 'screen:emailOutlookRead' },
+            { avatar: 'TR', title: 'Tom Reid', sub: 'Oven service on Monday · The engineer comes at 7am, so…', value: 'Yesterday', open: 'screen:emailOutlookRead' },
+            { avatar: 'PH', title: 'Patel Homes', sub: 'Re: Invoice INV-0001 · Sorry for the delay, paying this week', value: '19 Dec', open: 'screen:emailOutlookRead' },
+            { avatar: 'AS', title: 'Asha Shah', sub: 'Christmas rota for the kitchen · Has files', value: '9 Dec', open: 'screen:emailOutlookRead' }
+          ] },
+          { t: 'button', label: 'Show older emails', style: 'secondary', open: 'toast:Loading…' } ],
+        [ { t: 'rows', items: [ { avatar: 'GL', title: 'Green Leaf Cafe', sub: 'Re: Your afternoon tea cakes for January · Can we move the box to the 5th?', value: '09:12', badge: { label: 'Unread', tone: 'brand' }, open: 'screen:emailOutlookRead' } ] } ],
+        [ { t: 'text', text: 'Nothing here.' } ]
       ] },
-      { t: 'button', label: 'Show older emails', style: 'secondary', open: 'toast:Loading…' }
+      { t: 'button', label: 'Which inbox', style: 'quiet', icon: 'list-filter', open: 'popup:emailOutlookFocus' }
     ] }
   ]
 });
+
+BB.sheet('emailOutlookFolders', {
+  title: 'Folders',
+  body: [
+    { t: 'rows', items: [
+      { icon: 'inbox', title: 'Inbox', value: '1', open: 'close' },
+      { icon: 'file', title: 'Drafts', open: 'close' },
+      { icon: 'send', title: 'Sent Items', open: 'close' },
+      { icon: 'archive', title: 'Archive', open: 'close' },
+      { icon: 'trash-2', title: 'Deleted Items', open: 'close' },
+      { icon: 'ban', title: 'Junk Email', open: 'close' }
+    ] }
+  ]
+});
+
+BB.popup('emailOutlookFocus', { items: [
+  { label: 'Everything', check: true },
+  { label: 'Focused' },
+  { label: 'Other' }
+] });
 
 BB.screen('emailSearch', {
   title: 'Email',
@@ -791,77 +911,63 @@ BB.sheet('emailCompose', {
   title: 'Write an email',
   full: true,
   body: [
-    { t: 'field', label: 'Someone on your team', kind: 'select', value: 'Someone else', open: 'sheet:emailComposePerson' },
+    { t: 'field', label: 'Someone on your team', kind: 'select', value: 'Someone else', open: 'popup:emailComposePerson' },
     { t: 'field', label: 'Who it goes to', kind: 'email', placeholder: 'priya@brightclean.co.uk' },
     { t: 'field', label: 'What it is about', placeholder: 'Your quote for the kitchen' },
     { t: 'field', label: 'Your message', kind: 'area', placeholder: 'Hello Priya,' },
-    { t: 'button', label: 'Attach documents', style: 'quiet', icon: 'paperclip', open: 'sheet:emailComposeDocs' },
+    { t: 'fold', title: 'Attach documents', body: [
+      { t: 'text', text: 'Your documents', muted: true },
+      { t: 'checks', items: [
+        { title: 'Afternoon tea supply agreement', sub: 'Contract', on: false },
+        { title: 'Allergen information sheet', sub: 'Document', on: false },
+        { title: 'Price list 2027', sub: 'Document', on: false }
+      ] },
+      { t: 'text', text: 'Ten is the most one email can carry.', muted: true }
+    ] },
     { t: 'text', text: 'Send goes as soon as you press it. These are your own words, so I will not ask you again.', muted: true }
   ],
   actions: [
-    { label: 'Send it', style: 'primary', open: 'close+toast:Sent' },
-    { label: 'Keep as a draft', style: 'secondary', open: 'close+toast:Keep as a draft' }
+    { label: 'Send it', style: 'primary', open: 'close' },
+    { label: 'Keep as a draft', style: 'secondary', open: 'close' }
   ]
 });
 
-BB.sheet('emailComposePerson', {
-  title: 'Someone on your team',
-  body: [
-    { t: 'rows', items: [
-      { title: 'Someone else', open: 'close' },
-      { avatar: 'AS', title: 'Asha Shah', sub: 'asha@brightbakes.co.uk', open: 'close' },
-      { avatar: 'TR', title: 'Tom Reid', sub: 'tom@brightbakes.co.uk', open: 'close' }
-    ] }
-  ]
-});
-
-BB.sheet('emailComposeDocs', {
-  title: 'Your documents',
-  body: [
-    { t: 'checks', items: [
-      { title: 'Afternoon tea supply agreement', sub: 'Contract', on: false },
-      { title: 'Allergen information sheet', sub: 'Document', on: false },
-      { title: 'Price list 2027', sub: 'Document', on: false }
-    ] },
-    { t: 'text', text: 'Ten is the most one email can carry.', muted: true },
-    { t: 'empty', icon: 'folder-open', title: '', text: 'Nothing in your Documents yet. Fill in a template and it lands there.' }
-  ],
-  actions: [ { label: 'Attached', style: 'primary', open: 'close' } ]
-});
+BB.popup('emailComposePerson', { items: [
+  { label: 'Someone else', check: true },
+  { label: 'Asha Shah' },
+  { label: 'Tom Reid' }
+] });
 
 BB.screen('emailOutlookRead', {
   title: 'Re: Your afternoon tea cakes for January',
-  actions: [ { icon: 'ellipsis', label: 'What to do with this email', open: 'sheet:emailOutlookMore' } ],
   body: [
     { t: 'rows', items: [ { avatar: 'GL', title: 'Green Leaf Cafe', sub: 'To rajesh@brightbakes.co.uk', value: 'Tue, 09:12' } ] },
     { t: 'article', text: 'Hi Rajesh,\n\nThanks for the reminder. Could we move the January box to Tuesday 5th instead of Saturday 2nd? We are closed over New Year.\n\nThanks,\nMaya\nGreen Leaf Cafe' },
     { t: 'note', tone: 'info', icon: 'image-off', text: 'Pictures in this email are hidden to keep you safe.', action: { label: 'Show pictures', open: 'toast:Show pictures' } },
     { t: 'text', text: '1 more email in this conversation', muted: true },
-    { t: 'tiles', cols: 3, items: [
-      { icon: 'reply', title: 'Reply', open: 'sheet:emailOutlookReply' },
-      { icon: 'reply-all', title: 'Reply all', open: 'sheet:emailOutlookReplyAll' },
-      { icon: 'forward', title: 'Forward', open: 'sheet:emailOutlookForward' },
-      { icon: 'archive', title: 'Archive', open: 'toast:Archived.' },
-      { icon: 'trash-2', title: 'Delete', open: 'sheet:emailOutlookDeleteAsk' }
+    { t: 'buttons', items: [
+      { label: 'Reply', style: 'secondary', icon: 'reply', open: 'sheet:emailOutlookReply' },
+      { label: 'Reply all', style: 'quiet', icon: 'reply-all', open: 'sheet:emailOutlookReplyAll' },
+      { label: 'Forward', style: 'quiet', icon: 'forward', open: 'sheet:emailOutlookForward' }
+    ] },
+    { t: 'buttons', items: [
+      { label: 'Archive', style: 'quiet', icon: 'archive', open: 'back+toast:Archived.' },
+      { label: 'Delete', style: 'quiet', icon: 'trash-2', open: 'sheet:emailOutlookDeleteAsk' },
+      { label: 'What to do with this email', style: 'quiet', icon: 'ellipsis', open: 'popup:emailOutlookMenu' }
     ] }
   ]
 });
 
-BB.sheet('emailOutlookMore', {
-  title: 'What to do with this email',
-  body: [
-    { t: 'rows', items: [
-      { icon: 'flag', title: 'Flag', open: 'close+toast:Flag' },
-      { icon: 'mail-warning', title: 'Mark unread', open: 'close+toast:Mark unread' }
-    ] }
-  ]
-});
+BB.popup('emailOutlookMenu', { items: [
+  { icon: 'flag', label: 'Flag' },
+  { icon: 'mail-warning', label: 'Mark unread', open: 'back' }
+] });
 
 BB.sheet('emailOutlookDeleteAsk', {
   title: 'Delete this email?',
   text: 'It moves to Deleted Items in your Outlook. You can undo it straight after.',
   actions: [
-    { label: 'Delete', style: 'danger', open: 'close+toast:Moved to Deleted Items.' },
+    { label: 'Delete', style: 'danger', open: 'close+back+toast:Moved to Deleted Items.' },
     { label: 'Cancel', style: 'quiet', open: 'close' }
   ]
 });
@@ -1007,11 +1113,12 @@ BB.screen('prospect', {
     { t: 'field', label: '2. Who buys it?', value: 'Offices, cafes, event planners', placeholder: 'Juice makers, pharma companies, water plants' },
     { t: 'text', text: '3. Where should I look?' },
     { t: 'chips', items: ['My city', 'My country', 'Anywhere'], sel: 0 },
-    { t: 'field', label: 'City', value: 'London' },
-    { t: 'field', label: 'Country', value: 'United Kingdom' },
     { t: 'text', text: '4. How do they buy?' },
     { t: 'chips', items: ['Face to face', 'Online', 'Both'], sel: 2 },
     { t: 'field', label: '5. Your price (optional)', kind: 'money', value: '£180 a month', placeholder: 'Rs 12 per bottle' },
+    { t: 'field', label: 'City', value: 'London' },
+    { t: 'field', label: 'State', value: 'England' },
+    { t: 'field', label: 'Country', value: 'United Kingdom' },
     { t: 'button', label: 'Find 5 customers', style: 'primary', icon: 'globe-lock', open: 'toast:Searching the web for businesses that buy this' },
     { t: 'section', title: '2 customers found' },
     { t: 'text', text: '2 found, after 6 searches and 14 pages read.', muted: true },

@@ -2,6 +2,11 @@
 
 /* ============================== HOME v3 ============================== */
 
+/* Approval rows: the row and its pill both open the chat sheet (onOpenChat). */
+var HOME_MONEY = { icon: 'circle-dollar-sign', title: 'Chase INV-0001 from Patel Homes', sub: '£420, 9 days late. CAI drafted a polite reminder.', value: 'Review', open: 'chat' };
+var HOME_MAIL = { icon: 'mail', title: 'Reply to Green Leaf Cafe', sub: 'They asked for the afternoon tea cakes price list.', value: 'Reply', open: 'chat' };
+var HOME_POST = { icon: 'megaphone', title: 'Post about Afternoon tea cakes', sub: 'A short post for Instagram, ready to go.', value: 'Post', open: 'chat' };
+
 BB.screen('homeApp', {
   title: 'BossBuddy',
   actions: [
@@ -15,22 +20,16 @@ BB.screen('homeApp', {
       text: 'Your one next step\nAbout 1 minutes', value: '6/8',
       buttons: [ { label: 'Show me', style: 'primary', open: 'screen:companyShares' } ] },
     { t: 'stats', items: [
-      { label: 'Your yes', value: '3' },
-      { label: 'Meetings', value: '4' },
-      { label: 'Paid', value: '£1,235' },
-      { label: 'To be paid', value: '£420', tone: 'danger' }
+      { label: 'Your yes', value: '3', open: 'chat' },
+      { label: 'Meetings', value: '4', open: 'screen:calendar' },
+      { label: 'Paid', value: '£1,235', open: 'screen:invoicing' },
+      { label: 'To be paid', value: '£420', tone: 'danger', open: 'screen:invoicing' }
     ] },
-    { t: 'buttons', items: [
-      { label: 'Your yes', style: 'quiet', open: 'chat' },
-      { label: 'Meetings', style: 'quiet', open: 'screen:calendar' },
-      { label: 'Paid', style: 'quiet', open: 'screen:invoicing' },
-      { label: 'To be paid', style: 'quiet', open: 'screen:invoicing' }
-    ] },
-    { t: 'chips', items: ['All 3', 'Money 1', 'Messages 1', 'Posts 1'], sel: 0 },
-    { t: 'rows', items: [
-      { icon: 'circle-dollar-sign', title: 'Chase INV-0001 from Patel Homes', sub: '£420, 9 days late. CAI drafted a polite reminder.', value: 'Review', open: 'chat' },
-      { icon: 'mail', title: 'Reply to Green Leaf Cafe', sub: 'They asked for the afternoon tea cakes price list.', value: 'Reply', open: 'chat' },
-      { icon: 'megaphone', title: 'Post about Afternoon tea cakes', sub: 'A short post for Instagram, ready to go.', value: 'Post', open: 'chat' }
+    { t: 'chips', items: ['All 3', 'Money 1', 'Messages 1', 'Posts 1'], sel: 0, bodies: [
+      [ { t: 'rows', items: [ HOME_MONEY, HOME_MAIL, HOME_POST ] } ],
+      [ { t: 'rows', items: [ HOME_MONEY ] } ],
+      [ { t: 'rows', items: [ HOME_MAIL ] } ],
+      [ { t: 'rows', items: [ HOME_POST ] } ]
     ] },
     { t: 'section', title: 'This week', action: { label: 'Calendar', open: 'screen:calendar' } },
     { t: 'rows', items: [
@@ -45,7 +44,16 @@ BB.screen('homeApp', {
       { avatar: '7', title: 'Split the ownership', value: 'Next', open: 'screen:companyShares' },
       { avatar: '8', title: 'Complete setup', open: 'screen:marketing' }
     ] },
-    { t: 'button', label: 'See all 8 steps', style: 'link', open: 'sheet:homeAppAllSteps' },
+    { t: 'fold', title: 'See all 8 steps', less: 'Show only what is left', body: [
+      { t: 'rows', items: [
+        { avatar: '1', title: 'Find your idea', value: 'Done' },
+        { avatar: '2', title: 'Name it', value: 'Done' },
+        { avatar: '3', title: 'Make it official', value: 'Done' },
+        { avatar: '4', title: 'Get the web address', value: 'Done' },
+        { avatar: '5', title: 'Get a logo', value: 'Done' },
+        { avatar: '6', title: 'See your brand', value: 'Done' }
+      ] }
+    ] },
     { t: 'section', title: 'Routines', action: { label: 'Manage', open: 'screen:automations' } },
     { t: 'text', text: '2 routines running' },
     { t: 'rows', items: [
@@ -56,23 +64,6 @@ BB.screen('homeApp', {
   ]
 });
 
-BB.sheet('homeAppAllSteps', {
-  title: 'Getting set up',
-  text: '6 of 8',
-  body: [
-    { t: 'rows', items: [
-      { icon: 'check', title: 'Find your idea', value: 'Done' },
-      { icon: 'check', title: 'Name it', value: 'Done' },
-      { icon: 'check', title: 'Make it official', value: 'Done' },
-      { icon: 'check', title: 'Get the web address', value: 'Done' },
-      { icon: 'check', title: 'Get a logo', value: 'Done' },
-      { icon: 'check', title: 'See your brand', value: 'Done' },
-      { avatar: '7', title: 'Split the ownership', value: 'Next', open: 'close+screen:companyShares' },
-      { avatar: '8', title: 'Complete setup', open: 'close+screen:marketing' }
-    ] }
-  ],
-  actions: [ { label: 'Show only what is left', style: 'quiet', open: 'close' } ]
-});
 
 /* ============================ SIDE MENU ============================== */
 
@@ -222,188 +213,345 @@ BB.sheet('menuAppSignOut', {
 });
 
 /* ============================= COMMUNITY ============================= */
+/* Community mode (community_mode.dart): white top bar (search, messages, My settings),
+   the app's own bottom bar Feed · Ranks · Post · Events · Members. */
 
-BB.screen('community', {
-  title: 'Community',
-  actions: [
-    { icon: 'search', label: 'Search the community', open: 'screen:communitySearch' },
-    { icon: 'message-circle', label: 'Messages', open: 'screen:communityMessages' },
-    { icon: 'user-cog', label: 'My settings', open: 'screen:communitySettings' }
-  ],
-  fab: { icon: 'plus', label: 'Post', open: 'screen:communityCompose' },
-  tabs: [
-    { label: 'Feed', body: [
-      { t: 'chips', items: ['For you', 'Following', 'Wins', 'Ask', 'Tips', 'Videos'], sel: 0 },
-      { t: 'tiles', cols: 3, items: [
-        { icon: 'trophy', title: 'Wins this Week', text: '4 new', open: 'screen:communitySpace' },
-        { icon: 'lightbulb', title: 'Tips & How-tos', text: '2 new', open: 'screen:communitySpace' },
-        { icon: 'circle-help', title: 'Ask the Community', text: '5 new', open: 'screen:communitySpace' }
-      ] },
-      { t: 'card', icon: 'pencil', title: 'Share a win, a tip or a question', open: 'screen:communityCompose' },
-      { t: 'card', avatar: 'PS', title: 'Priya Sharma', badge: { label: 'Wins', tone: 'success' },
-        text: 'Founder, Saffron & Co · Seed\n2h · Wins this Week · Sales\n\nOur first retail chain\n20 stores · across Jaipur\n\nWe just signed our first retail chain: 20 stores across Jaipur. Six months ago I was packing every order myself. Thank you to everyone here who answered my pricing questions.\n\nMeera Oberoi and 23 others · 8 comments · 2 reposts',
-        open: 'screen:communityPost',
-        buttons: [
-          { label: 'Follow', icon: 'plus', style: 'secondary', open: 'toast:Following' },
-          { label: 'Like', icon: 'thumbs-up', style: 'quiet', open: 'sheet:communityReact' },
-          { label: 'Comment', icon: 'message-circle', style: 'quiet', open: 'screen:communityPost' },
-          { label: 'Repost', icon: 'repeat', style: 'quiet', open: 'sheet:communityRepost' },
-          { label: 'Share', icon: 'send', style: 'quiet', open: 'sheet:communitySend' },
-          { label: 'More for this post', icon: 'ellipsis-vertical', style: 'quiet', open: 'sheet:communityPostMenu' }
-        ] },
-      { t: 'card', avatar: 'DL', title: 'Dev Lal', badge: { label: 'Team', tone: 'neutral' },
-        text: 'Community lead, BossBuddy\n3h\n\nOur biggest meetup of the year is on. 156 founders going already. Short talks, open tables by industry, and the whole BossBuddy team.\n\nBOSSBUDDY EVENT\nBossBuddy Founders Meetup, Bengaluru\nSat 20 Dec · Bangalore International Centre\n\nPriya Sharma and 58 others · 21 comments · 9 reposts',
-        open: 'screen:communityPost',
-        buttons: [
-          { label: 'See event', icon: 'arrow-right', style: 'secondary', open: 'screen:communityEvent' },
-          { label: 'Like', icon: 'thumbs-up', style: 'quiet', open: 'sheet:communityReact' },
-          { label: 'Comment', icon: 'message-circle', style: 'quiet', open: 'screen:communityPost' },
-          { label: 'Repost', icon: 'repeat', style: 'quiet', open: 'sheet:communityRepost' },
-          { label: 'Share', icon: 'send', style: 'quiet', open: 'sheet:communitySend' }
-        ] },
-      { t: 'card', icon: 'trending-up', title: 'Trending posts', rows: [
-        { avatar: 'MO', title: 'Tip for anyone pricing for a chain', sub: 'Meera Oberoi · 42 reactions', chevron: true, open: 'screen:communityPost' },
-        { avatar: 'SB', title: 'How did you find your first accountant?', sub: 'Sahil Bhatt · 17 comments', chevron: true, open: 'screen:communityPost' },
-        { avatar: 'DL', title: 'Highlights from last month\'s Founders Meetup', sub: 'Dev Lal · 88 reactions', chevron: true, open: 'screen:communityPost' }
-      ] },
-      { t: 'card', avatar: 'MO', title: 'Meera Oberoi', badge: { label: 'Mentor', tone: 'brand' },
-        text: 'Founder, Ledgerly · Mentor\n4h · Tips & How-tos · Sales\n\nTip for anyone pricing for a chain: quote per store per month, not per unit. It keeps your margin safe when volumes swing.\n\nSahil Bhatt and 41 others · 12 comments · 6 reposts',
-        open: 'screen:communityPost',
-        buttons: [
-          { label: 'Following', icon: 'check', style: 'secondary', open: 'toast:Follow' },
-          { label: 'Like', icon: 'thumbs-up', style: 'quiet', open: 'sheet:communityReact' },
-          { label: 'Comment', icon: 'message-circle', style: 'quiet', open: 'screen:communityPost' },
-          { label: 'Repost', icon: 'repeat', style: 'quiet', open: 'sheet:communityRepost' },
-          { label: 'Share', icon: 'send', style: 'quiet', open: 'sheet:communitySend' }
-        ] },
-      { t: 'card', avatar: 'YO', title: 'Yusuf Omar',
-        text: 'Founder, Kiln Coffee Roasters\n6h\n\nA quick tour of our new roastery. Built on a tight budget, happy to share the supplier list with anyone opening a café.\n\nPlay video, 0:10\n\nPriya Sharma and 46 others · 9 comments · 4 reposts',
-        open: 'screen:communityPost',
-        buttons: [
-          { label: 'Follow', icon: 'plus', style: 'secondary', open: 'toast:Following' },
-          { label: 'Like', icon: 'thumbs-up', style: 'quiet', open: 'sheet:communityReact' },
-          { label: 'Comment', icon: 'message-circle', style: 'quiet', open: 'screen:communityPost' },
-          { label: 'Repost', icon: 'repeat', style: 'quiet', open: 'sheet:communityRepost' },
-          { label: 'Share', icon: 'send', style: 'quiet', open: 'sheet:communitySend' }
-        ] },
-      { t: 'card', avatar: 'AK', title: 'Arjun Kapoor', badge: { label: 'Wins', tone: 'success' },
-        text: 'Founder, Northbeam Studio · Pre-seed\nYesterday\n\nMoved Northbeam into our first real studio this week. Three desks, one big wall for sketches, and coffee that is finally good.\n\nOpen 3 photos\n\nJaya Thomas and 37 others · 7 comments · 1 repost',
-        open: 'screen:communityPost',
-        buttons: [
-          { label: '3 photos', icon: 'image', style: 'secondary', open: 'screen:communityPhotos' },
-          { label: 'Like', icon: 'thumbs-up', style: 'quiet', open: 'sheet:communityReact' },
-          { label: 'Comment', icon: 'message-circle', style: 'quiet', open: 'screen:communityPost' },
-          { label: 'Repost', icon: 'repeat', style: 'quiet', open: 'sheet:communityRepost' },
-          { label: 'Share', icon: 'send', style: 'quiet', open: 'sheet:communitySend' }
-        ] },
-      { t: 'card', avatar: 'RK', title: 'Rajesh Kumar', badge: { label: 'Ask', tone: 'info' },
-        text: 'Founder, Bright Bakes Ltd\nYesterday · Ask the Community · Sales\n\nHow do you price afternoon tea boxes for cafés?\nGreen Leaf Cafe wants Afternoon tea cakes every month. I charge £180 a month now. Per box or per month?\n\nAsha Shah and 5 others · 4 comments · 0 reposts',
-        open: 'screen:communityPost',
-        buttons: [
-          { label: 'Like', icon: 'thumbs-up', style: 'quiet', open: 'sheet:communityReact' },
-          { label: 'Comment', icon: 'message-circle', style: 'quiet', open: 'screen:communityPost' },
-          { label: 'Repost', icon: 'repeat', style: 'quiet', open: 'sheet:communityRepost' },
-          { label: 'Share', icon: 'send', style: 'quiet', open: 'sheet:communitySend' },
-          { label: 'More for this post', icon: 'ellipsis-vertical', style: 'quiet', open: 'sheet:communityPostMenuMine' }
-        ] },
-      { t: 'card', avatar: 'SB', title: 'Sahil Bhatt', badge: { label: 'Ask', tone: 'info' },
-        text: 'Founder, Invoicely · Bootstrapped\nYesterday · Ask the Community\n\nHow did you find your first accountant?\nI am at 30 invoices a month and doing it all myself on Sundays.\n\nJaya Thomas and 10 others · 17 comments · 0 reposts',
-        open: 'screen:communityPost',
-        buttons: [
-          { label: 'Follow', icon: 'plus', style: 'secondary', open: 'toast:Following' },
-          { label: 'Like', icon: 'thumbs-up', style: 'quiet', open: 'sheet:communityReact' },
-          { label: 'Comment', icon: 'message-circle', style: 'quiet', open: 'screen:communityPost' },
-          { label: 'Repost', icon: 'repeat', style: 'quiet', open: 'sheet:communityRepost' },
-          { label: 'Share', icon: 'send', style: 'quiet', open: 'sheet:communitySend' }
-        ] },
-      { t: 'empty', icon: 'newspaper', title: 'No posts here yet.', text: 'Shown when a chip has no posts.' }
-    ] },
-    { label: 'Ranks', body: [
-      { t: 'intro', title: 'Leaderboard', text: 'The founders helping most, by points from posts, answers and wins.' },
-      { t: 'segmented', items: ['This week', 'This month', 'All time'], sel: 0 },
-      { t: 'tiles', cols: 3, items: [
-        { icon: 'trophy', title: 'Sahil Bhatt', text: '#1 · 340 pts', open: 'screen:communityMember' },
-        { icon: 'trophy', title: 'Priya Sharma', text: '#2 · 295 pts', open: 'screen:communityMember' },
-        { icon: 'trophy', title: 'Meera Oberoi', text: '#3 · 260 pts', open: 'screen:communityMember' }
-      ] },
-      { t: 'text', text: 'Points: post 10 · answer 15 · win 20 · like 1 · Updated 9:00 AM', muted: true },
-      { t: 'rows', items: [
-        { avatar: '4', title: 'Jaya Thomas', sub: 'Founder, Kindred Labs', value: '185 points', badge: { label: 'up 3', tone: 'success' }, open: 'screen:communityMember' },
-        { avatar: '5', title: 'Arjun Kapoor', sub: 'Founder, Northbeam Studio · Pre-seed', value: '140 points', badge: { label: 'down 1', tone: 'danger' }, open: 'screen:communityMember' },
-        { avatar: '6', title: 'Yusuf Omar', sub: 'Founder, Kiln Coffee Roasters', value: '95 points', badge: { label: 'no change', tone: 'neutral' }, open: 'screen:communityMember' }
-      ] },
+(function () {
+  var POST = 'screen:communityPost', MEMBER = 'screen:communityMember';
+
+  /* The four actions under every post card (community_post.dart). Like: tap likes;
+     press and hold opens the reaction picker over the button (shown here as the pop-up). */
+  function actions(comment) {
+    return [
+      { label: 'Like', icon: 'thumbs-up', style: 'quiet', flip: { label: 'Like', style: 'primary' }, hold: 'popup:communityReact' },
+      { label: 'Comment', icon: 'message-circle', style: 'quiet', open: comment || POST },
+      { label: 'Repost', icon: 'repeat', style: 'quiet', open: 'sheet:communityRepost' },
+      { label: 'Share', icon: 'send', style: 'quiet', open: 'sheet:communitySend' }
+    ];
+  }
+
+  /* One PostCard: author (opens their page), Follow + ⋯, the words (open the post),
+     media / poll / event poster, who reacted (sheet) and the counts, then the actions. */
+  function post(p) {
+    var top = [];
+    if (p.follow) top.push({ label: 'Follow', icon: 'plus', style: 'secondary', on: p.follow === 'Following', flip: { label: 'Following', icon: 'check', style: 'quiet' } });
+    top.push({ label: 'More for this post', icon: 'ellipsis-vertical', style: 'quiet', open: p.mine ? 'sheet:communityPostMenuMine' : 'sheet:communityPostMenu' });
+    var body = [
+      { t: 'rows', items: [ { avatar: p.av, title: p.name + (p.role ? ' · ' + p.role : ''), sub: p.headline + '\n' + p.meta, open: p.mine ? 'screen:communitySettings' : (p.member || MEMBER) } ] },
+      { t: 'buttons', items: top }
+    ];
+    if (p.solved) body.push({ t: 'note', tone: 'success', icon: 'circle-check', text: 'Solved' });
+    body.push({ t: 'rows', items: [ p.title ? { title: p.title, sub: p.text, open: p.detail ? undefined : POST } : { title: p.text, open: p.detail ? undefined : POST } ] });
+    (p.extra || []).forEach(function (b) { body.push(b); });
+    body.push({ t: 'rows', items: [ { icon: 'thumbs-up', title: p.likes, value: p.counts, open: 'sheet:communityReactions' } ] });
+    return { t: 'card', body: body, buttons: actions(p.detail ? 'toast:Add a comment…' : null) };
+  }
+
+  var P = {
+    priya: post({ av: 'PS', name: 'Priya Sharma', headline: 'Founder, Saffron & Co · Seed', meta: '2h · Wins this Week · Sales', follow: 'Follow',
+      title: 'Our first retail chain', text: 'We just signed our first retail chain: 20 stores across Jaipur. Six months ago I was packing every order myself. Thank you to everyone here who answered my pricing questions.',
+      extra: [ { t: 'stats', items: [ { label: 'across Jaipur', value: '20 stores', tone: 'success' } ] } ],
+      likes: 'Meera Oberoi and 23 others', counts: '8 comments · 2 reposts' }),
+    dev: post({ av: 'DL', name: 'Dev Lal', role: 'Team', headline: 'Community lead, BossBuddy', meta: '3h', follow: 'Following',
+      text: 'Our biggest meetup of the year is on. 156 founders going already. Short talks, open tables by industry, and the whole BossBuddy team.',
+      extra: [ { t: 'card', icon: 'calendar', tone: 'brand', title: 'BossBuddy Founders Meetup, Bengaluru', text: 'BOSSBUDDY EVENT\nSat 20 Dec · Bangalore International Centre', open: 'screen:communityEvent',
+        buttons: [ { label: 'See event', icon: 'arrow-right', style: 'secondary', open: 'screen:communityEvent' } ] } ],
+      likes: 'Priya Sharma and 58 others', counts: '21 comments · 9 reposts' }),
+    meera: post({ av: 'MO', name: 'Meera Oberoi', role: 'Mentor', headline: 'Founder, Ledgerly · Mentor', meta: '4h · Tips & How-tos · Sales', follow: 'Following',
+      text: 'Tip for anyone pricing for a chain: quote per store per month, not per unit. It keeps your margin safe when volumes swing.',
+      likes: 'Sahil Bhatt and 41 others', counts: '12 comments · 6 reposts' }),
+    yusuf: post({ av: 'YO', name: 'Yusuf Omar', headline: 'Founder, Kiln Coffee Roasters', meta: '6h', follow: 'Follow',
+      text: 'A quick tour of our new roastery. Built on a tight budget, happy to share the supplier list with anyone opening a café.',
+      extra: [ { t: 'video', title: 'A quick tour of our new roastery', length: '0:10' } ],
+      likes: 'Priya Sharma and 46 others', counts: '9 comments · 4 reposts' }),
+    arjun: post({ av: 'AK', name: 'Arjun Kapoor', headline: 'Founder, Northbeam Studio · Pre-seed', meta: 'Yesterday', follow: 'Follow',
+      text: 'Moved Northbeam into our first real studio this week. Three desks, one big wall for sketches, and coffee that is finally good.',
+      extra: [ { t: 'rows', items: [ { icon: 'image', title: 'Open 3 photos', chevron: true, open: 'screen:communityPhotos' } ] } ],
+      likes: 'Jaya Thomas and 37 others', counts: '7 comments · 1 repost' }),
+    jaya: post({ av: 'JT', name: 'Jaya Thomas', headline: 'Founder, Kindred Labs', meta: 'Yesterday · Ask the Community', follow: 'Follow',
+      title: 'Which do you use to send invoices?', text: 'Moving off spreadsheets this month. What do the rest of you use?',
+      extra: [ { t: 'poll', options: [ { label: 'Xero', votes: 14 }, { label: 'Zoho Books', votes: 6 }, { label: 'BossBuddy Invoicing', votes: 19 }, { label: 'Still a spreadsheet', votes: 4 } ], voted: -1, foot: '43 votes', change: true } ],
+      likes: 'Sahil Bhatt and 12 others', counts: '6 comments · 0 reposts' }),
+    rajesh: post({ av: 'RK', name: 'Rajesh Kumar', headline: 'Founder, Bright Bakes Ltd', meta: 'Yesterday · Ask the Community · Sales', mine: true,
+      title: 'How do you price afternoon tea boxes for cafés?', text: 'Green Leaf Cafe wants Afternoon tea cakes every month. I charge £180 a month now. Per box or per month?',
+      likes: 'Asha Shah and 5 others', counts: '4 comments · 0 reposts' }),
+    sahil: post({ av: 'SB', name: 'Sahil Bhatt', headline: 'Founder, Invoicely · Bootstrapped', meta: 'Yesterday · Ask the Community', follow: 'Follow', solved: true,
+      title: 'How did you find your first accountant?', text: 'I am at 30 invoices a month and doing it all myself on Sundays.',
+      likes: 'Jaya Thomas and 10 others', counts: '17 comments · 0 reposts' }),
+    jayaWin: post({ av: 'JT', name: 'Jaya Thomas', headline: 'Founder, Kindred Labs', meta: '2d · Wins this Week', follow: 'Follow',
+      text: 'Kindred Labs is now VAT registered and our first enterprise invoice was paid on time. Small wins count.',
+      likes: 'Dev Lal and 32 others', counts: '5 comments · 1 repost' })
+  };
+
+  var START = { t: 'card', icon: 'pencil', title: 'Share a win, a tip or a question', open: 'screen:communityCompose' };
+  var TRENDING = { t: 'card', icon: 'trending-up', title: 'Trending posts', rows: [
+    { avatar: 'MO', title: 'Tip for anyone pricing for a chain', sub: 'Meera Oberoi · 42 reactions', chevron: true, open: POST },
+    { avatar: 'SB', title: 'How did you find your first accountant?', sub: 'Sahil Bhatt · 17 comments', chevron: true, open: POST },
+    { avatar: 'DL', title: 'Highlights from last month\'s Founders Meetup', sub: 'Dev Lal · 88 reactions', chevron: true, open: POST }
+  ] };
+  var NO_POSTS = { t: 'empty', icon: 'newspaper', title: 'No posts here yet.' };
+  var SPACE_EMPTY = { t: 'empty', icon: 'inbox', title: 'Nothing in this space yet', text: 'Start it off: post here and others will join in.' };
+
+  /* A space chip filters the feed in place: the space's header, its topic chips, its posts. */
+  function space(icon, name, count, topics) {
+    return [
+      { t: 'card', icon: icon, tone: 'brand', title: name, text: count },
+      { t: 'text', text: 'Topics in ' + name, muted: true },
+      { t: 'chips', items: ['All', 'Sales', 'Marketing', 'Hiring', 'Funding'], sel: 0, bodies: [
+        [ START ].concat(topics.all),
+        [ START ].concat(topics.sales.length ? topics.sales : [ SPACE_EMPTY ]),
+        [ START, SPACE_EMPTY ], [ START, SPACE_EMPTY ], [ START, SPACE_EMPTY ]
+      ] }
+    ];
+  }
+
+  var FEED = [
+    { t: 'chips', items: ['For you', 'Following', 'Wins', 'Ask', 'Tips', 'Videos', 'Wins this Week · 4 new', 'Tips & How-tos · 2 new', 'Ask the Community · 5 new'], sel: 0, bodies: [
+      [ START, P.priya, P.dev, TRENDING, P.meera, P.yusuf, P.jaya, P.arjun, P.rajesh, P.sahil ],
+      [ START, P.dev, P.meera ],
+      [ START, P.priya, P.arjun ],
+      [ START, P.jaya, P.rajesh, P.sahil ],
+      [ START, P.meera ],
+      [ START, P.yusuf ],
+      space('trophy', 'Wins this Week', '42 posts', { all: [ P.priya, P.jayaWin ], sales: [ P.priya ] }),
+      space('lightbulb', 'Tips & How-tos', '18 posts', { all: [ P.meera ], sales: [ P.meera ] }),
+      space('circle-help', 'Ask the Community', '63 posts', { all: [ P.jaya, P.rajesh, P.sahil ], sales: [ P.rajesh ] })
+    ] }
+  ];
+
+  /* ------------------------------ Ranks ------------------------------ */
+  function board(top, rows, time) {
+    return [
+      { t: 'tiles', cols: 3, items: top.map(function (r, i) { return { icon: 'trophy', title: r[0], text: '#' + (i + 1) + ' · ' + r[1] + ' pts', open: MEMBER }; }) },
+      { t: 'text', text: 'Updated ' + time, muted: true },
+      { t: 'rows', items: rows.map(function (r, i) { return { avatar: String(i + 4), title: r[0], sub: r[1], value: r[2], badge: r[3], open: MEMBER }; }) },
       { t: 'rows', title: 'How to earn points', items: [
         { icon: 'notebook-pen', title: 'Write a post', value: '+10' },
         { icon: 'messages-square', title: 'Answer a question', value: '+15' },
         { icon: 'trophy', title: 'Share a win', value: '+20' },
         { icon: 'thumbs-up', title: 'Get a like', value: '+1' }
-      ] },
-      { t: 'card', icon: 'trending-up', tone: 'brand', title: 'Your place', value: '#18 · 40 points',
-        text: 'Share a win or answer a question to move up.', open: 'screen:communitySettings' },
-      { t: 'empty', icon: 'trophy', title: 'No standings yet', text: 'Points arrive as members share and answer.' }
+      ] }
+    ];
+  }
+  var RANKS = [
+    { t: 'text', text: 'The founders helping most, by points from posts, answers and wins.', muted: true },
+    { t: 'chips', items: ['This week', 'This month', 'All time'], sel: 0, bodies: [
+      board([ ['Sahil Bhatt', 340], ['Priya Sharma', 295], ['Meera Oberoi', 260] ], [
+        ['Jaya Thomas', 'Founder, Kindred Labs', '185 points', { label: 'up 3', tone: 'success' }],
+        ['Arjun Kapoor', 'Founder, Northbeam Studio · Pre-seed', '140 points', { label: 'down 1', tone: 'danger' }],
+        ['Yusuf Omar', 'Founder, Kiln Coffee Roasters', '95 points', { label: 'no change', tone: 'neutral' }]
+      ], '9:00 AM'),
+      board([ ['Priya Sharma', 1240], ['Meera Oberoi', 1105], ['Sahil Bhatt', 980] ], [
+        ['Dev Lal', 'Community lead, BossBuddy', '760 points', { label: 'up 2', tone: 'success' }],
+        ['Jaya Thomas', 'Founder, Kindred Labs', '610 points', { label: 'no change', tone: 'neutral' }],
+        ['Arjun Kapoor', 'Founder, Northbeam Studio · Pre-seed', '455 points', { label: 'New', tone: 'info' }]
+      ], '9:00 AM'),
+      board([ ['Meera Oberoi', 8420], ['Dev Lal', 7310], ['Priya Sharma', 5980] ], [
+        ['Sahil Bhatt', 'Founder, Invoicely · Bootstrapped', '4,120 points', { label: 'no change', tone: 'neutral' }],
+        ['Jaya Thomas', 'Founder, Kindred Labs', '2,860 points', { label: 'up 1', tone: 'success' }],
+        ['Yusuf Omar', 'Founder, Kiln Coffee Roasters', '1,940 points', { label: 'down 1', tone: 'danger' }]
+      ], '9:00 AM')
     ] },
-    { label: 'Events', body: [
-      { t: 'chips', items: ['All events', 'Online · free', 'In person', 'By BossBuddy'], sel: 0 },
+    { t: 'card', icon: 'user', title: 'Your place', value: '#18 · 40 points', text: 'Share a win or answer a question to move up.' }
+  ];
+
+  /* ------------------------------ Events ------------------------------ */
+  function GOING(on) { return { label: 'I\'m going', icon: 'plus', style: 'secondary', on: !!on, flip: { label: 'Going', icon: 'check', style: 'primary' } }; }
+  function evCard(r) { return { t: 'card', icon: 'calendar', title: r.title, text: r.sub + '\n' + r.value, badge: r.badge, open: r.open, buttons: [ GOING(false) ] }; }
+  var EV = {
+    featured: { t: 'card', icon: 'star', tone: 'brand', title: 'BossBuddy Founders Meetup, Bengaluru', badge: { label: 'Featured', tone: 'brand' },
+      text: 'From BossBuddy · Sat 20 Dec\nBangalore International Centre\nDev Lal, Meera Oberoi and 154 others going', open: 'screen:communityEvent',
+      buttons: [ GOING(true) ] },
+    breakfast: { avatar: '6', title: 'Founders\' breakfast: Koramangala', sub: 'From Luma · Sat · 8:30 – 10:30 AM · Third Wave Coffee, Koramangala', value: '18 going', chevron: true, open: 'screen:communityEventLuma' },
+    pitch: { avatar: '12', title: 'Pitch night: 10 startups, 4 angels', sub: 'From Meetup · Fri · 7:00 – 9:30 PM · 91springboard, HSR Layout', value: '27 going', chevron: true, open: 'screen:communityEventLuma' },
+    leeds: { avatar: '27', title: 'Founders breakfast, Leeds', sub: 'From BossBuddy · Sun · 9:00 AM · Hosted by Rajesh Kumar', value: '4 going', badge: { label: '16 spots left', tone: 'info' }, chevron: true, open: 'screen:communityEventHosted' },
+    ai: { avatar: '9', title: 'AI tools for two-person teams', sub: 'From Luma · Tue · 7:30 – 8:30 PM IST', value: '88 going', chevron: true, open: 'screen:communityEventLuma' },
+    live: { avatar: '15', title: 'Live: how to win your first 100 customers', sub: 'From BossBuddy · Mon · 6:30 – 7:30 PM IST', value: '214 going', chevron: true, open: 'screen:communityEvent' }
+  };
+  var HOST = [
+    { t: 'buttons', items: [
+      { label: 'Host an event', icon: 'calendar-plus', style: 'primary', open: 'screen:communityHostEvent' },
+      { label: 'Hosting', icon: 'calendar-check', style: 'secondary', open: 'screen:communityHosting' },
+      { label: 'My calendars', icon: 'calendar-sync', style: 'secondary', open: 'screen:communityCalendars' }
+    ] },
+    { t: 'section', title: 'Your events', action: { label: 'See all', open: 'screen:communityYourEvents' } },
+    { t: 'rows', items: [ { icon: 'calendar', title: 'BossBuddy Founders Meetup, Bengaluru', sub: 'Sat · 4:00 – 7:00 PM', chevron: true, open: 'screen:communityEvent' } ] }
+  ];
+  function evList(featured, near, online, hint) {
+    var out = HOST.slice();
+    if (!featured && !near.length && !online.length) return out.concat([ { t: 'empty', icon: 'calendar-days', title: 'No events coming up here', text: hint } ]);
+    if (featured) out.push(EV.featured);
+    if (near.length) out.push.apply(out, [ { t: 'section', title: 'In person in Bengaluru' } ].concat(near.map(evCard)));
+    if (online.length) out.push.apply(out, [ { t: 'section', title: 'Online' } ].concat(online.map(evCard)));
+    out.push({ t: 'button', label: 'Show more', style: 'secondary', open: 'toast:Reading events' });
+    return out;
+  }
+  function whenEmpty(title) { return HOST.concat([ { t: 'empty', icon: 'calendar-days', title: title, text: 'Try Any time to see everything coming up.' } ]); }
+  function events(all, week) {
+    return [
       { t: 'field', label: 'City: Bengaluru. Tap to change', value: 'Bengaluru', kind: 'select', open: 'sheet:communityEventsCity' },
-      { t: 'chips', items: ['Any time', 'Today', 'This week', 'This weekend', 'This month'], sel: 0 },
-      { t: 'buttons', items: [
-        { label: 'Host an event', icon: 'calendar-plus', style: 'primary', open: 'screen:communityHostEvent' },
-        { label: 'Hosting', icon: 'calendar-check', style: 'secondary', open: 'screen:communityHosting' },
-        { label: 'My calendars', icon: 'calendar-sync', style: 'secondary', open: 'screen:communityCalendars' }
-      ] },
-      { t: 'section', title: 'Your events', action: { label: 'See all', open: 'screen:communityYourEvents' } },
-      { t: 'rows', items: [
-        { icon: 'calendar', title: 'BossBuddy Founders Meetup, Bengaluru', sub: 'Sat · 4:00 – 7:00 PM', chevron: true, open: 'screen:communityEvent' }
-      ] },
-      { t: 'card', icon: 'star', tone: 'brand', title: 'BossBuddy Founders Meetup, Bengaluru', badge: { label: 'Featured', tone: 'brand' },
-        text: 'BossBuddy event · Sat 20 Dec\nBangalore International Centre\nDev Lal, Meera Oberoi and 154 others going',
-        open: 'screen:communityEvent',
-        buttons: [ { label: 'Going', icon: 'check', style: 'secondary', open: 'toast:I\'m going' } ] },
-      { t: 'section', title: 'In person in Bengaluru' },
-      { t: 'rows', items: [
-        { avatar: '6', title: 'Founders\' breakfast: Koramangala', sub: 'From Luma · Sat · 8:30 – 10:30 AM · Third Wave Coffee, Koramangala', value: '18 going', chevron: true, open: 'screen:communityEventLuma' },
-        { avatar: '12', title: 'Pitch night: 10 startups, 4 angels', sub: 'From Meetup · Fri · 7:00 – 9:30 PM · 91springboard, HSR Layout', value: '27 going', chevron: true, open: 'screen:communityEventLuma' },
-        { avatar: '27', title: 'Founders breakfast, Leeds', sub: 'From BossBuddy · Sun · 9:00 AM · Hosted by Rajesh Kumar', value: '4 going', badge: { label: '16 spots left', tone: 'info' }, chevron: true, open: 'screen:communityEventHosted' }
-      ] },
-      { t: 'section', title: 'Online' },
-      { t: 'rows', items: [
-        { avatar: '9', title: 'AI tools for two-person teams', sub: 'From Luma · Tue · 7:30 – 8:30 PM IST', value: '88 going', chevron: true, open: 'screen:communityEventLuma' },
-        { avatar: '15', title: 'Live: how to win your first 100 customers', sub: 'From BossBuddy · Mon · 6:30 – 7:30 PM IST', value: '214 going', chevron: true, open: 'screen:communityEvent' }
-      ] },
-      { t: 'button', label: 'Show more', style: 'secondary', open: 'toast:Reading events' },
-      { t: 'empty', icon: 'calendar-days', title: 'No events this weekend', text: 'Try Any time to see everything coming up.' }
-    ] },
-    { label: 'Members', body: [
-      { t: 'rows', items: [
-        { icon: 'user-plus', title: 'Requests (2)', chevron: true, open: 'screen:communityConnect' },
-        { icon: 'clock', title: 'Sent (1)', chevron: true, open: 'screen:communityConnect' },
-        { icon: 'users', title: 'Connected (4)', chevron: true, open: 'screen:communityConnect' }
-      ] },
-      { t: 'text', text: 'Connect with founders you\'d like to know. When they accept, you can message each other and see their updates first.' },
-      { t: 'search', placeholder: 'Search by name, company, industry or city' },
-      { t: 'chips', items: ['All', 'Founders', 'Mentors', 'Team', 'Following', 'Near me'], sel: 0 },
-      { t: 'buttons', items: [
-        { label: 'City', icon: 'chevron-down', style: 'secondary', open: 'sheet:communityMembersCity' },
-        { label: 'Industry', icon: 'chevron-down', style: 'secondary', open: 'sheet:communityMembersIndustry' },
-        { label: 'Stage', icon: 'chevron-down', style: 'secondary', open: 'sheet:communityMembersStage' }
-      ] },
-      { t: 'text', text: 'Showing 7 of 1,284', muted: true },
-      { t: 'rows', items: [
-        { avatar: 'MO', title: 'Meera Oberoi', sub: 'Founder, Ledgerly · Mentor · Active now\nDelhi · Fintech · 5,200 followers', badge: { label: 'Connect', tone: 'brand' }, chevron: true, open: 'screen:communityMember' },
-        { avatar: 'PS', title: 'Priya Sharma', sub: 'Founder, Saffron & Co · Seed\nJaipur · D2C food · 1,800 followers', badge: { label: 'Requested', tone: 'neutral' }, chevron: true, open: 'screen:communityMember' },
-        { avatar: 'DL', title: 'Dev Lal', sub: 'Community lead, BossBuddy\nBengaluru · Community · 9,100 followers', badge: { label: 'Message', tone: 'success' }, chevron: true, open: 'screen:communityMember' },
-        { avatar: 'AK', title: 'Arjun Kapoor', sub: 'Founder, Northbeam Studio · Pre-seed\nMumbai · Design services · 356 followers', badge: { label: 'Connect', tone: 'brand' }, chevron: true, open: 'screen:communityMember' },
-        { avatar: 'JT', title: 'Jaya Thomas', sub: 'Founder, Kindred Labs\nKochi · B2B SaaS · 640 followers', badge: { label: 'Connect', tone: 'brand' }, chevron: true, open: 'screen:communityMember' },
-        { avatar: 'SB', title: 'Sahil Bhatt', sub: 'Founder, Invoicely · Bootstrapped · Active now\nAhmedabad · SaaS · 780 followers', badge: { label: 'Message', tone: 'success' }, chevron: true, open: 'screen:communityMember' },
-        { avatar: 'YO', title: 'Yusuf Omar', sub: 'Founder, Kiln Coffee Roasters\nHyderabad · Coffee · 290 followers', badge: { label: 'Connect', tone: 'brand' }, chevron: true, open: 'screen:communityMember' }
-      ] },
-      { t: 'button', label: 'Show more', style: 'secondary', open: 'toast:Show more' },
-      { t: 'empty', icon: 'map-pin', title: 'Add your city to see founders near you',
-        text: 'Near me shows founders who give the same city as you. Your city is on your profile in My settings.',
-        button: { label: 'Add my city', open: 'screen:communitySettings' } }
+      { t: 'chips', items: ['Any time', 'Today', 'This week', 'This weekend', 'This month'], sel: 0, bodies: [
+        all, whenEmpty('No events today'), week, whenEmpty('No events this weekend'), all
+      ] }
+    ];
+  }
+  var EVENTS = [
+    { t: 'chips', items: ['All events', 'Online · free', 'In person', 'By BossBuddy'], sel: 0, bodies: [
+      events(evList(true, [EV.breakfast, EV.pitch, EV.leeds], [EV.ai, EV.live], ''), evList(false, [EV.pitch], [EV.ai, EV.live], '')),
+      events(evList(false, [], [EV.ai, EV.live], ''), evList(false, [], [EV.ai, EV.live], '')),
+      events(evList(true, [EV.breakfast, EV.pitch, EV.leeds], [], ''), evList(false, [EV.pitch], [], '')),
+      events(evList(true, [EV.leeds], [EV.live], ''), evList(false, [], [EV.live], ''))
     ] }
-  ]
-});
+  ];
+
+  /* ------------------------------ Members ------------------------------ */
+  /* Members has its own tabs (Members · Requests · Sent · Connected), switched in place. */
+  function person(av, name, sub, pill, open) {
+    var b = pill === 'Connect' ? { label: 'Connect', icon: 'plus', style: 'secondary', open: 'sheet:communityConnectAsk' }
+      : pill === 'Requested' ? { label: 'Requested', icon: 'clock', style: 'secondary', open: 'toast:Request taken back' }
+      : { label: 'Message', icon: 'message-circle', style: 'primary', open: 'screen:communityChatPriya' };
+    return { t: 'card', icon: 'user', title: name, text: sub, open: open || MEMBER, buttons: [ b ] };
+  }
+  var M = {
+    meera: person('MO', 'Meera Oberoi', 'Founder, Ledgerly · Mentor · Active now\nDelhi · Fintech · 5,200 followers', 'Connect'),
+    priya: person('PS', 'Priya Sharma', 'Founder, Saffron & Co · Seed\nJaipur · D2C food · 1,800 followers', 'Requested'),
+    dev: person('DL', 'Dev Lal', 'Community lead, BossBuddy · Team\nBengaluru · Community · 9,100 followers', 'Message', 'screen:communityMemberConnected'),
+    arjun: person('AK', 'Arjun Kapoor', 'Founder, Northbeam Studio · Pre-seed\nMumbai · Design services · 356 followers', 'Connect'),
+    jaya: person('JT', 'Jaya Thomas', 'Founder, Kindred Labs\nKochi · B2B SaaS · 640 followers', 'Connect'),
+    sahil: person('SB', 'Sahil Bhatt', 'Founder, Invoicely · Bootstrapped · Active now\nAhmedabad · SaaS · 780 followers', 'Message', 'screen:communityMemberConnected'),
+    yusuf: person('YO', 'Yusuf Omar', 'Founder, Kiln Coffee Roasters\nHyderabad · Coffee · 290 followers', 'Connect')
+  };
+  function showing(n, list) {
+    return [ { t: 'text', text: 'Showing ' + n + ' of 1,284', muted: true } ].concat(list, [ { t: 'button', label: 'Show more', style: 'secondary', open: 'toast:Loading…' } ]);
+  }
+  var MEMBERS_LIST = [
+    { t: 'text', text: 'Connect with founders you\'d like to know. When they accept, you can message each other and see their updates first.' },
+    { t: 'chips', items: ['All', 'Founders', 'Mentors', 'Team', 'Following', 'Near me'], sel: 0, bodies: [
+      [ PICKERS() ].concat(showing(7, [ M.meera, M.priya, M.dev, M.arjun, M.jaya, M.sahil, M.yusuf ])),
+      [ PICKERS() ].concat(showing(5, [ M.priya, M.arjun, M.jaya, M.sahil, M.yusuf ])),
+      [ PICKERS() ].concat(showing(1, [ M.meera ])),
+      [ PICKERS() ].concat(showing(1, [ M.dev ])),
+      [ PICKERS(), { t: 'text', text: 'Showing 2 of 2', muted: true }, M.meera, M.dev ],
+      [ PICKERS(true), { t: 'empty', icon: 'map-pin', title: 'Add your city to see founders near you',
+        text: 'Near me shows founders who give the same city as you. Your city is on your profile in My settings.',
+        button: { label: 'Add my city', open: 'screen:communitySettings' } } ]
+    ] }
+  ];
+  function PICKERS(nearMe) {
+    var items = [];
+    if (!nearMe) items.push({ label: 'City', icon: 'chevron-down', style: 'secondary', open: 'sheet:communityMembersCity' });
+    items.push({ label: 'Industry', icon: 'chevron-down', style: 'secondary', open: 'sheet:communityMembersIndustry' });
+    items.push({ label: 'Stage', icon: 'chevron-down', style: 'secondary', open: 'sheet:communityMembersStage' });
+    return { t: 'buttons', items: items };
+  }
+  var REQUESTS = [
+    { t: 'card', icon: 'user', title: 'Jaya Thomas wants to connect', text: 'Founder, Kindred Labs\n2 mutual connections · 3h\n\n"Hi Rajesh, we both sell to small teams. Happy to swap notes."', open: MEMBER,
+      buttons: [
+        { label: 'Accept', style: 'primary', open: 'toast:You and Jaya Thomas are connected' },
+        { label: 'Not now', style: 'secondary', open: 'toast:Hidden. Jaya Thomas is not told.' }
+      ] },
+    { t: 'card', icon: 'user', title: 'Yusuf Omar wants to connect', text: 'Founder, Kiln Coffee Roasters\n1 mutual connection · 1d', open: MEMBER,
+      buttons: [
+        { label: 'Accept', style: 'primary', open: 'toast:You and Yusuf Omar are connected' },
+        { label: 'Not now', style: 'secondary', open: 'toast:Hidden. Yusuf Omar is not told.' }
+      ] },
+    { t: 'empty', icon: 'user-check', title: 'You\'re all caught up', text: 'New requests show here and in the bell. (Shown when no one is waiting.)' }
+  ];
+  var SENT = [
+    { t: 'card', icon: 'user', title: 'Priya Sharma', text: 'Founder, Saffron & Co · Seed\nJaipur · D2C food', open: MEMBER,
+      buttons: [ { label: 'Withdraw', style: 'secondary', open: 'toast:Request taken back' } ] },
+    { t: 'empty', icon: 'clock', title: 'No requests waiting', text: 'Ask members to connect from their page or the Members tab.' }
+  ];
+  var CONNECTED = [
+    { t: 'card', icon: 'user', title: 'Dev Lal', text: 'Community lead, BossBuddy\nBengaluru · Community', open: 'screen:communityMemberConnected',
+      buttons: [ { label: 'Message', icon: 'message-circle', style: 'primary', open: 'screen:communityChatPriya' } ] },
+    { t: 'card', icon: 'user', title: 'Sahil Bhatt', text: 'Founder, Invoicely · Bootstrapped\nAhmedabad · SaaS', open: 'screen:communityMemberConnected',
+      buttons: [ { label: 'Message', icon: 'message-circle', style: 'primary', open: 'screen:communityChatPriya' } ] },
+    { t: 'card', icon: 'user', title: 'Asha Shah', text: 'Co-founder, Bright Bakes Ltd\nLondon · Food & drink', open: 'screen:communityMemberConnected',
+      buttons: [ { label: 'Message', icon: 'message-circle', style: 'primary', open: 'screen:communityChatPriya' } ] },
+    { t: 'card', icon: 'user', title: 'Tom Reid', text: 'Bright Bakes Ltd\nLondon · Food & drink', open: 'screen:communityMemberConnected',
+      buttons: [ { label: 'Message', icon: 'message-circle', style: 'primary', open: 'screen:communityChatPriya' } ] },
+    { t: 'empty', icon: 'users', title: 'No connections yet', text: 'Connect with founders you\'d like to talk to. Once they accept, you can message each other.' }
+  ];
+  function membersTabs(sel) {
+    return [ { t: 'segmented', items: ['Members', 'Requests (2)', 'Sent (1)', 'Connected (4)'], sel: sel || 0, bodies: [ MEMBERS_LIST, REQUESTS, SENT, CONNECTED ] } ];
+  }
+
+  BB.screen('community', {
+    title: 'Community',
+    actions: [
+      { icon: 'search', label: 'Search the community', open: 'screen:communitySearch' },
+      { icon: 'message-circle', label: 'Messages', open: 'screen:communityMessages' },
+      { icon: 'user-cog', label: 'My settings', open: 'screen:communitySettings' }
+    ],
+    tabs: [
+      { label: 'Feed', body: FEED },
+      { label: 'Ranks', body: RANKS },
+      { label: 'Events', body: EVENTS },
+      { label: 'Members', body: membersTabs(0) }
+    ],
+    bottomBar: [
+      { icon: 'newspaper', label: 'Feed', tab: 0 },
+      { icon: 'chart-column', label: 'Ranks', tab: 1 },
+      { icon: 'plus', label: 'Post', primary: true, open: 'screen:communityCompose' },
+      { icon: 'calendar', label: 'Events', tab: 2 },
+      { icon: 'users', label: 'Members', tab: 3 }
+    ]
+  });
+
+  /* The connect lists on their own (sections.js points here): the Members tab's own tabs, Requests first. */
+  BB.screen('communityConnect', {
+    title: 'Members',
+    body: membersTabs(1)
+  });
+
+  /* ---------------------------- post page ----------------------------- */
+  var DETAIL = post({ av: 'PS', name: 'Priya Sharma', headline: 'Founder, Saffron & Co · Seed', meta: '2h · Wins this Week · Sales', follow: 'Follow', detail: true,
+    title: 'Our first retail chain', text: 'We just signed our first retail chain: 20 stores across Jaipur. Six months ago I was packing every order myself. Thank you to everyone here who answered my pricing questions.',
+    extra: [ { t: 'stats', items: [ { label: 'across Jaipur', value: '20 stores', tone: 'success' } ] } ],
+    likes: 'Meera Oberoi and 23 others', counts: '8 comments · 2 reposts' });
+
+  function comment(c) {
+    return { t: 'card', icon: 'user', title: c.name, text: c.text + '\n' + c.when + (c.helped ? ' · ' + c.helped : ''), badge: c.solved ? { label: 'Solved it', tone: 'success' } : undefined,
+      open: c.mine ? 'screen:communitySettings' : MEMBER,
+      buttons: [
+        { label: c.likes ? 'Like ' + c.likes : 'Like', icon: 'thumbs-up', style: 'quiet', flip: { label: 'Like ' + ((c.likes || 0) + 1), style: 'primary' } },
+        { label: 'Reply', style: 'quiet', open: 'toast:Replying to ' + c.name.split(' · ')[0] },
+        { label: 'More for this comment', icon: 'ellipsis-vertical', style: 'quiet', open: c.mine ? 'sheet:communityCommentMenuMine' : 'sheet:communityCommentMenu' }
+      ] };
+  }
+  var C = {
+    meera: comment({ name: 'Meera Oberoi · Mentor', text: 'Huge, Priya! Per-store pricing worked then?', when: '1h', likes: 6, solved: true }),
+    priya: comment({ name: 'Priya Sharma', text: 'It did. Thank you for that tip, it saved the deal.', when: '58m', likes: 3, helped: 'Helped 4 founders' }),
+    sahil: comment({ name: 'Sahil Bhatt', text: 'Congratulations! How long did the chain take to say yes?', when: '45m', likes: 2 }),
+    me: comment({ name: 'Rajesh Kumar', text: 'Brilliant news. Saving this for when I pitch to cafés.', when: '20m', mine: true })
+  };
+  var MORE_REPLIES = { t: 'fold', title: 'More replies (3)', body: [
+    comment({ name: 'Jaya Thomas', text: 'Three months for ours, and two tastings.', when: '40m', likes: 1 }),
+    comment({ name: 'Arjun Kapoor', text: 'Well done Priya.', when: '30m' }),
+    comment({ name: 'Dev Lal', text: 'Share this at the meetup on Saturday!', when: '25m', likes: 4 })
+  ] };
+
+  BB.screen('communityPost', {
+    title: 'Priya Sharma\'s post',
+    body: [
+      DETAIL,
+      { t: 'fold', title: 'Ask CAI to sum up this thread', body: [
+        { t: 'note', tone: 'brand', icon: 'sparkles', text: 'CAI\'s summary of 8 comments\n\nMembers congratulate Priya on the Jaipur retail chain. Meera asks whether per-store pricing worked and Priya says it saved the deal. Sahil and Rajesh ask how long the chain took to agree.' },
+        { t: 'text', text: 'Used one credit.', muted: true },
+        { t: 'text', text: 'A summary can miss things, so read the comments too.', muted: true },
+        { t: 'button', label: 'Sum it up again', icon: 'sparkles', style: 'secondary', open: 'toast:CAI is reading the thread...' }
+      ] },
+      { t: 'section', title: '8 comments' },
+      { t: 'segmented', items: ['Most relevant', 'Oldest first'], sel: 0, bodies: [
+        [ C.meera, C.priya, C.sahil, C.me, MORE_REPLIES ],
+        [ C.meera, C.sahil, C.priya, C.me, MORE_REPLIES ]
+      ] },
+      { t: 'empty', icon: 'message-circle', title: 'No comments yet. Start the conversation.', text: 'Shown on a post with no comments.' }
+    ],
+    footer: [ { t: 'composer', placeholder: 'Add a comment…', open: 'toast:Posted to the community' } ]
+  });
+})();
 
 /* ---------- first visit: intro (shown once) and the join form ---------- */
 
@@ -482,78 +630,11 @@ BB.screen('communityJoinProfile', {
   ],
   footer: [
     { label: 'Back to the rules', style: 'quiet', open: 'back' },
-    { label: 'Join the community', style: 'primary', open: 'screen:community' }
+    { label: 'Join the community', style: 'primary', open: 'screen:community+toast:You\'re in. Opening the feed…' }
   ]
 });
 
-/* ------------------------------ spaces ------------------------------ */
-
-BB.screen('communitySpace', {
-  title: 'Community',
-  body: [
-    { t: 'chips', items: ['For you', 'Following', 'Wins', 'Ask', 'Tips', 'Videos'], sel: 0 },
-    { t: 'card', icon: 'trophy', tone: 'brand', title: 'Wins this Week', text: '42 posts' },
-    { t: 'text', text: 'Topics in Wins this Week', muted: true },
-    { t: 'chips', items: ['All', 'Sales', 'Marketing', 'Hiring', 'Funding'], sel: 0 },
-    { t: 'card', icon: 'pencil', title: 'Share a win, a tip or a question', open: 'screen:communityCompose' },
-    { t: 'card', avatar: 'PS', title: 'Priya Sharma', badge: { label: 'Wins', tone: 'success' },
-      text: 'Founder, Saffron & Co · Seed\n2h · Wins this Week · Sales\n\nOur first retail chain\n20 stores · across Jaipur\n\nWe just signed our first retail chain: 20 stores across Jaipur.\n\nMeera Oberoi and 23 others · 8 comments · 2 reposts',
-      open: 'screen:communityPost',
-      buttons: [
-        { label: 'Like', icon: 'thumbs-up', style: 'quiet', open: 'sheet:communityReact' },
-        { label: 'Comment', icon: 'message-circle', style: 'quiet', open: 'screen:communityPost' },
-        { label: 'Repost', icon: 'repeat', style: 'quiet', open: 'sheet:communityRepost' },
-        { label: 'Share', icon: 'send', style: 'quiet', open: 'sheet:communitySend' }
-      ] },
-    { t: 'card', avatar: 'JT', title: 'Jaya Thomas', badge: { label: 'Wins', tone: 'success' },
-      text: 'Founder, Kindred Labs\n2d · Wins this Week\n\nKindred Labs is now VAT registered and our first enterprise invoice was paid on time. Small wins count.\n\nDev Lal and 32 others · 5 comments · 1 repost',
-      open: 'screen:communityPost',
-      buttons: [
-        { label: 'Like', icon: 'thumbs-up', style: 'quiet', open: 'sheet:communityReact' },
-        { label: 'Comment', icon: 'message-circle', style: 'quiet', open: 'screen:communityPost' },
-        { label: 'Repost', icon: 'repeat', style: 'quiet', open: 'sheet:communityRepost' },
-        { label: 'Share', icon: 'send', style: 'quiet', open: 'sheet:communitySend' }
-      ] },
-    { t: 'empty', icon: 'inbox', title: 'Nothing in this space yet', text: 'Start it off: post here and others will join in.' }
-  ]
-});
-
-/* ---------------------------- post page ----------------------------- */
-
-BB.screen('communityPost', {
-  title: 'Priya Sharma\'s post',
-  body: [
-    { t: 'card', avatar: 'PS', title: 'Priya Sharma', badge: { label: 'Wins', tone: 'success' },
-      text: 'Founder, Saffron & Co · Seed\n2h · Wins this Week · Sales\n\nOur first retail chain\n20 stores · across Jaipur\n\nWe just signed our first retail chain: 20 stores across Jaipur. Six months ago I was packing every order myself. Thank you to everyone here who answered my pricing questions.',
-      buttons: [
-        { label: 'Follow', icon: 'plus', style: 'secondary', open: 'toast:Following' },
-        { label: 'Open photo', icon: 'image', style: 'quiet', open: 'screen:communityPhotos' },
-        { label: 'More for this post', icon: 'ellipsis-vertical', style: 'quiet', open: 'sheet:communityPostMenu' }
-      ] },
-    { t: 'rows', items: [
-      { icon: 'thumbs-up', title: 'Meera Oberoi and 23 others', sub: '8 comments · 2 reposts', chevron: true, open: 'sheet:communityReactions' }
-    ] },
-    { t: 'buttons', items: [
-      { label: 'Like', icon: 'thumbs-up', style: 'quiet', open: 'sheet:communityReact' },
-      { label: 'Comment', icon: 'message-circle', style: 'quiet', open: 'toast:Add a comment…' },
-      { label: 'Repost', icon: 'repeat', style: 'quiet', open: 'sheet:communityRepost' },
-      { label: 'Share', icon: 'send', style: 'quiet', open: 'sheet:communitySend' }
-    ] },
-    { t: 'card', icon: 'sparkles', tone: 'brand', title: 'Ask CAI to sum up this thread', open: 'sheet:communityThreadSummary',
-      buttons: [ { label: 'Ask CAI to sum up this thread', icon: 'sparkles', style: 'secondary', open: 'sheet:communityThreadSummary' } ] },
-    { t: 'section', title: '8 comments' },
-    { t: 'segmented', items: ['Most relevant', 'Oldest first'], sel: 0 },
-    { t: 'rows', items: [
-      { avatar: 'MO', title: 'Meera Oberoi · Mentor', sub: 'Huge, Priya! Per-store pricing worked then?\n1h · Like 6 · Reply', badge: { label: 'Solved it', tone: 'success' }, open: 'sheet:communityCommentMenu' },
-      { avatar: 'PS', title: 'Priya Sharma', sub: 'It did. Thank you for that tip, it saved the deal.\n58m · Like 3 · Reply · Helped 4 founders', open: 'sheet:communityCommentMenu' },
-      { avatar: 'SB', title: 'Sahil Bhatt', sub: 'Congratulations! How long did the chain take to say yes?\n45m · Like 2 · Reply', open: 'sheet:communityCommentMenu' },
-      { avatar: 'RK', title: 'Rajesh Kumar', sub: 'Brilliant news. Saving this for when I pitch to cafés.\n20m · Like · Reply', open: 'sheet:communityCommentMenuMine' }
-    ] },
-    { t: 'button', label: 'More replies (3)', style: 'link', open: 'toast:Loading…' },
-    { t: 'empty', icon: 'message-circle', title: 'No comments yet. Start the conversation.', text: 'Shown on a post with no comments.' },
-    { t: 'composer', placeholder: 'Add a comment…', open: 'toast:Posted to the community' }
-  ]
-});
+/* ---------------------------- post bits ----------------------------- */
 
 BB.screen('communityPhotos', {
   title: '3 photos',
@@ -564,34 +645,28 @@ BB.screen('communityPhotos', {
   ]
 });
 
-BB.sheet('communityReact', {
-  title: 'Like',
-  text: 'Hold for more reactions',
-  body: [
-    { t: 'tiles', cols: 3, items: [
-      { icon: 'thumbs-up', title: 'Like', open: 'close' },
-      { icon: 'party-popper', title: 'Celebrate', open: 'close' },
-      { icon: 'hand-heart', title: 'Support', open: 'close' },
-      { icon: 'heart', title: 'Love', open: 'close' },
-      { icon: 'lightbulb', title: 'Insightful', open: 'close' },
-      { icon: 'laugh', title: 'Funny', open: 'close' }
-    ] }
-  ]
-});
+/* The reaction picker: press and hold Like, a row of six floats over the button (ReactButton). */
+BB.popup('communityReact', { items: [
+  { icon: 'thumbs-up', label: 'Like' },
+  { icon: 'party-popper', label: 'Celebrate' },
+  { icon: 'hand-heart', label: 'Support' },
+  { icon: 'heart', label: 'Love' },
+  { icon: 'lightbulb', label: 'Insightful' },
+  { icon: 'laugh', label: 'Funny' }
+] });
 
-BB.sheet('communityReactions', {
-  title: 'Who reacted',
-  body: [
-    { t: 'chips', items: ['All', 'Like 18', 'Celebrate 4', 'Support 2'], sel: 0 },
-    { t: 'rows', items: [
-      { avatar: 'MO', title: 'Meera Oberoi', sub: 'Founder, Ledgerly · Mentor', icon: 'party-popper', open: 'close+screen:communityMember' },
-      { avatar: 'SB', title: 'Sahil Bhatt', sub: 'Founder, Invoicely · Bootstrapped', icon: 'thumbs-up', open: 'close+screen:communityMember' },
-      { avatar: 'JT', title: 'Jaya Thomas', sub: 'Founder, Kindred Labs', icon: 'thumbs-up', open: 'close+screen:communityMember' },
-      { avatar: 'DL', title: 'Dev Lal', sub: 'Community lead, BossBuddy', icon: 'hand-heart', open: 'close+screen:communityMember' }
-    ] },
-    { t: 'button', label: 'Show more', style: 'secondary', open: 'toast:Loading…' }
-  ]
-});
+(function () {
+  function who(list) {
+    return [ { t: 'rows', items: list.map(function (r) { return { avatar: r[0], title: r[1], sub: r[2], icon: r[3], open: 'close+screen:communityMember' }; }) },
+      { t: 'button', label: 'Show more', style: 'secondary', open: 'toast:Loading…' } ];
+  }
+  var MO = ['MO', 'Meera Oberoi', 'Founder, Ledgerly · Mentor', 'party-popper'], SB = ['SB', 'Sahil Bhatt', 'Founder, Invoicely · Bootstrapped', 'thumbs-up'],
+    JT = ['JT', 'Jaya Thomas', 'Founder, Kindred Labs', 'thumbs-up'], DL = ['DL', 'Dev Lal', 'Community lead, BossBuddy', 'hand-heart'];
+  BB.sheet('communityReactions', {
+    title: 'Who reacted',
+    body: [ { t: 'chips', items: ['All', 'Like 18', 'Celebrate 4', 'Support 2'], sel: 0, bodies: [ who([MO, SB, JT, DL]), who([SB, JT]), who([MO]), who([DL]) ] } ]
+  });
+})();
 
 BB.sheet('communityRepost', {
   title: 'Repost',
@@ -632,31 +707,20 @@ BB.sheet('communitySend', {
   ]
 });
 
-BB.sheet('communityThreadSummary', {
-  title: 'CAI\'s summary of 8 comments',
-  body: [
-    { t: 'text', text: 'Members congratulate Priya on the Jaipur retail chain. Meera asks whether per-store pricing worked and Priya says it saved the deal. Sahil and Rajesh ask how long the chain took to agree.' },
-    { t: 'text', text: 'Used one credit.', muted: true },
-    { t: 'text', text: 'A summary can miss things, so read the comments too.', muted: true }
-  ],
-  actions: [ { label: 'Sum it up again', style: 'secondary', open: 'toast:CAI is reading the thread...' } ]
-});
-
 /* ----------------------- menus, report, block ----------------------- */
+/* showPostMenu / showCommentMenu / showMemberMenu / showMessageMenu: plain sheets of words, no title. */
 
 BB.sheet('communityPostMenu', {
-  title: 'More for this post',
   body: [ { t: 'rows', items: [
-    { icon: 'flag', title: 'Report this post', open: 'sheet:communityReport' },
-    { icon: 'ban', title: 'Block Priya Sharma', danger: true, open: 'dialog:communityBlock' }
+    { title: 'Report this post', open: 'close+sheet:communityReport' },
+    { title: 'Block Priya Sharma', danger: true, open: 'close+dialog:communityBlock' }
   ] } ]
 });
 
 BB.sheet('communityPostMenuMine', {
-  title: 'More for this post',
   body: [ { t: 'rows', items: [
-    { icon: 'pencil', title: 'Edit', open: 'close+screen:communityComposeEdit' },
-    { icon: 'trash-2', title: 'Delete', danger: true, open: 'dialog:communityPostDelete' }
+    { title: 'Edit', open: 'close+screen:communityComposeEdit' },
+    { title: 'Delete', danger: true, open: 'close+dialog:communityPostDelete' }
   ] } ]
 });
 
@@ -670,17 +734,14 @@ BB.dialog('communityPostDelete', {
 });
 
 BB.sheet('communityCommentMenu', {
-  title: 'More for this comment',
   body: [ { t: 'rows', items: [
-    { icon: 'circle-check', title: 'Mark as solved', open: 'close+toast:Marked as the answer that solved it.' },
-    { icon: 'flag', title: 'Report this comment', open: 'sheet:communityReportComment' }
+    { title: 'Report this comment', open: 'close+sheet:communityReportComment' }
   ] } ]
 });
 
 BB.sheet('communityCommentMenuMine', {
-  title: 'More for this comment',
   body: [ { t: 'rows', items: [
-    { icon: 'trash-2', title: 'Delete', danger: true, open: 'dialog:communityCommentDelete' }
+    { title: 'Delete', danger: true, open: 'close+dialog:communityCommentDelete' }
   ] } ]
 });
 
@@ -693,62 +754,26 @@ BB.dialog('communityCommentDelete', {
   ]
 });
 
-BB.sheet('communityReport', {
-  title: 'Report this post',
-  body: [
-    { t: 'text', text: 'What is wrong with it?' },
-    { t: 'checks', items: [
-      { title: 'Spam', on: true },
-      { title: 'Abuse or bullying' },
-      { title: 'A scam' },
-      { title: 'Something else' }
-    ] },
-    { t: 'field', label: 'Anything to add (optional)', kind: 'area' }
-  ],
-  actions: [
-    { label: 'Send the report', style: 'primary', open: 'close+toast:Thank you. Our team will look at it.' },
-    { label: 'Cancel', style: 'quiet', open: 'close' }
-  ]
-});
-
-BB.sheet('communityReportComment', {
-  title: 'Report this comment',
-  body: [
-    { t: 'text', text: 'What is wrong with it?' },
-    { t: 'checks', items: [ { title: 'Spam', on: true }, { title: 'Abuse or bullying' }, { title: 'A scam' }, { title: 'Something else' } ] },
-    { t: 'field', label: 'Anything to add (optional)', kind: 'area' }
-  ],
-  actions: [
-    { label: 'Send the report', style: 'primary', open: 'close+toast:Thank you. Our team will look at it.' },
-    { label: 'Cancel', style: 'quiet', open: 'close' }
-  ]
-});
-
-BB.sheet('communityReportMember', {
-  title: 'Report Meera Oberoi',
-  body: [
-    { t: 'text', text: 'What is wrong with it?' },
-    { t: 'checks', items: [ { title: 'Spam', on: true }, { title: 'Abuse or bullying' }, { title: 'A scam' }, { title: 'Something else' } ] },
-    { t: 'field', label: 'Anything to add (optional)', kind: 'area' }
-  ],
-  actions: [
-    { label: 'Send the report', style: 'primary', open: 'close+toast:Thank you. Our team will look at it.' },
-    { label: 'Cancel', style: 'quiet', open: 'close' }
-  ]
-});
-
-BB.sheet('communityReportMessage', {
-  title: 'Report this message',
-  body: [
-    { t: 'text', text: 'What is wrong with it?' },
-    { t: 'checks', items: [ { title: 'Spam', on: true }, { title: 'Abuse or bullying' }, { title: 'A scam' }, { title: 'Something else' } ] },
-    { t: 'field', label: 'Anything to add (optional)', kind: 'area' }
-  ],
-  actions: [
-    { label: 'Send the report', style: 'primary', open: 'close+toast:Thank you. Our team will look at it.' },
-    { label: 'Cancel', style: 'quiet', open: 'close' }
-  ]
-});
+(function () {
+  function report(id, title) {
+    BB.sheet(id, {
+      title: title,
+      body: [
+        { t: 'text', text: 'What is wrong with it?' },
+        { t: 'checks', items: [ { title: 'Spam', on: true }, { title: 'Abuse or bullying' }, { title: 'A scam' }, { title: 'Something else' } ] },
+        { t: 'field', label: 'Anything to add (optional)', kind: 'area' }
+      ],
+      actions: [
+        { label: 'Send the report', style: 'primary', open: 'close+toast:Thank you. Our team will look at it.' },
+        { label: 'Cancel', style: 'quiet', open: 'close' }
+      ]
+    });
+  }
+  report('communityReport', 'Report this post');
+  report('communityReportComment', 'Report this comment');
+  report('communityReportMember', 'Report Meera Oberoi');
+  report('communityReportMessage', 'Report this message');
+})();
 
 BB.dialog('communityBlock', {
   title: 'Block Priya Sharma?',
@@ -760,52 +785,70 @@ BB.dialog('communityBlock', {
 });
 
 /* ------------------------------ compose ------------------------------ */
+/* ComposePage: Post in the top bar (closes the page, then "Posted to the community");
+   the kind chips change the fields in place; the bar at the foot adds a photo, an event, a poll. */
 
-BB.screen('communityCompose', {
-  title: 'New post',
-  actions: [ { icon: 'send', label: 'Post', open: 'toast:Posted to the community' } ],
-  body: [
-    { t: 'card', avatar: 'RK', title: 'Rajesh Kumar', text: 'Anyone in the community' },
-    { t: 'chips', items: ['Post', 'Wins', 'Ask', 'Tips'], sel: 1 },
-    { t: 'field', label: 'Post in', value: 'Wins this Week', kind: 'select', open: 'sheet:communityPostIn' },
-    { t: 'field', label: 'Topic', value: 'Sales', kind: 'select', open: 'sheet:communityTopic' },
-    { t: 'field', label: 'What did you achieve?', placeholder: 'What did you achieve?' },
-    { t: 'field', label: 'Post', kind: 'area', placeholder: 'What do you want to share? A win, a question, a tip…' },
-    { t: 'field', label: 'Number to show (optional)', placeholder: '₹10,00,000' },
-    { t: 'field', label: 'What it is', placeholder: 'What it is, like Revenue in November' },
-    { t: 'buttons', items: [
+(function () {
+  function fields(kind) {
+    var title = { Post: 'Title (optional)', Wins: 'What did you achieve?', Ask: 'Your question in a line (optional)', Tips: 'Your tip in a line (optional)' }[kind];
+    var space = { Post: 'General Posts', Wins: 'Wins this Week', Ask: 'Ask the Community', Tips: 'Tips & How-tos' }[kind];
+    var out = [
+      { t: 'field', label: 'Post in', value: space, kind: 'select', open: 'sheet:communityPostIn' },
+      { t: 'field', label: 'Topic', value: 'Sales', kind: 'select', open: 'sheet:communityTopic' },
+      { t: 'field', label: title, placeholder: title },
+      { t: 'field', label: 'Post', kind: 'area', placeholder: 'What do you want to share? A win, a question, a tip…' }
+    ];
+    if (kind === 'Wins') out.push(
+      { t: 'text', text: 'Number to show (optional)', muted: true },
+      { t: 'field', label: '', placeholder: '₹10,00,000' },
+      { t: 'field', label: '', placeholder: 'What it is, like Revenue in November' });
+    out.push({ t: 'fold', title: 'Add a poll', body: [
+      { t: 'field', label: '', placeholder: 'Option 1' },
+      { t: 'field', label: '', placeholder: 'Option 2' },
+      { t: 'button', label: 'Add an option', icon: 'plus', style: 'quiet', open: 'toast:Option 3' },
+      { t: 'segmented', items: ['Open 1 day', 'Open 3 days', 'Open 7 days'], sel: 1 },
+      { t: 'button', label: 'Remove the poll', icon: 'x', style: 'quiet', open: 'toast:Remove the poll' }
+    ] });
+    return out;
+  }
+  BB.screen('communityCompose', {
+    title: 'New post',
+    actions: [ { icon: 'send', label: 'Post', open: 'back+toast:Posted to the community' } ],
+    body: [
+      { t: 'card', avatar: 'RK', title: 'Rajesh Kumar', icon: 'globe', text: 'Anyone in the community' },
+      { t: 'chips', items: ['Post', 'Wins', 'Ask', 'Tips'], sel: 0, bodies: [ fields('Post'), fields('Wins'), fields('Ask'), fields('Tips') ] }
+    ],
+    footer: [
       { label: 'Add a photo', icon: 'image', style: 'quiet', open: 'toast:Choose a photo' },
-      { label: 'Add a video', icon: 'video', style: 'quiet', open: 'sheet:communitySoon' },
-      { label: 'Add an event', icon: 'calendar', style: 'quiet', open: 'sheet:communitySoon' },
-      { label: 'Add a poll', icon: 'vote', style: 'quiet', open: 'sheet:communitySoon' }
-    ] }
-  ],
-  footer: [ { label: 'Post', style: 'primary', open: 'toast:Posted to the community' } ]
-});
+      { label: 'Add an event', icon: 'calendar', style: 'quiet', open: 'sheet:communitySoon' }
+    ]
+  });
+})();
 
 BB.screen('communityComposeEdit', {
   title: 'Edit your post',
-  actions: [ { icon: 'check', label: 'Save', open: 'toast:Saved' } ],
+  actions: [ { icon: 'check', label: 'Save', open: 'back+toast:Saved' } ],
   body: [
-    { t: 'card', avatar: 'RK', title: 'Rajesh Kumar', text: 'Anyone in the community' },
-    { t: 'chips', items: ['Post', 'Wins', 'Ask', 'Tips'], sel: 2 },
+    { t: 'card', avatar: 'RK', title: 'Rajesh Kumar', icon: 'globe', text: 'Anyone in the community' },
     { t: 'field', label: 'Post in', value: 'Ask the Community', kind: 'select', open: 'sheet:communityPostIn' },
     { t: 'field', label: 'Topic', value: 'Sales', kind: 'select', open: 'sheet:communityTopic' },
     { t: 'field', label: 'Your question in a line (optional)', value: 'How do you price afternoon tea boxes for cafés?' },
     { t: 'field', label: 'Post', kind: 'area', value: 'Green Leaf Cafe wants Afternoon tea cakes every month. I charge £180 a month now. Per box or per month?' }
-  ],
-  footer: [ { label: 'Save', style: 'primary', open: 'toast:Saved' } ]
+  ]
 });
 
 BB.screen('communityComposeQuote', {
   title: 'Repost',
-  actions: [ { icon: 'send', label: 'Post', open: 'toast:Reposted' } ],
+  actions: [ { icon: 'send', label: 'Post', open: 'back+toast:Reposted' } ],
   body: [
-    { t: 'card', avatar: 'RK', title: 'Rajesh Kumar', text: 'Anyone in the community' },
+    { t: 'card', avatar: 'RK', title: 'Rajesh Kumar', icon: 'globe', text: 'Anyone in the community' },
     { t: 'field', label: 'Post', kind: 'area', placeholder: 'Add your thoughts…' },
-    { t: 'card', avatar: 'PS', title: 'Priya Sharma', text: 'Our first retail chain\nWe just signed our first retail chain: 20 stores across Jaipur.', open: 'screen:communityPost' }
+    { t: 'card', avatar: 'PS', title: 'Priya Sharma', text: 'Our first retail chain\nWe just signed our first retail chain: 20 stores across Jaipur.' }
   ],
-  footer: [ { label: 'Post', style: 'primary', open: 'toast:Reposted' } ]
+  footer: [
+    { label: 'Add a photo', icon: 'image', style: 'quiet', open: 'toast:Choose a photo' },
+    { label: 'Add an event', icon: 'calendar', style: 'quiet', open: 'sheet:communitySoon' }
+  ]
 });
 
 BB.sheet('communityPostIn', {
@@ -832,62 +875,113 @@ BB.sheet('communityTopic', {
   ] } ]
 });
 
+/* communitySoon(context, title): the sheet carries the button's name as its title. */
 BB.sheet('communitySoon', {
-  title: 'Coming next',
-  text: 'Coming next. We are building this part of the community now.',
-  actions: [ { label: 'Close', style: 'quiet', open: 'close' } ]
+  title: 'Add an event',
+  text: 'Coming next. We are building this part of the community now.'
 });
 
 /* -------------------------- member profile -------------------------- */
 
-BB.screen('communityMember', {
-  title: 'Meera Oberoi',
-  actions: [ { icon: 'ellipsis-vertical', label: 'More for Meera Oberoi', open: 'sheet:communityMemberMenu' } ],
-  body: [
-    { t: 'card', avatar: 'MO', title: 'Meera Oberoi', badge: { label: 'Mentor', tone: 'brand' },
+(function () {
+  var POSTS = [
+    { t: 'card', icon: 'user', title: 'Meera Oberoi · Mentor',
+      text: '4h · Tips & How-tos · Sales\n\nTip for anyone pricing for a chain: quote per store per month, not per unit. It keeps your margin safe when volumes swing.\n\nSahil Bhatt and 41 others · 12 comments · 6 reposts',
+      open: 'screen:communityPost',
+      buttons: [
+        { label: 'Like', icon: 'thumbs-up', style: 'quiet', flip: { label: 'Like', style: 'primary' }, hold: 'popup:communityReact' },
+        { label: 'Comment', icon: 'message-circle', style: 'quiet', open: 'screen:communityPost' },
+        { label: 'Repost', icon: 'repeat', style: 'quiet', open: 'sheet:communityRepost' },
+        { label: 'Share', icon: 'send', style: 'quiet', open: 'sheet:communitySend' }
+      ] },
+    { t: 'card', icon: 'user', title: 'Meera Oberoi · Mentor',
+      text: '3d\n\nOur Saturday founders\' breakfast in Delhi turned into a pricing clinic. Same time next month, bring your price list.\n\nArjun Kapoor and 28 others · 6 comments · 0 reposts',
+      open: 'screen:communityPost',
+      buttons: [
+        { label: 'Like', icon: 'thumbs-up', style: 'quiet', flip: { label: 'Like', style: 'primary' }, hold: 'popup:communityReact' },
+        { label: 'Comment', icon: 'message-circle', style: 'quiet', open: 'screen:communityPost' },
+        { label: 'Repost', icon: 'repeat', style: 'quiet', open: 'sheet:communityRepost' },
+        { label: 'Share', icon: 'send', style: 'quiet', open: 'sheet:communitySend' }
+      ] },
+    { t: 'button', label: 'Show more', style: 'secondary', open: 'toast:Loading…' }
+  ];
+  var FOLLOWERS = [
+    { t: 'rows', items: [
+      { avatar: 'PS', title: 'Priya Sharma', sub: 'Founder, Saffron & Co · Seed', chevron: true, open: 'screen:communityMember' },
+      { avatar: 'SB', title: 'Sahil Bhatt', sub: 'Founder, Invoicely · Bootstrapped', chevron: true, open: 'screen:communityMemberConnected' },
+      { avatar: 'RK', title: 'Rajesh Kumar', sub: 'Founder, Bright Bakes Ltd', chevron: true, open: 'screen:communitySettings' }
+    ] },
+    { t: 'button', label: 'Show more', style: 'secondary', open: 'toast:Loading…' }
+  ];
+  var FOLLOWING = [
+    { t: 'rows', items: [
+      { avatar: 'DL', title: 'Dev Lal', sub: 'Community lead, BossBuddy', chevron: true, open: 'screen:communityMemberConnected' },
+      { avatar: 'JT', title: 'Jaya Thomas', sub: 'Founder, Kindred Labs', chevron: true, open: 'screen:communityMember' }
+    ] },
+    { t: 'button', label: 'Show more', style: 'secondary', open: 'toast:Loading…' }
+  ];
+  var HEAD = [
+    { t: 'card', icon: 'user', title: 'Meera Oberoi', badge: { label: 'Mentor', tone: 'brand' },
       text: 'Active now\nFounder, Ledgerly · Mentor\nDelhi · Fintech · Growing\n\n12 connections · 5,200 followers · 310 following · 48 posts · Follows you\nHelped 23 founders with an answer' },
     { t: 'buttons', items: [
-      { label: 'Website', icon: 'globe', style: 'link', open: 'toast:Opens ledgerly.in in the browser' },
+      { label: 'ledgerly.in', icon: 'globe', style: 'link', open: 'toast:Opens ledgerly.in in the browser' },
       { label: 'LinkedIn', icon: 'external-link', style: 'link', open: 'toast:Opens LinkedIn in the browser' }
     ] },
     { t: 'progress', label: 'Level 6 · Guide', value: 0.7, text: '8,420 points · 580 to Level 7 · 9 week streak' },
-    { t: 'text', text: 'Built Ledgerly to 40 people. Happy to help with pricing and first sales hires.' },
-    { t: 'buttons', items: [
-      { label: 'Connect', icon: 'plus', style: 'primary', open: 'sheet:communityConnectAsk' },
-      { label: 'Following', icon: 'check', style: 'secondary', open: 'toast:Unfollow Meera Oberoi' },
-      { label: 'Message', icon: 'send', style: 'secondary', open: 'screen:communityChat' }
-    ] },
-    { t: 'card', icon: 'building-2', title: 'Company', rows: [
+    { t: 'text', text: 'Built Ledgerly to 40 people. Happy to help with pricing and first sales hires.' }
+  ];
+  var COMPANY = [
+    { t: 'card', icon: 'building', title: 'Company', rows: [
       { title: 'Ledgerly', sub: 'Accounting for small shops' },
       { title: 'Stage', value: 'Growing' },
       { title: 'Team', value: '40 people' }
     ], text: 'From the company record' },
     { t: 'card', icon: 'trophy', title: 'Latest win', text: 'Ledgerly passed 10,000 shops this month.',
-      buttons: [ { label: 'Read the post', style: 'link', open: 'screen:communityPost' } ] },
-    { t: 'segmented', items: ['Posts · 48', 'Followers · 5,200', 'Following · 310'], sel: 0 },
-    { t: 'card', avatar: 'MO', title: 'Meera Oberoi', badge: { label: 'Tips', tone: 'info' },
-        text: '4h · Tips & How-tos · Sales\n\nTip for anyone pricing for a chain: quote per store per month, not per unit. It keeps your margin safe when volumes swing.\n\nSahil Bhatt and 41 others · 12 comments · 6 reposts',
-        open: 'screen:communityPost' },
-    { t: 'card', avatar: 'MO', title: 'Meera Oberoi',
-        text: '3d\n\nOur Saturday founders\' breakfast in Delhi turned into a pricing clinic. Same time next month, bring your price list.\n\nArjun Kapoor and 28 others · 6 comments · 0 reposts',
-        open: 'screen:communityPost' },
-    { t: 'empty', icon: 'newspaper', title: 'Meera Oberoi hasn\'t posted yet.', text: 'Shown when a member has no posts.' },
-    { t: 'section', title: 'Followers · 5,200' },
-    { t: 'rows', items: [
-      { avatar: 'PS', title: 'Priya Sharma', sub: 'Founder, Saffron & Co · Seed', chevron: true, open: 'screen:communityMember' },
-      { avatar: 'SB', title: 'Sahil Bhatt', sub: 'Founder, Invoicely · Bootstrapped', chevron: true, open: 'screen:communityMember' },
-      { avatar: 'RK', title: 'Rajesh Kumar', sub: 'Founder, Bright Bakes Ltd', chevron: true, open: 'screen:communityMember' }
-    ] },
-    { t: 'button', label: 'Show more', style: 'secondary', open: 'toast:Loading…' },
-    { t: 'empty', icon: 'users', title: 'No followers yet.', text: 'Not following anyone yet.' }
-  ]
-});
+      buttons: [ { label: 'Read the post', style: 'link', open: 'screen:communityPost' } ] }
+  ];
+  function tabs(name) {
+    return { t: 'chips', items: ['Posts · 48', 'Followers · 5,200', 'Following · 310'], sel: 0, bodies: [ POSTS, FOLLOWERS, FOLLOWING ] };
+  }
+
+  BB.screen('communityMember', {
+    title: 'Meera Oberoi',
+    actions: [ { icon: 'ellipsis-vertical', label: 'More for Meera Oberoi', open: 'sheet:communityMemberMenu' } ],
+    body: HEAD.concat([
+      { t: 'buttons', items: [
+        { label: 'Connect', icon: 'plus', style: 'secondary', open: 'sheet:communityConnectAsk' },
+        { label: 'Follow', icon: 'plus', style: 'secondary', on: true, flip: { label: 'Following', icon: 'check', style: 'quiet' } },
+        { label: 'Message Meera Oberoi', icon: 'message-circle', style: 'quiet', open: 'screen:communityChat' }
+      ] }
+    ], COMPANY, [ tabs() ])
+  });
+
+  /* A member I'm connected with (Dev Lal): Message, and "Remove connection" under the buttons. */
+  BB.screen('communityMemberConnected', {
+    title: 'Dev Lal',
+    actions: [ { icon: 'ellipsis-vertical', label: 'More for Dev Lal', open: 'sheet:communityMemberMenu' } ],
+    body: [
+      { t: 'card', icon: 'user', title: 'Dev Lal', badge: { label: 'Team', tone: 'neutral' },
+        text: 'Community lead, BossBuddy\nBengaluru · Community\n\n86 connections · 9,100 followers · 420 following · 132 posts · Follows you' },
+      { t: 'progress', label: 'Level 7 · Leader', value: 0.4, text: '7,310 points · 2,690 to Level 8 · 21 week streak' },
+      { t: 'text', text: 'I run the Founders Meetups. Say hello if you are coming on Saturday.' },
+      { t: 'buttons', items: [
+        { label: 'Message', icon: 'message-circle', style: 'primary', open: 'screen:communityChatPriya' },
+        { label: 'Follow', icon: 'plus', style: 'secondary', on: true, flip: { label: 'Following', icon: 'check', style: 'quiet' } }
+      ] },
+      { t: 'button', label: 'Remove connection', style: 'link', open: 'sheet:communityConnectRemove' },
+      { t: 'chips', items: ['Posts · 132', 'Followers · 9,100', 'Following · 420'], sel: 0, bodies: [
+        [ { t: 'card', icon: 'user', title: 'Dev Lal · Team', text: '3h\n\nOur biggest meetup of the year is on. 156 founders going already.\n\nPriya Sharma and 58 others · 21 comments · 9 reposts', open: 'screen:communityPost',
+            buttons: [ { label: 'See event', icon: 'arrow-right', style: 'secondary', open: 'screen:communityEvent' } ] } ],
+        FOLLOWERS, FOLLOWING
+      ] }
+    ]
+  });
+})();
 
 BB.sheet('communityMemberMenu', {
-  title: 'More for Meera Oberoi',
   body: [ { t: 'rows', items: [
-    { icon: 'flag', title: 'Report Meera Oberoi', open: 'sheet:communityReportMember' },
-    { icon: 'ban', title: 'Block Meera Oberoi', danger: true, open: 'dialog:communityBlockMember' }
+    { title: 'Report Meera Oberoi', open: 'close+sheet:communityReportMember' },
+    { title: 'Block Meera Oberoi', danger: true, open: 'close+dialog:communityBlockMember' }
   ] } ]
 });
 
@@ -921,43 +1015,7 @@ BB.sheet('communityConnectRemove', {
   ]
 });
 
-/* ------------------------- connect (members) ------------------------- */
-
-BB.screen('communityConnect', {
-  title: 'Members',
-  tabs: [
-    { label: 'Requests (2)', body: [
-      { t: 'card', avatar: 'JT', title: 'Jaya Thomas wants to connect', text: 'Founder, Kindred Labs\n2 mutual connections · 3h\n\n"Hi Rajesh, we both sell to small teams. Happy to swap notes."',
-        buttons: [
-          { label: 'Accept', style: 'primary', open: 'toast:You and Jaya Thomas are connected' },
-          { label: 'Not now', style: 'secondary', open: 'toast:Hidden. Jaya Thomas is not told.' }
-        ] },
-      { t: 'card', avatar: 'YO', title: 'Yusuf Omar wants to connect', text: 'Founder, Kiln Coffee Roasters\n1 mutual connection · 1d',
-        buttons: [
-          { label: 'Accept', style: 'primary', open: 'toast:You and Yusuf Omar are connected' },
-          { label: 'Not now', style: 'secondary', open: 'toast:Hidden. Yusuf Omar is not told.' }
-        ] },
-      { t: 'empty', icon: 'user-check', title: 'You\'re all caught up', text: 'New requests show here and in the bell.' }
-    ] },
-    { label: 'Sent (1)', body: [
-      { t: 'rows', items: [
-        { avatar: 'PS', title: 'Priya Sharma', sub: 'Founder, Saffron & Co · Seed', value: 'Withdraw', open: 'toast:Request taken back' }
-      ] },
-      { t: 'empty', icon: 'clock', title: 'No requests waiting', text: 'Ask members to connect from their page or the Members tab.' }
-    ] },
-    { label: 'Connected (4)', body: [
-      { t: 'rows', items: [
-        { avatar: 'DL', title: 'Dev Lal', sub: 'Community lead, BossBuddy', value: 'Message', chevron: true, open: 'screen:communityMember' },
-        { avatar: 'SB', title: 'Sahil Bhatt', sub: 'Founder, Invoicely · Bootstrapped', value: 'Message', chevron: true, open: 'screen:communityMember' },
-        { avatar: 'AS', title: 'Asha Shah', sub: 'Co-founder, Bright Bakes Ltd', value: 'Message', chevron: true, open: 'screen:communityMember' },
-        { avatar: 'TR', title: 'Tom Reid', sub: 'Bright Bakes Ltd', value: 'Message', chevron: true, open: 'screen:communityMember' }
-      ] },
-      { t: 'button', label: 'Remove connection', style: 'danger', open: 'sheet:communityConnectRemove' },
-      { t: 'empty', icon: 'users', title: 'No connections yet', text: 'Connect with founders you\'d like to talk to. Once they accept, you can message each other.' }
-    ] }
-  ]
-});
-
+/* Members' City / Industry / Stage pickers (MemberPickers → showCereberaSheet). */
 BB.sheet('communityMembersCity', {
   title: 'City',
   body: [ { t: 'rows', items: [
@@ -998,48 +1056,35 @@ BB.sheet('communityMembersStage', {
 });
 
 /* ----------------------------- messages ----------------------------- */
+/* InboxPage: All · Unread · Requests chips switch the list in place. */
 
-BB.screen('communityMessages', {
-  title: 'Messages',
-  tabs: [
-    { label: 'All', body: [
-      { t: 'rows', items: [
-        { icon: 'mail-warning', title: '1 message request', chevron: true, open: 'screen:communityMessageRequests' }
-      ] },
-      { t: 'rows', items: [
-        { avatar: 'MO', title: 'Meera Oberoi', sub: 'Got it. Two quick thoughts on the pricing page…', value: '10:46 AM', badge: { label: '2 unread', tone: 'brand' }, open: 'screen:communityChat' },
-        { avatar: 'PS', title: 'Priya Sharma', sub: 'See you Saturday at the breakfast!', value: '9:12 AM', open: 'screen:communityChatPriya' },
-        { avatar: 'SB', title: 'Sahil Bhatt', sub: 'Happy to share how we priced Invoicely.', value: 'Yesterday', open: 'screen:communityChatPriya' },
-        { avatar: 'AK', title: 'Arjun Kapoor', sub: 'You: Sent the deck, thanks for the intro', value: 'Yesterday', open: 'screen:communityChatPriya' }
-      ] },
-      { t: 'empty', icon: 'message-circle', title: 'No messages yet. Message a member from their page.', text: 'Shown before the first message.' }
+(function () {
+  var MEERA = { avatar: 'MO', title: 'Meera Oberoi', sub: 'Got it. Two quick thoughts on the pricing page…', value: '10:46 AM', badge: { label: '2 unread', tone: 'brand' }, open: 'screen:communityChat' };
+  var ALL = [
+    { t: 'rows', items: [
+      { icon: 'mail-warning', title: '1 message request', chevron: true, open: 'replace:communityMessageRequests' }
     ] },
-    { label: 'Unread', body: [
-      { t: 'rows', items: [
-        { avatar: 'MO', title: 'Meera Oberoi', sub: 'Got it. Two quick thoughts on the pricing page…', value: '10:46 AM', badge: { label: '2 unread', tone: 'brand' }, open: 'screen:communityChat' }
-      ] },
-      { t: 'empty', icon: 'check', title: 'Nothing unread.', text: '' }
+    { t: 'rows', items: [
+      MEERA,
+      { avatar: 'PS', title: 'Priya Sharma', sub: 'See you Saturday at the breakfast!', value: '9:12 AM', open: 'screen:communityChatPriya' },
+      { avatar: 'SB', title: 'Sahil Bhatt', sub: 'Happy to share how we priced Invoicely.', value: 'Yesterday', open: 'screen:communityChatPriya' },
+      { avatar: 'AK', title: 'Arjun Kapoor', sub: 'You: Sent the deck, thanks for the intro', value: 'Yesterday', open: 'screen:communityChatPriya' }
     ] },
-    { label: 'Requests · 1', body: [
-      { t: 'text', text: 'Messages from people you don\'t follow. They won\'t know you\'ve seen it until you reply.', muted: true },
-      { t: 'rows', items: [
-        { avatar: 'YO', title: 'Yusuf Omar', sub: 'Would love to stock your salads in our cafés', value: 'Sun', badge: { label: 'Request', tone: 'warning' }, open: 'screen:communityChatRequest' }
-      ] },
-      { t: 'empty', icon: 'mail', title: 'No message requests.', text: '' }
-    ] }
-  ]
-});
-
-BB.screen('communityMessageRequests', {
-  title: 'Messages',
-  body: [
-    { t: 'chips', items: ['All', 'Unread', 'Requests · 1'], sel: 2 },
+    { t: 'empty', icon: 'message-circle', title: 'No messages yet. Message a member from their page.', text: 'Shown before the first message.' }
+  ];
+  var UNREAD = [ { t: 'rows', items: [ MEERA ] }, { t: 'empty', icon: 'check', title: 'Nothing unread.', text: 'Shown when everything is read.' } ];
+  var REQS = [
     { t: 'text', text: 'Messages from people you don\'t follow. They won\'t know you\'ve seen it until you reply.', muted: true },
     { t: 'rows', items: [
       { avatar: 'YO', title: 'Yusuf Omar', sub: 'Would love to stock your salads in our cafés', value: 'Sun', badge: { label: 'Request', tone: 'warning' }, open: 'screen:communityChatRequest' }
-    ] }
-  ]
-});
+    ] },
+    { t: 'empty', icon: 'mail', title: 'No message requests.', text: 'Shown when no one is waiting.' }
+  ];
+  function inbox(sel) { return [ { t: 'chips', items: ['All', 'Unread', 'Requests · 1'], sel: sel, bodies: [ ALL, UNREAD, REQS ] } ]; }
+  BB.screen('communityMessages', { title: 'Messages', body: inbox(0) });
+  /* "1 message request" switches the inbox to Requests in place in the app. */
+  BB.screen('communityMessageRequests', { title: 'Messages', body: inbox(2) });
+})();
 
 BB.screen('communityChat', {
   title: 'Meera Oberoi',
@@ -1055,9 +1100,11 @@ BB.screen('communityChat', {
       { from: 'me', text: 'Here it is. The per-unit price is the part I am unsure about.', time: '10:40 AM · Read' },
       { from: 'other', name: 'Meera Oberoi', text: 'Got it. Two quick thoughts on the pricing page…', time: '10:46 AM' }
     ] },
-    { t: 'text', text: 'Meera is typing…', muted: true },
     { t: 'button', label: 'More for this message', icon: 'ellipsis-vertical', style: 'quiet', open: 'sheet:communityMessageMenu' },
-    { t: 'buttons', items: [ { label: 'Send a photo or a PDF', icon: 'paperclip', style: 'quiet', open: 'sheet:communityChatAttach' } ] },
+    { t: 'text', text: 'Meera is typing…', muted: true }
+  ],
+  footer: [
+    { label: 'Send a photo or a PDF', icon: 'paperclip', style: 'quiet', open: 'sheet:communityChatAttach' },
     { t: 'composer', placeholder: 'Write a message', open: 'toast:Send' }
   ]
 });
@@ -1074,8 +1121,10 @@ BB.screen('communityChatPriya', {
       { title: 'Hi Priya, nice to meet you here.', open: 'toast:Hi Priya, nice to meet you here.' },
       { title: 'I saw your post. Can I ask you about it?', open: 'toast:I saw your post. Can I ask you about it?' },
       { title: 'Would you like to have a quick call this week?', open: 'toast:Would you like to have a quick call this week?' }
-    ] },
-    { t: 'buttons', items: [ { label: 'Send a photo or a PDF', icon: 'paperclip', style: 'quiet', open: 'sheet:communityChatAttach' } ] },
+    ] }
+  ],
+  footer: [
+    { label: 'Send a photo or a PDF', icon: 'paperclip', style: 'quiet', open: 'sheet:communityChatAttach' },
     { t: 'composer', placeholder: 'Write a message', open: 'toast:Send' }
   ]
 });
@@ -1087,13 +1136,30 @@ BB.screen('communityChatRequest', {
   body: [
     { t: 'note', tone: 'warning', icon: 'mail-warning', text: 'You don\'t follow Yusuf Omar. They won\'t know you\'ve seen this until you reply or accept.' },
     { t: 'buttons', items: [
-      { label: 'Accept', style: 'primary', open: 'toast:Accept' },
+      { label: 'Accept', style: 'primary', open: 'replace:communityChatRequestOpen' },
       { label: 'Ignore', style: 'secondary', open: 'back' }
     ] },
     { t: 'chat', items: [
       { from: 'other', name: 'Yusuf Omar', text: 'Would love to stock your salads in our cafés', time: 'Sun' }
     ] },
-    { t: 'button', label: 'Report this message', icon: 'flag', style: 'quiet', open: 'sheet:communityMessageMenu' },
+    { t: 'button', label: 'More for this message', icon: 'ellipsis-vertical', style: 'quiet', open: 'sheet:communityMessageMenu' }
+  ],
+  footer: [ { t: 'composer', placeholder: 'Write a message', open: 'toast:Send' } ]
+});
+
+/* After Accept the same chat stays, without the request banner (replace, not a new page). */
+BB.screen('communityChatRequestOpen', {
+  title: 'Yusuf Omar',
+  hub: 'Founder, Kiln Coffee Roasters',
+  actions: [ { icon: 'user', label: 'Yusuf Omar', open: 'screen:communityMember' } ],
+  body: [
+    { t: 'chat', items: [
+      { from: 'other', name: 'Yusuf Omar', text: 'Would love to stock your salads in our cafés', time: 'Sun', hold: 'sheet:communityMessageMenu' }
+    ] },
+    { t: 'button', label: 'More for this message', icon: 'ellipsis-vertical', style: 'quiet', open: 'sheet:communityMessageMenu' }
+  ],
+  footer: [
+    { label: 'Send a photo or a PDF', icon: 'paperclip', style: 'quiet', open: 'sheet:communityChatAttach' },
     { t: 'composer', placeholder: 'Write a message', open: 'toast:Send' }
   ]
 });
@@ -1108,9 +1174,8 @@ BB.sheet('communityChatAttach', {
 });
 
 BB.sheet('communityMessageMenu', {
-  title: 'More for this message',
   body: [ { t: 'rows', items: [
-    { icon: 'flag', title: 'Report this message', open: 'sheet:communityReportMessage' }
+    { title: 'Report this message', open: 'close+sheet:communityReportMessage' }
   ] } ]
 });
 
@@ -1199,7 +1264,7 @@ BB.screen('communityEvent', {
     { t: 'text', text: 'Dev Lal, Meera Oberoi, Sahil Bhatt and 153 others going', muted: true }
   ],
   footer: [
-    { label: 'Going', style: 'secondary', open: 'toast:I\'m going' },
+    { label: 'I\'m going', icon: 'plus', style: 'secondary', on: true, flip: { label: 'Going', icon: 'check', style: 'primary' } },
     { label: 'On your calendar', style: 'primary', open: 'toast:Already on your calendar.' }
   ]
 });
@@ -1230,7 +1295,7 @@ BB.screen('communityEventLuma', {
     ] }
   ],
   footer: [
-    { label: 'I\'m going', style: 'secondary', open: 'toast:Going' },
+    { label: 'I\'m going', icon: 'plus', style: 'secondary', flip: { label: 'Going', icon: 'check', style: 'primary' } },
     { label: 'Register on Luma', style: 'primary', open: 'toast:Opens Luma in the browser' }
   ]
 });
@@ -1327,20 +1392,26 @@ BB.screen('communityHostEvent', {
     { t: 'field', label: 'Starts', placeholder: '9:00 AM' },
     { t: 'field', label: 'Ends on', kind: 'date', placeholder: 'Choose a day' },
     { t: 'field', label: 'Ends', placeholder: '11:00 AM' },
-    { t: 'field', label: 'Time zone', value: 'Europe/London', kind: 'select', open: 'sheet:communityNotifyZone', hint: 'Members elsewhere see the time in their own zone.' },
+    { t: 'field', label: 'Time zone', value: 'Europe/London', kind: 'select', open: 'popup:communityHostZone', hint: 'Members elsewhere see the time in their own zone.' },
     { t: 'section', title: 'Where' },
-    { t: 'segmented', items: ['In person', 'Online'], sel: 0 },
-    { t: 'field', label: 'City', placeholder: 'Leeds' },
-    { t: 'field', label: 'Venue or address (optional)', placeholder: 'The Mill, 12 Park Row' },
+    { t: 'segmented', items: ['In person', 'Online'], sel: 0, bodies: [
+      [ { t: 'field', label: 'City', placeholder: 'Leeds' },
+        { t: 'field', label: 'Venue or address (optional)', placeholder: 'The Mill, 12 Park Row' } ],
+      [ { t: 'field', label: 'Join link', placeholder: 'https://' },
+        { t: 'text', text: 'Only people going see it.', muted: true } ]
+    ] },
     { t: 'section', title: 'Places and price' },
     { t: 'field', label: 'How many people can come (optional)', placeholder: 'No limit' },
-    { t: 'segmented', items: ['Free', 'Paid'], sel: 0 },
+    { t: 'segmented', items: ['Free', 'Paid'], sel: 0, bodies: [ [],
+      [ { t: 'field', label: 'Price', placeholder: '₹499' },
+        { t: 'field', label: 'Ticket link', placeholder: 'https://' } ]
+    ] },
     { t: 'text', text: 'For a paid event, link to your own ticket page. We never take payment.', muted: true },
     { t: 'section', title: 'Cover picture (optional)' },
     { t: 'text', text: 'A JPG or PNG, up to 5 MB.', muted: true },
     { t: 'button', label: 'Choose a picture', icon: 'image-plus', style: 'secondary', open: 'toast:Choose a picture' }
   ],
-  footer: [ { label: 'Publish event', style: 'primary', open: 'toast:Your event is live in Events.' } ]
+  footer: [ { label: 'Publish event', style: 'primary', open: 'back+toast:Your event is live in Events.' } ]
 });
 
 BB.screen('communityHostEventEdit', {
@@ -1353,21 +1424,27 @@ BB.screen('communityHostEventEdit', {
     { t: 'section', title: 'When' },
     { t: 'field', label: 'Day', kind: 'date', value: 'Sun 27 Dec 2026' },
     { t: 'field', label: 'Starts', value: '9:00 AM' },
-    { t: 'field', label: 'Time zone', value: 'Europe/London', kind: 'select', open: 'sheet:communityNotifyZone' },
+    { t: 'field', label: 'Time zone', value: 'Europe/London', kind: 'select', open: 'popup:communityHostZone', hint: 'Members elsewhere see the time in their own zone.' },
     { t: 'section', title: 'Where' },
-    { t: 'segmented', items: ['In person', 'Online'], sel: 0 },
-    { t: 'field', label: 'City', value: 'Leeds' },
-    { t: 'field', label: 'Venue or address (optional)', value: 'The Mill, 12 Park Row' },
+    { t: 'segmented', items: ['In person', 'Online'], sel: 0, bodies: [
+      [ { t: 'field', label: 'City', value: 'Leeds' },
+        { t: 'field', label: 'Venue or address (optional)', value: 'The Mill, 12 Park Row' } ],
+      [ { t: 'field', label: 'Join link', placeholder: 'https://' },
+        { t: 'text', text: 'Only people going see it.', muted: true } ]
+    ] },
     { t: 'section', title: 'Places and price' },
     { t: 'field', label: 'How many people can come (optional)', value: '20' },
-    { t: 'segmented', items: ['Free', 'Paid'], sel: 0 },
+    { t: 'segmented', items: ['Free', 'Paid'], sel: 0, bodies: [ [],
+      [ { t: 'field', label: 'Price', placeholder: '₹499' },
+        { t: 'field', label: 'Ticket link', placeholder: 'https://' } ]
+    ] },
     { t: 'section', title: 'Cover picture (optional)' },
     { t: 'buttons', items: [
       { label: 'Change picture', icon: 'image-plus', style: 'secondary', open: 'toast:Picture saved.' },
       { label: 'Remove picture', icon: 'trash-2', style: 'quiet', open: 'toast:Picture removed.' }
     ] }
   ],
-  footer: [ { label: 'Save changes', style: 'primary', open: 'toast:Your event is updated.' } ]
+  footer: [ { label: 'Save changes', style: 'primary', open: 'back+toast:Your event is updated.' } ]
 });
 
 BB.screen('communityCalendars', {
@@ -1417,7 +1494,7 @@ BB.screen('communitySettings', {
     { t: 'field', label: 'Headline', value: 'Founder, Bright Bakes Ltd' },
     { t: 'field', label: 'City', value: 'London' },
     { t: 'field', label: 'Industry', value: 'Food & drink' },
-    { t: 'field', label: 'Where your business is', value: 'Making money', kind: 'select', open: 'sheet:communityStage' },
+    { t: 'field', label: 'Where your business is', value: 'Making money', kind: 'select', open: 'popup:communityStage' },
     { t: 'field', label: 'Website', value: 'brightbakes.co.uk', placeholder: 'yourbusiness.com' },
     { t: 'field', label: 'LinkedIn', placeholder: 'linkedin.com/in/your-name' },
     { t: 'field', label: 'About you', kind: 'area', value: 'Cakes and afternoon tea for cafés across London.', hint: '48 / 300' },
@@ -1447,24 +1524,21 @@ BB.screen('communitySettings', {
   ]
 });
 
-BB.sheet('communityStage', {
-  title: 'Where your business is',
-  body: [ { t: 'rows', items: [
-    { title: 'Not saying', open: 'close' },
-    { title: 'Idea', open: 'close' },
-    { title: 'Building', open: 'close' },
-    { title: 'Launched', open: 'close' },
-    { title: 'Making money', value: '✓', open: 'close' },
-    { title: 'Growing', open: 'close' }
-  ] } ]
-});
+BB.popup('communityStage', { items: [
+  { label: 'Not saying' },
+  { label: 'Idea' },
+  { label: 'Building' },
+  { label: 'Launched' },
+  { label: 'Making money', check: true },
+  { label: 'Growing' }
+] });
 
 BB.dialog('communityLeave', {
   title: 'Leave the Founders Community?',
   text: 'Your profile and posts are hidden from every member straight away. You can join again later.',
   actions: [
     { label: 'Cancel', open: 'close' },
-    { label: 'Leave the community', style: 'danger', open: 'close+screen:communityJoin' }
+    { label: 'Leave the community', style: 'danger', open: 'close+screen:communityJoin+toast:You\'ve left the community.' }
   ]
 });
 
@@ -1496,3 +1570,12 @@ BB.sheet('communityNotifyZone', {
     { icon: 'clock', title: 'Australia/Sydney', open: 'close' }
   ] } ]
 });
+
+/* Host an event's Time zone is a drop-down (CSelect), not a sheet. */
+BB.popup('communityHostZone', { items: [
+  { label: 'Europe/London', check: true },
+  { label: 'Asia/Kolkata' },
+  { label: 'Europe/Dublin' },
+  { label: 'America/New York' },
+  { label: 'Australia/Sydney' }
+] });
