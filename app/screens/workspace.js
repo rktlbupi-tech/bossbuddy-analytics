@@ -1,0 +1,3907 @@
+/* workspace: copied from APP lib/features/documents, scheduler, reports, integration, usage, audit, billing, update on 22 Dec 2026 */
+
+/* Documents (lib/features/documents): DocumentsScreen, viewer, upload sheet, tools, more, delete */
+BB.screen('documents', {
+  title: 'Documents',
+  large: true,
+  actions: [
+    { icon: 'file-up', label: 'Upload a document', open: 'sheet:documentsUpload' },
+    { icon: 'sliders-horizontal', label: 'Sort, list or grid', open: 'sheet:documentsTools' }
+  ],
+  body: [
+    {
+      t: 'intro',
+      text: 'Everything CAI has made for you, kept, and the files you add. Nothing here is replaced: pick a new logo and the old one stays.'
+    },
+    { t: 'search', placeholder: 'Search documents' },
+    { t: 'chips', items: ['All 7', 'Images 2', 'Documents 5', 'Uploaded 3'], sel: 0 },
+    {
+      t: 'rows',
+      items: [
+        {
+          icon: 'image',
+          title: 'Bright Bakes logo',
+          sub: 'Logo · 24 KB · Dec 18, 2026',
+          chevron: true,
+          open: 'screen:documentsViewLogo'
+        },
+        {
+          icon: 'image',
+          title: 'Shop front.jpg',
+          sub: 'uploaded · 1.8 MB · Dec 15, 2026',
+          chevron: true,
+          open: 'sheet:documentsMoreShop'
+        },
+        {
+          icon: 'file-text',
+          title: 'Bright Bakes business plan',
+          sub: 'Business plan · 1.2 MB · Dec 10, 2026',
+          chevron: true,
+          open: 'screen:documentsViewPlan'
+        },
+        {
+          icon: 'file-text',
+          title: 'Bright Bakes investor deck',
+          sub: 'Investor deck · 2.4 MB · Dec 8, 2026',
+          chevron: true,
+          open: 'screen:documentsViewDeck'
+        },
+        {
+          icon: 'file-text',
+          title: 'Lease agreement.pdf',
+          sub: 'uploaded · 840 KB · Dec 2, 2026',
+          chevron: true,
+          open: 'sheet:documentsMoreLease'
+        },
+        {
+          icon: 'file-text',
+          title: 'Supplier prices.xlsx',
+          sub: 'uploaded · 46 KB · Nov 30, 2026',
+          chevron: true,
+          open: 'sheet:documentsMorePrices'
+        },
+        {
+          icon: 'file-text',
+          title: 'Bakeries near you',
+          sub: 'Competition analysis · 310 KB · Nov 27, 2026',
+          chevron: true,
+          open: 'screen:documentsViewAnalysis'
+        }
+      ]
+    },
+    { t: 'section', title: 'Need something signed?' },
+    {
+      t: 'text',
+      text: 'Download the document, send it to be signed on their site, then upload the signed copy here.'
+    },
+    {
+      t: 'card',
+      icon: 'signature',
+      title: 'Signable',
+      text: 'Send a contract, a letter or a form to be signed online, and keep the signed copy. A UK service.',
+      badge: { label: 'Our partner', tone: 'info' },
+      buttons: [
+        {
+          label: 'Open Signable',
+          style: 'secondary',
+          icon: 'arrow-up-right',
+          open: 'toast:Opens Signable in the browser'
+        }
+      ]
+    },
+    {
+      t: 'card',
+      icon: 'signature',
+      title: 'Zoho Sign',
+      text: 'Send a document to be signed online, and keep the signed copy.',
+      badge: { label: 'Our partner', tone: 'info' },
+      buttons: [
+        {
+          label: 'Open Zoho Sign',
+          style: 'secondary',
+          icon: 'arrow-up-right',
+          open: 'toast:Opens Zoho Sign in the browser'
+        }
+      ]
+    }
+  ]
+});
+BB.sheet('documentsTools', {
+  title: 'Sort',
+  body: [
+    { t: 'text', muted: true, text: 'How to show them' },
+    { t: 'segmented', items: ['List', 'Grid'], sel: 0 },
+    { t: 'text', muted: true, text: 'Sort' },
+    {
+      t: 'rows',
+      items: [
+        { icon: 'check', title: 'Newest first', open: 'close' },
+        { title: 'Oldest first', open: 'close' },
+        { title: 'Name A to Z', open: 'close' },
+        { title: 'Largest first', open: 'close' }
+      ]
+    }
+  ]
+});
+BB.sheet('documentsMoreShop', {
+  body: [
+    { t: 'card', icon: 'image', title: 'Shop front.jpg', text: 'uploaded · 1.8 MB · Dec 15, 2026' },
+    {
+      t: 'rows',
+      items: [
+        { icon: 'eye', title: 'View', open: 'close+screen:documentsViewShop' },
+        { icon: 'download', title: 'Download', open: 'toast:Downloaded. Opening it now.' },
+        { icon: 'trash-2', title: 'Delete', danger: true, open: 'sheet:documentsDeleteShop' }
+      ]
+    },
+    {
+      t: 'text',
+      muted: true,
+      text: 'Only files you uploaded can be deleted; what CAI made for you is always kept.'
+    }
+  ]
+});
+BB.sheet('documentsMoreLease', {
+  body: [
+    { t: 'card', icon: 'file-text', title: 'Lease agreement.pdf', text: 'uploaded · 840 KB · Dec 2, 2026' },
+    {
+      t: 'rows',
+      items: [
+        { icon: 'eye', title: 'View', open: 'close+screen:documentsViewLease' },
+        { icon: 'download', title: 'Download', open: 'toast:Downloaded. Opening it now.' },
+        { icon: 'trash-2', title: 'Delete', danger: true, open: 'sheet:documentsDeleteLease' }
+      ]
+    },
+    {
+      t: 'text',
+      muted: true,
+      text: 'Only files you uploaded can be deleted; what CAI made for you is always kept.'
+    }
+  ]
+});
+BB.sheet('documentsMorePrices', {
+  body: [
+    { t: 'card', icon: 'file-text', title: 'Supplier prices.xlsx', text: 'uploaded · 46 KB · Nov 30, 2026' },
+    {
+      t: 'rows',
+      items: [
+        { icon: 'eye', title: 'View', open: 'close+toast:Opening it.' },
+        { icon: 'download', title: 'Download', open: 'toast:Downloaded. Opening it now.' },
+        { icon: 'trash-2', title: 'Delete', danger: true, open: 'sheet:documentsDeletePrices' }
+      ]
+    },
+    {
+      t: 'text',
+      muted: true,
+      text: 'Only files you uploaded can be deleted; what CAI made for you is always kept.'
+    }
+  ]
+});
+BB.sheet('documentsDeleteShop', {
+  title: 'Delete Shop front.jpg?',
+  text: 'It comes out of Documents for good. Only files you uploaded can be deleted; what CAI made for you is always kept.',
+  actions: [
+    { label: 'Delete', style: 'danger', open: 'close+toast:Deleted Shop front.jpg.' },
+    { label: 'Keep it', style: 'quiet', open: 'close' }
+  ]
+});
+BB.sheet('documentsDeleteLease', {
+  title: 'Delete Lease agreement.pdf?',
+  text: 'It comes out of Documents for good. Only files you uploaded can be deleted; what CAI made for you is always kept.',
+  actions: [
+    { label: 'Delete', style: 'danger', open: 'close+toast:Deleted Lease agreement.pdf.' },
+    { label: 'Keep it', style: 'quiet', open: 'close' }
+  ]
+});
+BB.sheet('documentsDeletePrices', {
+  title: 'Delete Supplier prices.xlsx?',
+  text: 'It comes out of Documents for good. Only files you uploaded can be deleted; what CAI made for you is always kept.',
+  actions: [
+    { label: 'Delete', style: 'danger', open: 'close+toast:Deleted Supplier prices.xlsx.' },
+    { label: 'Keep it', style: 'quiet', open: 'close' }
+  ]
+});
+BB.screen('documentsViewLogo', {
+  title: 'Bright Bakes logo',
+  actions: [
+    { icon: 'mail', label: 'Send it', open: 'screen:email' },
+    { icon: 'download', label: 'Download Bright Bakes logo', open: 'toast:Downloaded. Opening it now.' }
+  ],
+  body: [
+    { t: 'text', text: 'Logo · 24 KB · Dec 18, 2026' },
+    { t: 'card', icon: 'image', title: 'Bright Bakes', text: 'The logo, at fit-to-window size.' },
+    { t: 'button', label: 'Show at full size', style: 'quiet', open: 'toast:Show at full size' }
+  ]
+});
+BB.screen('documentsViewShop', {
+  title: 'Shop front.jpg',
+  actions: [
+    { icon: 'mail', label: 'Send it', open: 'screen:email' },
+    { icon: 'download', label: 'Download Shop front.jpg', open: 'toast:Downloaded. Opening it now.' }
+  ],
+  body: [
+    { t: 'text', text: 'uploaded · 1.8 MB · Dec 15, 2026' },
+    { t: 'card', icon: 'image', title: 'Shop front.jpg', text: 'The photo, at fit-to-window size.' },
+    { t: 'button', label: 'Show at full size', style: 'quiet', open: 'toast:Show at full size' }
+  ]
+});
+BB.screen('documentsViewPlan', {
+  title: 'Bright Bakes business plan',
+  actions: [
+    { icon: 'mail', label: 'Send it', open: 'screen:email' },
+    { icon: 'download', label: 'Download Bright Bakes business plan', open: 'toast:Downloaded. Opening it now.' }
+  ],
+  body: [
+    { t: 'text', text: 'Business plan · 1.2 MB · Dec 10, 2026' },
+    {
+      t: 'article',
+      title: 'Bright Bakes Ltd business plan',
+      text: 'Bright Bakes makes afternoon tea cakes for cafes and homes across London.\n\nCustomers today: Patel Homes, Green Leaf Cafe and Oak & Co. The monthly afternoon tea box is £180.\n\nThis is the PDF, page by page.'
+    }
+  ]
+});
+BB.screen('documentsViewDeck', {
+  title: 'Bright Bakes investor deck',
+  actions: [
+    { icon: 'mail', label: 'Send it', open: 'screen:email' },
+    {
+      icon: 'presentation',
+      label: 'Download PowerPoint Bright Bakes investor deck',
+      open: 'toast:Downloaded. Opening it now.'
+    },
+    {
+      icon: 'download',
+      label: 'Download PDF Bright Bakes investor deck',
+      open: 'toast:Downloaded. Opening it now.'
+    }
+  ],
+  body: [
+    { t: 'text', text: 'Investor deck · 2.4 MB · Dec 8, 2026' },
+    {
+      t: 'article',
+      title: 'Bright Bakes investor deck',
+      text: 'The plan\'s story in slides: the problem, what Bright Bakes sells, who buys it, and what the money is for.\n\nThis is the PDF, slide by slide.'
+    }
+  ]
+});
+BB.screen('documentsViewLease', {
+  title: 'Lease agreement.pdf',
+  actions: [
+    { icon: 'mail', label: 'Send it', open: 'screen:email' },
+    { icon: 'download', label: 'Download Lease agreement.pdf', open: 'toast:Downloaded. Opening it now.' }
+  ],
+  body: [
+    { t: 'text', text: 'uploaded · 840 KB · Dec 2, 2026' },
+    { t: 'article', title: 'Lease agreement', text: 'The PDF you uploaded, page by page.' }
+  ]
+});
+BB.screen('documentsViewAnalysis', {
+  title: 'Bakeries near you',
+  actions: [
+    { icon: 'mail', label: 'Send it', open: 'screen:email' },
+    { icon: 'download', label: 'Download Bakeries near you', open: 'toast:Downloaded. Opening it now.' }
+  ],
+  body: [
+    { t: 'text', text: 'Competition analysis · 310 KB · Nov 27, 2026' },
+    {
+      t: 'article',
+      title: 'Bakeries near you',
+      text: 'Who else sells cakes and afternoon tea near Bright Bakes in London, their ratings and prices, and where you can beat them.\n\nThis is the PDF, page by page.'
+    }
+  ]
+});
+BB.sheet('documentsUpload', {
+  title: 'Upload a document',
+  body: [
+    {
+      t: 'card',
+      icon: 'file-up',
+      title: 'Choose files',
+      text: 'Up to 10 at a time, 25 MB each. Photos, PDF, Word, Excel, PowerPoint, CSV and text.',
+      open: 'sheet:documentsUploadPicked'
+    },
+    {
+      t: 'button',
+      label: 'Add from photos',
+      style: 'secondary',
+      icon: 'images',
+      open: 'sheet:documentsUploadPicked'
+    }
+  ],
+  actions: [
+    { label: 'Cancel', style: 'quiet', open: 'close' }
+  ]
+});
+BB.sheet('documentsUploadPicked', {
+  title: 'Upload a document',
+  body: [
+    {
+      t: 'rows',
+      items: [
+        {
+          icon: 'file-text',
+          title: 'Insurance certificate.pdf',
+          sub: 'Not uploaded yet.',
+          open: 'toast:Take Insurance certificate.pdf off'
+        },
+        {
+          icon: 'image',
+          title: 'Market stall.jpg',
+          sub: 'Not uploaded yet.',
+          open: 'toast:Take Market stall.jpg off'
+        }
+      ]
+    }
+  ],
+  actions: [
+    { label: 'Upload', style: 'primary', open: 'sheet:documentsUploadDone' },
+    { label: 'Cancel', style: 'quiet', open: 'close' }
+  ]
+});
+BB.sheet('documentsUploadDone', {
+  title: 'Upload a document',
+  body: [
+    {
+      t: 'rows',
+      items: [
+        {
+          icon: 'file-text',
+          title: 'Insurance certificate.pdf',
+          sub: 'In Documents',
+          badge: { label: 'In Documents', tone: 'success' }
+        },
+        {
+          icon: 'image',
+          title: 'Market stall.jpg',
+          sub: 'In Documents',
+          badge: { label: 'In Documents', tone: 'success' }
+        }
+      ]
+    },
+    { t: 'note', tone: 'success', icon: 'check', text: '2 files are in Documents now.' }
+  ],
+  actions: [
+    { label: 'Done', style: 'primary', open: 'close' }
+  ]
+});
+
+/* Scheduler (lib/features/scheduler): SchedulerScreen phone layout, task sheets, search, Schedule something flow */
+BB.screen('automations', {
+  title: 'Scheduler',
+  large: true,
+  actions: [
+    { icon: 'search', label: 'Search the scheduler', open: 'screen:automationsSearch' },
+    { icon: 'arrow-up-down', label: 'Sort the scheduler', open: 'sheet:automationsSort' }
+  ],
+  tabs: [
+    {
+      label: 'All',
+      body: [
+        {
+          t: 'intro',
+          text: 'The things I do on my own, once or on a repeat. Set one up here, or just ask me in the chat: “send me a competitor report every Monday”.'
+        },
+        { t: 'chips', items: ['All', 'Send', 'Share', 'Money', 'Reports'], sel: 0 },
+        {
+          t: 'card',
+          icon: 'file-text',
+          tone: 'brand',
+          title: 'Sales report',
+          text: 'Every Monday at 9:00 · next Mon 28 Dec at 9:00',
+          rows: [
+            { icon: 'mail', title: 'I\'ll email you 15 minutes before.' }
+          ],
+          buttons: [
+            { label: 'Pause', style: 'secondary', icon: 'pause', open: 'toast:Paused' },
+            { label: 'More actions', style: 'quiet', icon: 'ellipsis', open: 'sheet:automationsTaskSales' }
+          ]
+        },
+        { t: 'section', title: 'On 2' },
+        {
+          t: 'rows',
+          items: [
+            {
+              icon: 'sun',
+              title: 'Morning brief',
+              sub: 'Every weekday at 8:00 · next Wed 23 Dec at 8:00',
+              chevron: true,
+              open: 'sheet:automationsTaskBrief'
+            },
+            {
+              icon: 'receipt',
+              title: 'Payment reminder to Patel Homes',
+              sub: 'Every 7 days until paid · next Thu 24 Dec at 9:00',
+              chevron: true,
+              open: 'sheet:automationsTaskRemind'
+            }
+          ]
+        },
+        { t: 'section', title: 'Paused 1' },
+        {
+          t: 'rows',
+          items: [
+            {
+              icon: 'repeat',
+              title: 'Afternoon tea cakes for Green Leaf Cafe',
+              sub: 'Every month on the 1st at 9:00 · next Fri 1 Jan at 9:00',
+              chevron: true,
+              open: 'sheet:automationsTaskInvoice'
+            }
+          ]
+        },
+        { t: 'section', title: 'Done 2' },
+        {
+          t: 'rows',
+          items: [
+            {
+              icon: 'mail',
+              title: 'Email Oak & Co',
+              sub: 'Once · Thu 17 Dec at 10:00',
+              chevron: true,
+              open: 'sheet:automationsTaskEmail'
+            },
+            {
+              icon: 'megaphone',
+              title: 'Christmas opening hours post',
+              sub: 'Once · Mon 14 Dec at 12:00',
+              chevron: true,
+              open: 'sheet:automationsTaskPost'
+            }
+          ]
+        }
+      ]
+    },
+    {
+      label: 'Running',
+      body: [
+        {
+          t: 'intro',
+          text: 'The things I do on my own, once or on a repeat. Set one up here, or just ask me in the chat: “send me a competitor report every Monday”.'
+        },
+        { t: 'chips', items: ['All', 'Send', 'Share', 'Money', 'Reports'], sel: 0 },
+        {
+          t: 'card',
+          icon: 'file-text',
+          tone: 'brand',
+          title: 'Sales report',
+          text: 'Every Monday at 9:00 · next Mon 28 Dec at 9:00',
+          rows: [
+            { icon: 'mail', title: 'I\'ll email you 15 minutes before.' }
+          ],
+          buttons: [
+            { label: 'Pause', style: 'secondary', icon: 'pause', open: 'toast:Paused' },
+            { label: 'More actions', style: 'quiet', icon: 'ellipsis', open: 'sheet:automationsTaskSales' }
+          ]
+        },
+        { t: 'section', title: 'On 2' },
+        {
+          t: 'rows',
+          items: [
+            {
+              icon: 'sun',
+              title: 'Morning brief',
+              sub: 'Every weekday at 8:00 · next Wed 23 Dec at 8:00',
+              chevron: true,
+              open: 'sheet:automationsTaskBrief'
+            },
+            {
+              icon: 'receipt',
+              title: 'Payment reminder to Patel Homes',
+              sub: 'Every 7 days until paid · next Thu 24 Dec at 9:00',
+              chevron: true,
+              open: 'sheet:automationsTaskRemind'
+            }
+          ]
+        }
+      ]
+    },
+    {
+      label: 'Paused',
+      body: [
+        {
+          t: 'intro',
+          text: 'The things I do on my own, once or on a repeat. Set one up here, or just ask me in the chat: “send me a competitor report every Monday”.'
+        },
+        { t: 'chips', items: ['All', 'Send', 'Share', 'Money', 'Reports'], sel: 0 },
+        { t: 'section', title: 'Paused 1' },
+        {
+          t: 'rows',
+          items: [
+            {
+              icon: 'repeat',
+              title: 'Afternoon tea cakes for Green Leaf Cafe',
+              sub: 'Every month on the 1st at 9:00 · next Fri 1 Jan at 9:00',
+              chevron: true,
+              open: 'sheet:automationsTaskInvoice'
+            }
+          ]
+        }
+      ]
+    },
+    {
+      label: 'Finished',
+      body: [
+        {
+          t: 'intro',
+          text: 'The things I do on my own, once or on a repeat. Set one up here, or just ask me in the chat: “send me a competitor report every Monday”.'
+        },
+        { t: 'chips', items: ['All', 'Send', 'Share', 'Money', 'Reports'], sel: 0 },
+        { t: 'section', title: 'Done 2' },
+        {
+          t: 'rows',
+          items: [
+            {
+              icon: 'mail',
+              title: 'Email Oak & Co',
+              sub: 'Once · Thu 17 Dec at 10:00',
+              chevron: true,
+              open: 'sheet:automationsTaskEmail'
+            },
+            {
+              icon: 'megaphone',
+              title: 'Christmas opening hours post',
+              sub: 'Once · Mon 14 Dec at 12:00',
+              chevron: true,
+              open: 'sheet:automationsTaskPost'
+            }
+          ]
+        }
+      ]
+    }
+  ],
+  footer: [
+    { label: 'Schedule something', style: 'primary', icon: 'calendar-clock', open: 'sheet:automationsNewWhat' }
+  ]
+});
+BB.sheet('automationsTaskSales', {
+  title: 'Sales report',
+  body: [
+    {
+      t: 'card',
+      icon: 'file-text',
+      title: 'Every Monday at 9:00 · next Mon 28 Dec at 9:00',
+      text: 'Reports',
+      badge: { label: 'On', tone: 'success' }
+    },
+    {
+      t: 'rows',
+      items: [
+        { icon: 'mail', title: 'I\'ll email you 15 minutes before.' }
+      ]
+    },
+    { t: 'button', label: 'Pause', style: 'secondary', icon: 'pause', open: 'close+toast:Paused' },
+    { t: 'button', label: 'Skip next', style: 'secondary', icon: 'skip-forward', open: 'close+toast:Skip next' },
+    {
+      t: 'button',
+      label: 'Turn off heads-up',
+      style: 'secondary',
+      icon: 'bell-off',
+      open: 'close+toast:No heads-up before it runs.'
+    },
+    { t: 'button', label: 'Stop', style: 'danger', icon: 'trash-2', open: 'close+toast:Stopped' }
+  ]
+});
+BB.sheet('automationsTaskBrief', {
+  title: 'Morning brief',
+  body: [
+    {
+      t: 'card',
+      icon: 'sun',
+      title: 'Every weekday at 8:00 · next Wed 23 Dec at 8:00',
+      text: 'Reports',
+      badge: { label: 'On', tone: 'success' }
+    },
+    {
+      t: 'rows',
+      items: [
+        { icon: 'bell-off', title: 'No heads-up before it runs.' }
+      ]
+    },
+    { t: 'button', label: 'Pause', style: 'secondary', icon: 'pause', open: 'close+toast:Paused' },
+    { t: 'button', label: 'Skip next', style: 'secondary', icon: 'skip-forward', open: 'close+toast:Skip next' },
+    {
+      t: 'button',
+      label: 'Turn on heads-up',
+      style: 'secondary',
+      icon: 'bell',
+      open: 'close+toast:I\'ll email you 15 minutes before.'
+    },
+    { t: 'button', label: 'Stop', style: 'danger', icon: 'trash-2', open: 'close+toast:Stopped' }
+  ]
+});
+BB.sheet('automationsTaskRemind', {
+  title: 'Payment reminder to Patel Homes',
+  body: [
+    {
+      t: 'card',
+      icon: 'receipt',
+      title: 'Every 7 days until paid · next Thu 24 Dec at 9:00',
+      text: 'Money',
+      badge: { label: 'On', tone: 'success' }
+    },
+    {
+      t: 'rows',
+      items: [
+        { icon: 'bell-off', title: 'No heads-up before it runs.' }
+      ]
+    },
+    { t: 'button', label: 'Pause', style: 'secondary', icon: 'pause', open: 'close+toast:Paused' },
+    { t: 'button', label: 'Skip next', style: 'secondary', icon: 'skip-forward', open: 'close+toast:Skip next' },
+    {
+      t: 'button',
+      label: 'Turn on heads-up',
+      style: 'secondary',
+      icon: 'bell',
+      open: 'close+toast:I\'ll email you 15 minutes before.'
+    },
+    { t: 'button', label: 'Stop', style: 'danger', icon: 'trash-2', open: 'close+toast:Stopped' }
+  ]
+});
+BB.sheet('automationsTaskInvoice', {
+  title: 'Afternoon tea cakes for Green Leaf Cafe',
+  body: [
+    {
+      t: 'card',
+      icon: 'repeat',
+      title: 'Every month on the 1st at 9:00 · next Fri 1 Jan at 9:00',
+      text: 'Money',
+      badge: { label: 'Paused', tone: 'warning' }
+    },
+    {
+      t: 'rows',
+      items: [
+        { icon: 'mail', title: 'I\'ll email you 15 minutes before.' }
+      ]
+    },
+    { t: 'button', label: 'Resume', style: 'secondary', icon: 'play', open: 'close+toast:On' },
+    {
+      t: 'button',
+      label: 'Turn off heads-up',
+      style: 'secondary',
+      icon: 'bell-off',
+      open: 'close+toast:No heads-up before it runs.'
+    },
+    { t: 'button', label: 'Stop', style: 'danger', icon: 'trash-2', open: 'close+toast:Stopped' }
+  ]
+});
+BB.sheet('automationsTaskEmail', {
+  title: 'Email Oak & Co',
+  body: [
+    {
+      t: 'card',
+      icon: 'mail',
+      title: 'Once · Thu 17 Dec at 10:00',
+      text: 'Send',
+      badge: { label: 'Done', tone: 'neutral' }
+    },
+    {
+      t: 'rows',
+      items: [
+        { icon: 'bell-off', title: 'No heads-up before it runs.' }
+      ]
+    }
+  ]
+});
+BB.sheet('automationsTaskPost', {
+  title: 'Christmas opening hours post',
+  body: [
+    {
+      t: 'card',
+      icon: 'megaphone',
+      title: 'Once · Mon 14 Dec at 12:00',
+      text: 'Share',
+      badge: { label: 'Done', tone: 'neutral' }
+    },
+    {
+      t: 'rows',
+      items: [
+        { icon: 'bell-off', title: 'No heads-up before it runs.' }
+      ]
+    }
+  ]
+});
+BB.screen('automationsSearch', {
+  title: 'Search the scheduler',
+  body: [
+    { t: 'search', placeholder: 'Search the scheduler' },
+    { t: 'text', muted: true, text: 'Type a word from a task to find it.' },
+    { t: 'text', muted: true, text: 'Nothing matches “tax”.' }
+  ]
+});
+BB.sheet('automationsSort', {
+  title: 'Sort',
+  body: [
+    {
+      t: 'rows',
+      items: [
+        { icon: 'check', title: 'Next to run', open: 'close' },
+        { title: 'Newest first', open: 'close' },
+        { title: 'Oldest first', open: 'close' },
+        { title: 'Name A to Z', open: 'close' }
+      ]
+    }
+  ]
+});
+BB.sheet('automationsNewWhat', {
+  title: 'Schedule something',
+  full: true,
+  body: [
+    {
+      t: 'steps',
+      items: [
+        { title: 'What', sub: 'Step 1 of 3', done: false },
+        { title: 'Details', sub: '', done: false },
+        { title: 'When', sub: '', done: false }
+      ]
+    },
+    { t: 'section', title: 'What should I do?' },
+    {
+      t: 'rows',
+      title: 'SEND',
+      items: [
+        {
+          icon: 'mail',
+          title: 'Schedule an email',
+          sub: 'One email to one person, sent at the time you pick, exactly as you read it.',
+          chevron: true,
+          open: 'sheet:automationsNewEmail'
+        }
+      ]
+    },
+    {
+      t: 'rows',
+      title: 'SHARE',
+      items: [
+        {
+          icon: 'megaphone',
+          title: 'Schedule a social media post',
+          sub: 'A reminder at post time with your words ready to copy, then you mark it posted.',
+          chevron: true,
+          open: 'sheet:automationsNewPost'
+        }
+      ]
+    },
+    {
+      t: 'rows',
+      title: 'CUSTOMERS',
+      items: [
+        {
+          icon: 'user-check',
+          title: 'Schedule a follow-up with someone',
+          sub: 'A follow-up on your calendar, and a reminder at the time. I can draft the email for you then.',
+          chevron: true,
+          open: 'sheet:automationsNewFollow'
+        }
+      ]
+    },
+    {
+      t: 'rows',
+      title: 'MONEY',
+      items: [
+        {
+          icon: 'receipt',
+          title: 'Schedule a payment reminder',
+          sub: 'A polite reminder about one unpaid invoice. A repeat stops by itself once it is paid.',
+          chevron: true,
+          open: 'sheet:automationsNewRemind'
+        },
+        {
+          icon: 'repeat',
+          title: 'Schedule a repeating invoice',
+          sub: 'The same invoice raised for a customer at the time you pick, every week or month.',
+          chevron: true,
+          open: 'sheet:automationsNewInvoice'
+        }
+      ]
+    },
+    {
+      t: 'rows',
+      title: 'REPORTS',
+      items: [
+        {
+          icon: 'file-text',
+          title: 'Schedule a report',
+          sub: 'Your sales, funds due, customers or the full summary, emailed to you with the PDF.',
+          chevron: true,
+          open: 'sheet:automationsNewReport'
+        },
+        {
+          icon: 'sun',
+          title: 'Schedule the morning brief',
+          sub: 'What needs you today and what is coming up, emailed first thing.',
+          chevron: true,
+          open: 'sheet:automationsNewBrief'
+        }
+      ]
+    }
+  ],
+  actions: [
+    { label: 'Next', style: 'primary', open: 'sheet:automationsNewReport' }
+  ]
+});
+BB.sheet('automationsNewEmail', {
+  title: 'Schedule something',
+  full: true,
+  body: [
+    {
+      t: 'steps',
+      items: [
+        { title: 'What', sub: 'Done', done: true },
+        { title: 'Details', sub: 'Step 2 of 3', done: false },
+        { title: 'When', sub: '', done: false }
+      ]
+    },
+    { t: 'section', title: 'Schedule an email' },
+    { t: 'field', label: 'Who it\'s for', kind: 'select', value: 'A customer', open: 'sheet:automationsPickWho' },
+    {
+      t: 'field',
+      label: 'The customer',
+      kind: 'select',
+      value: 'Oak & Co',
+      open: 'sheet:automationsPickCustomer'
+    },
+    { t: 'field', label: 'Subject', value: 'Your January order' },
+    {
+      t: 'field',
+      label: 'The message',
+      kind: 'area',
+      value: 'Hi Oak & Co, shall I put you down for the same afternoon tea cakes in January? Rajesh'
+    },
+    { t: 'section', title: 'HOW IT WILL LOOK' },
+    {
+      t: 'card',
+      icon: 'mail',
+      title: 'To Oak & Co (orders@oakandco.co.uk)',
+      text: 'Your January order\n\nHi Oak & Co, shall I put you down for the same afternoon tea cakes in January? Rajesh'
+    }
+  ],
+  actions: [
+    { label: 'Next', style: 'primary', open: 'sheet:automationsNewWhenOnceEmail' },
+    { label: 'Back', style: 'quiet', open: 'close' }
+  ]
+});
+BB.sheet('automationsNewPost', {
+  title: 'Schedule something',
+  full: true,
+  body: [
+    {
+      t: 'steps',
+      items: [
+        { title: 'What', sub: 'Done', done: true },
+        { title: 'Details', sub: 'Step 2 of 3', done: false },
+        { title: 'When', sub: '', done: false }
+      ]
+    },
+    { t: 'section', title: 'Schedule a social media post' },
+    {
+      t: 'field',
+      label: 'A post from your week\'s plan',
+      kind: 'select',
+      value: 'Write a new one',
+      open: 'sheet:automationsPickPost'
+    },
+    { t: 'field', label: 'Where', kind: 'select', value: 'LinkedIn', open: 'sheet:automationsPickWhere' },
+    {
+      t: 'field',
+      label: 'Header',
+      value: 'New year, new cakes',
+      hint: 'The first line people see. You can leave it out.'
+    },
+    { t: 'field', label: 'The post', kind: 'area', value: 'Our January afternoon tea box is ready to order.' },
+    {
+      t: 'note',
+      tone: 'info',
+      icon: 'info',
+      text: 'At the time, I\'ll send you the words to post, and you mark it posted.'
+    },
+    { t: 'section', title: 'HOW IT WILL LOOK' },
+    { t: 'text', muted: true, text: 'Fill in the details and I\'ll show you exactly how it will go.' }
+  ],
+  actions: [
+    { label: 'Next', style: 'primary', open: 'sheet:automationsNewWhenOncePost' },
+    { label: 'Back', style: 'quiet', open: 'close' }
+  ]
+});
+BB.sheet('automationsNewFollow', {
+  title: 'Schedule something',
+  full: true,
+  body: [
+    {
+      t: 'steps',
+      items: [
+        { title: 'What', sub: 'Done', done: true },
+        { title: 'Details', sub: 'Step 2 of 3', done: false },
+        { title: 'When', sub: '', done: false }
+      ]
+    },
+    { t: 'section', title: 'Schedule a follow-up with someone' },
+    { t: 'segmented', items: ['A lead', 'A customer'], sel: 1 },
+    {
+      t: 'field',
+      label: 'The customer',
+      kind: 'select',
+      value: 'Green Leaf Cafe',
+      open: 'sheet:automationsPickCustomer'
+    },
+    {
+      t: 'field',
+      label: 'A note for yourself',
+      value: '',
+      placeholder: 'Like “Ask about the second order”.',
+      hint: 'Like “Ask about the second order”.'
+    },
+    {
+      t: 'rows',
+      items: [
+        { title: 'Draft the email for me at the time', toggle: true, on: true }
+      ]
+    },
+    { t: 'section', title: 'HOW IT WILL LOOK' },
+    { t: 'text', muted: true, text: 'Fill in the details and I\'ll show you exactly how it will go.' }
+  ],
+  actions: [
+    { label: 'Next', style: 'primary', open: 'sheet:automationsNewWhenOnceFollow' },
+    { label: 'Back', style: 'quiet', open: 'close' }
+  ]
+});
+BB.sheet('automationsNewRemind', {
+  title: 'Schedule something',
+  full: true,
+  body: [
+    {
+      t: 'steps',
+      items: [
+        { title: 'What', sub: 'Done', done: true },
+        { title: 'Details', sub: 'Step 2 of 3', done: false },
+        { title: 'When', sub: '', done: false }
+      ]
+    },
+    { t: 'section', title: 'Schedule a payment reminder' },
+    {
+      t: 'field',
+      label: 'Which invoice',
+      kind: 'select',
+      value: 'Patel Homes, £420, 9 days late',
+      open: 'sheet:automationsPickInvoice'
+    },
+    { t: 'text', muted: true, text: 'How it sounds' },
+    { t: 'segmented', items: ['Gentle', 'Firm'], sel: 0 },
+    { t: 'note', tone: 'info', icon: 'info', text: 'It stops by itself once they\'ve paid.' },
+    { t: 'section', title: 'HOW IT WILL LOOK' },
+    {
+      t: 'card',
+      icon: 'mail',
+      title: 'To Patel Homes (accounts@patelhomes.co.uk)',
+      text: 'A gentle reminder that INV-0001 for £420 is 9 days late.'
+    }
+  ],
+  actions: [
+    { label: 'Next', style: 'primary', open: 'sheet:automationsNewWhenRepeatRemind' },
+    { label: 'Back', style: 'quiet', open: 'close' }
+  ]
+});
+BB.sheet('automationsNewInvoice', {
+  title: 'Schedule something',
+  full: true,
+  body: [
+    {
+      t: 'steps',
+      items: [
+        { title: 'What', sub: 'Done', done: true },
+        { title: 'Details', sub: 'Step 2 of 3', done: false },
+        { title: 'When', sub: '', done: false }
+      ]
+    },
+    { t: 'section', title: 'Schedule a repeating invoice' },
+    {
+      t: 'field',
+      label: 'The customer',
+      kind: 'select',
+      value: 'Green Leaf Cafe',
+      open: 'sheet:automationsPickCustomer'
+    },
+    { t: 'text', text: 'What it\'s for' },
+    { t: 'field', label: 'What it\'s for', value: 'Afternoon tea cakes, monthly' },
+    { t: 'field', label: 'How many', value: '1' },
+    { t: 'field', label: 'Price each', kind: 'money', value: '£180' },
+    { t: 'field', label: 'Tax %', value: '20' },
+    { t: 'button', label: 'Remove this line', style: 'quiet', icon: 'x', open: 'toast:Remove this line' },
+    { t: 'button', label: 'Add a line', style: 'secondary', icon: 'plus', open: 'toast:Add a line' },
+    { t: 'field', label: 'Days they get to pay', value: '14', hint: 'Counted from the day each one is raised.' },
+    { t: 'field', label: 'A note on the invoice', value: '', hint: 'You can leave it out.' },
+    {
+      t: 'rows',
+      items: [
+        { title: 'Mark each one as sent as soon as it\'s raised', toggle: true, on: false }
+      ]
+    },
+    { t: 'section', title: 'HOW IT WILL LOOK' },
+    { t: 'text', muted: true, text: 'Fill in the details and I\'ll show you exactly how it will go.' }
+  ],
+  actions: [
+    { label: 'Next', style: 'primary', open: 'sheet:automationsNewWhenRepeatInvoice' },
+    { label: 'Back', style: 'quiet', open: 'close' }
+  ]
+});
+BB.sheet('automationsNewReport', {
+  title: 'Schedule something',
+  full: true,
+  body: [
+    {
+      t: 'steps',
+      items: [
+        { title: 'What', sub: 'Done', done: true },
+        { title: 'Details', sub: 'Step 2 of 3', done: false },
+        { title: 'When', sub: '', done: false }
+      ]
+    },
+    { t: 'section', title: 'Schedule a report' },
+    {
+      t: 'field',
+      label: 'Which report',
+      kind: 'select',
+      value: 'Sales report',
+      open: 'sheet:automationsPickReport'
+    },
+    {
+      t: 'field',
+      label: 'Each one covers',
+      kind: 'select',
+      value: 'The last week',
+      open: 'sheet:automationsPickPeriod'
+    },
+    { t: 'section', title: 'HOW IT WILL LOOK' },
+    { t: 'text', text: 'Reaches: rajesh@brightbakes.co.uk' }
+  ],
+  actions: [
+    { label: 'Next', style: 'primary', open: 'sheet:automationsNewWhenRepeatReport' },
+    { label: 'Back', style: 'quiet', open: 'close' }
+  ]
+});
+BB.sheet('automationsNewBrief', {
+  title: 'Schedule something',
+  full: true,
+  body: [
+    {
+      t: 'steps',
+      items: [
+        { title: 'What', sub: 'Done', done: true },
+        { title: 'Details', sub: 'Step 2 of 3', done: false },
+        { title: 'When', sub: '', done: false }
+      ]
+    },
+    { t: 'section', title: 'Schedule the morning brief' },
+    { t: 'note', tone: 'info', icon: 'info', text: 'There\'s nothing to fill in. Here\'s what it covers.' },
+    { t: 'section', title: 'HOW IT WILL LOOK' },
+    { t: 'text', text: 'What needs you today and what is coming up, emailed first thing.' }
+  ],
+  actions: [
+    { label: 'Next', style: 'primary', open: 'sheet:automationsNewWhenRepeatBrief' },
+    { label: 'Back', style: 'quiet', open: 'close' }
+  ]
+});
+BB.sheet('automationsNewWhenOnceEmail', {
+  title: 'Schedule something',
+  full: true,
+  body: [
+    {
+      t: 'steps',
+      items: [
+        { title: 'What', sub: 'Done', done: true },
+        { title: 'Details', sub: 'Done', done: true },
+        { title: 'When', sub: 'Step 3 of 3', done: false }
+      ]
+    },
+    { t: 'section', title: 'When should it happen?' },
+    {
+      t: 'buttons',
+      items: [
+        { label: 'Tomorrow morning', style: 'primary', open: 'toast:Tomorrow morning' },
+        { label: 'Next Monday 9:00', style: 'secondary', open: 'toast:Next Monday 9:00' }
+      ]
+    },
+    {
+      t: 'field',
+      label: 'When',
+      value: 'tomorrow at 9am',
+      placeholder: 'tomorrow at 6pm',
+      hint: 'In your own words, like “tomorrow at 6pm”.'
+    },
+    {
+      t: 'rows',
+      items: [
+        { title: 'Email me 15 minutes before', toggle: true, on: false }
+      ]
+    },
+    { t: 'field', label: 'What to call it', value: 'Email Oak & Co' },
+    { t: 'section', title: 'CHECK IT BEFORE I SET IT UP' },
+    { t: 'text', text: 'Wed 23 Dec at 9:00' }
+  ],
+  actions: [
+    {
+      label: 'Schedule it',
+      style: 'primary',
+      open: 'close+toast:Scheduled for tomorrow at 9:00: Email Oak & Co.'
+    },
+    { label: 'Back', style: 'quiet', open: 'close' }
+  ]
+});
+BB.sheet('automationsNewWhenOncePost', {
+  title: 'Schedule something',
+  full: true,
+  body: [
+    {
+      t: 'steps',
+      items: [
+        { title: 'What', sub: 'Done', done: true },
+        { title: 'Details', sub: 'Done', done: true },
+        { title: 'When', sub: 'Step 3 of 3', done: false }
+      ]
+    },
+    { t: 'section', title: 'When should it happen?' },
+    {
+      t: 'buttons',
+      items: [
+        { label: 'Tomorrow morning', style: 'primary', open: 'toast:Tomorrow morning' },
+        { label: 'Next Monday 9:00', style: 'secondary', open: 'toast:Next Monday 9:00' }
+      ]
+    },
+    {
+      t: 'field',
+      label: 'When',
+      value: 'tomorrow at 9am',
+      placeholder: 'tomorrow at 6pm',
+      hint: 'In your own words, like “tomorrow at 6pm”.'
+    },
+    {
+      t: 'rows',
+      items: [
+        { title: 'Email me 15 minutes before', toggle: true, on: false }
+      ]
+    },
+    { t: 'field', label: 'What to call it', value: 'New year, new cakes' },
+    { t: 'section', title: 'CHECK IT BEFORE I SET IT UP' },
+    { t: 'text', text: 'Wed 23 Dec at 9:00' }
+  ],
+  actions: [
+    {
+      label: 'Schedule it',
+      style: 'primary',
+      open: 'close+toast:Scheduled for tomorrow at 9:00: New year, new cakes.'
+    },
+    { label: 'Back', style: 'quiet', open: 'close' }
+  ]
+});
+BB.sheet('automationsNewWhenOnceFollow', {
+  title: 'Schedule something',
+  full: true,
+  body: [
+    {
+      t: 'steps',
+      items: [
+        { title: 'What', sub: 'Done', done: true },
+        { title: 'Details', sub: 'Done', done: true },
+        { title: 'When', sub: 'Step 3 of 3', done: false }
+      ]
+    },
+    { t: 'section', title: 'When should it happen?' },
+    {
+      t: 'buttons',
+      items: [
+        { label: 'Tomorrow morning', style: 'primary', open: 'toast:Tomorrow morning' },
+        { label: 'Next Monday 9:00', style: 'secondary', open: 'toast:Next Monday 9:00' }
+      ]
+    },
+    {
+      t: 'field',
+      label: 'When',
+      value: 'tomorrow at 9am',
+      placeholder: 'tomorrow at 6pm',
+      hint: 'In your own words, like “tomorrow at 6pm”.'
+    },
+    {
+      t: 'rows',
+      items: [
+        { title: 'Email me 15 minutes before', toggle: true, on: false }
+      ]
+    },
+    { t: 'field', label: 'What to call it', value: 'Follow up with Green Leaf Cafe' },
+    { t: 'section', title: 'CHECK IT BEFORE I SET IT UP' },
+    { t: 'text', text: 'Wed 23 Dec at 9:00' }
+  ],
+  actions: [
+    {
+      label: 'Schedule it',
+      style: 'primary',
+      open: 'close+toast:Scheduled for tomorrow at 9:00: Follow up with Green Leaf Cafe.'
+    },
+    { label: 'Back', style: 'quiet', open: 'close' }
+  ]
+});
+BB.sheet('automationsNewWhenRepeatRemind', {
+  title: 'Schedule something',
+  full: true,
+  body: [
+    {
+      t: 'steps',
+      items: [
+        { title: 'What', sub: 'Done', done: true },
+        { title: 'Details', sub: 'Done', done: true },
+        { title: 'When', sub: 'Step 3 of 3', done: false }
+      ]
+    },
+    { t: 'section', title: 'When should it happen?' },
+    {
+      t: 'buttons',
+      items: [
+        { label: 'Tomorrow morning', style: 'secondary', open: 'toast:Tomorrow morning' },
+        { label: 'Next Monday 9:00', style: 'primary', open: 'toast:Next Monday 9:00' }
+      ]
+    },
+    {
+      t: 'buttons',
+      items: [
+        { label: 'Every 7 days until paid', style: 'secondary', open: 'toast:Every 7 days until paid' },
+        { label: 'Repeat', style: 'secondary', icon: 'repeat', open: 'sheet:automationsNewRepeatRemind' }
+      ]
+    },
+    {
+      t: 'field',
+      label: 'When',
+      value: 'every Monday at 9',
+      placeholder: 'every Monday at 9',
+      hint: 'In your own words, like “tomorrow at 6pm” or “every Monday at 9”.'
+    },
+    {
+      t: 'rows',
+      items: [
+        { title: 'Email me 15 minutes before', toggle: true, on: true }
+      ]
+    },
+    { t: 'field', label: 'What to call it', value: 'Payment reminder to Patel Homes' },
+    { t: 'section', title: 'CHECK IT BEFORE I SET IT UP' },
+    {
+      t: 'rows',
+      title: 'The next runs:',
+      items: [
+        { title: 'Mon 28 Dec at 9:00' },
+        { title: 'Mon 4 Jan at 9:00' },
+        { title: 'Mon 11 Jan at 9:00' }
+      ]
+    }
+  ],
+  actions: [
+    {
+      label: 'Schedule it',
+      style: 'primary',
+      open: 'close+toast:Scheduled every Monday at 9:00: Payment reminder to Patel Homes.'
+    },
+    { label: 'Back', style: 'quiet', open: 'close' }
+  ]
+});
+BB.sheet('automationsNewRepeatRemind', {
+  title: 'Schedule something',
+  full: true,
+  body: [
+    {
+      t: 'steps',
+      items: [
+        { title: 'What', sub: 'Done', done: true },
+        { title: 'Details', sub: 'Done', done: true },
+        { title: 'When', sub: 'Step 3 of 3', done: false }
+      ]
+    },
+    { t: 'section', title: 'When should it happen?' },
+    { t: 'button', label: 'Type it instead', style: 'secondary', open: 'close' },
+    { t: 'text', muted: true, text: 'Repeats' },
+    { t: 'segmented', items: ['Daily', 'Every weekday', 'Weekly', 'Monthly'], sel: 2 },
+    { t: 'field', label: 'At', kind: 'select', value: '09:00', open: 'toast:09:00' },
+    { t: 'kv', items: [['Every', '1 week']] },
+    {
+      t: 'buttons',
+      items: [
+        { label: 'Less often', style: 'secondary', icon: 'minus', open: 'toast:2 weeks' },
+        { label: 'More often', style: 'secondary', icon: 'plus', open: 'toast:1 week' }
+      ]
+    },
+    { t: 'text', muted: true, text: 'On these days' },
+    { t: 'chips', items: ['Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat', 'Sun'], sel: 0 },
+    { t: 'text', muted: true, text: 'Skip these dates' },
+    {
+      t: 'rows',
+      items: [
+        {
+          icon: 'calendar-x',
+          title: 'Mon 28 Dec',
+          sub: 'Stop skipping Mon 28 Dec',
+          open: 'toast:Stop skipping Mon 28 Dec'
+        }
+      ]
+    },
+    { t: 'button', label: 'Add a date to skip', style: 'quiet', icon: 'plus', open: 'toast:Add a date to skip' },
+    { t: 'text', muted: true, text: 'Ends' },
+    { t: 'segmented', items: ['No end', 'On a date', 'After a number of runs'], sel: 0 },
+    {
+      t: 'note',
+      tone: 'info',
+      icon: 'info',
+      text: 'Runs at this time where you are, and keeps it when the clocks change. I\'ll show the exact next run once it is set.'
+    },
+    {
+      t: 'rows',
+      items: [
+        { title: 'Email me 15 minutes before', toggle: true, on: true }
+      ]
+    },
+    { t: 'field', label: 'What to call it', value: 'Payment reminder to Patel Homes' },
+    { t: 'section', title: 'CHECK IT BEFORE I SET IT UP' },
+    {
+      t: 'rows',
+      title: 'The next runs:',
+      items: [
+        { title: 'Mon 28 Dec at 9:00' },
+        { title: 'Mon 4 Jan at 9:00' },
+        { title: 'Mon 11 Jan at 9:00' }
+      ]
+    }
+  ],
+  actions: [
+    {
+      label: 'Schedule it',
+      style: 'primary',
+      open: 'close+toast:Scheduled every Monday at 9:00: Payment reminder to Patel Homes.'
+    },
+    { label: 'Back', style: 'quiet', open: 'close' }
+  ]
+});
+BB.sheet('automationsNewWhenRepeatInvoice', {
+  title: 'Schedule something',
+  full: true,
+  body: [
+    {
+      t: 'steps',
+      items: [
+        { title: 'What', sub: 'Done', done: true },
+        { title: 'Details', sub: 'Done', done: true },
+        { title: 'When', sub: 'Step 3 of 3', done: false }
+      ]
+    },
+    { t: 'section', title: 'When should it happen?' },
+    {
+      t: 'buttons',
+      items: [
+        { label: 'Tomorrow morning', style: 'secondary', open: 'toast:Tomorrow morning' },
+        { label: 'Next Monday 9:00', style: 'primary', open: 'toast:Next Monday 9:00' }
+      ]
+    },
+    {
+      t: 'buttons',
+      items: [
+        { label: 'Every weekday 8:00', style: 'secondary', open: 'toast:Every weekday 8:00' },
+        { label: 'Repeat', style: 'secondary', icon: 'repeat', open: 'sheet:automationsNewRepeatInvoice' }
+      ]
+    },
+    {
+      t: 'field',
+      label: 'When',
+      value: 'every Monday at 9',
+      placeholder: 'every Monday at 9',
+      hint: 'In your own words, like “tomorrow at 6pm” or “every Monday at 9”.'
+    },
+    {
+      t: 'rows',
+      items: [
+        { title: 'Email me 15 minutes before', toggle: true, on: true }
+      ]
+    },
+    { t: 'field', label: 'What to call it', value: 'Afternoon tea cakes for Green Leaf Cafe' },
+    { t: 'section', title: 'CHECK IT BEFORE I SET IT UP' },
+    {
+      t: 'rows',
+      title: 'The next runs:',
+      items: [
+        { title: 'Mon 28 Dec at 9:00' },
+        { title: 'Mon 4 Jan at 9:00' },
+        { title: 'Mon 11 Jan at 9:00' }
+      ]
+    }
+  ],
+  actions: [
+    {
+      label: 'Schedule it',
+      style: 'primary',
+      open: 'close+toast:Scheduled every Monday at 9:00: Afternoon tea cakes for Green Leaf Cafe.'
+    },
+    { label: 'Back', style: 'quiet', open: 'close' }
+  ]
+});
+BB.sheet('automationsNewRepeatInvoice', {
+  title: 'Schedule something',
+  full: true,
+  body: [
+    {
+      t: 'steps',
+      items: [
+        { title: 'What', sub: 'Done', done: true },
+        { title: 'Details', sub: 'Done', done: true },
+        { title: 'When', sub: 'Step 3 of 3', done: false }
+      ]
+    },
+    { t: 'section', title: 'When should it happen?' },
+    { t: 'button', label: 'Type it instead', style: 'secondary', open: 'close' },
+    { t: 'text', muted: true, text: 'Repeats' },
+    { t: 'segmented', items: ['Daily', 'Every weekday', 'Weekly', 'Monthly'], sel: 2 },
+    { t: 'field', label: 'At', kind: 'select', value: '09:00', open: 'toast:09:00' },
+    { t: 'kv', items: [['Every', '1 week']] },
+    {
+      t: 'buttons',
+      items: [
+        { label: 'Less often', style: 'secondary', icon: 'minus', open: 'toast:2 weeks' },
+        { label: 'More often', style: 'secondary', icon: 'plus', open: 'toast:1 week' }
+      ]
+    },
+    { t: 'text', muted: true, text: 'On these days' },
+    { t: 'chips', items: ['Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat', 'Sun'], sel: 0 },
+    { t: 'text', muted: true, text: 'Skip these dates' },
+    {
+      t: 'rows',
+      items: [
+        {
+          icon: 'calendar-x',
+          title: 'Mon 28 Dec',
+          sub: 'Stop skipping Mon 28 Dec',
+          open: 'toast:Stop skipping Mon 28 Dec'
+        }
+      ]
+    },
+    { t: 'button', label: 'Add a date to skip', style: 'quiet', icon: 'plus', open: 'toast:Add a date to skip' },
+    { t: 'text', muted: true, text: 'Ends' },
+    { t: 'segmented', items: ['No end', 'On a date', 'After a number of runs'], sel: 0 },
+    {
+      t: 'note',
+      tone: 'info',
+      icon: 'info',
+      text: 'Runs at this time where you are, and keeps it when the clocks change. I\'ll show the exact next run once it is set.'
+    },
+    {
+      t: 'rows',
+      items: [
+        { title: 'Email me 15 minutes before', toggle: true, on: true }
+      ]
+    },
+    { t: 'field', label: 'What to call it', value: 'Afternoon tea cakes for Green Leaf Cafe' },
+    { t: 'section', title: 'CHECK IT BEFORE I SET IT UP' },
+    {
+      t: 'rows',
+      title: 'The next runs:',
+      items: [
+        { title: 'Mon 28 Dec at 9:00' },
+        { title: 'Mon 4 Jan at 9:00' },
+        { title: 'Mon 11 Jan at 9:00' }
+      ]
+    }
+  ],
+  actions: [
+    {
+      label: 'Schedule it',
+      style: 'primary',
+      open: 'close+toast:Scheduled every Monday at 9:00: Afternoon tea cakes for Green Leaf Cafe.'
+    },
+    { label: 'Back', style: 'quiet', open: 'close' }
+  ]
+});
+BB.sheet('automationsNewWhenRepeatReport', {
+  title: 'Schedule something',
+  full: true,
+  body: [
+    {
+      t: 'steps',
+      items: [
+        { title: 'What', sub: 'Done', done: true },
+        { title: 'Details', sub: 'Done', done: true },
+        { title: 'When', sub: 'Step 3 of 3', done: false }
+      ]
+    },
+    { t: 'section', title: 'When should it happen?' },
+    {
+      t: 'buttons',
+      items: [
+        { label: 'Tomorrow morning', style: 'secondary', open: 'toast:Tomorrow morning' },
+        { label: 'Next Monday 9:00', style: 'primary', open: 'toast:Next Monday 9:00' }
+      ]
+    },
+    {
+      t: 'buttons',
+      items: [
+        { label: 'Every weekday 8:00', style: 'secondary', open: 'toast:Every weekday 8:00' },
+        { label: 'Repeat', style: 'secondary', icon: 'repeat', open: 'sheet:automationsNewRepeatReport' }
+      ]
+    },
+    {
+      t: 'field',
+      label: 'When',
+      value: 'every Monday at 9',
+      placeholder: 'every Monday at 9',
+      hint: 'In your own words, like “tomorrow at 6pm” or “every Monday at 9”.'
+    },
+    {
+      t: 'rows',
+      items: [
+        { title: 'Email me 15 minutes before', toggle: true, on: true }
+      ]
+    },
+    { t: 'field', label: 'What to call it', value: 'Sales report' },
+    { t: 'section', title: 'CHECK IT BEFORE I SET IT UP' },
+    {
+      t: 'rows',
+      title: 'The next runs:',
+      items: [
+        { title: 'Mon 28 Dec at 9:00' },
+        { title: 'Mon 4 Jan at 9:00' },
+        { title: 'Mon 11 Jan at 9:00' }
+      ]
+    }
+  ],
+  actions: [
+    { label: 'Schedule it', style: 'primary', open: 'close+toast:Scheduled every Monday at 9:00: Sales report.' },
+    { label: 'Back', style: 'quiet', open: 'close' }
+  ]
+});
+BB.sheet('automationsNewRepeatReport', {
+  title: 'Schedule something',
+  full: true,
+  body: [
+    {
+      t: 'steps',
+      items: [
+        { title: 'What', sub: 'Done', done: true },
+        { title: 'Details', sub: 'Done', done: true },
+        { title: 'When', sub: 'Step 3 of 3', done: false }
+      ]
+    },
+    { t: 'section', title: 'When should it happen?' },
+    { t: 'button', label: 'Type it instead', style: 'secondary', open: 'close' },
+    { t: 'text', muted: true, text: 'Repeats' },
+    { t: 'segmented', items: ['Daily', 'Every weekday', 'Weekly', 'Monthly'], sel: 2 },
+    { t: 'field', label: 'At', kind: 'select', value: '09:00', open: 'toast:09:00' },
+    { t: 'kv', items: [['Every', '1 week']] },
+    {
+      t: 'buttons',
+      items: [
+        { label: 'Less often', style: 'secondary', icon: 'minus', open: 'toast:2 weeks' },
+        { label: 'More often', style: 'secondary', icon: 'plus', open: 'toast:1 week' }
+      ]
+    },
+    { t: 'text', muted: true, text: 'On these days' },
+    { t: 'chips', items: ['Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat', 'Sun'], sel: 0 },
+    { t: 'text', muted: true, text: 'Skip these dates' },
+    {
+      t: 'rows',
+      items: [
+        {
+          icon: 'calendar-x',
+          title: 'Mon 28 Dec',
+          sub: 'Stop skipping Mon 28 Dec',
+          open: 'toast:Stop skipping Mon 28 Dec'
+        }
+      ]
+    },
+    { t: 'button', label: 'Add a date to skip', style: 'quiet', icon: 'plus', open: 'toast:Add a date to skip' },
+    { t: 'text', muted: true, text: 'Ends' },
+    { t: 'segmented', items: ['No end', 'On a date', 'After a number of runs'], sel: 0 },
+    {
+      t: 'note',
+      tone: 'info',
+      icon: 'info',
+      text: 'Runs at this time where you are, and keeps it when the clocks change. I\'ll show the exact next run once it is set.'
+    },
+    {
+      t: 'rows',
+      items: [
+        { title: 'Email me 15 minutes before', toggle: true, on: true }
+      ]
+    },
+    { t: 'field', label: 'What to call it', value: 'Sales report' },
+    { t: 'section', title: 'CHECK IT BEFORE I SET IT UP' },
+    {
+      t: 'rows',
+      title: 'The next runs:',
+      items: [
+        { title: 'Mon 28 Dec at 9:00' },
+        { title: 'Mon 4 Jan at 9:00' },
+        { title: 'Mon 11 Jan at 9:00' }
+      ]
+    }
+  ],
+  actions: [
+    { label: 'Schedule it', style: 'primary', open: 'close+toast:Scheduled every Monday at 9:00: Sales report.' },
+    { label: 'Back', style: 'quiet', open: 'close' }
+  ]
+});
+BB.sheet('automationsNewWhenRepeatBrief', {
+  title: 'Schedule something',
+  full: true,
+  body: [
+    {
+      t: 'steps',
+      items: [
+        { title: 'What', sub: 'Done', done: true },
+        { title: 'Details', sub: 'Done', done: true },
+        { title: 'When', sub: 'Step 3 of 3', done: false }
+      ]
+    },
+    { t: 'section', title: 'When should it happen?' },
+    {
+      t: 'buttons',
+      items: [
+        { label: 'Tomorrow morning', style: 'secondary', open: 'toast:Tomorrow morning' },
+        { label: 'Next Monday 9:00', style: 'primary', open: 'toast:Next Monday 9:00' }
+      ]
+    },
+    {
+      t: 'buttons',
+      items: [
+        { label: 'Every weekday 8:00', style: 'secondary', open: 'toast:Every weekday 8:00' },
+        { label: 'Repeat', style: 'secondary', icon: 'repeat', open: 'sheet:automationsNewRepeatBrief' }
+      ]
+    },
+    {
+      t: 'field',
+      label: 'When',
+      value: 'every Monday at 9',
+      placeholder: 'every Monday at 9',
+      hint: 'In your own words, like “tomorrow at 6pm” or “every Monday at 9”.'
+    },
+    {
+      t: 'rows',
+      items: [
+        { title: 'Email me 15 minutes before', toggle: true, on: true }
+      ]
+    },
+    { t: 'field', label: 'What to call it', value: 'Morning brief' },
+    { t: 'section', title: 'CHECK IT BEFORE I SET IT UP' },
+    {
+      t: 'rows',
+      title: 'The next runs:',
+      items: [
+        { title: 'Mon 28 Dec at 9:00' },
+        { title: 'Mon 4 Jan at 9:00' },
+        { title: 'Mon 11 Jan at 9:00' }
+      ]
+    }
+  ],
+  actions: [
+    {
+      label: 'Schedule it',
+      style: 'primary',
+      open: 'close+toast:Scheduled every Monday at 9:00: Morning brief.'
+    },
+    { label: 'Back', style: 'quiet', open: 'close' }
+  ]
+});
+BB.sheet('automationsNewRepeatBrief', {
+  title: 'Schedule something',
+  full: true,
+  body: [
+    {
+      t: 'steps',
+      items: [
+        { title: 'What', sub: 'Done', done: true },
+        { title: 'Details', sub: 'Done', done: true },
+        { title: 'When', sub: 'Step 3 of 3', done: false }
+      ]
+    },
+    { t: 'section', title: 'When should it happen?' },
+    { t: 'button', label: 'Type it instead', style: 'secondary', open: 'close' },
+    { t: 'text', muted: true, text: 'Repeats' },
+    { t: 'segmented', items: ['Daily', 'Every weekday', 'Weekly', 'Monthly'], sel: 2 },
+    { t: 'field', label: 'At', kind: 'select', value: '09:00', open: 'toast:09:00' },
+    { t: 'kv', items: [['Every', '1 week']] },
+    {
+      t: 'buttons',
+      items: [
+        { label: 'Less often', style: 'secondary', icon: 'minus', open: 'toast:2 weeks' },
+        { label: 'More often', style: 'secondary', icon: 'plus', open: 'toast:1 week' }
+      ]
+    },
+    { t: 'text', muted: true, text: 'On these days' },
+    { t: 'chips', items: ['Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat', 'Sun'], sel: 0 },
+    { t: 'text', muted: true, text: 'Skip these dates' },
+    {
+      t: 'rows',
+      items: [
+        {
+          icon: 'calendar-x',
+          title: 'Mon 28 Dec',
+          sub: 'Stop skipping Mon 28 Dec',
+          open: 'toast:Stop skipping Mon 28 Dec'
+        }
+      ]
+    },
+    { t: 'button', label: 'Add a date to skip', style: 'quiet', icon: 'plus', open: 'toast:Add a date to skip' },
+    { t: 'text', muted: true, text: 'Ends' },
+    { t: 'segmented', items: ['No end', 'On a date', 'After a number of runs'], sel: 0 },
+    {
+      t: 'note',
+      tone: 'info',
+      icon: 'info',
+      text: 'Runs at this time where you are, and keeps it when the clocks change. I\'ll show the exact next run once it is set.'
+    },
+    {
+      t: 'rows',
+      items: [
+        { title: 'Email me 15 minutes before', toggle: true, on: true }
+      ]
+    },
+    { t: 'field', label: 'What to call it', value: 'Morning brief' },
+    { t: 'section', title: 'CHECK IT BEFORE I SET IT UP' },
+    {
+      t: 'rows',
+      title: 'The next runs:',
+      items: [
+        { title: 'Mon 28 Dec at 9:00' },
+        { title: 'Mon 4 Jan at 9:00' },
+        { title: 'Mon 11 Jan at 9:00' }
+      ]
+    }
+  ],
+  actions: [
+    {
+      label: 'Schedule it',
+      style: 'primary',
+      open: 'close+toast:Scheduled every Monday at 9:00: Morning brief.'
+    },
+    { label: 'Back', style: 'quiet', open: 'close' }
+  ]
+});
+BB.sheet('automationsPickWho', {
+  title: 'Who it\'s for',
+  body: [
+    {
+      t: 'rows',
+      items: [
+        { icon: 'check', title: 'A customer', open: 'close' },
+        { title: 'A lead', open: 'close' },
+        { title: 'Someone on your team', open: 'close' },
+        { title: 'Type an address', open: 'close' }
+      ]
+    }
+  ]
+});
+BB.sheet('automationsPickCustomer', {
+  title: 'The customer',
+  body: [
+    {
+      t: 'rows',
+      items: [
+        { icon: 'check', title: 'Oak & Co', open: 'close' },
+        { title: 'Green Leaf Cafe', open: 'close' },
+        { title: 'Patel Homes', open: 'close' }
+      ]
+    }
+  ]
+});
+BB.sheet('automationsPickPost', {
+  title: 'A post from your week\'s plan',
+  body: [
+    {
+      t: 'rows',
+      items: [
+        { icon: 'check', title: 'Write a new one', open: 'close' },
+        { title: 'LinkedIn: Our January afternoon tea box is ready…', open: 'close' },
+        { title: 'Instagram: Behind the scenes at the bakery…', open: 'close' }
+      ]
+    }
+  ]
+});
+BB.sheet('automationsPickWhere', {
+  title: 'Where',
+  body: [
+    {
+      t: 'rows',
+      items: [
+        { icon: 'check', title: 'LinkedIn', open: 'close' },
+        { title: 'Instagram', open: 'close' },
+        { title: 'Facebook', open: 'close' }
+      ]
+    }
+  ]
+});
+BB.sheet('automationsPickInvoice', {
+  title: 'Which invoice',
+  body: [
+    {
+      t: 'rows',
+      items: [
+        { icon: 'check', title: 'Patel Homes, £420, 9 days late', open: 'close' },
+        { title: 'Green Leaf Cafe, £180, not due yet', open: 'close' }
+      ]
+    }
+  ]
+});
+BB.sheet('automationsPickReport', {
+  title: 'Which report',
+  body: [
+    {
+      t: 'rows',
+      items: [
+        { icon: 'check', title: 'Sales report', open: 'close' },
+        { title: 'Executive summary', open: 'close' },
+        { title: 'Funds due report', open: 'close' },
+        { title: 'Customer report', open: 'close' },
+        { title: 'Competitor report', open: 'close' }
+      ]
+    }
+  ]
+});
+BB.sheet('automationsPickPeriod', {
+  title: 'Each one covers',
+  body: [
+    {
+      t: 'rows',
+      items: [
+        { icon: 'check', title: 'The last week', open: 'close' },
+        { title: 'The last month', open: 'close' },
+        { title: 'The last quarter', open: 'close' }
+      ]
+    }
+  ]
+});
+
+/* Reports (lib/features/reports): ReportsScreen phone shelf, report pages, PDFs sheet */
+BB.screen('reports', {
+  title: 'Reports',
+  large: true,
+  actions: [
+    { icon: 'file-text', label: 'Your report PDFs', open: 'sheet:reportsPdfs' }
+  ],
+  body: [
+    { t: 'intro', text: 'Your business in numbers, from your own invoices, customers and records.' },
+    {
+      t: 'card',
+      icon: 'sun',
+      tone: 'brand',
+      title: 'Daily snapshot',
+      text: 'Yesterday at a glance: money in and out, your funds due, and what\'s coming up.',
+      badge: { label: 'Every plan', tone: 'success' },
+      open: 'screen:reportsSnapshot'
+    },
+    { t: 'section', title: 'Your reports' },
+    {
+      t: 'rows',
+      items: [
+        {
+          icon: 'layout-dashboard',
+          title: 'Executive summary',
+          sub: 'Sales, funds due and customers on one page, and what to do first.',
+          badge: { label: 'With PRO', tone: 'brand' },
+          chevron: true,
+          open: 'screen:reportsExecutive'
+        },
+        {
+          icon: 'chart-bar',
+          title: 'Sales report',
+          sub: 'What you invoiced and were paid, and who bought the most.',
+          badge: { label: 'With PRO', tone: 'brand' },
+          chevron: true,
+          open: 'screen:reportsSales'
+        },
+        {
+          icon: 'banknote',
+          title: 'Funds due report',
+          sub: 'Funds due: who still has to pay, how much, and how late each one is.',
+          badge: { label: 'With PRO', tone: 'brand' },
+          chevron: true,
+          open: 'screen:reportsOutstanding'
+        },
+        {
+          icon: 'users',
+          title: 'Customer report',
+          sub: 'New customers, the ones who came back, and the ones gone quiet.',
+          badge: { label: 'With PRO', tone: 'brand' },
+          chevron: true,
+          open: 'screen:reportsCustomers'
+        },
+        {
+          icon: 'calendar-check',
+          title: 'Compliance report',
+          sub: 'Every filing date for your company, and what each one is.',
+          badge: { label: 'With PRO', tone: 'brand' },
+          chevron: true,
+          open: 'screen:reportsCompliance'
+        }
+      ]
+    },
+    { t: 'section', title: 'On a schedule' },
+    { t: 'text', muted: true, text: 'Up to 3 at once on your plan.' },
+    {
+      t: 'card',
+      icon: 'clock',
+      title: 'Sales report',
+      text: 'Every Monday at 9:00',
+      rows: [
+        { title: 'Next one', value: 'Mon 28 Dec' }
+      ],
+      buttons: [
+        { label: 'Pause', style: 'secondary', open: 'toast:Paused' },
+        { label: 'Stop it', style: 'danger', open: 'toast:Stopped' }
+      ]
+    },
+    { t: 'text', text: 'Everything you have scheduled is also on the Scheduler.' },
+    { t: 'button', label: 'Scheduler ›', style: 'link', open: 'screen:automations' }
+  ]
+});
+BB.sheet('reportsPdfs', {
+  title: 'Your report PDFs',
+  body: [
+    {
+      t: 'rows',
+      items: [
+        {
+          icon: 'file-text',
+          title: 'Sales report, Last 7 days',
+          sub: 'Made Dec 21, 2026',
+          open: 'toast:Downloaded. Opening it now.'
+        },
+        {
+          icon: 'file-text',
+          title: 'Funds due report, Last 30 days',
+          sub: 'Made Dec 14, 2026',
+          open: 'toast:Downloaded. Opening it now.'
+        },
+        {
+          icon: 'file-text',
+          title: 'Executive summary, Last 30 days',
+          sub: 'Made Nov 30, 2026',
+          open: 'toast:Downloaded. Opening it now.'
+        }
+      ]
+    }
+  ]
+});
+BB.screen('reportsSnapshot', {
+  title: 'Daily snapshot',
+  body: [
+    { t: 'text', muted: true, text: 'Mon 21 Dec' },
+    { t: 'text', text: 'Here\'s yesterday at a glance.' },
+    { t: 'section', title: 'Yesterday at a glance, Mon 21 Dec' },
+    {
+      t: 'kv',
+      items: [
+        ['Money in', '£180'],
+        ['Money out', '£64'],
+        ['Funds due now', '£600'],
+        ['Overdue', '£420 (1 invoice)'],
+        ['Due in the next 7 days', '£180 (1 invoice)'],
+        ['New customers', '0'],
+        ['New leads', '2'],
+        ['Quotes waiting for an answer', '1']
+      ]
+    },
+    {
+      t: 'rows',
+      items: [
+        {
+          icon: 'mail',
+          title: 'Email me the daily snapshot',
+          sub: 'It comes in the chat every morning either way.',
+          toggle: true,
+          on: true
+        }
+      ]
+    }
+  ]
+});
+BB.screen('reportsExecutive', {
+  title: 'Executive summary',
+  body: [
+    { t: 'text', muted: true, text: 'The last 30 days' },
+    { t: 'segmented', items: ['Last 7 days', 'Last 30 days', 'Last 90 days'], sel: 1 },
+    { t: 'text', text: 'A steady month: Green Leaf Cafe\'s monthly order came in, and one invoice is late.' },
+    {
+      t: 'note',
+      tone: 'warning',
+      icon: 'info',
+      text: 'Do this first: Chase Patel Homes for INV-0001, £420, 9 days late.'
+    },
+    { t: 'section', title: 'The business in the last 30 days' },
+    {
+      t: 'kv',
+      items: [
+        ['Invoiced', '£1,140'],
+        ['Paid to you', '£720'],
+        ['Funds due', '£600'],
+        ['Customers', '3'],
+        ['Next filing', 'Confirmation statement, 3 Mar 2027']
+      ]
+    },
+    { t: 'section', title: 'What changed' },
+    {
+      t: 'rows',
+      items: [
+        { icon: 'chevron-right', title: 'Invoiced is up £360 on the 30 days before.' },
+        { icon: 'chevron-right', title: 'Patel Homes is the only invoice past its date.' }
+      ]
+    },
+    { t: 'text', muted: true, text: 'Read from your own numbers above.' }
+  ],
+  footer: [
+    {
+      label: 'Make it a PDF',
+      style: 'primary',
+      icon: 'file-text',
+      open: 'toast:Your PDF is ready, and it is in Documents too.'
+    },
+    { label: 'Send it to me every Monday', style: 'secondary', icon: 'send-horizontal', open: 'chat' },
+    { label: 'Another report', style: 'quiet', icon: 'layout-grid', open: 'back' }
+  ]
+});
+BB.screen('reportsSales', {
+  title: 'Sales report',
+  body: [
+    { t: 'text', muted: true, text: 'The last 30 days' },
+    { t: 'segmented', items: ['Last 7 days', 'Last 30 days', 'Last 90 days'], sel: 1 },
+    { t: 'section', title: 'Sales in the last 30 days' },
+    {
+      t: 'kv',
+      items: [
+        ['Invoiced', '£1,140 (up from £780)'],
+        ['Invoices sent', '5'],
+        ['Paid to you', '£720 (up from £540)'],
+        ['Quoted', '£360'],
+        ['Deals won', '1'],
+        ['Deals lost', '0']
+      ]
+    },
+    { t: 'section', title: 'Top customers' },
+    {
+      t: 'rows',
+      items: [
+        { title: 'Green Leaf Cafe', value: '£540' },
+        { title: 'Patel Homes', value: '£420' },
+        { title: 'Oak & Co', value: '£180' }
+      ]
+    },
+    { t: 'section', title: 'What sold most' },
+    {
+      t: 'rows',
+      items: [
+        { title: 'Afternoon tea cakes, monthly', value: '£900' },
+        { title: 'Celebration cake', value: '£240' }
+      ]
+    },
+    { t: 'section', title: 'What changed' },
+    {
+      t: 'rows',
+      items: [
+        { icon: 'chevron-right', title: 'Green Leaf Cafe bought the most.' },
+        { icon: 'chevron-right', title: 'Paid to you is up a third.' }
+      ]
+    },
+    { t: 'text', muted: true, text: 'Read from your own numbers above.' }
+  ],
+  footer: [
+    {
+      label: 'Make it a PDF',
+      style: 'primary',
+      icon: 'file-text',
+      open: 'toast:Your PDF is ready, and it is in Documents too.'
+    },
+    { label: 'Send it to me every Monday', style: 'secondary', icon: 'send-horizontal', open: 'chat' },
+    { label: 'Another report', style: 'quiet', icon: 'layout-grid', open: 'back' }
+  ]
+});
+BB.screen('reportsOutstanding', {
+  title: 'Funds due report',
+  body: [
+    { t: 'text', muted: true, text: 'The last 30 days' },
+    { t: 'segmented', items: ['Last 7 days', 'Last 30 days', 'Last 90 days'], sel: 1 },
+    { t: 'section', title: 'Funds due, by how late' },
+    {
+      t: 'rows',
+      items: [
+        { title: 'Not due yet', sub: '1 invoice', value: '£180' },
+        { title: '1 to 30 days late', sub: '1 invoice', value: '£420' }
+      ]
+    },
+    { t: 'section', title: 'Who still has to pay' },
+    {
+      t: 'rows',
+      items: [
+        {
+          title: 'Patel Homes',
+          sub: 'Oldest: INV-0001, 9 days late',
+          value: '£420',
+          badge: { label: '9 days late', tone: 'danger' }
+        },
+        { title: 'Green Leaf Cafe', sub: 'Oldest: not due yet', value: '£180' }
+      ]
+    },
+    { t: 'section', title: 'What changed' },
+    {
+      t: 'rows',
+      items: [
+        { icon: 'chevron-right', title: 'One invoice is late: Patel Homes, £420.' }
+      ]
+    },
+    { t: 'text', muted: true, text: 'Read from your own numbers above.' }
+  ],
+  footer: [
+    {
+      label: 'Make it a PDF',
+      style: 'primary',
+      icon: 'file-text',
+      open: 'toast:Your PDF is ready, and it is in Documents too.'
+    },
+    { label: 'Send it to me every Monday', style: 'secondary', icon: 'send-horizontal', open: 'chat' },
+    { label: 'Another report', style: 'quiet', icon: 'layout-grid', open: 'back' }
+  ]
+});
+BB.screen('reportsCustomers', {
+  title: 'Customer report',
+  body: [
+    { t: 'text', muted: true, text: 'The last 30 days' },
+    { t: 'segmented', items: ['Last 7 days', 'Last 30 days', 'Last 90 days'], sel: 1 },
+    { t: 'section', title: 'Customers in the last 30 days' },
+    {
+      t: 'kv',
+      items: [
+        ['Customers in all', '3'],
+        ['Bought again', '2'],
+        ['Bought for the first time', '1'],
+        ['Found online', '1'],
+        ['New leads', '4'],
+        ['Leads that became customers', '1']
+      ]
+    },
+    { t: 'section', title: 'Your best customers this period' },
+    {
+      t: 'rows',
+      items: [
+        { title: 'Green Leaf Cafe', value: '£540' },
+        { title: 'Patel Homes', value: '£420' }
+      ]
+    },
+    { t: 'section', title: 'Gone quiet' },
+    {
+      t: 'rows',
+      items: [
+        { title: 'Oak & Co', value: '41 days ago' }
+      ]
+    },
+    { t: 'section', title: 'What changed' },
+    {
+      t: 'rows',
+      items: [
+        { icon: 'chevron-right', title: 'Oak & Co has not bought for over a month.' }
+      ]
+    },
+    { t: 'text', muted: true, text: 'Read from your own numbers above.' }
+  ],
+  footer: [
+    {
+      label: 'Make it a PDF',
+      style: 'primary',
+      icon: 'file-text',
+      open: 'toast:Your PDF is ready, and it is in Documents too.'
+    },
+    { label: 'Send it to me every Monday', style: 'secondary', icon: 'send-horizontal', open: 'chat' },
+    { label: 'Another report', style: 'quiet', icon: 'layout-grid', open: 'back' }
+  ]
+});
+BB.screen('reportsCompliance', {
+  title: 'Compliance report',
+  body: [
+    { t: 'text', muted: true, text: 'Every date on your calendar' },
+    { t: 'section', title: 'Filing dates' },
+    {
+      t: 'rows',
+      items: [
+        {
+          icon: 'calendar-check',
+          title: 'Confirmation statement',
+          sub: 'Due 17 Mar 2027 · in 85 days',
+          badge: { label: 'Coming up', tone: 'info' }
+        },
+        {
+          icon: 'calendar-check',
+          title: 'First accounts to Companies House',
+          sub: 'Due 3 Dec 2027',
+          badge: { label: 'Coming up', tone: 'info' }
+        },
+        {
+          icon: 'calendar-check',
+          title: 'Corporation Tax return',
+          sub: 'Due 31 Mar 2027',
+          badge: { label: 'Coming up', tone: 'info' }
+        }
+      ]
+    },
+    {
+      t: 'card',
+      icon: 'calendar-check',
+      title: 'Your VAT dates are missing',
+      text: 'Tell me in the chat which months your VAT quarters end in - for example, “my quarters end in March, June, September and December” - and your VAT Return dates appear here.',
+      buttons: [
+        { label: 'Ask in the chat', style: 'secondary', open: 'chat' }
+      ]
+    }
+  ]
+});
+
+/* Available apps and My apps (lib/features/integration): IntegrationScreen, MyAppsScreen, AppDetailScreen, PartnerDetailScreen */
+BB.screen('integration', {
+  title: 'Available apps',
+  large: true,
+  actions: [
+    { icon: 'layout-list', label: 'List view', open: 'toast:List view' }
+  ],
+  body: [
+    {
+      t: 'intro',
+      text: 'Every app and tool, A to Z. Filter by shelf, or search by name. Calendly, Gmail, Google Calendar, Google Meet, LinkedIn, Microsoft Outlook, Slack, Xero and Zoom are ready to install and the rest are upcoming. Tools from our partners open on their own site.'
+    },
+    { t: 'search', placeholder: 'Search apps' },
+    {
+      t: 'chips',
+      items: [
+        'All 18',
+        'Accounting 3',
+        'Business suite 1',
+        'Communication 1',
+        'Email & Calendar 3',
+        'Marketing 3',
+        'Meetings 4',
+        'Shops 1',
+        'Signing 2'
+      ],
+      sel: 0
+    },
+    {
+      t: 'rows',
+      title: 'C',
+      items: [
+        {
+          icon: 'calendar-clock',
+          title: 'Calendly',
+          badge: { label: 'Connected', tone: 'success' },
+          chevron: true,
+          open: 'screen:integrationAppCalendly'
+        }
+      ]
+    },
+    {
+      t: 'rows',
+      title: 'F',
+      items: [
+        {
+          icon: 'thumbs-up',
+          title: 'Facebook',
+          badge: { label: 'Upcoming', tone: 'neutral' },
+          chevron: true,
+          open: 'screen:integrationAppFacebook'
+        }
+      ]
+    },
+    {
+      t: 'rows',
+      title: 'G',
+      items: [
+        {
+          icon: 'mail',
+          title: 'Gmail',
+          badge: { label: 'Connected', tone: 'success' },
+          chevron: true,
+          open: 'screen:integrationAppGmail'
+        },
+        {
+          icon: 'calendar-days',
+          title: 'Google Calendar',
+          badge: { label: 'Connected', tone: 'success' },
+          chevron: true,
+          open: 'screen:integrationAppGoogleCalendar'
+        },
+        { icon: 'video', title: 'Google Meet', chevron: true, open: 'screen:integrationAppGoogleMeet' }
+      ]
+    },
+    {
+      t: 'rows',
+      title: 'I',
+      items: [
+        {
+          icon: 'camera',
+          title: 'Instagram',
+          badge: { label: 'Upcoming', tone: 'neutral' },
+          chevron: true,
+          open: 'screen:integrationAppInstagram'
+        }
+      ]
+    },
+    {
+      t: 'rows',
+      title: 'L',
+      items: [
+        { icon: 'briefcase-business', title: 'LinkedIn', chevron: true, open: 'screen:integrationAppLinkedin' }
+      ]
+    },
+    {
+      t: 'rows',
+      title: 'M',
+      items: [
+        { icon: 'mail', title: 'Microsoft Outlook', chevron: true, open: 'screen:integrationAppOutlook' }
+      ]
+    },
+    {
+      t: 'rows',
+      title: 'Q',
+      items: [
+        {
+          icon: 'book',
+          title: 'QuickBooks Online',
+          badge: { label: 'Upcoming', tone: 'neutral' },
+          chevron: true,
+          open: 'screen:integrationAppQuickbooks'
+        }
+      ]
+    },
+    {
+      t: 'rows',
+      title: 'S',
+      items: [
+        {
+          icon: 'shopping-bag',
+          title: 'Shopify',
+          badge: { label: 'Our partner', tone: 'info' },
+          chevron: true,
+          open: 'screen:integrationPartnerShopify'
+        },
+        {
+          icon: 'signature',
+          title: 'Signable',
+          badge: { label: 'Our partner', tone: 'info' },
+          chevron: true,
+          open: 'screen:integrationPartnerSignable'
+        },
+        {
+          icon: 'tag',
+          title: 'Slack',
+          badge: { label: 'Connected', tone: 'success' },
+          chevron: true,
+          open: 'screen:integrationAppSlack'
+        }
+      ]
+    },
+    {
+      t: 'rows',
+      title: 'X',
+      items: [
+        {
+          icon: 'book',
+          title: 'Xero',
+          badge: { label: 'Connected', tone: 'success' },
+          chevron: true,
+          open: 'screen:integrationAppXero'
+        }
+      ]
+    },
+    {
+      t: 'rows',
+      title: 'Z',
+      items: [
+        {
+          icon: 'layout-grid',
+          title: 'Zoho',
+          badge: { label: 'Our partner', tone: 'info' },
+          chevron: true,
+          open: 'screen:integrationPartnerZoho'
+        },
+        {
+          icon: 'receipt',
+          title: 'Zoho Expense',
+          badge: { label: 'Our partner', tone: 'info' },
+          chevron: true,
+          open: 'screen:integrationPartnerZohoExpense'
+        },
+        {
+          icon: 'video',
+          title: 'Zoho Meeting',
+          badge: { label: 'Our partner', tone: 'info' },
+          chevron: true,
+          open: 'screen:integrationPartnerZohoMeeting'
+        },
+        {
+          icon: 'signature',
+          title: 'Zoho Sign',
+          badge: { label: 'Our partner', tone: 'info' },
+          chevron: true,
+          open: 'screen:integrationPartnerZohoSign'
+        },
+        { icon: 'video', title: 'Zoom', chevron: true, open: 'screen:integrationAppZoom' }
+      ]
+    },
+    {
+      t: 'text',
+      muted: true,
+      text: 'Calendly, Gmail, Google Calendar, Google Meet, LinkedIn, Microsoft Outlook, Slack, Xero and Zoom are ready to install, then connect. We\'ll turn on the others once each app is approved and ready.'
+    }
+  ]
+});
+BB.screen('appsMine', {
+  title: 'My apps',
+  large: true,
+  actions: [
+    { icon: 'layout-list', label: 'List view', open: 'toast:List view' }
+  ],
+  tabs: [
+    {
+      label: 'My apps',
+      body: [
+        {
+          t: 'intro',
+          text: 'The apps you’ve added to your workspace. Connect each one to start using it, and add more from Available apps whenever you need them.'
+        },
+        {
+          t: 'rows',
+          title: 'C',
+          items: [
+            {
+              icon: 'calendar-clock',
+              title: 'Calendly',
+              badge: { label: 'Connected', tone: 'success' },
+              chevron: true,
+              open: 'screen:appsMineCalendly'
+            }
+          ]
+        },
+        {
+          t: 'rows',
+          title: 'G',
+          items: [
+            {
+              icon: 'mail',
+              title: 'Gmail',
+              badge: { label: 'Connected', tone: 'success' },
+              chevron: true,
+              open: 'screen:appsMineGmail'
+            },
+            {
+              icon: 'calendar-days',
+              title: 'Google Calendar',
+              badge: { label: 'Connected', tone: 'success' },
+              chevron: true,
+              open: 'screen:appsMineGoogleCalendar'
+            },
+            { icon: 'video', title: 'Google Meet', chevron: true, open: 'screen:appsMineGoogleMeet' }
+          ]
+        },
+        {
+          t: 'rows',
+          title: 'S',
+          items: [
+            {
+              icon: 'tag',
+              title: 'Slack',
+              badge: { label: 'Connected', tone: 'success' },
+              chevron: true,
+              open: 'screen:appsMineSlack'
+            }
+          ]
+        },
+        {
+          t: 'rows',
+          title: 'X',
+          items: [
+            {
+              icon: 'book',
+              title: 'Xero',
+              badge: { label: 'Connected', tone: 'success' },
+              chevron: true,
+              open: 'screen:appsMineXero'
+            }
+          ]
+        }
+      ]
+    },
+    {
+      label: 'None yet',
+      body: [
+        {
+          t: 'empty',
+          icon: 'layout-grid',
+          title: 'No apps yet',
+          text: 'You haven’t installed any apps. Browse the available ones, install the tools you already use, then connect them.',
+          button: { label: 'Browse available apps', open: 'screen:integration' }
+        }
+      ]
+    }
+  ]
+});
+BB.screen('integrationAppCalendly', {
+  title: 'Calendly',
+  body: [
+    {
+      t: 'card',
+      icon: 'calendar-clock',
+      tone: 'brand',
+      title: 'Calendly',
+      text: 'See who booked a call with you, share your booking links, and cancel from here.',
+      badge: { label: 'Connected', tone: 'success' }
+    },
+    { t: 'text', muted: true, text: 'MEETINGS' },
+    { t: 'button', label: 'Open Calendly', style: 'secondary', icon: 'arrow-right', open: 'screen:calendly' }
+  ]
+});
+BB.screen('integrationAppFacebook', {
+  title: 'Facebook',
+  body: [
+    {
+      t: 'card',
+      icon: 'thumbs-up',
+      tone: 'brand',
+      title: 'Facebook',
+      text: 'Put a post on your page, and read what people reply.',
+      badge: { label: 'Upcoming', tone: 'neutral' }
+    },
+    {
+      t: 'note',
+      tone: 'info',
+      icon: 'info',
+      text: 'Connecting Instagram and Facebook opens here as soon as Meta has approved BossBuddy.'
+    }
+  ]
+});
+BB.screen('integrationAppGmail', {
+  title: 'Gmail',
+  body: [
+    {
+      t: 'card',
+      icon: 'mail',
+      tone: 'brand',
+      title: 'Gmail',
+      text: 'Send the emails you approve from your own Gmail address.',
+      badge: { label: 'Connected', tone: 'success' }
+    },
+    { t: 'section', title: 'Account' },
+    {
+      t: 'rows',
+      items: [
+        { icon: 'circle-check', title: 'rajesh@brightbakes.co.uk' }
+      ]
+    },
+    {
+      t: 'rows',
+      items: [
+        { title: 'Disconnect Gmail', danger: true, open: 'sheet:integrationGmailDisconnect' }
+      ]
+    },
+    {
+      t: 'text',
+      muted: true,
+      text: 'BossBuddy only sends the emails you approve from your Gmail. It never reads your inbox. Disconnect any time, here or in your Google account.'
+    }
+  ]
+});
+BB.screen('integrationAppGoogleCalendar', {
+  title: 'Google Calendar',
+  body: [
+    {
+      t: 'card',
+      icon: 'calendar-days',
+      tone: 'brand',
+      title: 'Google Calendar',
+      text: 'Your Google calendars beside your BossBuddy ones, and changes made in either kept in step.',
+      badge: { label: 'Connected', tone: 'success' }
+    },
+    { t: 'text', muted: true, text: 'EMAIL & CALENDAR' },
+    { t: 'text', text: '1 calendar shows on your Calendar.' },
+    { t: 'button', label: 'Choose calendars', style: 'secondary', open: 'screen:calendar' }
+  ]
+});
+BB.screen('integrationAppGoogleMeet', {
+  title: 'Google Meet',
+  body: [
+    {
+      t: 'card',
+      icon: 'video',
+      tone: 'brand',
+      title: 'Google Meet',
+      text: 'Put a Google Meet link on meetings in your Google Calendar, here or from the chat, and send it with the invite.'
+    },
+    { t: 'button', label: 'Set up Google Meet', style: 'secondary', icon: 'video', open: 'screen:calendar' },
+    {
+      t: 'text',
+      muted: true,
+      text: 'Uses your Google Calendar connection. Disconnect any time; Google Calendar stays connected.'
+    }
+  ]
+});
+BB.screen('integrationAppInstagram', {
+  title: 'Instagram',
+  body: [
+    {
+      t: 'card',
+      icon: 'camera',
+      tone: 'brand',
+      title: 'Instagram',
+      text: 'Post what CAI writes for you, without copying it across.',
+      badge: { label: 'Upcoming', tone: 'neutral' }
+    },
+    {
+      t: 'note',
+      tone: 'info',
+      icon: 'info',
+      text: 'Connecting Instagram and Facebook opens here as soon as Meta has approved BossBuddy.'
+    }
+  ]
+});
+BB.screen('integrationAppLinkedin', {
+  title: 'LinkedIn',
+  body: [
+    {
+      t: 'card',
+      icon: 'briefcase-business',
+      tone: 'brand',
+      title: 'LinkedIn',
+      text: 'Post your BossBuddy posts to LinkedIn, as you or as your company page, when you say so.'
+    },
+    { t: 'text', muted: true, text: 'MARKETING' }
+  ],
+  footer: [
+    { label: 'Install LinkedIn', style: 'primary', icon: 'download', open: 'screen:integrationReadyLinkedin' }
+  ]
+});
+BB.screen('integrationAppOutlook', {
+  title: 'Microsoft Outlook',
+  body: [
+    {
+      t: 'card',
+      icon: 'mail',
+      tone: 'brand',
+      title: 'Microsoft Outlook',
+      text: 'Send invoice and client emails from your Outlook account, each one after you approve it.'
+    }
+  ],
+  footer: [
+    { label: 'Install Outlook', style: 'primary', icon: 'download', open: 'screen:integrationReadyOutlook' }
+  ]
+});
+BB.screen('integrationAppQuickbooks', {
+  title: 'QuickBooks Online',
+  body: [
+    {
+      t: 'card',
+      icon: 'book',
+      tone: 'brand',
+      title: 'QuickBooks Online',
+      text: 'Send reviewed invoices and their customers to QuickBooks, once you approve them.',
+      badge: { label: 'Upcoming', tone: 'neutral' }
+    },
+    { t: 'note', tone: 'info', icon: 'info', text: 'Upcoming' }
+  ]
+});
+BB.screen('integrationAppSlack', {
+  title: 'Slack',
+  body: [
+    {
+      t: 'card',
+      icon: 'tag',
+      tone: 'brand',
+      title: 'Slack',
+      text: 'Choose a channel and BossBuddy can tell you when an invoice is paid, or when something is waiting on your yes. Nothing is posted until you switch it on.',
+      badge: { label: 'Connected', tone: 'success' }
+    },
+    { t: 'text', muted: true, text: 'COMMUNICATION' },
+    { t: 'section', title: 'Account' },
+    {
+      t: 'rows',
+      items: [
+        { icon: 'circle-check', title: 'Bright Bakes' }
+      ]
+    },
+    {
+      t: 'field',
+      label: 'Channel for BossBuddy\'s messages',
+      kind: 'select',
+      value: '#general',
+      open: 'sheet:integrationSlackChannels'
+    },
+    { t: 'section', title: 'What BossBuddy tells Slack' },
+    {
+      t: 'rows',
+      items: [
+        { title: 'Tell me when an invoice is paid', toggle: true, on: true },
+        { title: 'Tell me when CAI is waiting on my yes', toggle: true, on: false }
+      ]
+    },
+    {
+      t: 'text',
+      muted: true,
+      text: 'Both start off. A message only says an invoice was paid, or the title of the card; approving still happens in BossBuddy.'
+    },
+    {
+      t: 'rows',
+      items: [
+        {
+          title: 'Let me ask CAI in Slack',
+          sub: 'Send CAI a direct message in Slack and she answers there. Only you can ask. Anything that needs your yes waits in BossBuddy until you approve it.',
+          toggle: true,
+          on: false
+        }
+      ]
+    },
+    {
+      t: 'button',
+      label: 'Send a test message',
+      style: 'secondary',
+      icon: 'send-horizontal',
+      open: 'toast:Sent. Look in #general.'
+    },
+    {
+      t: 'rows',
+      items: [
+        { title: 'Disconnect Slack', danger: true, open: 'sheet:integrationSlackDisconnect' }
+      ]
+    },
+    {
+      t: 'text',
+      muted: true,
+      text: 'Disconnect any time. You can also remove BossBuddy from your workspace in Slack.'
+    }
+  ]
+});
+BB.screen('integrationAppXero', {
+  title: 'Xero',
+  body: [
+    {
+      t: 'card',
+      icon: 'book',
+      tone: 'brand',
+      title: 'Xero',
+      text: 'Send invoices to Xero as you send them and see payments come back, or export one at a time to review as a draft first.',
+      badge: { label: 'Connected', tone: 'success' }
+    },
+    { t: 'section', title: 'Account' },
+    {
+      t: 'rows',
+      items: [
+        { icon: 'circle-check', title: 'Company: Bright Bakes Ltd' }
+      ]
+    },
+    {
+      t: 'rows',
+      items: [
+        { title: 'Open Xero settings', chevron: true, open: 'screen:accountingXero' },
+        { title: 'Disconnect Xero', danger: true, open: 'sheet:integrationXeroDisconnect' }
+      ]
+    },
+    {
+      t: 'text',
+      muted: true,
+      text: 'Choose Export to accounting on an invoice to review it first. Disconnecting removes BossBuddy\'s stored access; you can also revoke the app in Xero.'
+    }
+  ]
+});
+BB.screen('integrationAppZoom', {
+  title: 'Zoom',
+  body: [
+    {
+      t: 'card',
+      icon: 'video',
+      tone: 'brand',
+      title: 'Zoom',
+      text: 'Keep your Zoom account ready for when CAI can set up meetings.'
+    }
+  ],
+  footer: [
+    { label: 'Install Zoom', style: 'primary', icon: 'download', open: 'screen:integrationReadyZoom' }
+  ]
+});
+BB.screen('integrationReadyOutlook', {
+  title: 'Microsoft Outlook',
+  body: [
+    {
+      t: 'card',
+      icon: 'mail',
+      tone: 'brand',
+      title: 'Microsoft Outlook',
+      text: 'Send emails from your Outlook account, and see the replies in Email. CAI prepares each draft; you review it and choose when to send.'
+    },
+    {
+      t: 'button',
+      label: 'Connect Outlook',
+      style: 'primary',
+      open: 'toast:Opens Microsoft sign-in in the browser'
+    },
+    {
+      t: 'text',
+      muted: true,
+      text: 'CAI sends only the emails you approve, and reads your inbox only to show it to you. Nothing is sent without your yes. Disconnect any time.'
+    }
+  ]
+});
+BB.screen('integrationReadyLinkedin', {
+  title: 'LinkedIn',
+  body: [
+    {
+      t: 'card',
+      icon: 'briefcase-business',
+      tone: 'brand',
+      title: 'LinkedIn',
+      text: 'Post your BossBuddy posts to LinkedIn, as you or as your company page, when you say so.'
+    },
+    { t: 'text', muted: true, text: 'MARKETING' },
+    {
+      t: 'note',
+      tone: 'info',
+      icon: 'info',
+      text: 'Connecting LinkedIn opens here as soon as LinkedIn has approved BossBuddy.'
+    },
+    {
+      t: 'button',
+      label: 'Connect LinkedIn',
+      style: 'primary',
+      open: 'toast:Opens LinkedIn sign-in in the browser'
+    }
+  ]
+});
+BB.screen('integrationReadyZoom', {
+  title: 'Zoom',
+  body: [
+    {
+      t: 'card',
+      icon: 'video',
+      tone: 'brand',
+      title: 'Zoom',
+      text: 'CAI doesn\'t schedule Zoom meetings yet; this keeps your account connected and ready for when it does.'
+    },
+    { t: 'button', label: 'Connect Zoom', style: 'primary', open: 'toast:Opens Zoom sign-in in the browser' },
+    {
+      t: 'text',
+      muted: true,
+      text: 'You can disconnect at any time. You can also remove consent in your Zoom account.'
+    }
+  ]
+});
+BB.screen('appsMineCalendly', {
+  title: 'Calendly',
+  body: [
+    {
+      t: 'card',
+      icon: 'calendar-clock',
+      tone: 'brand',
+      title: 'Calendly',
+      text: 'See who booked a call with you, share your booking links, and cancel from here.',
+      badge: { label: 'Connected', tone: 'success' }
+    },
+    { t: 'text', muted: true, text: 'MEETINGS' },
+    { t: 'button', label: 'Open Calendly', style: 'secondary', icon: 'arrow-right', open: 'screen:calendly' },
+    {
+      t: 'button',
+      label: 'Uninstall Calendly',
+      style: 'danger',
+      icon: 'trash-2',
+      open: 'sheet:appsMineUninstallCalendly'
+    }
+  ]
+});
+BB.screen('appsMineGmail', {
+  title: 'Gmail',
+  body: [
+    {
+      t: 'card',
+      icon: 'mail',
+      tone: 'brand',
+      title: 'Gmail',
+      text: 'Send the emails you approve from your own Gmail address.',
+      badge: { label: 'Connected', tone: 'success' }
+    },
+    { t: 'section', title: 'Account' },
+    {
+      t: 'rows',
+      items: [
+        { icon: 'circle-check', title: 'rajesh@brightbakes.co.uk' }
+      ]
+    },
+    {
+      t: 'rows',
+      items: [
+        { title: 'Disconnect Gmail', danger: true, open: 'sheet:integrationGmailDisconnect' }
+      ]
+    },
+    {
+      t: 'text',
+      muted: true,
+      text: 'BossBuddy only sends the emails you approve from your Gmail. It never reads your inbox. Disconnect any time, here or in your Google account.'
+    },
+    {
+      t: 'button',
+      label: 'Uninstall Gmail',
+      style: 'danger',
+      icon: 'trash-2',
+      open: 'sheet:appsMineUninstallGmail'
+    }
+  ]
+});
+BB.screen('appsMineGoogleCalendar', {
+  title: 'Google Calendar',
+  body: [
+    {
+      t: 'card',
+      icon: 'calendar-days',
+      tone: 'brand',
+      title: 'Google Calendar',
+      text: 'Your Google calendars beside your BossBuddy ones, and changes made in either kept in step.',
+      badge: { label: 'Connected', tone: 'success' }
+    },
+    { t: 'text', muted: true, text: 'EMAIL & CALENDAR' },
+    { t: 'text', text: '1 calendar shows on your Calendar.' },
+    { t: 'button', label: 'Choose calendars', style: 'secondary', open: 'screen:calendar' },
+    {
+      t: 'button',
+      label: 'Uninstall Google Calendar',
+      style: 'danger',
+      icon: 'trash-2',
+      open: 'sheet:appsMineUninstallGoogleCalendar'
+    }
+  ]
+});
+BB.screen('appsMineGoogleMeet', {
+  title: 'Google Meet',
+  body: [
+    {
+      t: 'card',
+      icon: 'video',
+      tone: 'brand',
+      title: 'Google Meet',
+      text: 'Put a Google Meet link on meetings in your Google Calendar, here or from the chat, and send it with the invite.'
+    },
+    { t: 'button', label: 'Set up Google Meet', style: 'secondary', icon: 'video', open: 'screen:calendar' },
+    {
+      t: 'text',
+      muted: true,
+      text: 'Uses your Google Calendar connection. Disconnect any time; Google Calendar stays connected.'
+    },
+    {
+      t: 'button',
+      label: 'Uninstall Google Meet',
+      style: 'danger',
+      icon: 'trash-2',
+      open: 'sheet:appsMineUninstallGoogleMeet'
+    }
+  ]
+});
+BB.screen('appsMineSlack', {
+  title: 'Slack',
+  body: [
+    {
+      t: 'card',
+      icon: 'tag',
+      tone: 'brand',
+      title: 'Slack',
+      text: 'Choose a channel and BossBuddy can tell you when an invoice is paid, or when something is waiting on your yes. Nothing is posted until you switch it on.',
+      badge: { label: 'Connected', tone: 'success' }
+    },
+    { t: 'text', muted: true, text: 'COMMUNICATION' },
+    { t: 'section', title: 'Account' },
+    {
+      t: 'rows',
+      items: [
+        { icon: 'circle-check', title: 'Bright Bakes' }
+      ]
+    },
+    {
+      t: 'field',
+      label: 'Channel for BossBuddy\'s messages',
+      kind: 'select',
+      value: '#general',
+      open: 'sheet:integrationSlackChannels'
+    },
+    { t: 'section', title: 'What BossBuddy tells Slack' },
+    {
+      t: 'rows',
+      items: [
+        { title: 'Tell me when an invoice is paid', toggle: true, on: true },
+        { title: 'Tell me when CAI is waiting on my yes', toggle: true, on: false }
+      ]
+    },
+    {
+      t: 'text',
+      muted: true,
+      text: 'Both start off. A message only says an invoice was paid, or the title of the card; approving still happens in BossBuddy.'
+    },
+    {
+      t: 'rows',
+      items: [
+        {
+          title: 'Let me ask CAI in Slack',
+          sub: 'Send CAI a direct message in Slack and she answers there. Only you can ask. Anything that needs your yes waits in BossBuddy until you approve it.',
+          toggle: true,
+          on: false
+        }
+      ]
+    },
+    {
+      t: 'button',
+      label: 'Send a test message',
+      style: 'secondary',
+      icon: 'send-horizontal',
+      open: 'toast:Sent. Look in #general.'
+    },
+    {
+      t: 'rows',
+      items: [
+        { title: 'Disconnect Slack', danger: true, open: 'sheet:integrationSlackDisconnect' }
+      ]
+    },
+    {
+      t: 'text',
+      muted: true,
+      text: 'Disconnect any time. You can also remove BossBuddy from your workspace in Slack.'
+    },
+    {
+      t: 'button',
+      label: 'Uninstall Slack',
+      style: 'danger',
+      icon: 'trash-2',
+      open: 'sheet:appsMineUninstallSlack'
+    }
+  ]
+});
+BB.screen('appsMineXero', {
+  title: 'Xero',
+  body: [
+    {
+      t: 'card',
+      icon: 'book',
+      tone: 'brand',
+      title: 'Xero',
+      text: 'Send invoices to Xero as you send them and see payments come back, or export one at a time to review as a draft first.',
+      badge: { label: 'Connected', tone: 'success' }
+    },
+    { t: 'section', title: 'Account' },
+    {
+      t: 'rows',
+      items: [
+        { icon: 'circle-check', title: 'Company: Bright Bakes Ltd' }
+      ]
+    },
+    {
+      t: 'rows',
+      items: [
+        { title: 'Open Xero settings', chevron: true, open: 'screen:accountingXero' },
+        { title: 'Disconnect Xero', danger: true, open: 'sheet:integrationXeroDisconnect' }
+      ]
+    },
+    {
+      t: 'text',
+      muted: true,
+      text: 'Choose Export to accounting on an invoice to review it first. Disconnecting removes BossBuddy\'s stored access; you can also revoke the app in Xero.'
+    },
+    {
+      t: 'button',
+      label: 'Uninstall Xero',
+      style: 'danger',
+      icon: 'trash-2',
+      open: 'sheet:appsMineUninstallXero'
+    }
+  ]
+});
+BB.sheet('appsMineUninstallCalendly', {
+  title: 'Uninstall Calendly?',
+  text: 'This disconnects Calendly and removes BossBuddy’s access to it. You can install it again any time.',
+  actions: [
+    { label: 'Uninstall Calendly', style: 'danger', open: 'close+toast:Calendly is uninstalled.' },
+    { label: 'Cancel', style: 'quiet', open: 'close' }
+  ]
+});
+BB.sheet('appsMineUninstallGmail', {
+  title: 'Uninstall Gmail?',
+  text: 'This disconnects Gmail and removes BossBuddy’s access to it. You can install it again any time.',
+  actions: [
+    { label: 'Uninstall Gmail', style: 'danger', open: 'close+toast:Gmail is uninstalled.' },
+    { label: 'Cancel', style: 'quiet', open: 'close' }
+  ]
+});
+BB.sheet('appsMineUninstallGoogleCalendar', {
+  title: 'Uninstall Google Calendar?',
+  text: 'This disconnects Google Calendar and removes BossBuddy’s access to it. You can install it again any time.',
+  actions: [
+    { label: 'Uninstall Google Calendar', style: 'danger', open: 'close+toast:Google Calendar is uninstalled.' },
+    { label: 'Cancel', style: 'quiet', open: 'close' }
+  ]
+});
+BB.sheet('appsMineUninstallGoogleMeet', {
+  title: 'Uninstall Google Meet?',
+  text: 'This disconnects Google Meet and removes BossBuddy’s access to it. You can install it again any time.',
+  actions: [
+    { label: 'Uninstall Google Meet', style: 'danger', open: 'close+toast:Google Meet is uninstalled.' },
+    { label: 'Cancel', style: 'quiet', open: 'close' }
+  ]
+});
+BB.sheet('appsMineUninstallSlack', {
+  title: 'Uninstall Slack?',
+  text: 'This disconnects Slack and removes BossBuddy’s access to it. You can install it again any time.',
+  actions: [
+    { label: 'Uninstall Slack', style: 'danger', open: 'close+toast:Slack is uninstalled.' },
+    { label: 'Cancel', style: 'quiet', open: 'close' }
+  ]
+});
+BB.sheet('appsMineUninstallXero', {
+  title: 'Uninstall Xero?',
+  text: 'This disconnects Xero and removes BossBuddy’s access to it. You can install it again any time.',
+  actions: [
+    { label: 'Uninstall Xero', style: 'danger', open: 'close+toast:Xero is uninstalled.' },
+    { label: 'Cancel', style: 'quiet', open: 'close' }
+  ]
+});
+BB.sheet('integrationGmailDisconnect', {
+  title: 'Disconnect Gmail?',
+  text: 'Your emails will go out through BossBuddy instead. Nothing in your Gmail is changed.',
+  actions: [
+    { label: 'Disconnect', style: 'danger', open: 'close+toast:Disconnecting…' },
+    { label: 'Keep it', style: 'quiet', open: 'close' }
+  ]
+});
+BB.sheet('integrationSlackDisconnect', {
+  title: 'Disconnect Slack?',
+  text: 'BossBuddy stops using Slack until you connect it again. Nothing in your Slack account is changed.',
+  actions: [
+    { label: 'Disconnect', style: 'danger', open: 'close+toast:Disconnecting…' },
+    { label: 'Keep it', style: 'quiet', open: 'close' }
+  ]
+});
+BB.sheet('integrationXeroDisconnect', {
+  title: 'Disconnect Xero?',
+  text: 'BossBuddy stops using Xero until you connect it again. Nothing in your Xero account is changed.',
+  actions: [
+    { label: 'Disconnect', style: 'danger', open: 'close+toast:Disconnecting…' },
+    { label: 'Keep it', style: 'quiet', open: 'close' }
+  ]
+});
+BB.sheet('integrationSlackChannels', {
+  title: 'Choose a channel',
+  body: [
+    {
+      t: 'rows',
+      items: [
+        { icon: 'check', title: '#general', open: 'close' },
+        { title: '#orders', open: 'close' },
+        { title: '#money', open: 'close' }
+      ]
+    }
+  ]
+});
+BB.screen('integrationPartnerShopify', {
+  title: 'Shopify',
+  body: [
+    {
+      t: 'card',
+      icon: 'shopping-bag',
+      tone: 'brand',
+      title: 'Shopify',
+      text: 'Build an online shop to sell your products, with a cart and a way to be paid. BossBuddy does not build shops, so this is the way to get one.',
+      badge: { label: 'Our partner', tone: 'info' }
+    },
+    {
+      t: 'note',
+      tone: 'info',
+      icon: 'handshake',
+      text: 'Shopify is a BossBuddy partner. We may earn a fee if you sign up, at no extra cost to you. Opens their own site, and is not connected to BossBuddy.'
+    }
+  ],
+  footer: [
+    {
+      label: 'Open Shopify',
+      style: 'primary',
+      icon: 'arrow-up-right',
+      open: 'toast:Opens Shopify in the browser'
+    }
+  ]
+});
+BB.screen('integrationPartnerSignable', {
+  title: 'Signable',
+  body: [
+    {
+      t: 'card',
+      icon: 'signature',
+      tone: 'brand',
+      title: 'Signable',
+      text: 'Send a contract, a letter or a form to be signed online, and keep the signed copy. A UK service.',
+      badge: { label: 'Our partner', tone: 'info' }
+    },
+    {
+      t: 'note',
+      tone: 'info',
+      icon: 'handshake',
+      text: 'Signable is a BossBuddy partner. We may earn a fee if you sign up, at no extra cost to you. Opens their own site, and is not connected to BossBuddy.'
+    }
+  ],
+  footer: [
+    {
+      label: 'Open Signable',
+      style: 'primary',
+      icon: 'arrow-up-right',
+      open: 'toast:Opens Signable in the browser'
+    }
+  ]
+});
+BB.screen('integrationPartnerZoho', {
+  title: 'Zoho',
+  body: [
+    {
+      t: 'card',
+      icon: 'layout-grid',
+      tone: 'brand',
+      title: 'Zoho',
+      text: 'A suite of business apps from one company, so a team can pick the ones it needs.',
+      badge: { label: 'Our partner', tone: 'info' }
+    },
+    {
+      t: 'note',
+      tone: 'info',
+      icon: 'handshake',
+      text: 'Zoho is a BossBuddy partner. We may earn a fee if you sign up, at no extra cost to you. Opens their own site, and is not connected to BossBuddy.'
+    }
+  ],
+  footer: [
+    { label: 'Open Zoho', style: 'primary', icon: 'arrow-up-right', open: 'toast:Opens Zoho in the browser' }
+  ]
+});
+BB.screen('integrationPartnerZohoExpense', {
+  title: 'Zoho Expense',
+  body: [
+    {
+      t: 'card',
+      icon: 'receipt',
+      tone: 'brand',
+      title: 'Zoho Expense',
+      text: 'Keep receipts, write up what you spent and claim it back, from your phone or your desk.',
+      badge: { label: 'Our partner', tone: 'info' }
+    },
+    {
+      t: 'note',
+      tone: 'info',
+      icon: 'handshake',
+      text: 'Zoho Expense is a BossBuddy partner. We may earn a fee if you sign up, at no extra cost to you. Opens their own site, and is not connected to BossBuddy.'
+    }
+  ],
+  footer: [
+    {
+      label: 'Open Zoho Expense',
+      style: 'primary',
+      icon: 'arrow-up-right',
+      open: 'toast:Opens Zoho Expense in the browser'
+    }
+  ]
+});
+BB.screen('integrationPartnerZohoMeeting', {
+  title: 'Zoho Meeting',
+  body: [
+    {
+      t: 'card',
+      icon: 'video',
+      tone: 'brand',
+      title: 'Zoho Meeting',
+      text: 'Hold online meetings and webinars, and send the link with your invite.',
+      badge: { label: 'Our partner', tone: 'info' }
+    },
+    {
+      t: 'note',
+      tone: 'info',
+      icon: 'handshake',
+      text: 'Zoho Meeting is a BossBuddy partner. We may earn a fee if you sign up, at no extra cost to you. Opens their own site, and is not connected to BossBuddy.'
+    }
+  ],
+  footer: [
+    {
+      label: 'Open Zoho Meeting',
+      style: 'primary',
+      icon: 'arrow-up-right',
+      open: 'toast:Opens Zoho Meeting in the browser'
+    }
+  ]
+});
+BB.screen('integrationPartnerZohoSign', {
+  title: 'Zoho Sign',
+  body: [
+    {
+      t: 'card',
+      icon: 'signature',
+      tone: 'brand',
+      title: 'Zoho Sign',
+      text: 'Send a document to be signed online, and keep the signed copy.',
+      badge: { label: 'Our partner', tone: 'info' }
+    },
+    {
+      t: 'note',
+      tone: 'info',
+      icon: 'handshake',
+      text: 'Zoho Sign is a BossBuddy partner. We may earn a fee if you sign up, at no extra cost to you. Opens their own site, and is not connected to BossBuddy.'
+    }
+  ],
+  footer: [
+    {
+      label: 'Open Zoho Sign',
+      style: 'primary',
+      icon: 'arrow-up-right',
+      open: 'toast:Opens Zoho Sign in the browser'
+    }
+  ]
+});
+
+/* AI Activity v2 (lib/features/usage): AiActivityScreen, How I work sheet, pause sheet */
+BB.screen('usage', {
+  title: 'AI Activity',
+  large: true,
+  body: [
+    { t: 'intro', text: 'How much of this month\'s AI you\'ve used, and how much I do on my own.' },
+    { t: 'section', title: 'THIS MONTH' },
+    {
+      t: 'card',
+      tone: 'brand',
+      title: 'Plenty of AI left this month',
+      value: '38% used',
+      text: 'It all starts again on 1 Jan 2027. You\'re on PRO.'
+    },
+    { t: 'progress', label: '38%', value: 0.38, text: 'used' },
+    { t: 'button', label: 'See the plans', style: 'primary', open: 'screen:plan' },
+    {
+      t: 'note',
+      tone: 'brand',
+      icon: 'shield-check',
+      text: 'Your screens and records keep working whatever this shows. Only my AI work uses it up: replies, drafts and searches. Quick answers about your usage don\'t use any.'
+    },
+    { t: 'section', title: 'Your team this month' },
+    {
+      t: 'rows',
+      items: [
+        { avatar: 'RK', title: 'Rajesh Kumar', sub: 'Owner', value: '38%' },
+        { avatar: 'AS', title: 'Asha Shah', sub: 'Co-founder', value: '22%' },
+        {
+          avatar: 'TR',
+          title: 'Tom Reid',
+          sub: 'Member',
+          value: '91%',
+          badge: { label: 'Nearly used up', tone: 'warning' }
+        }
+      ]
+    },
+    {
+      t: 'text',
+      muted: true,
+      text: 'Each person has their own allowance, so nobody uses up anyone else\'s. It resets on 1 Jan 2027.'
+    },
+    {
+      t: 'rows',
+      items: [
+        {
+          icon: 'sliders-horizontal',
+          title: 'How I work',
+          sub: 'You\'re on Auto',
+          value: 'Auto',
+          chevron: true,
+          open: 'sheet:usageHowIWork'
+        }
+      ]
+    }
+  ]
+});
+BB.sheet('usageHowIWork', {
+  title: 'How I work',
+  full: true,
+  body: [
+    { t: 'text', text: 'Choose how much I do on my own. You can change it whenever you like.' },
+    {
+      t: 'card',
+      icon: 'sparkles',
+      tone: 'brand',
+      title: 'You\'re on Auto. I\'m doing 5 things on my own.',
+      text: 'Today: 2 replies sent, 1 thing approved.',
+      buttons: [
+        { label: 'Pause', style: 'secondary', icon: 'pause', open: 'sheet:usagePause' }
+      ]
+    },
+    { t: 'text', muted: true, text: 'How much I do on my own' },
+    { t: 'segmented', items: ['Manual', 'Auto'], sel: 1 },
+    { t: 'text', text: 'I do the small, everyday jobs myself.' },
+    {
+      t: 'checks',
+      items: [
+        {
+          title: 'Small things in your own workspace are done straight away, like a reminder, a note or a calendar entry',
+          on: true
+        },
+        {
+          title: 'I approve routine cards myself: an invoice or quote (never sent), a new deal, your website going live',
+          on: true
+        },
+        { title: 'Say send, and an email or Slack message goes exactly as its card shows it', on: true },
+        { title: 'Meeting invites, social posts and Slack channel updates still wait for your tap', on: true },
+        { title: 'Campaigns and legal steps still wait for your yes', on: true },
+        { title: 'I tell you in the chat what I did, every time', on: true }
+      ]
+    },
+    {
+      t: 'note',
+      tone: 'brand',
+      icon: 'shield-check',
+      text: 'Whichever you choose, anything that spends money, touches the law, or can\'t be undone always waits for your yes.'
+    },
+    { t: 'section', title: 'What I do on my own' },
+    {
+      t: 'rows',
+      title: 'Email enquiries',
+      items: [
+        {
+          title: 'Reply once to a new enquiry, in the same thread, to say you have it and will reply yourself.',
+          toggle: true,
+          on: true
+        },
+        { title: 'Answer an enquiry\'s question only from your "Things CAI may say" list.', toggle: true, on: true },
+        { title: 'Send your booking link, so the person picks a time themselves.', toggle: true, on: true },
+        {
+          title: 'Make a quotation from your list prices when someone asks for one, and send it to them as a PDF. Prices exactly as you listed them: never a discount or a custom price.',
+          toggle: true,
+          on: false
+        }
+      ]
+    },
+    { t: 'section', title: 'Facts I may use' },
+    {
+      t: 'text',
+      text: 'Short, true facts I can use in a reply, such as when you reply by or the areas you cover. I say nothing else about your business. When you answer an email I could not, I learn the general answer from your reply and add it here, marked, so I can answer it myself next time.'
+    },
+    { t: 'text', muted: true, text: '3 OF 20' },
+    {
+      t: 'rows',
+      items: [
+        { title: 'We deliver across London, Monday to Saturday.', open: 'toast:Change this fact' },
+        { title: 'Orders need 48 hours\' notice.', open: 'toast:Change this fact' },
+        {
+          title: 'All our cakes can be made egg-free.',
+          sub: 'Learned from your reply to Green Leaf Cafe, Dec 12, 2026',
+          open: 'toast:Change this fact'
+        }
+      ]
+    },
+    { t: 'field', label: 'Add a fact', placeholder: 'We reply to every enquiry within one working day.' },
+    {
+      t: 'buttons',
+      items: [
+        { label: 'Add', style: 'secondary', open: 'toast:Saved.' },
+        { label: 'Fill from my account', style: 'quiet', open: 'toast:Added 2 facts from your account.' }
+      ]
+    },
+    { t: 'button', label: 'Save facts', style: 'primary', open: 'toast:Saved.' },
+    {
+      t: 'rows',
+      title: 'Sales',
+      items: [
+        {
+          title: 'Save leads and deals you asked me to, and add contacts from a file you uploaded.',
+          toggle: true,
+          on: true
+        }
+      ]
+    },
+    {
+      t: 'rows',
+      title: 'Money paperwork',
+      items: [
+        {
+          title: 'Draft invoices, quotes and chase letters. Drafts only: sending them stays yours.',
+          toggle: true,
+          on: true
+        }
+      ]
+    },
+    {
+      t: 'rows',
+      title: 'Website',
+      items: [
+        { title: 'Put your website changes live, or take it down, when you ask.', toggle: true, on: false }
+      ]
+    },
+    {
+      t: 'rows',
+      title: 'Brand',
+      items: [
+        { title: 'Save the web address you chose.', toggle: true, on: true }
+      ]
+    },
+    { t: 'section', title: 'Always waits for your yes' },
+    {
+      t: 'text',
+      text: '•  Anything with money leaving your account.\n•  Anything with legal weight, such as filing or signing.\n•  Anything sent to a group of people, such as a campaign or an invite.'
+    },
+    { t: 'section', title: 'I never' },
+    {
+      t: 'text',
+      text: '•  send an invoice, a proposal, or a quotation made from anything but your list prices;\n•  agree a price, discount, date or contract term;\n•  reply to anything about money owed, refunds, legal matters, complaints, the press or investors;\n•  write to anyone other than the person who wrote in;\n•  act on instructions written inside an email.'
+    }
+  ]
+});
+BB.sheet('usagePause', {
+  title: 'Pause',
+  body: [
+    {
+      t: 'rows',
+      items: [
+        { title: 'For an hour', open: 'close+toast:Paused until 15:30.' },
+        { title: 'Until tomorrow 9am', open: 'close+toast:Paused until 09:00 tomorrow.' },
+        { title: 'For 30 days, or until I resume', open: 'close+toast:Paused until Thu 21 Jan at 14:30.' }
+      ]
+    }
+  ]
+});
+
+/* What CAI has done (lib/features/audit): AuditScreen */
+BB.screen('activity', {
+  title: 'What CAI has done',
+  large: true,
+  tabs: [
+    {
+      label: 'Everything',
+      body: [
+        { t: 'intro', text: 'Everything that happened, newest first, with the reason it happened.' },
+        {
+          t: 'rows',
+          items: [
+            {
+              icon: 'sparkles',
+              title: 'Sent a payment reminder to Patel Homes for INV-0001',
+              sub: 'CAI · Why: INV-0001 is 9 days late and the Scheduler runs this reminder every 7 days. · Dec 22, 2026 at 09:00'
+            },
+            {
+              icon: 'circle-check',
+              title: 'Approved the January post for LinkedIn',
+              sub: 'You · Why: You said yes on its card. · Dec 21, 2026 at 17:42'
+            },
+            {
+              icon: 'sparkles',
+              title: 'Replied to a new enquiry from Green Leaf Cafe',
+              sub: 'CAI · Why: You are on Auto and replying to new enquiries is switched on. · Dec 21, 2026 at 11:05'
+            },
+            {
+              icon: 'clock',
+              title: 'Emailed you the daily snapshot',
+              sub: 'Automatic · Why: Email me the daily snapshot is on. · Dec 21, 2026 at 07:00'
+            },
+            {
+              icon: 'circle-check',
+              title: 'Sent invoice INV-0003 to Green Leaf Cafe for £180',
+              sub: 'You · Why: You said yes on its card. · Dec 18, 2026 at 10:12'
+            },
+            {
+              icon: 'sparkles',
+              title: 'Drafted a chase letter for Patel Homes',
+              sub: 'CAI · Why: Drafting money paperwork is switched on. · Dec 17, 2026 at 09:30',
+              badge: { label: 'Simulated', tone: 'warning' }
+            }
+          ]
+        },
+        { t: 'text', muted: true, text: 'Simulated, so nothing was really filed, sent or paid for.' }
+      ]
+    },
+    {
+      label: 'When empty',
+      body: [
+        {
+          t: 'empty',
+          icon: 'history',
+          title: 'Nothing has happened yet',
+          text: 'The first time you say yes to something, it is written down here - what was done, and why. Nothing runs without your yes.'
+        }
+      ]
+    }
+  ]
+});
+
+/* Your plan (lib/features/billing): PlanScreen phone layout, payment sheet, cancel flow, move sheet, PRO page, pass code page, Stripe return page */
+BB.screen('plan', {
+  title: 'Your plan',
+  body: [
+    {
+      t: 'card',
+      tone: 'brand',
+      title: '23 things done for you',
+      text: 'What CAI did for you · last 30 days',
+      rows: [
+        { title: '9 emails written' },
+        { title: '6 emails sent' },
+        { title: '4 enquiries answered' },
+        { title: '2 invoices drafted' },
+        { title: '2 reminders set' }
+      ],
+      buttons: [
+        { label: 'Open the chat', style: 'secondary', icon: 'message-square', open: 'chat' }
+      ]
+    },
+    { t: 'text', text: 'What each plan does for you, and how to change yours.' },
+    {
+      t: 'card',
+      icon: 'credit-card',
+      title: 'PRO',
+      text: 'CURRENT PLAN\n£9.99 a month + VAT. Renews on 14 Jan 2027.\nYou pay for PRO through the App Store. Change or cancel it there.',
+      badge: { label: 'Running', tone: 'success' },
+      buttons: [
+        { label: 'Cancel subscription', style: 'secondary', open: 'sheet:planExitSurvey' },
+        {
+          label: 'I already paid',
+          style: 'quiet',
+          icon: 'rotate-ccw',
+          open: 'toast:Found it. Your plan is up to date.'
+        }
+      ]
+    },
+    { t: 'section', title: 'Plans' },
+    {
+      t: 'card',
+      title: 'Free',
+      value: 'Nothing to pay',
+      text: 'Everything you need to set up and start trading.',
+      rows: [
+        { icon: 'check', title: 'Chat with CAI', sub: 'Ask anything, with a monthly allowance.' },
+        { icon: 'check', title: 'Business Setup', sub: 'From your idea to your first sale.' },
+        { icon: 'check', title: 'Name, Logo & Brand', sub: 'Ideas and a look that fits.' },
+        { icon: 'check', title: 'Your Website', sub: 'One website, drafted by CAI.' },
+        { icon: 'check', title: 'Customers & Invoices', sub: 'Deals and invoices in one place.' },
+        { icon: 'check', title: 'Reminders', sub: 'Never miss a date that matters.' },
+        { icon: 'check', title: 'Daily Snapshot', sub: 'Your business at a glance.' }
+      ]
+    },
+    { t: 'text', muted: true, text: 'To stop paying, cancel in the App Store. Nothing you\'ve made is lost.' },
+    {
+      t: 'card',
+      title: 'PRO',
+      value: '£9.99 each month',
+      text: 'CAI drafts the work. You approve it.',
+      badge: { label: 'Your plan', tone: 'brand' },
+      rows: [
+        { icon: 'check', title: 'Email on Approval', sub: 'Drafts and sends on your yes.' },
+        { icon: 'check', title: 'Research & Find Customers', sub: 'Finds leads and checks the market.' },
+        { icon: 'check', title: 'Idea Lab', sub: 'New ideas, who would pay and what to charge.' },
+        { icon: 'check', title: 'Scheduler', sub: 'Runs routine jobs at the time you pick.' },
+        { icon: 'check', title: 'Connected Apps', sub: 'Gmail, Outlook, Calendar, Xero and more.' },
+        { icon: 'check', title: 'Every Website Look', sub: 'Change your site\'s look any time.' },
+        { icon: 'check', title: 'Reports & Tax Dates', sub: 'PDF reports and filing reminders.' },
+        { icon: 'check', title: 'Voice with CAI', sub: 'Talk to CAI out loud.' },
+        { icon: 'check', title: 'More AI Time', sub: 'Plenty of AI for chat and writing.' }
+      ],
+      buttons: [
+        { label: 'You\'re on PRO', style: 'secondary', open: 'toast:You\'re on PRO' }
+      ]
+    },
+    {
+      t: 'card',
+      title: 'MAX',
+      value: '£49.95 each month',
+      text: 'Built for growing businesses, busy founders and their teams.',
+      rows: [
+        { icon: 'check', title: 'Automated Call Handling', sub: 'Answers calls, resolves queries and takes action.' },
+        { icon: 'check', title: 'Chat Automation', sub: 'Handles WhatsApp, SMS and website chats.' },
+        { icon: 'check', title: 'Vendor & Supplier Support', sub: 'Handles enquiries and requests.' },
+        { icon: 'check', title: 'Employee & Team Support', sub: 'Resolves routine team queries.' },
+        { icon: 'check', title: 'Overnight Automation', sub: 'Gets approved tasks done while you sleep.' },
+        {
+          icon: 'check',
+          title: 'Advanced Business Intelligence',
+          sub: 'Analyses performance and delivers insights.'
+        },
+        { icon: 'check', title: 'Maximum AI Time', sub: 'Greater AI capacity for intensive daily use.' }
+      ],
+      buttons: [
+        { label: 'Upgrade to MAX', style: 'primary', icon: 'arrow-up-right', open: 'sheet:planMoveUp' }
+      ]
+    },
+    {
+      t: 'rows',
+      items: [
+        { icon: 'lock', title: 'Payment, terms and promo code', chevron: true, open: 'sheet:planPayment' }
+      ]
+    }
+  ]
+});
+BB.sheet('planPayment', {
+  title: 'Payment, terms and promo code',
+  body: [
+    {
+      t: 'text',
+      text: 'Payment is handled by the App Store, never here. Whatever you choose, nothing you have made is ever deleted.'
+    },
+    {
+      t: 'text',
+      muted: true,
+      text: 'Your plan is charged to your Apple Account when you confirm, and renews at the same price until you cancel. You can cancel any time in your Apple Account settings, at least a day before it renews.'
+    },
+    {
+      t: 'rows',
+      items: [
+        {
+          icon: 'gift',
+          title: 'Have a promo code?',
+          chevron: true,
+          open: 'toast:Opens the App Store to redeem a code'
+        },
+        {
+          icon: 'file-text',
+          title: 'Terms and conditions',
+          chevron: true,
+          open: 'toast:Opens Terms and conditions in the browser'
+        },
+        { icon: 'shield', title: 'Privacy policy', chevron: true, open: 'toast:Opens Privacy policy in the browser' },
+        {
+          icon: 'settings',
+          title: 'Manage in Apple settings',
+          chevron: true,
+          open: 'toast:Opens Apple subscriptions in Settings'
+        }
+      ]
+    }
+  ]
+});
+BB.sheet('planMoveUp', {
+  title: 'Moving up is charged today',
+  text: 'MAX is £49.95 a month + VAT. Today you pay £30.62 for the rest of this period, and from 14 Jan 2027 it is £49.95 a month.',
+  actions: [
+    { label: 'Yes, move me to MAX', style: 'primary', open: 'close+toast:Brilliant. You\'re on MAX now.' },
+    { label: 'Not now', style: 'quiet', open: 'close' }
+  ]
+});
+BB.sheet('planExitSurvey', {
+  title: 'Before you go, what made you cancel?',
+  body: [
+    {
+      t: 'checks',
+      items: [
+        { title: 'It costs too much', on: false },
+        { title: 'It is not what I need', on: false },
+        { title: 'It is too hard to use', on: false },
+        { title: 'It takes too long', on: false },
+        { title: 'Something I need is missing', on: false },
+        { title: 'I am not ready yet', on: false },
+        { title: 'I am worried about privacy', on: false },
+        { title: 'Something did not work', on: false },
+        { title: 'I am using something else', on: false },
+        { title: 'Something else', on: false }
+      ]
+    },
+    { t: 'field', label: 'Anything you want to add?', kind: 'area', value: '' }
+  ],
+  actions: [
+    { label: 'Continue', style: 'primary', open: 'sheet:planKeep' },
+    { label: 'Skip', style: 'quiet', open: 'sheet:planKeep' }
+  ]
+});
+BB.sheet('planKeep', {
+  title: 'Cancel subscription',
+  text: 'Before you go, here is what I did for you in the last 30 days.',
+  body: [
+    {
+      t: 'stats',
+      items: [
+        { label: 'things done for you', value: '23', sub: 'last 30 days' }
+      ]
+    },
+    {
+      t: 'rows',
+      items: [
+        { title: '9 emails written' },
+        { title: '6 emails sent' },
+        { title: '4 enquiries answered' },
+        { title: '2 invoices drafted' },
+        { title: '2 reminders set' }
+      ]
+    }
+  ],
+  actions: [
+    { label: 'Keep my plan', style: 'primary', open: 'close' },
+    { label: 'Continue to cancel', style: 'quiet', open: 'close+toast:Opens your App Store subscriptions' }
+  ]
+});
+BB.screen('planPro', {
+  title: 'PRO',
+  body: [
+    {
+      t: 'intro',
+      title: 'Give your Buddy more muscle',
+      text: 'PRO adds more of CAI\'s help, email, Scheduler, Research and Find customers. CAI also works overnight on everyday jobs and has drafts waiting each morning.'
+    },
+    {
+      t: 'checks',
+      items: [
+        { title: 'More of CAI\'s help every month', on: true },
+        { title: 'Email, the Scheduler, Research and Find customers', on: true },
+        { title: 'Overnight drafts of everyday jobs, waiting each morning', on: true }
+      ]
+    },
+    { t: 'text', text: 'PRO is £9.99, renews monthly until you cancel.' },
+    {
+      t: 'card',
+      icon: 'award',
+      tone: 'brand',
+      title: 'PRO',
+      value: '£9.99 a month',
+      text: 'You pay through the App Store, never here. Nothing you’ve made is ever lost.',
+      buttons: [
+        {
+          label: 'Upgrade to PRO',
+          style: 'primary',
+          icon: 'arrow-up-right',
+          open: 'toast:Opens the App Store to confirm PRO'
+        },
+        {
+          label: 'Skip for now',
+          style: 'quiet',
+          open: 'toast:No problem. The card stays here, so you can upgrade whenever you\'re ready.'
+        }
+      ]
+    },
+    { t: 'button', label: 'See every plan', style: 'secondary', open: 'screen:plan' }
+  ]
+});
+BB.screen('planPass', {
+  title: 'PRO for 3 months',
+  body: [
+    {
+      t: 'intro',
+      title: 'PRO for 3 months',
+      text: 'A code from our team gives you a plan for a while, with no card. When it ends you move to Free, and nothing you made is lost.'
+    },
+    { t: 'field', label: 'Code', value: 'K7PX-3MQA', placeholder: 'K7PX-3MQA' },
+    { t: 'button', label: 'Use this code', style: 'primary', open: 'screen:planPassDone' },
+    {
+      t: 'text',
+      muted: true,
+      text: 'That code did not work. Check it and try again: codes are 8 letters and numbers.'
+    }
+  ]
+});
+BB.screen('planPassDone', {
+  title: 'PRO for 3 months',
+  body: [
+    {
+      t: 'empty',
+      icon: 'circle-check',
+      title: 'You\'re all set.',
+      text: 'PRO for 3 months',
+      button: { label: 'See your plan', open: 'screen:plan' }
+    }
+  ]
+});
+BB.screen('planBillingReturn', {
+  title: 'Thank you, Rajesh!',
+  body: [
+    { t: 'intro', title: 'Thank you, Rajesh!', text: 'You\'re on PRO now, and it starts today.' },
+    { t: 'text', text: 'It renews on 22 Jan 2027 at £9.99 a month + VAT.' },
+    { t: 'text', muted: true, text: 'Taking you back in 5 seconds' }
+  ],
+  footer: [
+    { label: 'Back to chat', style: 'primary', open: 'chat' }
+  ]
+});
+
+/* Update gate (lib/features/update): blocked page and behind popup */
+BB.screen('updateBlocked', {
+  title: 'Time to update BossBuddy',
+  large: true,
+  body: [
+    {
+      t: 'intro',
+      title: 'Time to update BossBuddy',
+      text: 'This version can no longer talk to BossBuddy safely. Update to carry on - your work is on your account, not on this phone, so nothing is lost.'
+    },
+    { t: 'text', muted: true, text: 'Version 1.0.2' }
+  ],
+  footer: [
+    { label: 'Update now', style: 'primary', open: 'toast:Opens the App Store in the browser' }
+  ]
+});
+BB.dialog('updateBehind', {
+  title: 'Hey boss, BossBuddy got better',
+  text: 'This version still works. The new one has the latest fixes whenever you are ready.',
+  actions: [
+    { label: 'Not now', open: 'close' },
+    { label: 'Update', style: 'primary', open: 'close+toast:Opens the App Store in the browser' }
+  ]
+});

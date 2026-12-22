@@ -1,0 +1,52 @@
+/* What a tap on a picked design page (app/s/*.html) opens in the app prototype.
+   Keys are the words the design says ("Opening Calendar…" → "calendar"), case and "Opening" ignored.
+   Screen titles are matched on their own; this list is for words that differ from a title. */
+window.BB_WORDS = {
+  // Home designs
+  'Registration': 'screen:stepCompany',
+  'Web address': 'screen:stepDomain',
+  'Ownership': 'screen:stepShares',
+  'Logo': 'screen:stepLogo',
+  'Business name': 'sheet:stepName',
+  'Your idea': 'screen:idea',
+  'Your apps': 'screen:appsMine',
+  'Calendar': 'screen:calendar',
+  'Meeting': 'screen:calendar',
+  'the meeting': 'sheet:calendarEvent',
+  'Routines': 'screen:automations',
+  'Paid': 'screen:invoicing',
+  'To be paid': 'screen:invoicing',
+  'Chase': 'screen:invoicing',
+  'Review': 'chat',
+  'Your yes': 'chat',
+  'Reply': 'screen:email',
+  'Post': 'screen:marketing',
+  'all 7 steps': 'screen:journey',
+  'notifications': 'screen:notifications',
+  'search': 'sheet:search',
+  'the chat with CAI': 'chat',
+  'Talk to CAI': 'chat',
+  'Ask CAI anything': 'chat',
+  // Side menu rows (the menu design's words → the app's pages)
+  'Company': 'screen:companyRecord', 'Company Hub': 'screen:companyRecord', 'Company record': 'screen:companyRecord',
+  'Shares': 'screen:companyShares', 'Tax': 'screen:companyTax', 'HMRC': 'screen:companyHmrc',
+  'SEIS': 'screen:companySeis', 'Raise funds': 'screen:companyFunds', 'Funds': 'screen:companyFunds',
+  'Marketing': 'screen:marketing', 'Social': 'screen:marketing', 'Research': 'screen:research',
+  'App': 'screen:app', 'Website': 'screen:website', 'Store': 'screen:store',
+  'Sales': 'screen:sales', 'Find customers': 'screen:sales', 'Customers': 'screen:customers', 'Contracts': 'screen:contracts',
+  'Accounting': 'screen:invoicing', 'Invoicing': 'screen:invoicing', 'Invoices': 'screen:invoicing', 'Banking': 'screen:banking', 'Money': 'screen:money',
+  'Xero': 'screen:accountingXero', 'Zoho Books': 'screen:accountingZohoBooks',
+  'People': 'screen:hr', 'HR': 'screen:hr', 'Hire': 'screen:hr', 'Team': 'screen:team', 'HR contracts': 'screen:hrTemplates',
+  'Legal': 'screen:legalStructure', 'Structure': 'screen:legalStructure', 'Privacy': 'screen:legalPrivacy', 'ICO': 'screen:legalIco', 'Licences': 'screen:legalLicences', 'Cyber security': 'screen:legalCyber',
+  'Workspace': 'screen:calendar', 'Today': 'home',
+  'Team chat': 'screen:teamChat', 'Chat': 'screen:teamChat', 'Email': 'screen:email', 'Slack': 'screen:slack', 'Zoom': 'screen:zoom',
+  'Reports': 'screen:reports', 'Automations': 'screen:automations', 'Documents': 'screen:documents',
+  'Apps': 'screen:appsMine', 'My apps': 'screen:appsMine', 'Available apps': 'screen:integration',
+  'Knowledge hub': 'screen:knowledgeFaq', 'FAQs': 'screen:knowledgeFaq', 'Templates': 'screen:knowledgeTemplates',
+  'Insights': 'section:insights', 'Playbooks': 'screen:knowledgePlaybooks', 'Tools': 'section:calclist', 'Calculators': 'section:calclist',
+  'Settings': 'screen:settings', 'Dates': 'screen:dates', 'Plan': 'screen:plan', 'Usage': 'screen:usage', 'AI activity': 'screen:usage',
+  'Notifications': 'screen:notifications', 'Activity': 'screen:activity',
+  // Community / settings designs
+  'Email settings': 'section:email', 'Video meetings': 'section:video', 'My progress': 'section:progress',
+  'Invite a founder': 'section:invite', 'Invite founders': 'section:invite'
+};
