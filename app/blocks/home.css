@@ -1,0 +1,121 @@
+/* home blocks — theme variables only (light Dawn + dark Midnight). Home v3 (home_v3_screen.dart, home_chrome.dart). */
+/* The page: the grey band (_band = lerp(surface, skeleton, .5)); the list runs edge to edge. */
+.pg:has(.hm-top){--hmBand:color-mix(in srgb,var(--surface) 50%,var(--skeleton));background:var(--hmBand);position:relative}
+.pg:has(.hm-top)>.sc{padding:0;background:var(--hmBand)}
+.pg:has(.hm-top)>.sc>.blk,.pg:has(.hm-top)>.sc>*{margin-bottom:0}
+
+/* HomeTopBar: surface row, menu 48 (icon 24 fg) at the left, the lockup (heading 15 x 2.5 = 37.5 tall), the search pill. */
+.hm-top{position:sticky;top:0;z-index:3;display:flex;align-items:center;gap:0;padding:calc(env(safe-area-inset-top) + 8px) 16px 8px 4px;background:var(--surface)}
+.hm-menu{flex:none;width:48px;height:48px;border:0;background:none;border-radius:999px;display:grid;place-items:center;color:var(--fg);padding:0}
+.hm-menu:active{background:var(--sunken)}
+.hm-menu svg{width:24px;height:24px}
+.hm-logo{flex:none;display:block;width:179px;max-width:46%;height:37.5px;background:var(--fg);-webkit-mask:url(../a/3e326ed469d73a1d83b9c497e962664b.svg) no-repeat left center/contain;mask:url(../a/3e326ed469d73a1d83b9c497e962664b.svg) no-repeat left center/contain}
+.hm-search{flex:1;min-width:0;margin-left:8px;height:36px;display:flex;align-items:center;border:1px solid var(--edge);border-radius:999px;background:var(--raised);padding:0 12px 0 0;color:var(--fg);font-size:12px;font-weight:300;line-height:1.4;text-align:left}
+.hm-search svg{flex:none;width:16px;height:16px;margin:0 8px;color:var(--muted)}
+.hm-search span{flex:1;min-width:0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+
+/* _Hero: full-width surface; date caption muted, greeting title 20/500. */
+.hm-hero{background:var(--surface);padding:8px 16px 16px}
+.hm-date{font-size:12px;line-height:1.4;color:var(--muted)}
+.hm-hello{margin:0;font-size:20px;font-weight:500;line-height:1.3;letter-spacing:-.015em;color:var(--fg);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+/* _NextStepBox: surface lerped 35% to brandSubtle, 1px edge, radius 20, padding 14. */
+.hm-next{margin-top:12px;display:flex;align-items:center;gap:12px;padding:14px;border:1px solid var(--edge);border-radius:20px;background:color-mix(in srgb,var(--surface) 65%,var(--brandSubtle))}
+.hm-ring{flex:none;position:relative;width:56px;height:56px;display:grid;place-items:center}
+.hm-ring svg{position:absolute;inset:0;width:56px;height:56px;transform:rotate(-90deg)}
+.hm-ring circle{fill:none;stroke-width:6}
+.hm-ring .tr{stroke:var(--edge)}
+.hm-ring .pr{stroke:var(--brand);stroke-linecap:round}
+.hm-ring b{position:relative;font-size:13px;font-weight:500;line-height:1.4;color:var(--fg)}
+.hm-nt{flex:1;min-width:0;display:flex;flex-direction:column}
+.hm-over{font-size:11px;line-height:1.4;color:var(--brandEmphasis)}
+[data-theme=dark] .hm-over{color:var(--brandOn)}
+.hm-step{font-size:15px;font-weight:500;line-height:1.3;letter-spacing:-.005em;color:var(--fg);display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+.hm-sub{font-size:12px;line-height:1.4;color:var(--muted);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.hm-show{flex:none;height:40px;padding:0 16px;border:0;border-radius:999px;background:var(--brand);color:var(--onBrand);font-size:13px;font-weight:300;line-height:1.4}
+.hm-show:active{transform:scale(.97)}
+
+/* _Card: a surface card 16 in from the sides, 12 gap above, radius 20, no shadow. */
+.hm-card{margin:12px 16px 0;background:var(--surface);border-radius:20px;overflow:hidden}
+.hm-pad{padding:16px}
+/* _Numbers: bordered, 16 above, four cells, inset 12 dividers. */
+.hm-nums{margin-top:16px;border:1px solid var(--edge);display:flex;align-items:stretch}
+.hm-num{flex:1;min-width:0;border:0;background:none;padding:12px 4px;display:flex;flex-direction:column;align-items:center;justify-content:center;color:var(--fg);position:relative}
+.hm-num+.hm-num::before{content:"";position:absolute;left:0;top:12px;bottom:12px;width:1px;background:var(--edge)}
+.hm-num:active{background:var(--pressRow)}
+.hm-num .v{font-size:20px;font-weight:500;line-height:1.3;letter-spacing:-.015em;white-space:nowrap;max-width:100%;overflow:hidden;text-overflow:clip}
+.hm-num.danger .v{color:var(--danger)}
+.hm-num .l{font-size:11px;font-weight:300;line-height:1.4;color:var(--muted);white-space:nowrap;overflow:hidden;text-overflow:ellipsis;max-width:100%}
+
+/* _Approvals: _FilterChip (36 tall pill; chosen solid fg with surface words, others surface with an edge). */
+.hm-chips{display:flex;gap:8px;overflow-x:auto;scrollbar-width:none;padding:18px 16px 6px}
+.hm-chips::-webkit-scrollbar{display:none}
+.hm-chip{flex:none;height:36px;padding:0 12px;border-radius:999px;border:1px solid var(--edge);background:var(--surface);color:var(--fg);font-size:13px;font-weight:300;line-height:1.4}
+.hm-chip.on{background:var(--fg);border-color:var(--fg);color:var(--surface)}
+.hm-appr .hm-card{margin-top:4px}
+.hm-list{padding:0 16px}
+.hm-empty{margin:0;padding:12px 0;font-size:13px;line-height:1.5;color:var(--fg)}
+/* _ApprovalRow: 40 tile radius 12 in E1's fixed soft colour per kind (the app uses these in both themes). */
+.hm-ar{width:100%;display:flex;align-items:center;gap:12px;padding:12px 0;border:0;border-bottom:1px solid var(--edge);background:none;text-align:left;color:var(--fg)}
+.hm-ar:last-child{border-bottom:0}
+.hm-tile{flex:none;width:40px;height:40px;border-radius:12px;display:grid;place-items:center}
+.hm-tile svg{width:20px;height:20px}
+.hm-tile.money{background:#FDECF2;color:#BE185D}
+.hm-tile.messages{background:#EAF1FE;color:#1265DC}
+.hm-tile.posts{background:#F0EBFE;color:#6D28D9}
+.hm-tile.other{background:#FFF0E5;color:#C2410C}
+.hm-at{flex:1;min-width:0;display:flex;flex-direction:column}
+.hm-at .t{font-size:13px;font-weight:500;line-height:1.4;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.hm-at .s{font-size:12px;font-weight:300;line-height:1.4;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+/* _OutlinePill: solid black (fg) pill, surface words, 36 tall. */
+.hm-pill{flex:none;height:36px;padding:0 16px;border:0;border-radius:999px;background:var(--fg);color:var(--surface);font-size:13px;font-weight:300;line-height:1.4}
+.hm-pill:active,.hm-show:active{opacity:.85}
+
+/* _SectionHead: 48 tall, heading 15/500 fg; link body fg + chevron 16 fg. */
+.hm-head{display:flex;align-items:center;min-height:48px}
+.hm-head h2{flex:1;min-width:0;margin:0;font-size:15px;font-weight:500;line-height:1.3;letter-spacing:-.005em;color:var(--fg);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.hm-link{flex:none;display:flex;align-items:center;min-height:48px;min-width:48px;justify-content:flex-end;border:0;background:none;padding:0;color:var(--fg);font-size:13px;font-weight:300;line-height:1.5}
+.hm-link svg{width:16px;height:16px}
+
+/* _EventRow: 56 column (day, time caption muted), 3 px brand bar, 12 gap, the event in body. */
+.hm-ev{width:100%;display:flex;align-items:stretch;min-height:48px;padding:4px 0;border:0;background:none;text-align:left;color:var(--fg)}
+.hm-ev .when{flex:none;width:56px;display:flex;flex-direction:column;justify-content:center;font-size:12px;line-height:1.4;color:var(--muted)}
+.hm-ev .when span{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.hm-ev i{flex:none;width:3px;border-radius:999px;background:var(--brand);margin-right:12px}
+.hm-ev .what{flex:1;min-width:0;align-self:center;font-size:13px;font-weight:300;line-height:1.5;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+
+/* _StepDots: 24 circles joined by 2 px lines. */
+.hm-dots{display:flex;align-items:center}
+.hm-dots .ln{flex:1;height:2px;background:var(--sunken)}
+.hm-dots .ln.on{background:var(--brand)}
+.hm-dots .dot{flex:none;width:24px;height:24px;border-radius:999px;display:grid;place-items:center;background:var(--sunken);color:var(--muted);font-size:11px;line-height:1}
+.hm-dots .dot.done{background:var(--brand);color:var(--onBrand)}
+.hm-dots .dot.done svg{width:14px;height:14px}
+.hm-dots .dot.next{background:var(--surface);box-shadow:inset 0 0 0 1.5px var(--brand);color:var(--brandEmphasis)}
+[data-theme=dark] .hm-dots .dot.next{color:var(--brandOn)}
+.hm-nl{margin:12px 0 4px;font-size:13px;font-weight:300;line-height:1.5;color:var(--fg)}
+.hm-nl b{font-weight:500}
+/* _StepRow: 24 circle (done brandSubtle + brand tick; else sunken + fg number), body title, footnote right. */
+.hm-sr{width:100%;display:flex;align-items:center;gap:12px;min-height:48px;padding:8px 0;border:0;border-bottom:1px solid var(--edge);background:none;text-align:left;color:var(--fg)}
+.hm-steps>.hm-sr:last-child{border-bottom:0}
+.hm-sr .n{flex:none;width:24px;height:24px;border-radius:999px;display:grid;place-items:center;background:var(--sunken);font-size:11px;line-height:1;color:var(--fg)}
+.hm-sr .n.done{background:var(--brandSubtle);color:var(--brand)}
+.hm-sr .n svg{width:14px;height:14px}
+.hm-sr .t{flex:1;min-width:0;font-size:13px;font-weight:300;line-height:1.5;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.hm-sr.done .t{color:var(--muted)}
+.hm-sr .r{flex:none;font-size:11px;line-height:1.4;color:var(--muted)}
+/* CButton link: brand words. */
+.hm-more{border:0;background:none;padding:0;min-height:36px;color:var(--brand);font-size:13px;font-weight:300;line-height:1.4}
+
+/* _Routines */
+.hm-body{margin:0;font-size:13px;font-weight:300;line-height:1.5;color:var(--fg)}
+.hm-rt{display:flex;flex-direction:column;padding-top:8px}
+.hm-rt .t{font-size:13px;font-weight:500;line-height:1.4;color:var(--fg);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.hm-rt .s{font-size:12px;font-weight:300;line-height:1.4;color:var(--muted)}
+
+/* HomeAskBar: floats over the page, 16 in, 12 above the foot; 60 tall raised pill, edge, overlay shadow. */
+.hm-askroom{height:calc(96px + env(safe-area-inset-bottom))}
+.hm-ask{position:absolute;left:16px;right:16px;bottom:calc(env(safe-area-inset-bottom) + 12px);z-index:4;height:60px;display:flex;align-items:center;padding:0 6px 0 10px;border:1px solid var(--edge);border-radius:999px;background:var(--raised);box-shadow:var(--shadowPop);text-align:left;color:var(--fg)}
+.hm-ask img{flex:none;width:40px;height:40px;border-radius:999px;margin-right:12px}
+.hm-ask .p{flex:1;min-width:0;font-size:13px;font-weight:300;line-height:1.5;color:var(--muted);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.hm-voice{flex:none;width:48px;height:48px;border:0;border-radius:999px;background:var(--brand);color:var(--onBrand);display:grid;place-items:center;padding:0}
+.hm-voice svg{width:22px;height:22px}

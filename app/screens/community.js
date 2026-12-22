@@ -1,66 +1,50 @@
 /* community: copied from APP lib/features/community, home (home_v3_screen.dart, home_v3_setup.dart, home_chrome.dart) and shell/company_drawer.dart (+ company/company_screen.dart, shell/nav_spec.dart) on 22 Dec 2026 */
 
 /* ============================== HOME v3 ============================== */
-
-/* Approval rows: the row and its pill both open the chat sheet (onOpenChat). */
-var HOME_MONEY = { icon: 'circle-dollar-sign', title: 'Chase INV-0001 from Patel Homes', sub: '£420, 9 days late. CAI drafted a polite reminder.', value: 'Review', open: 'chat' };
-var HOME_MAIL = { icon: 'mail', title: 'Reply to Green Leaf Cafe', sub: 'They asked for the afternoon tea cakes price list.', value: 'Reply', open: 'chat' };
-var HOME_POST = { icon: 'megaphone', title: 'Post about Afternoon tea cakes', sub: 'A short post for Instagram, ready to go.', value: 'Post', open: 'chat' };
-
+/* home_v3_screen.dart + home_chrome.dart, drawn by the blocks in app/blocks/home.js: the chat's header (menu → the
+   drawer, the BossBuddy lockup, the search pill; the bell lives in the drawer header, as in the app), the white hero
+   with the 6/8 ring, the numbers card, the approval pills and rows, This week, Getting set up, Routines, and the ask
+   bar floating at the foot. Every tap as before: approvals/Your yes/ask → chat, Show me → shares, Calendar, Invoicing,
+   Journey, Automations. */
 BB.screen('homeApp', {
   title: 'BossBuddy',
-  actions: [
-    { icon: 'menu', label: 'Company', open: 'menu' },
-    { icon: 'search', label: 'Search anything', open: 'sheet:search' }
-  ],
+  bar: false,
   body: [
-    { t: 'text', text: 'Tuesday, December 22', muted: true },
-    { t: 'intro', title: 'Morning, Rajesh' },
-    { t: 'card', icon: 'circle-check', tone: 'brand', title: 'Split the ownership',
-      text: 'Your one next step\nAbout 1 minutes', value: '6/8',
-      buttons: [ { label: 'Show me', style: 'primary', open: 'screen:companyShares' } ] },
-    { t: 'stats', items: [
+    { t: 'homeTop', menu: { label: 'Company', open: 'menu' }, search: { label: 'Search anything', open: 'sheet:search' } },
+    { t: 'homeHero', date: 'Tuesday, December 22', hello: 'Morning, Rajesh',
+      ring: { done: 6, total: 8, label: '6/8' }, over: 'Your one next step', title: 'Split the ownership', sub: 'About 1 minutes',
+      button: { label: 'Show me', open: 'screen:companyShares' } },
+    { t: 'homeNumbers', items: [
       { label: 'Your yes', value: '3', open: 'chat' },
       { label: 'Meetings', value: '4', open: 'screen:calendar' },
       { label: 'Paid', value: '£1,235', open: 'screen:invoicing' },
       { label: 'To be paid', value: '£420', tone: 'danger', open: 'screen:invoicing' }
     ] },
-    { t: 'chips', items: ['All 3', 'Money 1', 'Messages 1', 'Posts 1'], sel: 0, bodies: [
-      [ { t: 'rows', items: [ HOME_MONEY, HOME_MAIL, HOME_POST ] } ],
-      [ { t: 'rows', items: [ HOME_MONEY ] } ],
-      [ { t: 'rows', items: [ HOME_MAIL ] } ],
-      [ { t: 'rows', items: [ HOME_POST ] } ]
+    { t: 'homeApprovals', empty: 'Nothing here is waiting for your yes.',
+      chips: [ { label: 'All 3' }, { label: 'Money 1', kind: 'money' }, { label: 'Messages 1', kind: 'messages' }, { label: 'Posts 1', kind: 'posts' } ],
+      items: [
+        { kind: 'money', title: 'Chase INV-0001 from Patel Homes', sub: '£420, 9 days late. CAI drafted a polite reminder.', pill: 'Review', open: 'chat' },
+        { kind: 'messages', title: 'Reply to Green Leaf Cafe', sub: 'They asked for the afternoon tea cakes price list.', pill: 'Reply', open: 'chat' },
+        { kind: 'posts', title: 'Post about Afternoon tea cakes', sub: 'A short post for Instagram, ready to go.', pill: 'Post', open: 'chat' }
+      ] },
+    { t: 'homeWeek', head: { title: 'This week', link: { label: 'Calendar', open: 'screen:calendar' } }, items: [
+      { day: 'Tue', time: '10:00 AM', title: 'Tasting with Oak & Co', open: 'screen:calendar' },
+      { day: 'Wed', time: '2:30 PM', title: 'Call with Asha Shah about the shares', open: 'screen:calendar' },
+      { day: 'Thu', time: 'All day', title: 'Green Leaf Cafe delivery', open: 'screen:calendar' }
     ] },
-    { t: 'section', title: 'This week', action: { label: 'Calendar', open: 'screen:calendar' } },
-    { t: 'rows', items: [
-      { title: 'Tasting with Oak & Co', sub: 'Tue · 10:00 AM', open: 'screen:calendar' },
-      { title: 'Call with Asha Shah about the shares', sub: 'Wed · 2:30 PM', open: 'screen:calendar' },
-      { title: 'Green Leaf Cafe delivery', sub: 'Thu · All day', open: 'screen:calendar' }
-    ] },
-    { t: 'section', title: 'Getting set up', action: { label: '6 of 8', open: 'screen:journey' } },
-    { t: 'progress', label: '6 of 8', value: 0.75 },
-    { t: 'text', text: 'Next: Split the ownership, then Complete setup' },
-    { t: 'rows', items: [
-      { avatar: '7', title: 'Split the ownership', value: 'Next', open: 'screen:companyShares' },
-      { avatar: '8', title: 'Complete setup', open: 'screen:marketing' }
-    ] },
-    { t: 'fold', title: 'See all 8 steps', less: 'Show only what is left', body: [
-      { t: 'rows', items: [
-        { avatar: '1', title: 'Find your idea', value: 'Done' },
-        { avatar: '2', title: 'Name it', value: 'Done' },
-        { avatar: '3', title: 'Make it official', value: 'Done' },
-        { avatar: '4', title: 'Get the web address', value: 'Done' },
-        { avatar: '5', title: 'Get a logo', value: 'Done' },
-        { avatar: '6', title: 'See your brand', value: 'Done' }
-      ] }
-    ] },
-    { t: 'section', title: 'Routines', action: { label: 'Manage', open: 'screen:automations' } },
-    { t: 'text', text: '2 routines running' },
-    { t: 'rows', items: [
+    { t: 'homeSetup', head: { title: 'Getting set up', link: { label: '6 of 8', open: 'screen:journey' } },
+      more: 'See all 8 steps', less: 'Show only what is left', doneWord: 'Done', nextWord: 'Next', steps: [
+        { title: 'Find your idea', done: true }, { title: 'Name it', done: true }, { title: 'Make it official', done: true },
+        { title: 'Get the web address', done: true }, { title: 'Get a logo', done: true }, { title: 'See your brand', done: true },
+        { title: 'Split the ownership', open: 'screen:companyShares' },
+        { title: 'Complete setup', open: 'screen:marketing' }
+      ] },
+    { t: 'homeRoutines', head: { title: 'Routines', link: { label: 'Manage', open: 'screen:automations' } }, count: '2 routines running', items: [
       { title: 'Chase late invoices', sub: 'Every Monday at 9:00 AM' },
       { title: 'Weekly money summary', sub: 'Every Friday at 5:00 PM' }
     ] },
-    { t: 'composer', placeholder: 'Ask CAI anything…', open: 'chat' }
+    /* HomeAskBar: floats at the foot over the page; the bar and the blue voice button both open the chat */
+    { t: 'homeAsk', placeholder: 'Ask CAI anything…', open: 'chat', voice: { label: 'Talk with CAI', open: 'chat' } }
   ]
 });
 
@@ -219,32 +203,41 @@ BB.sheet('menuAppSignOut', {
 (function () {
   var POST = 'screen:communityPost', MEMBER = 'screen:communityMember';
 
-  /* The four actions under every post card (community_post.dart). Like: tap likes;
-     press and hold opens the reaction picker over the button (shown here as the pop-up). */
+  /* The app's top bar (community_mode.dart _TopBar), drawn by blocks/community.js and stuck to the top of each tab:
+     back, the round mark, "Community", Search, (Events only) the calendar-plus host menu, Messages with the red
+     unread count, My settings. */
+  function TOP(events) {
+    var acts = [ { icon: 'search', label: 'Search the community', open: 'screen:communitySearch' } ];
+    if (events) acts.push({ icon: 'calendar-plus', label: 'Host an event, Hosting and My calendars', open: 'sheet:communityHostMenu' });
+    acts.push({ icon: 'message-circle', label: 'Messages', badge: '2', open: 'screen:communityMessages' });
+    acts.push({ icon: 'user-cog', label: 'My settings', open: 'screen:communitySettings' });
+    return { t: 'commTop', title: 'Community', back: 'back', actions: acts };
+  }
+
+  /* The four actions under every post card (community_post.dart). Like: tap likes (turns blue);
+     press and hold opens the reaction picker over the button (the pop-up). */
   function actions(comment) {
     return [
-      { label: 'Like', icon: 'thumbs-up', style: 'quiet', flip: { label: 'Like', style: 'primary' }, hold: 'popup:communityReact' },
-      { label: 'Comment', icon: 'message-circle', style: 'quiet', open: comment || POST },
-      { label: 'Repost', icon: 'repeat', style: 'quiet', open: 'sheet:communityRepost' },
-      { label: 'Share', icon: 'send', style: 'quiet', open: 'sheet:communitySend' }
+      { label: 'Like', icon: 'thumbs-up', flip: { label: 'Like' }, hold: 'popup:communityReact' },
+      { label: 'Comment', icon: 'message-circle', open: comment || POST },
+      { label: 'Repost', icon: 'repeat', open: 'sheet:communityRepost' },
+      { label: 'Share', icon: 'send', open: 'sheet:communitySend' }
     ];
   }
 
-  /* One PostCard: author (opens their page), Follow + ⋯, the words (open the post),
-     media / poll / event poster, who reacted (sheet) and the counts, then the actions. */
+  /* One PostCard (blocks/community.js commPost): author (opens their page), Follow + ⋯, the words (open the post),
+     media / poll / event poster, who reacted (sheet) and the counts, then the four actions. */
   function post(p) {
-    var top = [];
-    if (p.follow) top.push({ label: 'Follow', icon: 'plus', style: 'secondary', on: p.follow === 'Following', flip: { label: 'Following', icon: 'check', style: 'quiet' } });
-    top.push({ label: 'More for this post', icon: 'ellipsis-vertical', style: 'quiet', open: p.mine ? 'sheet:communityPostMenuMine' : 'sheet:communityPostMenu' });
-    var body = [
-      { t: 'rows', items: [ { avatar: p.av, title: p.name + (p.role ? ' · ' + p.role : ''), sub: p.headline + '\n' + p.meta, open: p.mine ? 'screen:communitySettings' : (p.member || MEMBER) } ] },
-      { t: 'buttons', items: top }
-    ];
-    if (p.solved) body.push({ t: 'note', tone: 'success', icon: 'circle-check', text: 'Solved' });
-    body.push({ t: 'rows', items: [ p.title ? { title: p.title, sub: p.text, open: p.detail ? undefined : POST } : { title: p.text, open: p.detail ? undefined : POST } ] });
-    (p.extra || []).forEach(function (b) { body.push(b); });
-    body.push({ t: 'rows', items: [ { icon: 'thumbs-up', title: p.likes, value: p.counts, open: 'sheet:communityReactions' } ] });
-    return { t: 'card', body: body, buttons: actions(p.detail ? 'toast:Add a comment…' : null) };
+    return { t: 'commPost', av: p.av, name: p.name, role: p.role, headline: p.headline, meta: p.meta, detail: !!p.detail,
+      author: { open: p.mine ? 'screen:communitySettings' : (p.member || MEMBER) },
+      follow: p.follow ? { label: 'Follow', on: p.follow === 'Following', flip: { label: 'Following' } } : null,
+      menu: { label: 'More for this post', open: p.mine ? 'sheet:communityPostMenuMine' : 'sheet:communityPostMenu' },
+      solved: p.solved ? 'Solved' : null,
+      title: p.title, text: p.text, body: { open: p.detail ? null : POST },
+      extra: p.extra || [],
+      who: { label: p.likes, open: 'sheet:communityReactions' },
+      counts: { label: p.counts, open: p.detail ? 'toast:Add a comment…' : POST },
+      actions: actions(p.detail ? 'toast:Add a comment…' : null) };
   }
 
   var P = {
@@ -266,7 +259,7 @@ BB.sheet('menuAppSignOut', {
       likes: 'Priya Sharma and 46 others', counts: '9 comments · 4 reposts' }),
     arjun: post({ av: 'AK', name: 'Arjun Kapoor', headline: 'Founder, Northbeam Studio · Pre-seed', meta: 'Yesterday', follow: 'Follow',
       text: 'Moved Northbeam into our first real studio this week. Three desks, one big wall for sketches, and coffee that is finally good.',
-      extra: [ { t: 'rows', items: [ { icon: 'image', title: 'Open 3 photos', chevron: true, open: 'screen:communityPhotos' } ] } ],
+      extra: [ { t: 'commGallery', count: 3, label: 'Open 3 photos', open: 'screen:communityPhotos' } ],
       likes: 'Jaya Thomas and 37 others', counts: '7 comments · 1 repost' }),
     jaya: post({ av: 'JT', name: 'Jaya Thomas', headline: 'Founder, Kindred Labs', meta: 'Yesterday · Ask the Community', follow: 'Follow',
       title: 'Which do you use to send invoices?', text: 'Moving off spreadsheets this month. What do the rest of you use?',
@@ -283,7 +276,8 @@ BB.sheet('menuAppSignOut', {
       likes: 'Dev Lal and 32 others', counts: '5 comments · 1 repost' })
   };
 
-  var START = { t: 'card', icon: 'pencil', title: 'Share a win, a tip or a question', open: 'screen:communityCompose' };
+  /* _StartPost: my photo, then a round-ended box with the grey prompt (it opens New post) */
+  var START = { t: 'commStart', av: 'RK', text: 'Share a win, a tip or a question', open: 'screen:communityCompose' };
   var TRENDING = { t: 'card', icon: 'trending-up', title: 'Trending posts', rows: [
     { avatar: 'MO', title: 'Tip for anyone pricing for a chain', sub: 'Meera Oberoi · 42 reactions', chevron: true, open: POST },
     { avatar: 'SB', title: 'How did you find your first accountant?', sub: 'Sahil Bhatt · 17 comments', chevron: true, open: POST },
@@ -297,7 +291,7 @@ BB.sheet('menuAppSignOut', {
     return [
       { t: 'card', icon: icon, tone: 'brand', title: name, text: count },
       { t: 'text', text: 'Topics in ' + name, muted: true },
-      { t: 'chips', items: ['All', 'Sales', 'Marketing', 'Hiring', 'Funding'], sel: 0, bodies: [
+      { t: 'chips', quiet: true, items: ['All', 'Sales', 'Marketing', 'Hiring', 'Funding'], sel: 0, bodies: [
         [ START ].concat(topics.all),
         [ START ].concat(topics.sales.length ? topics.sales : [ SPACE_EMPTY ]),
         [ START, SPACE_EMPTY ], [ START, SPACE_EMPTY ], [ START, SPACE_EMPTY ]
@@ -305,8 +299,10 @@ BB.sheet('menuAppSignOut', {
     ];
   }
 
+  /* _Chips: the white strip of round filter pills (chosen = sunken grey), then _StartPost, then the posts */
   var FEED = [
-    { t: 'chips', items: ['For you', 'Following', 'Wins', 'Ask', 'Tips', 'Videos', 'Wins this Week · 4 new', 'Tips & How-tos · 2 new', 'Ask the Community · 5 new'], sel: 0, bodies: [
+    TOP(false),
+    { t: 'chips', quiet: true, items: ['For you', 'Following', 'Wins', 'Ask', 'Tips', 'Videos', 'Wins this Week · 4 new', 'Tips & How-tos · 2 new', 'Ask the Community · 5 new'], sel: 0, bodies: [
       [ START, P.priya, P.dev, TRENDING, P.meera, P.yusuf, P.jaya, P.arjun, P.rajesh, P.sahil ],
       [ START, P.dev, P.meera ],
       [ START, P.priya, P.arjun ],
@@ -334,6 +330,8 @@ BB.sheet('menuAppSignOut', {
     ];
   }
   var RANKS = [
+    TOP(false),
+    { t: 'gap' },
     { t: 'text', text: 'The founders helping most, by points from posts, answers and wins.', muted: true },
     { t: 'chips', items: ['This week', 'This month', 'All time'], sel: 0, bodies: [
       board([ ['Sahil Bhatt', 340], ['Priya Sharma', 295], ['Meera Oberoi', 260] ], [
@@ -356,70 +354,69 @@ BB.sheet('menuAppSignOut', {
   ];
 
   /* ------------------------------ Events ------------------------------ */
-  function GOING(on) { return { label: 'I\'m going', icon: 'plus', style: 'secondary', on: !!on, flip: { label: 'Going', icon: 'check', style: 'primary' } }; }
-  function evCard(r) { return { t: 'card', icon: 'calendar', title: r.title, text: r.sub + '\n' + r.value, badge: r.badge, open: r.open, buttons: [ GOING(false) ] }; }
+  /* _EventRow (blocks/community.js commEvent): cover with the date stamp, From…, title, day line, place, going + price,
+     the I'm going pill. The rows open as before. */
   var EV = {
-    featured: { t: 'card', icon: 'star', tone: 'brand', title: 'BossBuddy Founders Meetup, Bengaluru', badge: { label: 'Featured', tone: 'brand' },
-      text: 'From BossBuddy · Sat 20 Dec\nBangalore International Centre\nDev Lal, Meera Oberoi and 154 others going', open: 'screen:communityEvent',
-      buttons: [ GOING(true) ] },
-    breakfast: { avatar: '6', title: 'Founders\' breakfast: Koramangala', sub: 'From Luma · Sat · 8:30 – 10:30 AM · Third Wave Coffee, Koramangala', value: '18 going', chevron: true, open: 'screen:communityEventLuma' },
-    pitch: { avatar: '12', title: 'Pitch night: 10 startups, 4 angels', sub: 'From Meetup · Fri · 7:00 – 9:30 PM · 91springboard, HSR Layout', value: '27 going', chevron: true, open: 'screen:communityEventLuma' },
-    leeds: { avatar: '27', title: 'Founders breakfast, Leeds', sub: 'From BossBuddy · Sun · 9:00 AM · Hosted by Rajesh Kumar', value: '4 going', badge: { label: '16 spots left', tone: 'info' }, chevron: true, open: 'screen:communityEventHosted' },
-    ai: { avatar: '9', title: 'AI tools for two-person teams', sub: 'From Luma · Tue · 7:30 – 8:30 PM IST', value: '88 going', chevron: true, open: 'screen:communityEventLuma' },
-    live: { avatar: '15', title: 'Live: how to win your first 100 customers', sub: 'From BossBuddy · Mon · 6:30 – 7:30 PM IST', value: '214 going', chevron: true, open: 'screen:communityEvent' }
+    featured: { t: 'commFeatured', line: 'From BossBuddy · Sat 20 Dec', title: 'BossBuddy Founders Meetup, Bengaluru',
+      going: 'Dev Lal, Meera Oberoi and 154 others going', open: 'screen:communityEvent' },
+    breakfast: { t: 'commEvent', day: '6', month: 'DEC', from: 'From Luma', title: 'Founders\' breakfast: Koramangala', when: 'Sat · 8:30 – 10:30 AM', where: 'Third Wave Coffee, Koramangala', going: '18 going', faces: ['PS', 'AK'], price: 'Free', open: 'screen:communityEventLuma' },
+    pitch: { t: 'commEvent', day: '12', month: 'DEC', from: 'From Meetup', title: 'Pitch night: 10 startups, 4 angels', when: 'Fri · 7:00 – 9:30 PM', where: '91springboard, HSR Layout', going: '27 going', faces: ['SB', 'MO', 'JT'], price: 'Free', open: 'screen:communityEventLuma' },
+    leeds: { t: 'commEvent', day: '27', month: 'DEC', from: 'Hosted by Rajesh Kumar', title: 'Founders breakfast, Leeds', when: 'Sun · 9:00 AM', where: 'Leeds', going: '4 going', faces: ['RK'], price: 'Free', badge: { label: '16 spots left', tone: 'info' }, goingBtn: false, open: 'screen:communityEventHosted' },
+    ai: { t: 'commEvent', day: '9', month: 'DEC', from: 'From Luma', title: 'AI tools for two-person teams', when: 'Tue · 7:30 – 8:30 PM IST', where: 'Online', online: true, going: '88 going', faces: ['DL', 'YO'], price: 'Free', open: 'screen:communityEventLuma' },
+    live: { t: 'commEvent', day: '15', month: 'DEC', from: 'From BossBuddy', title: 'Live: how to win your first 100 customers', when: 'Mon · 6:30 – 7:30 PM IST', where: 'Online', online: true, going: '214 going', faces: ['MO', 'PS', 'DL'], price: 'Free', open: 'screen:communityEvent' }
   };
-  var HOST = [
-    { t: 'buttons', items: [
-      { label: 'Host an event', icon: 'calendar-plus', style: 'primary', open: 'screen:communityHostEvent' },
-      { label: 'Hosting', icon: 'calendar-check', style: 'secondary', open: 'screen:communityHosting' },
-      { label: 'My calendars', icon: 'calendar-sync', style: 'secondary', open: 'screen:communityCalendars' }
-    ] },
+  /* _YourEvents: the events I am going to or host */
+  var YOURS = [
     { t: 'section', title: 'Your events', action: { label: 'See all', open: 'screen:communityYourEvents' } },
     { t: 'rows', items: [ { icon: 'calendar', title: 'BossBuddy Founders Meetup, Bengaluru', sub: 'Sat · 4:00 – 7:00 PM', chevron: true, open: 'screen:communityEvent' } ] }
   ];
   function evList(featured, near, online, hint) {
-    var out = HOST.slice();
+    var out = YOURS.slice();
     if (!featured && !near.length && !online.length) return out.concat([ { t: 'empty', icon: 'calendar-days', title: 'No events coming up here', text: hint } ]);
     if (featured) out.push(EV.featured);
-    if (near.length) out.push.apply(out, [ { t: 'section', title: 'In person in Bengaluru' } ].concat(near.map(evCard)));
-    if (online.length) out.push.apply(out, [ { t: 'section', title: 'Online' } ].concat(online.map(evCard)));
+    if (near.length) out.push.apply(out, [ { t: 'commHead', text: 'In person in Bengaluru' } ].concat(near));
+    if (online.length) out.push.apply(out, [ { t: 'commHead', text: 'Online' } ].concat(online));
     out.push({ t: 'button', label: 'Show more', style: 'secondary', open: 'toast:Reading events' });
     return out;
   }
-  function whenEmpty(title) { return HOST.concat([ { t: 'empty', icon: 'calendar-days', title: title, text: 'Try Any time to see everything coming up.' } ]); }
-  function events(all, week) {
-    return [
-      { t: 'field', label: 'City: Bengaluru. Tap to change', value: 'Bengaluru', kind: 'select', open: 'sheet:communityEventsCity' },
-      { t: 'chips', items: ['Any time', 'Today', 'This week', 'This weekend', 'This month'], sel: 0, bodies: [
-        all, whenEmpty('No events today'), week, whenEmpty('No events this weekend'), all
-      ] }
-    ];
-  }
+  function whenEmpty(title) { return YOURS.concat([ { t: 'empty', icon: 'calendar-days', title: title, text: 'Try Any time to see everything coming up.' } ]); }
+  /* For one kind: the five When choices (Any time, Today, This week, This weekend, This month). */
+  function byWhen(all, week) { return [ all, whenEmpty('No events today'), week, whenEmpty('No events this weekend'), all ]; }
+  /* Events top (design A): City ▾ (the city sheet), When ▾ and the kind ▾ open choice sheets and switch the list. */
   var EVENTS = [
-    { t: 'chips', items: ['All events', 'Online · free', 'In person', 'By BossBuddy'], sel: 0, bodies: [
-      events(evList(true, [EV.breakfast, EV.pitch, EV.leeds], [EV.ai, EV.live], ''), evList(false, [EV.pitch], [EV.ai, EV.live], '')),
-      events(evList(false, [], [EV.ai, EV.live], ''), evList(false, [], [EV.ai, EV.live], '')),
-      events(evList(true, [EV.breakfast, EV.pitch, EV.leeds], [], ''), evList(false, [EV.pitch], [], '')),
-      events(evList(true, [EV.leeds], [EV.live], ''), evList(false, [], [EV.live], ''))
-    ] }
+    TOP(true),
+    { t: 'commPickers', city: { label: 'Bengaluru', open: 'sheet:communityEventsCity' },
+      line: 'From Luma, Eventbrite and Meetup, and events BossBuddy found on the web: you book on their site. Events members host or share, and BossBuddy\'s own, you join here.',
+      pills: [
+        { id: 'When', title: 'When', items: ['Any time', 'Today', 'This week', 'This weekend', 'This month'] },
+        { id: 'Kind', title: 'Events', items: ['All events', 'Online · free', 'In person', 'By BossBuddy'] }
+      ],
+      bodies: [
+        byWhen(evList(true, [EV.breakfast, EV.pitch, EV.leeds], [EV.ai, EV.live], ''), evList(false, [EV.pitch], [EV.ai, EV.live], '')),
+        byWhen(evList(false, [], [EV.ai, EV.live], ''), evList(false, [], [EV.ai, EV.live], '')),
+        byWhen(evList(true, [EV.breakfast, EV.pitch, EV.leeds], [], ''), evList(false, [EV.pitch], [], '')),
+        byWhen(evList(true, [EV.leeds], [EV.live], ''), evList(false, [], [EV.live], ''))
+      ] }
   ];
 
   /* ------------------------------ Members ------------------------------ */
   /* Members has its own tabs (Members · Requests · Sent · Connected), switched in place. */
-  function person(av, name, sub, pill, open) {
-    var b = pill === 'Connect' ? { label: 'Connect', icon: 'plus', style: 'secondary', open: 'sheet:communityConnectAsk' }
-      : pill === 'Requested' ? { label: 'Requested', icon: 'clock', style: 'secondary', open: 'toast:Request taken back' }
-      : { label: 'Message', icon: 'message-circle', style: 'primary', open: 'screen:communityChatPriya' };
-    return { t: 'card', icon: 'user', title: name, text: sub, open: open || MEMBER, buttons: [ b ] };
+  /* MemberRow (blocks/community.js commMember): avatar, name + role tag, headline, city · industry · followers, and
+     the Connect / Requested pill (flips in place) or the blue Message pill. */
+  function person(av, name, role, headline, meta, pill, open, active) {
+    var p = pill === 'Connect' ? { kind: 'connect', open: 'sheet:communityConnectAsk', openOff: 'toast:Request taken back' }
+      : pill === 'Requested' ? { kind: 'requested', open: 'toast:Request taken back', openOn: 'sheet:communityConnectAsk' }
+      : { label: 'Message', icon: 'message-circle', style: 'filled', open: 'screen:communityChatPriya' };
+    return { t: 'commMember', av: av, name: name, role: role, headline: headline, meta: meta, active: !!active, open: open || MEMBER, pill: p };
   }
   var M = {
-    meera: person('MO', 'Meera Oberoi', 'Founder, Ledgerly · Mentor · Active now\nDelhi · Fintech · 5,200 followers', 'Connect'),
-    priya: person('PS', 'Priya Sharma', 'Founder, Saffron & Co · Seed\nJaipur · D2C food · 1,800 followers', 'Requested'),
-    dev: person('DL', 'Dev Lal', 'Community lead, BossBuddy · Team\nBengaluru · Community · 9,100 followers', 'Message', 'screen:communityMemberConnected'),
-    arjun: person('AK', 'Arjun Kapoor', 'Founder, Northbeam Studio · Pre-seed\nMumbai · Design services · 356 followers', 'Connect'),
-    jaya: person('JT', 'Jaya Thomas', 'Founder, Kindred Labs\nKochi · B2B SaaS · 640 followers', 'Connect'),
-    sahil: person('SB', 'Sahil Bhatt', 'Founder, Invoicely · Bootstrapped · Active now\nAhmedabad · SaaS · 780 followers', 'Message', 'screen:communityMemberConnected'),
-    yusuf: person('YO', 'Yusuf Omar', 'Founder, Kiln Coffee Roasters\nHyderabad · Coffee · 290 followers', 'Connect')
+    meera: person('MO', 'Meera Oberoi', 'Mentor', 'Founder, Ledgerly · Active now', 'Delhi · Fintech · 5,200 followers', 'Connect', null, true),
+    priya: person('PS', 'Priya Sharma', '', 'Founder, Saffron & Co · Seed', 'Jaipur · D2C food · 1,800 followers', 'Requested'),
+    dev: person('DL', 'Dev Lal', 'Team', 'Community lead, BossBuddy', 'Bengaluru · Community · 9,100 followers', 'Message', 'screen:communityMemberConnected'),
+    arjun: person('AK', 'Arjun Kapoor', '', 'Founder, Northbeam Studio · Pre-seed', 'Mumbai · Design services · 356 followers', 'Connect'),
+    jaya: person('JT', 'Jaya Thomas', '', 'Founder, Kindred Labs', 'Kochi · B2B SaaS · 640 followers', 'Connect'),
+    sahil: person('SB', 'Sahil Bhatt', '', 'Founder, Invoicely · Bootstrapped · Active now', 'Ahmedabad · SaaS · 780 followers', 'Message', 'screen:communityMemberConnected', true),
+    yusuf: person('YO', 'Yusuf Omar', '', 'Founder, Kiln Coffee Roasters', 'Hyderabad · Coffee · 290 followers', 'Connect')
   };
   function showing(n, list) {
     return [ { t: 'text', text: 'Showing ' + n + ' of 1,284', muted: true } ].concat(list, [ { t: 'button', label: 'Show more', style: 'secondary', open: 'toast:Loading…' } ]);
@@ -438,11 +435,12 @@ BB.sheet('menuAppSignOut', {
     ] }
   ];
   function PICKERS(nearMe) {
+    /* _PickPill row (City ▾ Industry ▾ Stage ▾), each opening its choice sheet */
     var items = [];
-    if (!nearMe) items.push({ label: 'City', icon: 'chevron-down', style: 'secondary', open: 'sheet:communityMembersCity' });
-    items.push({ label: 'Industry', icon: 'chevron-down', style: 'secondary', open: 'sheet:communityMembersIndustry' });
-    items.push({ label: 'Stage', icon: 'chevron-down', style: 'secondary', open: 'sheet:communityMembersStage' });
-    return { t: 'buttons', items: items };
+    if (!nearMe) items.push({ label: 'City', open: 'sheet:communityMembersCity' });
+    items.push({ label: 'Industry', open: 'sheet:communityMembersIndustry' });
+    items.push({ label: 'Stage', open: 'sheet:communityMembersStage' });
+    return { t: 'commPickers', plain: true, links: items };
   }
   var REQUESTS = [
     { t: 'card', icon: 'user', title: 'Jaya Thomas wants to connect', text: 'Founder, Kindred Labs\n2 mutual connections · 3h\n\n"Hi Rajesh, we both sell to small teams. Happy to swap notes."', open: MEMBER,
@@ -458,37 +456,35 @@ BB.sheet('menuAppSignOut', {
     { t: 'empty', icon: 'user-check', title: 'You\'re all caught up', text: 'New requests show here and in the bell. (Shown when no one is waiting.)' }
   ];
   var SENT = [
-    { t: 'card', icon: 'user', title: 'Priya Sharma', text: 'Founder, Saffron & Co · Seed\nJaipur · D2C food', open: MEMBER,
-      buttons: [ { label: 'Withdraw', style: 'secondary', open: 'toast:Request taken back' } ] },
+    { t: 'commMember', av: 'PS', name: 'Priya Sharma', headline: 'Founder, Saffron & Co · Seed', meta: 'Jaipur · D2C food', open: MEMBER,
+      pill: { label: 'Withdraw', style: 'plain', open: 'toast:Request taken back' } },
     { t: 'empty', icon: 'clock', title: 'No requests waiting', text: 'Ask members to connect from their page or the Members tab.' }
   ];
+  function friend(av, name, headline, meta) {
+    return { t: 'commMember', av: av, name: name, headline: headline, meta: meta, open: 'screen:communityMemberConnected',
+      pill: { label: 'Message', icon: 'message-circle', style: 'filled', open: 'screen:communityChatPriya' } };
+  }
   var CONNECTED = [
-    { t: 'card', icon: 'user', title: 'Dev Lal', text: 'Community lead, BossBuddy\nBengaluru · Community', open: 'screen:communityMemberConnected',
-      buttons: [ { label: 'Message', icon: 'message-circle', style: 'primary', open: 'screen:communityChatPriya' } ] },
-    { t: 'card', icon: 'user', title: 'Sahil Bhatt', text: 'Founder, Invoicely · Bootstrapped\nAhmedabad · SaaS', open: 'screen:communityMemberConnected',
-      buttons: [ { label: 'Message', icon: 'message-circle', style: 'primary', open: 'screen:communityChatPriya' } ] },
-    { t: 'card', icon: 'user', title: 'Asha Shah', text: 'Co-founder, Bright Bakes Ltd\nLondon · Food & drink', open: 'screen:communityMemberConnected',
-      buttons: [ { label: 'Message', icon: 'message-circle', style: 'primary', open: 'screen:communityChatPriya' } ] },
-    { t: 'card', icon: 'user', title: 'Tom Reid', text: 'Bright Bakes Ltd\nLondon · Food & drink', open: 'screen:communityMemberConnected',
-      buttons: [ { label: 'Message', icon: 'message-circle', style: 'primary', open: 'screen:communityChatPriya' } ] },
+    friend('DL', 'Dev Lal', 'Community lead, BossBuddy', 'Bengaluru · Community'),
+    friend('SB', 'Sahil Bhatt', 'Founder, Invoicely · Bootstrapped', 'Ahmedabad · SaaS'),
+    friend('AS', 'Asha Shah', 'Co-founder, Bright Bakes Ltd', 'London · Food & drink'),
+    friend('TR', 'Tom Reid', 'Bright Bakes Ltd', 'London · Food & drink'),
     { t: 'empty', icon: 'users', title: 'No connections yet', text: 'Connect with founders you\'d like to talk to. Once they accept, you can message each other.' }
   ];
   function membersTabs(sel) {
     return [ { t: 'segmented', items: ['Members', 'Requests (2)', 'Sent (1)', 'Connected (4)'], sel: sel || 0, bodies: [ MEMBERS_LIST, REQUESTS, SENT, CONNECTED ] } ];
   }
 
+  /* community_mode.dart: the app draws its own top bar (bar: false here, the commTop block on each tab) and its own
+     bottom bar Feed · Ranks · Post · Events · Members. */
   BB.screen('community', {
     title: 'Community',
-    actions: [
-      { icon: 'search', label: 'Search the community', open: 'screen:communitySearch' },
-      { icon: 'message-circle', label: 'Messages', open: 'screen:communityMessages' },
-      { icon: 'user-cog', label: 'My settings', open: 'screen:communitySettings' }
-    ],
+    bar: false,
     tabs: [
       { label: 'Feed', body: FEED },
       { label: 'Ranks', body: RANKS },
       { label: 'Events', body: EVENTS },
-      { label: 'Members', body: membersTabs(0) }
+      { label: 'Members', body: [ TOP(false), { t: 'gap' } ].concat(membersTabs(0)) }
     ],
     bottomBar: [
       { icon: 'newspaper', label: 'Feed', tab: 0 },
@@ -497,6 +493,16 @@ BB.sheet('menuAppSignOut', {
       { icon: 'calendar', label: 'Events', tab: 2 },
       { icon: 'users', label: 'Members', tab: 3 }
     ]
+  });
+
+  /* Events you host (openEventsHostMenu): the sheet behind the calendar-plus icon on the Events tab. */
+  BB.sheet('communityHostMenu', {
+    title: 'Events you host',
+    body: [ { t: 'rows', items: [
+      { icon: 'calendar-plus', title: 'Host an event', chevron: false, open: 'close+screen:communityHostEvent' },
+      { icon: 'calendar-check', title: 'Hosting', chevron: false, open: 'close+screen:communityHosting' },
+      { icon: 'calendar-sync', title: 'My calendars', chevron: false, open: 'close+screen:communityCalendars' }
+    ] } ]
   });
 
   /* The connect lists on their own (sections.js points here): the Members tab's own tabs, Requests first. */
@@ -517,7 +523,7 @@ BB.sheet('menuAppSignOut', {
       buttons: [
         { label: c.likes ? 'Like ' + c.likes : 'Like', icon: 'thumbs-up', style: 'quiet', flip: { label: 'Like ' + ((c.likes || 0) + 1), style: 'primary' } },
         { label: 'Reply', style: 'quiet', open: 'toast:Replying to ' + c.name.split(' · ')[0] },
-        { label: 'More for this comment', icon: 'ellipsis-vertical', style: 'quiet', open: c.mine ? 'sheet:communityCommentMenuMine' : 'sheet:communityCommentMenu' }
+        { label: '', icon: 'ellipsis-vertical', style: 'quiet', open: c.mine ? 'sheet:communityCommentMenuMine' : 'sheet:communityCommentMenu' }
       ] };
   }
   var C = {
@@ -1485,41 +1491,44 @@ BB.dialog('communityCalendarUnlink', {
 
 BB.screen('communitySettings', {
   title: 'My community settings',
+  /* Each part is its own white section on the grey band (CSection), its heading and lead inside it (_Heading). */
   body: [
     { t: 'card', avatar: 'RK', title: 'Rajesh Kumar', text: 'HOW MEMBERS SEE YOU\nFounder, Bright Bakes Ltd\nLondon · Food & drink\n\nChanges show here as you type.',
       buttons: [ { label: 'Choose a photo', icon: 'camera', style: 'secondary', open: 'toast:Your photo is up.' } ] },
     { t: 'text', text: 'A JPG or PNG, up to 5 MB.', muted: true },
-    { t: 'intro', title: 'Your profile', text: 'What every member sees about you.' },
-    { t: 'field', label: 'Your name', value: 'Rajesh Kumar' },
-    { t: 'field', label: 'Headline', value: 'Founder, Bright Bakes Ltd' },
-    { t: 'field', label: 'City', value: 'London' },
-    { t: 'field', label: 'Industry', value: 'Food & drink' },
-    { t: 'field', label: 'Where your business is', value: 'Making money', kind: 'select', open: 'popup:communityStage' },
-    { t: 'field', label: 'Website', value: 'brightbakes.co.uk', placeholder: 'yourbusiness.com' },
-    { t: 'field', label: 'LinkedIn', placeholder: 'linkedin.com/in/your-name' },
-    { t: 'field', label: 'About you', kind: 'area', value: 'Cakes and afternoon tea for cafés across London.', hint: '48 / 300' },
-    { t: 'rows', items: [
-      { icon: 'circle', title: 'Show when I\'m active', sub: 'Members see "Active now" while you\'re here. Never a last-seen time.', toggle: true, on: true },
-      { icon: 'building-2', title: 'Show my company', sub: 'Your company\'s name, what it does and team size, from your company record. Never its number or address.', toggle: true, on: true }
+    { t: 'card', title: 'Your profile', text: 'What every member sees about you.', body: [
+      { t: 'field', label: 'Your name', value: 'Rajesh Kumar' },
+      { t: 'field', label: 'Headline', value: 'Founder, Bright Bakes Ltd' },
+      { t: 'field', label: 'City', value: 'London' },
+      { t: 'field', label: 'Industry', value: 'Food & drink' },
+      { t: 'field', label: 'Where your business is', value: 'Making money', kind: 'select', open: 'popup:communityStage' },
+      { t: 'field', label: 'Website', value: 'brightbakes.co.uk', placeholder: 'yourbusiness.com' },
+      { t: 'field', label: 'LinkedIn', placeholder: 'linkedin.com/in/your-name' },
+      { t: 'field', label: 'About you', kind: 'area', value: 'Cakes and afternoon tea for cafés across London.', hint: '48 / 300' },
     ] },
-    { t: 'intro', title: 'Your cover', text: 'The wide picture at the top of your page.' },
-    { t: 'buttons', items: [
+    /* the three switches share one section (CSwitchRow: words, note, switch) */
+    { t: 'rows', items: [
+        { title: 'Show when I\'m active', sub: 'Members see "Active now" while you\'re here. Never a last-seen time.', toggle: true, on: true },
+        { title: 'Show my company', sub: 'Your company\'s name, what it does and team size, from your company record. Never its number or address.', toggle: true, on: true },
+        { title: 'Hide me from leaderboards', sub: 'You still earn points and your Rank. Your name is left off every board.', toggle: true, on: false }
+    ] },
+    { t: 'card', title: 'Your cover', text: 'The wide picture at the top of your page.', buttons: [
       { label: 'Choose a cover picture', style: 'secondary', open: 'toast:Your cover is up.' },
       { label: 'Take my cover off', style: 'quiet', open: 'toast:Your cover is off.' }
     ] },
-    { t: 'rows', items: [
-      { icon: 'bell', title: 'What you hear about', sub: 'In the bell and on your phone. Messages and mentions always reach the bell; turning them off only stops the phone. Nothing but messages reaches your phone between 10pm and 7am.', chevron: true, open: 'screen:communityNotify' }
+    /* _HearSection: the whole section is one tap, heading + lead and a chevron */
+    { t: 'card', title: 'What you hear about', text: 'In the bell and on your phone. Messages and mentions always reach the bell; turning them off only stops the phone. Nothing but messages reaches your phone between 10pm and 7am.', open: 'screen:communityNotify' },
+    { t: 'card', title: 'People you blocked', text: 'You don\'t see each other anywhere in the community.', body: [
+      { t: 'rows', items: [
+        { avatar: 'XX', title: 'Spam Seller', value: 'Unblock Spam Seller', open: 'toast:Unblock Spam Seller' }
+      ] },
+      { t: 'text', text: 'You haven\'t blocked anyone.', muted: true }
     ] },
-    { t: 'intro', title: 'People you blocked', text: 'You don\'t see each other anywhere in the community.' },
-    { t: 'rows', items: [
-      { avatar: 'XX', title: 'Spam Seller', value: 'Unblock Spam Seller', open: 'toast:Unblock Spam Seller' }
-    ] },
-    { t: 'text', text: 'You haven\'t blocked anyone.', muted: true },
-    { t: 'intro', title: 'Leave the community', text: 'Your profile and posts are hidden from everyone at once. Join again any time and they come back.' },
-    { t: 'button', label: 'Leave the community', style: 'danger', open: 'dialog:communityLeave' }
+    { t: 'card', title: 'Leave the community', text: 'Your profile and posts are hidden from everyone at once. Join again any time and they come back.',
+      buttons: [ { label: 'Leave the community', style: 'danger', open: 'dialog:communityLeave' } ] }
   ],
   footer: [
-    { label: 'Undo', style: 'quiet', open: 'toast:Undo' },
+    { label: 'Undo', style: 'secondary', open: 'toast:Undo' },
     { label: 'Save my profile', style: 'primary', open: 'toast:Your profile is saved.' }
   ]
 });

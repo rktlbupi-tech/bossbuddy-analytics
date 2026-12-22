@@ -1,0 +1,293 @@
+/* people blocks — theme variables only (light Dawn + dark Midnight) */
+/* Edge to edge: out of the page's 16 side padding, as the app's full-width panes are. */
+.pp-bleed{margin-left:calc(-1 * var(--pad));margin-right:calc(-1 * var(--pad))}
+.pp-round{flex:none;width:36px;height:36px;border-radius:999px;border:0;background:none;display:grid;place-items:center;color:var(--fg);cursor:pointer;padding:0;font:inherit}
+.pp-round svg{width:16px;height:16px}
+.pp-round:active{background:var(--pressRow)}
+.pp-round:disabled{color:var(--subtle);opacity:.5;cursor:default}
+
+/* ---- Calendar toolbar (_Toolbar phone: month + View pill, then the week strip or Today and arrows) ---- */
+.pp-caltb{padding:8px var(--pad);border-bottom:1px solid var(--edge);margin-bottom:0}
+.pp-caltop{display:flex;align-items:center;gap:8px}
+.pp-mon{flex:1;min-width:0;display:flex;align-items:center;gap:4px;border:0;background:none;padding:4px 0;font:inherit;color:var(--fg);text-align:left;cursor:pointer}
+.pp-mon span{font-size:15px;font-weight:500;line-height:1.3;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.pp-mon svg{flex:none;width:16px;height:16px;color:var(--muted)}
+div.pp-mon{cursor:default}
+.pp-viewpill{flex:none;display:inline-flex;align-items:center;gap:4px;min-height:36px;padding:0 8px 0 12px;border:0;border-radius:999px;background:var(--sunken);color:var(--fg);font:inherit;font-size:13px;font-weight:500;cursor:pointer}
+.pp-viewpill svg{width:16px;height:16px;color:var(--muted)}
+.pp-week{display:grid;grid-template-columns:repeat(7,1fr);margin-top:8px}
+.pp-wd{display:flex;flex-direction:column;align-items:center;gap:2px;margin:0 2px;padding:5px 0;border:0;border-radius:var(--rcard);background:none;font:inherit;color:var(--fg);cursor:pointer;transition:background .18s}
+.pp-wd .pp-wn{font-size:12px;line-height:1.4;color:var(--muted)}
+.pp-wd .pp-wnum{font-size:15px;font-weight:500;line-height:1.3}
+.pp-wd.today .pp-wnum{color:var(--brand)}
+.pp-wd i{width:5px;height:5px;border-radius:999px;margin-top:2px;background:transparent}
+.pp-wd i.has{background:var(--subtle)}
+.pp-wd.on{background:var(--brand)}
+.pp-wd.on .pp-wn,.pp-wd.on .pp-wnum{color:var(--onBrand)}
+.pp-wd.on i.has{background:var(--onBrand)}
+.pp-moves{display:flex;align-items:center;gap:4px;margin-top:8px}
+.pp-moves .btn{margin-right:4px}
+
+/* ---- Calendar day grid (time_grid.dart) ---- */
+.pp-cal{margin-bottom:-32px}
+.pp-calhead{display:flex;border-bottom:1px solid var(--edge)}
+.pp-railw{flex:none;width:60px}
+.pp-calhd{flex:1;min-width:0;border-left:1px solid var(--edge);padding:4px;display:flex;flex-direction:column;gap:4px}
+.pp-dn{font-size:12px;line-height:1.4;text-align:center;color:var(--muted)}
+.pp-dn.today{color:var(--brand)}
+.pp-pill{display:flex;align-items:center;gap:4px;min-height:24px;padding:0 4px;border:1px solid var(--edge);border-radius:var(--rc);font:inherit;font-size:12px;color:var(--fg);cursor:pointer;text-align:left;--tint:var(--chart1);background:color-mix(in srgb,var(--tint) 9%,var(--raised))}
+.pp-pill i{width:4px;align-self:stretch;margin:3px 0;border-radius:999px;background:var(--tint)}
+.pp-calwrap{position:relative}
+.pp-calscroll{height:520px;overflow-y:auto;overflow-x:hidden;-webkit-overflow-scrolling:touch;overscroll-behavior:contain}
+.pp-calgrid{--hh:48px;position:relative;display:flex}
+.pp-rail{flex:none;width:60px;position:relative}
+.pp-hl{position:absolute;right:8px;transform:translateY(-50%);font-size:12px;line-height:1;color:var(--fg);white-space:nowrap}
+.pp-hl.now{color:var(--danger);background:var(--surface);left:0;right:0;padding-right:8px;text-align:right;line-height:1.4;font-weight:500}
+.pp-daycol{flex:1;min-width:0;position:relative;border-left:1px solid var(--edge);
+  background-image:linear-gradient(to bottom,var(--edge) 1px,transparent 1px);background-size:100% var(--hh);background-repeat:repeat-y;cursor:cell}
+.pp-ev{--tint:var(--chart1);position:absolute;left:4px;right:4px;display:flex;flex-direction:column;align-items:stretch;gap:1px;padding:5px 12px;border:0;border-radius:var(--rcard);background:color-mix(in srgb,var(--tint) 9%,var(--raised));color:var(--fg);font:inherit;text-align:left;overflow:hidden;cursor:pointer;z-index:1}
+.pp-ev:active{filter:brightness(.97)}
+.pp-evt{display:flex;align-items:center;gap:8px;min-width:0}
+.pp-evt i,.pp-aev>i{flex:none;width:6px;height:6px;border-radius:999px;background:var(--tint)}
+.pp-evt b{font-size:13px;font-weight:500;line-height:1.4;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;min-width:0}
+.pp-evt em,.pp-evw{font-style:normal;font-size:12px;line-height:1.4;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.pp-evt em{flex:none}
+.pp-evw{padding-left:14px}
+.pp-sp{flex:1}
+.pp-mk{flex:none;width:14px;height:14px;color:var(--fg)}
+.pp-ev.short{padding-top:3px;padding-bottom:3px}
+.pp-busy{position:absolute;left:4px;right:4px;padding:4px 8px;border:1px solid var(--edge);border-radius:var(--rc);background:var(--sunken);font-size:12px;line-height:1.4;color:var(--fg);overflow:hidden}
+.pp-now{position:absolute;left:-3px;right:0;height:6px;display:flex;align-items:center;pointer-events:none;z-index:2}
+.pp-now i{flex:none;width:6px;height:6px;border-radius:999px;background:var(--danger)}
+.pp-now::after{content:"";flex:1;height:2px;background:var(--danger)}
+.pp-zoom{position:absolute;top:8px;right:8px;display:flex;background:var(--raised);border:1px solid var(--edge);border-radius:999px;box-shadow:0 1px 3px color-mix(in srgb,var(--fg) 10%,transparent);z-index:3}
+.pp-ev.chart1,.pp-aev.chart1,.pp-pill.chart1,.pp-dots i.chart1{--tint:var(--chart1)}.pp-ev.chart2,.pp-aev.chart2,.pp-pill.chart2,.pp-dots i.chart2{--tint:var(--chart2)}.pp-ev.chart3,.pp-aev.chart3,.pp-pill.chart3,.pp-dots i.chart3{--tint:var(--chart3)}.pp-ev.chart4,.pp-aev.chart4,.pp-pill.chart4,.pp-dots i.chart4{--tint:var(--chart4)}.pp-ev.chart5,.pp-aev.chart5,.pp-pill.chart5,.pp-dots i.chart5{--tint:var(--chart5)}.pp-ev.chart6,.pp-aev.chart6,.pp-pill.chart6,.pp-dots i.chart6{--tint:var(--chart6)}
+
+/* Layer chip (CalendarLayerChip): surface, a stronger edge, muted icon, caption words. */
+.pp-layer{display:inline-flex;align-items:center;gap:4px;max-width:100%;padding:4px;border:1px solid var(--edgeStrong);border-radius:var(--rc);background:var(--surface);font-size:12px;line-height:1.4;color:var(--fg)}
+.pp-layer.compact{padding:0 4px}
+.pp-layer svg{flex:none;width:14px;height:14px;color:var(--muted)}
+.pp-layer span{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+
+/* ---- Month grid (CalendarMonthGrid, phone dots) ---- */
+.pp-month{margin-bottom:-32px}
+.pp-mwd{display:grid;grid-template-columns:repeat(7,1fr);border-bottom:1px solid var(--edge)}
+.pp-mwd span{text-align:center;padding:4px 0;font-size:12px;line-height:1.4;color:var(--fg)}
+.pp-mbody{overflow-y:auto;overflow-x:hidden}
+.pp-mrow{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));height:72px}
+.pp-mc{display:flex;flex-direction:column;align-items:flex-start;gap:2px;padding:2px;border:0;border-left:1px solid var(--edge);border-bottom:1px solid var(--edge);background:none;font:inherit;color:var(--fg);text-align:left;min-width:0;overflow:hidden}
+.pp-mrow .pp-mc:first-child{border-left:0}
+button.pp-mc{cursor:pointer}
+button.pp-mc:active{background:var(--pressRow)}
+.pp-mn{width:24px;height:24px;border-radius:999px;display:grid;place-items:center;font-size:12px;line-height:1}
+.pp-mc.out .pp-mn{color:var(--muted)}
+.pp-mc.today .pp-mn{background:var(--brand);color:var(--onBrand)}
+.pp-dots{display:flex;flex-wrap:wrap;align-items:center;gap:2px;padding-left:2px}
+.pp-dots i{width:5px;height:5px;border-radius:999px;background:var(--tint)}
+.pp-dots i.muted{background:var(--muted)}
+.pp-more{font-size:11px;line-height:1.4;color:var(--fg);white-space:nowrap}
+
+/* ---- Agenda (CalendarAgenda, _AgendaDay, _AgendaEvent) and the month's day sheet ---- */
+.pp-aday{padding:12px var(--pad);border-top:1px solid var(--edge);display:flex;flex-direction:column;gap:8px}
+.pp-adt{font-size:13px;line-height:1.5;color:var(--fg)}
+.pp-adt.today{color:var(--brand)}
+.pp-aev{--tint:var(--chart1);display:flex;align-items:flex-start;gap:9px;width:100%;padding:12px 16px;border:0;border-radius:var(--rcard);background:color-mix(in srgb,var(--tint) 9%,var(--raised));color:var(--fg);font:inherit;text-align:left;cursor:pointer}
+.pp-aev:active{filter:brightness(.97)}
+.pp-aev>i{width:7px;height:7px;margin-top:6px}
+.pp-aw{flex:1;min-width:0;display:flex;flex-direction:column;gap:2px}
+.pp-aw b{font-size:13px;font-weight:500;line-height:1.5}
+.pp-aw em{font-style:normal;font-size:12px;line-height:1.4}
+.pp-aev .pp-mk{margin-top:3px}
+.pp-lrow{display:flex}
+.pp-amore{display:flex;justify-content:center;padding:var(--pad)}
+.pp-calevs{display:flex;flex-direction:column;gap:8px}
+.pp-none{margin:12px 0;font-size:13px;line-height:1.5}
+
+/* ---- Team list (design A, 2 Dec 2026) ---- */
+.pp-team{background:var(--raised)}
+.pp-tgh{padding:14px var(--pad) 6px;font-size:12px;line-height:1.4;letter-spacing:.8px;text-transform:uppercase;color:var(--muted)}
+.pp-trow{display:flex;align-items:center;gap:12px;width:100%;min-height:48px;padding:12px var(--pad);border:0;border-bottom:1px solid var(--edge);background:none;font:inherit;color:var(--fg);text-align:left}
+.pp-trow.tap{cursor:pointer}
+.pp-trow.tap:active{background:var(--pressRow)}
+.pp-tav{flex:none;position:relative;width:36px;height:36px;border-radius:999px;display:grid;place-items:center;background:var(--brandSubtle);color:var(--brand);font-size:12px;font-weight:500}
+.pp-tav i{position:absolute;right:-1px;bottom:-1px;width:12px;height:12px;border-radius:999px;border:2px solid var(--raised);box-sizing:border-box;background:var(--success)}
+.pp-tav i.warning{background:var(--warning)}.pp-tav i.danger{background:var(--danger)}.pp-tav i.neutral{background:var(--subtle)}.pp-tav i.info,.pp-tav i.brand{background:var(--info)}
+.pp-tw{flex:1;min-width:0;display:flex;flex-direction:column;gap:2px}
+.pp-tn{display:flex;align-items:center;gap:8px;min-width:0}
+.pp-tn b{font-size:13px;font-weight:500;line-height:1.5;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;min-width:0}
+.pp-tn .bd{padding:2px 8px;font-size:12px}
+.pp-tl{font-size:12px;line-height:1.4;color:var(--fg);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.pp-tx{white-space:normal;margin-top:2px}
+.pp-chev{flex:none;width:16px;height:16px;color:var(--subtle)}
+.pp-inv{border-bottom:0;color:var(--brand);font-size:13px;line-height:1.5}
+.pp-tplus{flex:none;width:36px;height:36px;border-radius:999px;display:grid;place-items:center;background:var(--brandSubtle);color:var(--brand)}
+.pp-tplus svg{width:16px;height:16px}
+.pp-seats{display:flex;align-items:center;gap:12px;padding-top:4px}
+.pp-bar{flex:1;height:6px;border-radius:999px;background:var(--edge);overflow:hidden}
+.pp-bar i{display:block;height:100%;border-radius:999px;background:var(--brand)}
+.pp-seats>span:last-child{flex:none;font-size:12px;font-weight:500;line-height:1.4;color:var(--fg)}
+
+/* ---- Slack messages (slack_message.dart: flat, no bubbles) ---- */
+.pp-slack{display:flex;flex-direction:column}
+.pp-smsg{display:flex;gap:8px;padding-top:4px}
+.pp-smsg.first{padding-top:12px}
+.pp-sface{flex:none;width:32px}
+.pp-sav{width:32px;height:32px;border-radius:999px;display:grid;place-items:center;background:var(--brandSubtle);color:var(--brand);font-size:12px;font-weight:500}
+.pp-sav.sm{width:24px;height:24px;font-size:10px;margin-right:4px}
+.pp-sbody{flex:1;min-width:0;display:flex;flex-direction:column}
+.pp-shead{display:flex;flex-wrap:wrap;align-items:baseline;gap:8px}
+.pp-shead b{font-size:13px;font-weight:500;line-height:1.5}
+.pp-shead span,.pp-ssmall{font-size:12px;line-height:1.4;color:var(--muted)}
+.pp-stext{font-size:13px;line-height:1.5;color:var(--fg);overflow-wrap:anywhere}
+.pp-sreacts{display:flex;flex-wrap:wrap;gap:4px;margin-top:8px}
+.pp-sreact{padding:2px 8px;border-radius:999px;border:1px solid var(--edge);background:var(--sunken);font-size:12px;line-height:1.4;cursor:pointer}
+.pp-sreact.mine{background:var(--brandSubtle);border-color:var(--brand);color:var(--brand)}
+.pp-sthread{display:flex;align-items:center;gap:0;min-height:48px;padding:0;border:0;background:none;font:inherit;text-align:left;cursor:pointer;margin-top:4px}
+.pp-sthread b{font-size:12px;font-weight:500;line-height:1.4;color:var(--brand);margin-right:8px}
+.pp-sthread>span:last-child{font-size:12px;line-height:1.4;color:var(--muted);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.pp-sday{display:flex;align-items:center;gap:12px;padding:12px 0}
+.pp-sday i,.pp-snew i{flex:1;height:1px;background:var(--edge)}
+.pp-sday span{font-size:12px;font-weight:500;line-height:1.4;color:var(--muted)}
+.pp-snew{display:flex;align-items:center;gap:8px;padding:8px 0}
+.pp-snew i{background:var(--brand)}
+.pp-snew span{font-size:12px;font-weight:500;line-height:1.4;color:var(--brand)}
+
+/* ---- Composer (design/composer.dart): round-ended box, + on the left, mic and send on the right ---- */
+.pp-cmp{display:flex;align-items:center;gap:4px;min-height:52px;padding:4px;border:1px solid var(--edge);border-radius:26px;background:var(--raised)}
+.pp-cadd{flex:none;width:44px;height:44px;border-radius:999px;border:0;background:none;display:grid;place-items:center;color:var(--muted);cursor:pointer;padding:0}
+.pp-cadd svg{width:20px;height:20px}
+.pp-cmp input{flex:1;min-width:0;border:0;outline:0;background:none;font:inherit;font-size:13px;color:var(--fg);padding:8px 4px}
+.pp-cmp input::placeholder{color:var(--subtle)}
+.pp-mic{width:44px;height:44px}
+.pp-send{flex:none;width:44px;height:44px;border-radius:999px;border:0;display:grid;place-items:center;background:var(--sunken);color:var(--subtle);padding:0;cursor:default}
+.pp-send svg{width:16px;height:16px}
+.pp-send.on{background:var(--brand);color:var(--onBrand);cursor:pointer}
+
+/* ---- HR: profile head, fact tiles, count tiles ---- */
+.pp-prof{display:flex;align-items:center;gap:16px}
+.pp-pav{flex:none;width:64px;height:64px;border-radius:999px;display:grid;place-items:center;background:var(--brandSubtle);color:var(--brandOn);font-size:20px;font-weight:500}
+.pp-pw{display:flex;flex-direction:column;align-items:flex-start;gap:4px;min-width:0}
+.pp-pn{font-size:20px;font-weight:500;line-height:1.3;letter-spacing:-.015em}
+.pp-facts{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-top:16px}
+.pp-fact{display:flex;flex-direction:column;align-items:flex-start;gap:12px;padding:14px;border:1px solid var(--edge);border-radius:var(--rcard);background:var(--raised);min-width:0}
+.pp-fact.wide{grid-column:1 / -1;flex-direction:row;align-items:center}
+.pp-fi{--tint:var(--brand);flex:none;width:36px;height:36px;border-radius:var(--rc);display:grid;place-items:center;background:color-mix(in srgb,var(--tint) 14%,var(--raised));color:var(--tint)}
+.pp-fi svg{width:16px;height:16px}
+.pp-fi.success{--tint:var(--successText)}.pp-fi.warning{--tint:var(--warning)}.pp-fi.info{--tint:var(--info)}.pp-fi.danger{--tint:var(--danger)}
+.pp-fw{display:flex;flex-direction:column;gap:2px;min-width:0}
+.pp-fl{font-size:12px;line-height:1.4;color:var(--fg)}
+.pp-fv{font-size:13px;font-weight:500;line-height:1.5;color:var(--fg);overflow-wrap:anywhere}
+.pp-fv.none{color:var(--muted);font-weight:300}
+.pp-counts{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.pp-count{display:flex;flex-direction:column;gap:4px;padding:12px 16px;border-radius:var(--rcard);background:var(--brandSubtle);color:var(--fg)}
+.pp-count.success{background:var(--successSubtle)}.pp-count.warning{background:var(--warningSubtle)}.pp-count.info{background:var(--infoSubtle)}
+.pp-count span{font-size:12px;line-height:1.4}
+.pp-count b{font-size:15px;font-weight:500;line-height:1.3}
+
+/* ---- Roles level table (_LevelTable) ---- */
+.pp-lkey{display:flex;flex-wrap:wrap;gap:4px 12px;margin-bottom:12px}
+.pp-lkey span{display:inline-flex;align-items:center;gap:4px;font-size:12px;line-height:1.4;color:var(--fg)}
+.pp-lkey svg{width:14px;height:14px}
+.pp-lcard{border:1px solid var(--edge);border-radius:var(--rcard);background:var(--raised);overflow:hidden}
+.pp-lrow{display:flex;align-items:center;padding-left:14px}
+.pp-lcard .pp-lrow+.pp-lrow{border-top:1px solid var(--edge)}
+.pp-lrow>span:first-child{flex:1;min-width:0;font-size:13px;line-height:1.5}
+.pp-lrow.head{padding-top:8px;padding-bottom:8px}
+.pp-lrow.head span{flex:none;width:64px;text-align:center;font-size:12px;line-height:1.4;color:var(--muted)}
+.pp-lrow.head span:first-child{flex:1;width:auto;text-align:left;font-size:12px}
+.pp-ldot,.pp-lno{flex:none;width:64px;height:48px;display:grid;place-items:center;border:0;background:none;padding:0;color:var(--subtle)}
+.pp-lno svg{width:16px;height:16px}
+.pp-ldot{cursor:pointer}
+.pp-ldot:disabled{cursor:default}
+.pp-ldot i{width:20px;height:20px;border-radius:999px;box-sizing:border-box;border:1.5px solid var(--edgeStrong);transition:border .15s}
+.pp-ldot.on i{border:5px solid var(--brand)}
+.pp-ldot.on.none i{border-color:var(--muted)}
+
+/* ---- Zoom: the switch with a small Start now beside it ---- */
+.pp-segline{display:flex;align-items:center;gap:8px}
+.pp-segline .pp-segflex{flex:1;min-width:0;margin:0}
+.btn.pp-sm{height:32px;padding:0 12px}
+
+/* ---- An event opened (event_details.dart) ---- */
+.pp-evact{display:flex;align-items:center;gap:0;margin-bottom:16px}
+.pp-evsq{width:14px;height:14px;border-radius:var(--rc);background:var(--tint,var(--chart1))}
+.pp-evsq.chart1{--tint:var(--chart1)}.pp-evsq.chart2{--tint:var(--chart2)}.pp-evsq.chart3{--tint:var(--chart3)}.pp-evsq.chart4{--tint:var(--chart4)}.pp-evsq.chart5{--tint:var(--chart5)}.pp-evsq.chart6{--tint:var(--chart6)}
+.pp-ghost{width:48px;height:48px}
+.pp-ghost.done{color:var(--successText)}
+.pp-evwhen{display:flex;flex-direction:column;font-size:13px;line-height:1.5;margin-bottom:16px}
+.pp-evwhen b{font-weight:500}
+.pp-evrep{display:flex;align-items:center;gap:4px}
+.pp-evrep svg{width:16px;height:16px;color:var(--muted)}
+.pp-evcopy{display:flex;flex-direction:column}
+.pp-evcr{display:flex;align-items:center;gap:8px}
+.pp-evcl{font-size:12px;line-height:1.4;color:var(--muted)}
+.pp-evcv{flex:1;font-size:12px;font-weight:500;line-height:1.4}
+.pp-evcr .pp-ghost{width:40px;height:40px;color:var(--muted)}
+.pp-evwhere{display:flex;align-items:flex-start;gap:8px;width:100%;padding:0;border:0;background:none;font:inherit;text-align:left;cursor:pointer;margin-bottom:16px}
+.pp-evwhere svg{flex:none;width:16px;height:16px;margin-top:3px;color:var(--muted)}
+.pp-evwhere span{font-size:13px;line-height:1.5;color:var(--brand)}
+.pp-evguests{display:flex;flex-direction:column;gap:8px}
+.pp-evgt{font-size:13px;line-height:1.5;color:var(--fg)}
+.pp-evg{display:flex;align-items:center;gap:8px}
+.pp-evga{flex:none;position:relative;width:32px;height:32px;border-radius:999px;display:grid;place-items:center;background:var(--sunken);color:var(--fg);font-size:12px}
+.pp-evga i{position:absolute;right:-3px;bottom:-3px;width:16px;height:16px;border-radius:999px;display:grid;place-items:center;border:1px solid var(--overlay);box-sizing:border-box;background:var(--sunken);color:var(--muted)}
+.pp-evga i.yes{background:var(--successSubtle);color:var(--successText)}.pp-evga i.no{background:var(--dangerSubtle);color:var(--danger)}.pp-evga i.maybe{background:var(--warningSubtle);color:var(--warning)}
+.pp-evga i svg{width:10px;height:10px}
+.pp-evgw{display:flex;flex-direction:column;min-width:0}
+.pp-evgw span{font-size:13px;line-height:1.5}
+.pp-evgw em{font-style:normal;font-size:12px;line-height:1.4}
+.pp-evdl{margin-top:16px;display:flex;flex-wrap:wrap;gap:4px 12px;font-size:12px;line-height:1.4;color:var(--fg)}
+.pp-evdl span{display:inline-flex;align-items:center;gap:4px}
+.pp-evdl i{width:5px;height:5px;border-radius:999px;background:var(--tint,var(--chart1))}
+.pp-evdl i.chart1{--tint:var(--chart1)}.pp-evdl i.chart2{--tint:var(--chart2)}.pp-evdl i.chart3{--tint:var(--chart3)}.pp-evdl i.chart4{--tint:var(--chart4)}
+.pp-evdl svg{width:14px;height:14px;color:var(--muted)}
+.pp-evgoing{margin:16px calc(-1 * var(--pad)) 0;padding:16px var(--pad) 0;border-top:1px solid var(--edge)}
+.pp-evgl{display:flex;flex-wrap:wrap;align-items:center;gap:8px}
+.pp-evgl b{font-size:13px;font-weight:500;line-height:1.5;margin-right:4px}
+.pp-evtell{display:flex;align-items:center;gap:0;width:100%;min-height:48px;padding:0;border:0;background:none;font:inherit;font-size:13px;color:var(--fg);text-align:left;cursor:pointer}
+.pp-evtell i{flex:none;width:48px;height:48px;display:grid;place-items:center}
+.pp-evtell i svg{width:18px;height:18px;padding:1px;border:1px solid var(--edgeStrong);border-radius:4px;color:transparent;box-sizing:border-box}
+.pp-evtell.on i svg{background:var(--brand);border-color:var(--brand);color:var(--onBrand)}
+
+/* ---- The calendar panel: mini month and the calendar ticks (_MiniMonth, _Tick) ---- */
+.pp-minih{display:flex;align-items:center;gap:4px;margin-bottom:4px}
+.pp-minih span{flex:1;font-size:13px;font-weight:500;line-height:1.4}
+.pp-minig{display:grid;grid-template-columns:repeat(7,minmax(0,1fr))}
+.pp-miniw{text-align:center;font-size:11px;line-height:1.4;color:var(--fg);padding:2px 0}
+.pp-minid{height:48px;display:grid;place-items:center;border:0;background:none;padding:0;font:inherit;color:var(--fg);cursor:pointer}
+.pp-minid span{width:24px;height:24px;border-radius:999px;display:grid;place-items:center;font-size:12px;line-height:1}
+.pp-minid.out span{color:var(--muted)}
+.pp-minid.on span{background:var(--brandSubtle)}
+.pp-minid.today span{background:var(--brand);color:var(--onBrand)}
+.pp-tickt{font-size:13px;font-weight:500;line-height:1.4;margin-bottom:4px}
+.pp-tickd{height:1px;background:var(--edge);margin:4px 0}
+.pp-tickc{flex:none;width:12px;height:12px;border-radius:999px;margin-right:8px;background:var(--tint)}
+.pp-tickc.chart1{--tint:var(--chart1)}.pp-tickc.chart2{--tint:var(--chart2)}.pp-tickc.chart3{--tint:var(--chart3)}.pp-tickc.chart4{--tint:var(--chart4)}.pp-tickc.chart5{--tint:var(--chart5)}.pp-tickc.chart6{--tint:var(--chart6)}
+
+.pp-phead{display:flex;align-items:center;gap:12px}
+.pp-tav.lg{width:44px;height:44px;font-size:13px}
+.pp-phl{font-size:13px;line-height:1.5}
+.pp-pbs{display:flex;flex-wrap:wrap;gap:4px 8px;margin-top:4px}
+.pp-pbs .bd{padding:2px 8px;font-size:12px}
+
+/* ---- The Slack page list (slack_screen.dart, phone) ---- */
+.pp-shd{display:flex;flex-direction:column;gap:8px}
+.pp-shw{display:flex;align-items:center;gap:8px}
+.pp-shw b{font-size:13px;font-weight:500;line-height:1.5}
+.pp-shme{display:flex;align-items:center;gap:8px;font-size:13px;line-height:1.5;color:var(--muted)}
+.pp-shme .pp-sav.sm{margin-right:0}
+.pp-ssh{display:flex;align-items:center;gap:4px;width:100%;min-height:48px;padding:0;border:0;background:none;font:inherit;font-size:13px;font-weight:500;line-height:1.4;color:var(--muted);text-align:left;cursor:pointer}
+.pp-ssh svg{width:16px;height:16px;transition:transform .2s}
+.pp-ssec.shut .pp-ssh svg{transform:rotate(-90deg)}
+.pp-ssec.shut .pp-ssr{display:none}
+.pp-scv{display:flex;align-items:center;gap:8px;width:100%;min-height:48px;margin-bottom:8px;padding:8px 14px;border:1px solid var(--edge);border-radius:var(--rcard);background:var(--raised);font:inherit;color:var(--fg);text-align:left;cursor:pointer}
+.pp-scv:active{background:var(--pressCard)}
+.pp-scl{flex:none;width:24px;display:grid;place-items:center;color:var(--muted)}
+.pp-scl svg{width:16px;height:16px}
+.pp-scl .pp-sav.sm{margin:0}
+.pp-scn{flex:1;min-width:0;font-size:13px;line-height:1.5;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.pp-scv.unread .pp-scn{font-weight:500}
+.pp-scb{flex:none;padding:1px 8px;border-radius:999px;background:var(--brand);color:var(--onBrand);font-size:12px;font-weight:500;line-height:1.4}
+.pp-smore{display:inline-flex;align-items:center;height:36px;padding:0 12px;border:0;border-radius:var(--rc);background:none;font:inherit;font-size:13px;color:var(--fg);cursor:pointer}
+.pp-smore:active{background:var(--pressRow)}
+.pp-snote{margin:0;padding:12px;font-size:12px;line-height:1.4;color:var(--muted)}

@@ -38,13 +38,27 @@
     return '<svg class="' + (cls || '') + '" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">' + n + '</svg>';
   }
   function h(tag, cls, html) { var el = document.createElement(tag); if (cls) el.className = cls; if (html != null) el.innerHTML = html; return el; }
+  /* Tone words -> a class that paints words in that tone (tn-success, tn-danger, ...). */
+  function tn(t) { return t ? ' tn-' + esc(t) : ''; }
+  /* Tinted ground for a tone (stat ground, card tint, verdict box). */
+  var GROUND = { success: 'var(--successSubtle)', warning: 'var(--warningSubtle)', danger: 'var(--dangerSubtle)', info: 'var(--brandSubtle)', brand: 'var(--brandSubtle)', neutral: 'var(--sunken)', 'true': 'var(--brandSubtle)' };
+  /* Progress ring (journey_strip.dart _StepRing / CircularProgressIndicator): brand arc on an edgeStrong track. */
+  function ring(v, size, stroke, inner) {
+    var r = (size - stroke) / 2, c = 2 * Math.PI * r, p = Math.max(0, Math.min(1, +v || 0));
+    return '<span class="ring" style="width:' + size + 'px;height:' + size + 'px"><svg viewBox="0 0 ' + size + ' ' + size + '" aria-hidden="true"><circle cx="' + size / 2 + '" cy="' + size / 2 + '" r="' + r + '" fill="none" stroke="var(--edgeStrong)" stroke-width="' + stroke + '"/><circle cx="' + size / 2 + '" cy="' + size / 2 + '" r="' + r + '" fill="none" stroke="var(--brand)" stroke-width="' + stroke + '" stroke-linecap="round" stroke-dasharray="' + (c * p) + ' ' + c + '" transform="rotate(-90 ' + size / 2 + ' ' + size / 2 + ')"/></svg>' + (inner ? '<b>' + esc(inner) + '</b>' : '') + '</span>';
+  }
   var ph, stackEl, toastEl;
   var base = null;          // home layer
   var entries = [];         // things open above home: {type, el, ...}
   var busy = false;
 
   function toast(t) {
-    toastEl.textContent = t; toastEl.className = 'on';
+    // toast.dart CToast: brandEmphasis pill, circleCheck 16, the words, a quiet x.
+    toastEl.innerHTML = ic(/^(could not|couldn|something went wrong|failed)/i.test(t) ? 'circle-alert' : 'circle-check', 'tk') + '<span>' + esc(t) + '</span>' + ic('x', 'tx');
+    // The toast rises above a pinned footer or bottom bar (CToastHost lift), else sits 16 above the foot.
+    var tl = topLayer(), dock = tl && tl.querySelector ? tl.querySelector('.foot, .bnav') : null;
+    toastEl.style.bottom = dock && dock.offsetHeight ? (dock.offsetHeight + 12) + 'px' : '';
+    toastEl.className = 'on';
     clearTimeout(toast.t); toast.t = setTimeout(function () { toastEl.className = ''; }, 2000);
   }
 
@@ -67,6 +81,7 @@
       case 'dialog': return openDialog(arg);
       case 'popup': return openPopup(arg);
       case 'tab': return switchTab(+arg);
+      case 'theme': return window.BB_THEME ? BB_THEME.set(arg, lastTap) : toast('Dark mode is not in the preview yet');
       case 'replace': return replaceTop(arg);
       case 'video': return openVideo(arg);
       case 'toast': return toast(arg);
@@ -83,38 +98,49 @@
     }
   }
 
-  function historyPush() { try { history.pushState({ n: entries.length }, ''); } catch (e) {} }
-  function goBack() { if (entries.length) history.back(); }
+  /* Phone/browser back. While anything is open, history holds ONE extra "guard" step on top of the
+     home step. The phone back pops the guard: the shell closes the top layer and puts the guard back if
+     more is still open. The shell's own back taps (bar arrow, X, swipe, Cancel) close directly, and
+     the guard is taken off once nothing is open. So back works however deep the stack is (browsers keep
+     only ~50 history steps), one tap is always one step, and Back at Home leaves the app as usual. */
+  var guarded = false, unguarding = false, unguardT = null;
+  function historyPush() {
+    if (guarded || unguarding) return;
+    try { history.pushState({ bb: 1 }, ''); guarded = true; } catch (e) {}
+  }
+  function settle() {
+    if (entries.length || !guarded || unguarding) return;
+    unguarding = true; guarded = false;
+    clearTimeout(unguardT); unguardT = setTimeout(function () { if (unguarding) { unguarding = false; if (entries.length) historyPush(); } }, 800);
+    try { history.back(); } catch (e) { unguarding = false; }
+  }
+  window.addEventListener('popstate', function (ev) {
+    var onGuard = !!(ev.state && ev.state.bb === 1);
+    if (unguarding) { unguarding = false; clearTimeout(unguardT); guarded = onGuard; if (entries.length) historyPush(); return; }
+    if (onGuard) { guarded = true; return; }      // the forward button: nothing to reopen
+    guarded = false;
+    if (entries.length) { closeEntry(entries[entries.length - 1], true); if (entries.length) historyPush(); }
+  });
+  function goBack() { closeTop(); }
   function goHome() {
     if (!entries.length) return;
-    var n = entries.length;
-    // Close everything now (only the top one animates), then rewind history. Browsers keep ~50 history
-    // steps, so the stack must not depend on history to empty.
-    for (var i = 0; i < n - 1; i++) { var e = entries.shift(); remove(e); }
+    // Close everything now; only the top one animates.
+    while (entries.length > 1) remove(entries.shift());
     closeEntry(entries[0], true);
-    try { history.go(-Math.min(n, Math.max(1, history.length - 1))); } catch (x) {}
   }
-  var skipPop = 0;
-  window.addEventListener('popstate', function (ev) {
-    var want = ev.state && typeof ev.state.n === 'number' ? ev.state.n : 0;
-    if (skipPop > 0) { skipPop = 0; }
-    while (entries.length > want) closeEntry(entries[entries.length - 1], true);
-  });
   function closeTop(then) {
     if (!entries.length) { if (then) then(); return; }
-    if (then) afterPop = then;
-    history.back();
+    closeEntry(entries[entries.length - 1], true, then);
   }
-  var afterPop = null;
 
   function remove(e) { if (e.el && e.el.parentNode) e.el.parentNode.removeChild(e.el); if (e.scrim && e.scrim.parentNode) e.scrim.parentNode.removeChild(e.scrim); }
 
   function topLayer() { for (var i = entries.length - 1; i >= 0; i--) if (entries[i].type === 'page') return entries[i].el; return base; }
 
-  function closeEntry(e, animate) {
+  function closeEntry(e, animate, then) {
     var idx = entries.indexOf(e); if (idx < 0) return;
     entries.splice(idx, 1);
-    var done = function () { remove(e); var f = afterPop; afterPop = null; if (f) setTimeout(f, 30); };
+    var done = function () { remove(e); if (then) setTimeout(then, 30); setTimeout(settle, 90); };
     if (e.type === 'page') {
       var under = topLayer();
       if (under) { under.classList.remove('under'); under.style.transform = ''; under.style.filter = ''; }
@@ -202,21 +228,31 @@
     requestAnimationFrame(function () { el.classList.add('on'); scrim.classList.add('on'); });
   }
 
+  function drawerFirst(fn) { var t = entries[entries.length - 1]; if (t && t.type === 'drawer') { closeTop(fn); return true; } return false; }
   function openSheet(id, def) {
     var d = def || SHEETS[id];
     if (!d) { toast('This screen is not in the preview yet'); return; }
-    var scrim = h('div', 'scrim'), el = h('div', 'sheet' + (d.full ? ' full' : ''));
+    if (drawerFirst(function () { openSheet(id, def); })) return;
+    /* sheet.dart: a sheet with a body wears CereberaSheet's titled chrome (handle, heading 15 with a
+       round sunken close, a hairline); a sheet that is only words and buttons is the confirm sheet
+       (confirm_sheet.dart / sign_out_sheet.dart: handle and close, title 20, body, full-width buttons). */
+    var confirm = !(d.body && d.body.length) && !d.full;
+    var scrim = h('div', 'scrim'), el = h('div', 'sheet' + (d.full ? ' full' : '') + (confirm ? ' cf' : ''));
     el.setAttribute('role', 'dialog'); el.setAttribute('aria-modal', 'true');
-    var head = '<div class="hdl"><i></i></div>';
-    if (d.title || d.text) head += '<div class="sh"><div class="st">' + (d.title ? '<h3>' + esc(d.title) + '</h3>' : '') + (d.text ? '<p>' + para(d.text) + '</p>' : '') + '</div><button class="ib" data-close aria-label="Close">' + ic('x') + '</button></div>';
+    var head = '<div class="hdl"><i></i></div>', close = '<button class="ib sx" data-close aria-label="Close">' + ic('x') + '</button>';
+    if (confirm) head += close + ((d.title || d.text) ? '<div class="sh"><div class="st">' + (d.title ? '<h3>' + esc(d.title) + '</h3>' : '') + (d.text ? '<p>' + para(d.text) + '</p>' : '') + '</div></div>' : '');
+    else if (d.title) head += '<div class="sh"><div class="st"><h3>' + esc(d.title) + '</h3></div>' + close + '</div>';
+    else head += close;
     el.innerHTML = head;
-    var body = h('div', 'sb'); blocks(body, d.body || [], ctx(el)); el.appendChild(body);
+    var body = h('div', 'sb');
+    if (!confirm && d.text) body.appendChild(h('p', 'blk txt lead', para(d.text)));
+    blocks(body, d.body || [], ctx(el)); el.appendChild(body);
     if (d.actions && d.actions.length) {
-      var a = h('div', 'sa');
+      var a = h('div', 'sa' + (d.actionsRow ? ' ' + esc(d.actionsRow) : ''));   // actionsRow: 'spread' (Back left, Next right) | 'split' (two halves)
       d.actions.forEach(function (b) { a.appendChild(button(b)); });
       el.appendChild(a);
     }
-    if (!d.body || !d.body.length) body.style.display = 'none';
+    if (!body.firstChild) body.style.display = 'none';
     ph.appendChild(scrim); ph.appendChild(el);
     var e = { type: 'sheet', el: el, scrim: scrim };
     entries.push(e); historyPush();
@@ -230,6 +266,7 @@
   function openDialog(id) {
     var d = DIALOGS[id];
     if (!d) { toast('This screen is not in the preview yet'); return; }
+    if (drawerFirst(function () { openDialog(id); })) return;
     var scrim = h('div', 'scrim dl'), el = h('div', 'dlg');
     el.setAttribute('role', 'alertdialog');
     el.innerHTML = (d.title ? '<h3>' + esc(d.title) + '</h3>' : '') + (d.text ? '<p>' + para(d.text) + '</p>' : '');
@@ -340,24 +377,48 @@
   /* ---------- rendering a screen ---------- */
   function ctx(root) { return { root: root }; }
   function renderScreen(id, d, inDrawer) {
-    var el = h('div', 'pg'); el.dataset.id = id;
-    var bar = h('div', 'bar');
-    var back = h('button', 'ib', ic(inDrawer ? 'x' : 'chevron-left')); back.setAttribute('aria-label', inDrawer ? 'Close' : 'Back');
+    var el = h('div', 'pg' + (d.page === 'raised' ? ' raised' : '')); el.dataset.id = id;
+    /* A pushed page is drawn as the app's phone header (collapsing_header.dart, back_to_chat.dart,
+       talk_module.dart): a pinned 56pt bar with the back arrow (arrowLeft 20, fgMuted) and the
+       "Talk to CAI" pill, actions on the right; the page's own name sits UNDER the bar and scrolls
+       away (eyebrow = hub in small capitals, then the heading). The home layer and the drawer keep
+       the title in the bar. */
+    var pushed = !inDrawer;
+    var bar = h('div', 'bar' + (pushed ? ' app' : ''));
+    var back = h('button', 'ib' + (pushed ? ' back' : ''), ic(inDrawer ? 'x' : 'arrow-left')); back.setAttribute('aria-label', inDrawer ? 'Close' : 'Back');
     back.addEventListener('click', function () { goBack(); });
     bar.appendChild(back);
-    var bt = h('div', 'bt', (d.hub ? '<span class="hub">' + esc(d.hub) + '</span>' : '') + (d.large ? '' : '<span class="tt">' + esc(d.title || '') + '</span>'));
-    bar.appendChild(bt);
-    (d.actions || []).forEach(function (a) {
+    var acts = d.actions || [];
+    var caiAct = acts.filter(function (a) { return /^talk to cai$/i.test(a.label || ''); })[0];
+    if (pushed && d.cai !== false) {
+      var cai = h('button', 'cai', '<img src="a/6cc77280ab2d1bd7b57b211fdf04bbd5.svg" alt=""><span>Talk to CAI</span>');
+      cai.type = 'button';
+      cai.addEventListener('click', function (ev) { ev.stopPropagation(); run(caiAct ? caiAct.open : 'chat'); });
+      bar.appendChild(cai);
+      bar.appendChild(h('div', 'bt'));
+    } else {
+      bar.appendChild(h('div', 'bt', (d.hub ? '<span class="hub">' + esc(d.hub) + '</span>' : '') + (d.large ? '' : '<span class="tt">' + esc(d.title || '') + '</span>')));
+    }
+    acts.forEach(function (a) {
+      if (pushed && a === caiAct && d.cai !== false) return;
       var b = h('button', 'ib', ic(a.icon || 'ellipsis')); b.setAttribute('aria-label', a.label || '');
       b.addEventListener('click', function () { run(a.open); }); bar.appendChild(b);
     });
+    if (d.bar === false) bar.style.display = 'none';   // the page draws its own header (Home)
     el.appendChild(bar);
+    var head = function (title) {
+      if (!pushed) return d.large ? h('h1', 'lt', esc(title)) : null;
+      if (!title && !d.hub) return null;
+      return h('div', 'phd' + (d.large ? ' large' : ''), (d.hub ? '<div class="eb">' + esc(d.hub) + '</div>' : '') + (title ? '<h1 class="pt">' + esc(title) + '</h1>' : ''));
+    };
+    var fixedHead = pushed && ((d.tabs && d.tabs.length && !d.bottomBar) || d.search);
+    if (fixedHead) { var fh0 = head(d.title); if (fh0) { fh0.classList.add('fixed'); el.appendChild(fh0); } }
     if (d.search) { var sw = h('div', 'searchwrap'); sw.appendChild(searchBox(d.search)); el.appendChild(sw); }
     var sc = h('div', 'sc');
     if (d.tabs && d.tabs.length && d.bottomBar) {
       // The app's own bottom bar (e.g. Community: Feed, Ranks, Post, Events, Members): tabs live at the foot.
       var nav = h('nav', 'bnav');
-      var showTab = function (i) { sc.innerHTML = ''; if (d.large) sc.appendChild(h('h1', 'lt', esc(d.tabs[i].title || d.title))); var tb2 = h('div', 'tbody'); blocks(tb2, d.tabs[i].body || [], ctx(el)); sc.appendChild(tb2); sc.scrollTop = 0; var tt2 = bar.querySelector('.tt'); if (tt2 && d.tabs[i].title) tt2.textContent = d.tabs[i].title; };
+      var showTab = function (i) { sc.innerHTML = ''; var hd2 = head(d.tabs[i].title || d.title); if (hd2) sc.appendChild(hd2); var tb2 = h('div', 'tbody'); blocks(tb2, d.tabs[i].body || [], ctx(el)); sc.appendChild(tb2); sc.scrollTop = 0; var tt2 = bar.querySelector('.tt'); if (tt2 && d.tabs[i].title) tt2.textContent = d.tabs[i].title; };
       d.bottomBar.forEach(function (it) {
         var nb = h('button', 'bn' + (it.primary ? ' pri' : '') + (it.tab === (d.tab || 0) ? ' on' : ''), (it.primary ? '<span class="bpi">' + ic(it.icon || 'plus') + '</span>' : ic(it.icon || 'circle')) + '<span>' + esc(it.label) + '</span>');
         nb.type = 'button';
@@ -375,7 +436,7 @@
       var w3 = h('div', ''); w3.appendChild(el); return w3;
     } else if (d.tabs && d.tabs.length) {
       var tabs = h('div', 'tabs'), ink = h('i', 'ink');
-      var bodyFor = function (i) { sc.innerHTML = ''; if (d.large) sc.appendChild(h('h1', 'lt', esc(d.title))); var tb = h('div', 'tbody'); blocks(tb, d.tabs[i].body || [], ctx(el)); sc.appendChild(tb); sc.scrollTop = 0; };
+      var bodyFor = function (i) { sc.innerHTML = ''; if (!fixedHead) { var hd1 = head(d.title); if (hd1) sc.appendChild(hd1); } var tb = h('div', 'tbody'); blocks(tb, d.tabs[i].body || [], ctx(el)); sc.appendChild(tb); sc.scrollTop = 0; };
       d.tabs.forEach(function (t, i) {
         var b = h('button', 'tab' + (i === (d.tab || 0) ? ' on' : ''), esc(t.label));
         b.addEventListener('click', function () { tabs.querySelectorAll('.tab').forEach(function (x) { x.classList.remove('on'); }); b.classList.add('on'); place(); bodyFor(i); });
@@ -387,7 +448,7 @@
       setTimeout(place, 50); setTimeout(place, 420);
       bodyFor(d.tab || 0);
     } else {
-      if (d.large) sc.appendChild(h('h1', 'lt', esc(d.title)));
+      if (!fixedHead) { var hd0 = head(d.title); if (hd0) sc.appendChild(hd0); }
       blocks(sc, d.body || [], ctx(el));
     }
     el.appendChild(sc);
@@ -413,15 +474,20 @@
     return s;
   }
   function badge(b) { return b ? '<span class="bd ' + esc(b.tone || '') + '">' + esc(b.label) + '</span>' : ''; }
+  /* CButton classes and inside. size:'sm' / inline:true = natural width even in a row; round:true = CRoundIconButton
+     (44, outlined; primary = filled); no label = icon only; iconAfter puts the glyph after the words. */
+  function btnCls(x, b) { return 'btn ' + (x.style || 'secondary') + (b.expand ? ' expand' : '') + (b.hero ? ' hero' : '') + (b.round ? ' round' : '') + (b.size === 'sm' || b.inline ? ' sm' : '') + (x.label ? '' : ' icon-only'); }
+  function btnHtml(x, b) { var g = x.icon ? ic(x.icon) : '', w = x.label ? '<span>' + esc(x.label) + '</span>' : ''; return b.iconAfter ? w + g : g + w; }
   function button(b) {
-    var el = h('button', 'btn ' + (b.style || 'secondary'), (b.icon ? ic(b.icon) : '') + '<span>' + esc(b.label) + '</span>');
+    var el = h('button', btnCls(b, b), btnHtml(b, b));
     el.type = 'button';
+    if (b.tooltip || !b.label) { el.setAttribute('aria-label', b.tooltip || b.icon || 'More'); if (b.tooltip) el.title = b.tooltip; }
     if (b.disabled) { el.disabled = true; el.classList.add('off'); return el; }   // the app's greyed-out button (e.g. "Schedule it" before a time is picked)
     holdable(el, b.hold);
     if (b.flip) {
       // A button that changes in place (Follow -> Following, Like -> Liked, I'm going -> Going): each tap swaps state.
       var on = !!b.on, a = { label: b.label, style: b.style || 'secondary', icon: b.icon, open: b.open }, z = b.flip;
-      var paint = function () { var x = on ? { label: z.label || a.label, style: z.style || a.style, icon: z.icon === undefined ? a.icon : z.icon } : a; el.className = 'btn ' + x.style; el.innerHTML = (x.icon ? ic(x.icon) : '') + '<span>' + esc(x.label) + '</span>'; };
+      var paint = function () { var x = on ? { label: z.label || a.label, style: z.style || a.style, icon: z.icon === undefined ? a.icon : z.icon } : a; el.className = btnCls(x, b); el.innerHTML = btnHtml(x, b); };
       if (on) paint();
       el.addEventListener('click', function (ev) { ev.stopPropagation(); on = !on; paint(); var o = on ? a.open : z.open; if (o) run(o); });
       return el;
@@ -442,17 +508,42 @@
     return false;
   }
   function row(it) {
+    // Appearance: the app's three round buttons (theme.js draws them and switches the theme).
+    if (it.appearance && window.BB_THEME) return BB_THEME.picker(it);
+    // A heading line inside a grouped list (team list: OWNER / MEMBERS · 1), with an optional count on the right.
+    if (it.head) return h('div', 'rhead', '<span>' + esc(it.head) + '</span>' + (it.value ? '<span>' + esc(it.value) + '</span>' : ''));
     var tap = !!(it.open || it.flip) && !it.toggle;
-    var el = h(tap ? 'button' : 'div', 'row' + (tap ? ' tap' : '') + (it.danger ? ' danger' : ''));
+    var endBtn = it.endButton || it.tool, trail = it.trail, hasCtl = !!(it.menu || endBtn || (trail && trail.open) || (it.foot && it.foot.button));
+    var choice = ('picked' in it) || ('chosen' in it), picked = !!(it.picked || it.chosen);
+    var el = h(tap && !hasCtl ? 'button' : 'div', 'row' + (tap ? ' tap' : '') + (it.danger ? ' danger' : '') + (picked ? ' chosen' : '') + (it.strike ? ' strike' : '') + (it.dim ? ' dim' : ''));
+    if (tap && hasCtl) { el.setAttribute('role', 'button'); el.tabIndex = 0; }
     var html = '';
-    if (it.avatar) html += '<span class="av">' + esc(it.avatar) + '</span>';
-    else if (it.icon) html += '<span class="ico ' + esc(it.tone || (it.danger ? 'danger' : '')) + '">' + ic(it.icon) + '</span>';
-    html += '<span class="rt"><div class="r1">' + esc(it.title) + '</div>' + (it.sub ? '<div class="r2">' + para(it.sub) + '</div>' : '') + '</span>';
-    if (it.value) html += '<span class="rv">' + esc(it.value) + '</span>';
-    if (it.badge) html += badge(it.badge);
+    if (it.ring != null) html += ring(it.ring, 24, 2.5);
+    else if (it.avatar) html += '<span class="av' + (it.avatarTone ? ' ' + esc(it.avatarTone) : '') + '">' + esc(it.avatar) + (it.dot ? '<i class="pdot ' + esc(it.dot) + '"></i>' : '') + '</span>';
+    else if (it.icon) html += '<span class="ico ' + esc(it.tone || (it.danger ? 'danger' : '')) + (it.bareIcon ? ' bare' : '') + '">' + ic(it.icon) + '</span>';
+    var under = (it.badgeUnder || it.badgeInline) && it.badge;
+    var sub = it.sub || it.subTail || under ? '<div class="r2' + tn(it.subTone) + '">' + (it.sub ? para(it.sub) : '') + (it.subTail ? '<span class="' + tn(it.subTail.tone).trim() + '">' + esc(it.subTail.text) + '</span>' : '') + (under ? badge(it.badge) : '') + '</div>' : '';
+    html += '<span class="rt">' + (it.eyebrow ? '<div class="reb">' + esc(it.eyebrow) + '</div>' : '') + '<div class="r1' + tn(it.titleTone) + '">' + esc(it.title) + '</div>' + sub + (it.foot ? '<div class="rfoot">' + (it.foot.badge ? badge(it.foot.badge) : '') + '</div>' : '') + '</span>';
+    if (it.valueLabel || it.valueSub || it.valueTone) html += '<span class="rv' + (it.stack || it.valueLabel ? ' stk' : '') + '">' + (it.valueLabel ? '<small>' + esc(it.valueLabel) + '</small>' : '') + '<span class="rvv' + tn(it.valueTone) + '">' + esc(it.value || '') + '</span>' + (it.valueSub ? '<small class="' + tn(it.valueSubTone).trim() + '">' + esc(it.valueSub) + '</small>' : '') + '</span>';
+    else if (it.value) html += '<span class="rv">' + esc(it.value) + '</span>';
+    if (it.badge && !under) html += badge(it.badge);
+    if (trail && !trail.open) html += '<span class="rtrail' + tn(trail.tone) + '">' + ic(trail.icon || 'lock') + '</span>';
+    if (choice) html += '<span class="tk">' + ic('check') + '</span>';
     if (it.toggle) html += '<span class="sw' + (it.on ? ' on' : '') + '" role="switch" aria-checked="' + (it.on ? 'true' : 'false') + '"></span>';
-    else if (it.chevron || (tap && it.chevron !== false)) html += ic('chevron-right', 'chev');
+    else if (it.chevron || (tap && it.chevron !== false && !choice && !hasCtl)) html += ic('chevron-right', 'chev');
     el.innerHTML = html;
+    // Trailing controls: they act on their own and never trigger the row's tap.
+    if (it.foot && it.foot.button) { var fb0 = button(it.foot.button); var rf = el.querySelector('.rfoot'); rf.appendChild(fb0); }
+    var tail = el.querySelector('.sw, .chev'), put = function (n) { if (tail) el.insertBefore(n, tail); else el.appendChild(n); };
+    if (endBtn) put(button(Object.assign({ style: 'secondary', size: 'sm' }, endBtn)));
+    if (trail && trail.open) {
+      var tb0 = h('button', trail.round ? 'rib' : 'ib rtb', ic(trail.icon || 'pencil')); tb0.type = 'button'; tb0.setAttribute('aria-label', trail.tooltip || trail.label || trail.icon || 'Edit');
+      tb0.addEventListener('click', function (ev) { ev.stopPropagation(); if (!local(trail.open, tb0)) run(trail.open); }); put(tb0);
+    }
+    if (it.menu) {
+      var mb = h('button', 'ib rtb', ic('ellipsis')); mb.type = 'button'; mb.setAttribute('aria-label', it.menuLabel || 'More');
+      mb.addEventListener('click', function (ev) { ev.stopPropagation(); run(it.menu); }); put(mb);
+    }
     if (it.toggle) {
       el.style.cursor = 'pointer';
       var flip = function () { var s = el.querySelector('.sw'); s.classList.toggle('on'); var on = s.classList.contains('on'); s.setAttribute('aria-checked', on); var o = on ? (it.openOn || it.open) : (it.openOff || it.open); if (o && !local(o, el)) run(o); };
@@ -468,7 +559,7 @@
       var fon = false;
       el.addEventListener('click', function () {
         fon = !fon; var z = it.flip;
-        var r1 = el.querySelector('.r1'), r2 = el.querySelector('.r2'), rv = el.querySelector('.rv');
+        var r1 = el.querySelector('.r1'), r2 = el.querySelector('.r2'), rv = el.querySelector('.rvv') || el.querySelector('.rv');
         if (z.title && r1) r1.textContent = fon ? z.title : it.title;
         if (z.sub && r2) r2.innerHTML = para(fon ? z.sub : it.sub);
         if (z.value && rv) rv.textContent = fon ? z.value : it.value;
@@ -479,6 +570,13 @@
   }
   function composer(b, scroller) {
     var c = h('form', 'cmp', '<input type="text" placeholder="' + esc(b.placeholder || '') + '" aria-label="' + esc(b.placeholder || 'Message') + '"><button type="submit" aria-label="Send">' + ic('arrow-up') + '</button>');
+    /* composer.dart: `add` = the round + at the start inside the bar; `mic` (mic) and `talk` (audio-lines) = 44 clear
+       circles just before the send. */
+    var cbtn = function (icon, label, open) { var x = h('button', 'cmi', ic(icon)); x.type = 'button'; x.setAttribute('aria-label', label); x.addEventListener('click', function (ev) { ev.stopPropagation(); run(open); }); return x; };
+    var sendB = c.querySelector('[type=submit]');
+    if (b.add) { c.classList.add('hasadd'); c.insertBefore(cbtn('plus', b.addLabel || 'Add files', b.add), c.firstChild); }
+    if (b.mic) c.insertBefore(cbtn('mic', b.micLabel || 'Record a voice message', b.mic), sendB);
+    if (b.talk) c.insertBefore(cbtn('audio-lines', b.talkLabel || 'Talk with CAI', b.talk), sendB);
     c.addEventListener('submit', function (ev) {
       ev.preventDefault();
       var inp = c.querySelector('input'), v = inp.value.trim();
@@ -496,36 +594,93 @@
     return c;
   }
 
+  /* steps rail:true = do_it_guide.dart _RailStep in one card: a 32 brandSubtle dot with the number (brand, 500) joined to
+     the next by a 2px line (brand once done); title body 500 (struck through and muted once done), the words in caption
+     fg, `have` as dot bullets under HAVE READY, `link:{label, open}` as an underlined brand link. Tapping the dot or the
+     title ticks it. tally:'{n} of {total} ticked off' draws the bar and count above the card and keeps them up to date. */
+  function railSteps(b) {
+    var wrap = h('div', 'blk rail'), items = b.items || [], done = items.map(function (s) { return !!s.done; });
+    var tally = b.tally ? h('div', 'rtally', '<div class="pb"><i></i></div><div class="txt small"></div>') : null;
+    var count = function () { if (!tally) return; var n = done.filter(Boolean).length; tally.querySelector('.pb i').style.width = (items.length ? n / items.length * 100 : 0) + '%'; tally.querySelector('.txt').textContent = b.tally.replace('{n}', n).replace('{total}', items.length); };
+    if (tally) wrap.appendChild(tally);
+    var card = h('div', 'list rcard');
+    items.forEach(function (s, i) {
+      var st = h('div', 'rs' + (done[i] ? ' done' : '') + (i === items.length - 1 ? ' last' : ''));
+      st.innerHTML = '<div class="rl"><button type="button" class="rn" aria-label="Step ' + (i + 1) + '"></button><i class="rline"></i></div><div class="rw"><button type="button" class="rtt">' + esc(s.title) + '</button>' + (s.sub ? '<div class="rx">' + para(s.sub) + '</div>' : '') +
+        (s.have && s.have.length ? '<div class="rhv">' + esc(b.haveLabel || 'Have ready') + '</div><ul class="vb">' + s.have.map(function (x) { return '<li>' + esc(x) + '</li>'; }).join('') + '</ul>' : '') + '</div>';
+      var paintS = function () { st.classList.toggle('done', done[i]); var rn = st.querySelector('.rn'); rn.innerHTML = done[i] ? ic('check') : String(i + 1); rn.setAttribute('aria-checked', done[i] ? 'true' : 'false'); };
+      var flipS = function () { done[i] = !done[i]; paintS(); count(); if (done[i] && b.toast) toast(b.toast); };
+      st.querySelector('.rn').addEventListener('click', flipS); st.querySelector('.rtt').addEventListener('click', flipS);
+      if (s.link) { var lk = h('button', 'rlink', esc(s.link.label) + (s.link.out ? ic('arrow-up-right') : '')); lk.type = 'button'; lk.addEventListener('click', function () { run(s.link.open); }); st.querySelector('.rw').appendChild(lk); }
+      paintS(); card.appendChild(st);
+    });
+    wrap.appendChild(card); count();
+    return wrap;
+  }
   function blocks(into, list, c) {
     (list || []).forEach(function (b) {
       var el = block(b, c, into);
       if (el) into.appendChild(el);
     });
+    // Top-bar buttons put there by a body (`appbar:true`) leave when that body is switched away.
+    setTimeout(function () { var r = c && c.root; if (!r || !r.querySelectorAll) return; [].forEach.call(r.querySelectorAll('.bar .abx'), function (x) { if (x._ph && !x._ph.isConnected) x.parentNode.removeChild(x); }); }, 0);
   }
+  /* `appbar:true` on a button block: the app keeps it in the top bar as an icon ("+"), not in the body. */
+  function appbarButton(b, c) {
+    var bar = c && c.root && c.root.querySelector ? c.root.querySelector('.bar') : null;
+    if (!bar || bar.style.display === 'none') return null;
+    var ph0 = h('i', 'abph'); ph0.hidden = true;
+    var x = h('button', 'ib abx', ic(b.icon || 'plus')); x.type = 'button'; x.setAttribute('aria-label', b.label || b.tooltip || 'Add'); x._ph = ph0;
+    x.addEventListener('click', function () { run(b.open); });
+    [].forEach.call(bar.querySelectorAll('.abx'), function (o) { if (o.getAttribute('aria-label') === x.getAttribute('aria-label')) o.parentNode.removeChild(o); });
+    bar.appendChild(x);
+    return ph0;
+  }
+  /* Extra blocks live in their own files (app/blocks/*.js): BB.block('name', function (b, lib, c) { return element; }). */
+  var EXTRA = {};
   function block(b, c, into) {
     var el;
+    if (EXTRA[b.t]) return EXTRA[b.t](b, LIB, c, into);
     switch (b.t) {
       case 'intro':
         el = h('div', 'blk intro', (b.title ? '<h2>' + esc(b.title) + '</h2>' : '') + (b.text ? '<p>' + para(b.text) + '</p>' : ''));
         return el;
       case 'section':
-        el = h('div', 'sec', '<h3>' + esc(b.title) + '</h3>');
+        el = h('div', 'sec', '<h3>' + (b.icon ? ic(b.icon) : '') + esc(b.title) + '</h3>' + (b.value != null ? '<span class="sv0">' + esc(b.value) + '</span>' : ''));
         if (b.action) { var l = h('button', 'lnk', esc(b.action.label)); l.addEventListener('click', function () { run(b.action.open); }); el.appendChild(l); }
         return el;
-      case 'text': return h('p', 'blk txt' + (b.muted ? ' muted' : ''), para(b.text));
+      case 'text':
+        // words:[…], at:n = step words in a row, the current one in fg 500, the rest muted.
+        if (b.words) return h('div', 'blk words', b.words.map(function (w, i) { return '<span' + (i === (b.at || 0) ? ' class="on"' : '') + '>' + esc(w) + '</span>'; }).join(''));
+        // small:true = caption 12 in fg (black); ask:true = XeroAsk, body in 500; badge = a CBadge before the words; icon + tone = a glyph in the tone colour.
+        if (b.badge || b.icon) return h('div', 'blk txt trow' + (b.muted ? ' muted' : '') + (b.small ? ' small' : '') + (b.ask ? ' ask' : ''), (b.icon ? '<span class="tic' + tn(b.tone) + '">' + ic(b.icon) + '</span>' : '') + (b.badge ? badge(b.badge) : '') + (b.text ? '<span>' + para(b.text) + '</span>' : ''));
+        return h('p', 'blk txt' + (b.muted ? ' muted' : '') + (b.small ? ' small' : '') + (b.ask ? ' ask' : '') + tn(b.tone), para(b.text));
       case 'gap': return h('div', '', '<div style="height:12px"></div>');
       case 'note':
-        el = h('div', 'blk note ' + (b.tone || ''), ic(b.icon || (b.tone === 'warning' || b.tone === 'danger' ? 'triangle-alert' : 'info')) + '<div>' + para(b.text) + '</div>');
+        el = h('div', 'blk note ' + (b.tone || '') + (b.pill ? ' pill' : ''), ic(b.icon || (b.tone === 'warning' || b.tone === 'danger' ? 'triangle-alert' : 'info')) + '<div>' + para(b.text) + '</div>');
+        if (b.iconTone) { var nsv = el.querySelector('svg'); if (nsv) nsv.classList.add('tn-' + b.iconTone); }   // the glyph in that tone (e.g. a brand check on a neutral note)
         if (b.action) { var nl = h('button', 'lnk', esc(b.action.label)); nl.addEventListener('click', function () { run(b.action.open); }); el.lastChild.appendChild(nl); }
         return el;
       case 'card': {
-        el = h('div', 'blk card' + (b.open ? ' tap' : ''));
-        var hd = '';
-        if (b.icon || b.title || b.text) {
-          hd = '<div class="ch">' + (b.icon ? '<span class="ico ' + esc(b.tone || '') + '">' + ic(b.icon) + '</span>' : '') + '<div class="ct">' + (b.title ? '<div class="ctt">' + esc(b.title) + '</div>' : '') + (b.text ? '<div class="cx">' + para(b.text) + '</div>' : '') + (b.value ? '<div class="cv">' + esc(b.value) + '</div>' : '') + '</div></div>';
+        /* Looks: tint:'brand|success|warning|danger|neutral' (pastel ground, no edge), solid:true (brandSolid hero, white
+           words), soft:true (soft card, no edge), hero:true (small-caps label over a big figure), disc:true (LegalGuideHero:
+           the icon in a raised round disc above the title), dim:true (0.7). */
+        el = h('div', 'blk card' + (b.open ? ' tap' : '') + (b.tint ? ' tint' : '') + (b.solid ? ' solid' : '') + (b.soft ? ' soft' : '') + (b.hero ? ' hero' : '') + (b.disc ? ' disc' : '') + (b.dim ? ' dim' : ''));
+        if (b.tint) el.style.background = GROUND[b.tint] || GROUND.brand;
+        var hd = '', lead = '';
+        if (b.ring) lead = ring(b.ring.value, 64, 6, b.ring.text);
+        else if (b.avatar) lead = '<span class="av' + (b.avatarTone ? ' ' + esc(b.avatarTone) : '') + '">' + esc(b.avatar) + '</span>';
+        else if (b.icon) lead = '<span class="ico ' + esc(b.tone || '') + (b.disc ? ' disc' : '') + '">' + ic(b.icon) + '</span>';
+        if (lead || b.title || b.text) {
+          hd = '<div class="ch">' + lead + '<div class="ct">' + (b.title ? '<div class="ctt">' + esc(b.title) + '</div>' : '') + (b.text ? '<div class="cx">' + para(b.text) + '</div>' : '') + (b.value ? '<div class="cv">' + esc(b.value) + '</div>' : '') +
+            (b.badges ? '<div class="pills">' + b.badges.map(badge).join('') + '</div>' : '') + (b.foot ? '<div class="cfoot">' + esc(b.foot) + '</div>' : '') + '</div>' + (b.chevron ? (b.badge ? badge(b.badge) : '') + ic('chevron-right', 'chev') : '') + '</div>';
         }
-        el.innerHTML = hd + badge(b.badge);
-        if (b.badge && hd) el.querySelector('.ct').style.paddingRight = '64px';
+        // With a chevron the badge sits in the line before it (_SnapshotHero); otherwise in the top corner as before.
+        var cornerBadge = !(b.chevron && hd);
+        el.innerHTML = hd + (cornerBadge ? badge(b.badge) : '');
+        if (b.badge && hd && cornerBadge) el.querySelector('.ct').style.paddingRight = '64px';
+        // action:{label, icon, open} = the heading row's own action (an empty label = icon only).
+        if (b.action && hd) { var ca = button(Object.assign({ style: b.action.label ? 'link' : 'ghost' }, b.action)); ca.classList.add('cact'); el.querySelector('.ch').appendChild(ca); }
         if (b.body) { var inner = h('div', ''); inner.style.marginTop = hd ? '12px' : '0'; blocks(inner, b.body, c); el.appendChild(inner); }
         if (b.rows && b.rows.length) { var rs = h('div', 'rows'); b.rows.forEach(function (r) { rs.appendChild(row(r)); }); el.appendChild(rs); }
         if (b.buttons && b.buttons.length) { var bs = h('div', 'btns'); b.buttons.forEach(function (x) { bs.appendChild(button(x)); }); el.appendChild(bs); }
@@ -536,18 +691,36 @@
       case 'rows': {
         var wrap = h('div', 'blk');
         if (b.title) wrap.appendChild(h('div', 'lbl', esc(b.title)));
-        var ls = h('div', 'list');
+        // cards:true = each row its own card with a gap (XeroTapCard, LibraryCardTile).
+        if (b.cards) { var cw = h('div', 'rcards'); (b.items || []).forEach(function (r) { var one = h('div', 'list'); one.appendChild(row(r)); cw.appendChild(one); }); wrap.appendChild(cw); return wrap; }
+        // bare:true = rows straight on the page, full-width hairlines, no card (AuditRow, _NavModuleRow);
+        // band:true = one white group edge to edge on the grey page (team list, Scheduler _band).
+        var ls = h('div', 'list' + (b.bare ? ' bare' : '') + (b.band ? ' band' : ''));
         (b.items || []).forEach(function (r) { ls.appendChild(row(r)); });
         wrap.appendChild(ls);
         return wrap;
       }
       case 'stats':
-        el = h('div', 'blk stats');
+        // Three figures = the phone's CGlanceStrip (glance_card.dart: amber/green/blue grounds, figure 20
+        // over a small-capitals label); otherwise CGlanceCard (label in small capitals over the figure).
+        var nums = b.row || b.joined;
+        var strip = nums || b.plain || b.sunken ? false : b.strip != null ? !!b.strip : (b.items || []).length === 3;
+        // row:true / joined:true = Home's numbers (home_v3_screen.dart _Numbers): one bordered card, cells split by inset lines.
+        // plain:true = label over figure with no box (card bodies); sunken:true = each figure in a sunken box; cols:n = n across.
+        el = h('div', 'blk stats' + (strip ? ' strip' : '') + (nums ? ' nums' : '') + (b.plain ? ' plain' : '') + (b.sunken ? ' sunken' : ''));
+        if (strip || b.cols) el.style.gridTemplateColumns = 'repeat(' + Math.max(1, b.cols || (b.items || []).length) + ',minmax(0,1fr))';
         (b.items || []).forEach(function (s) {
-          var st = h(s.open ? 'button' : 'div', 'stat ' + (s.tone || ''), '<div class="sl">' + esc(s.label) + '</div><div class="sv">' + esc(s.value) + '</div>' + (s.sub ? '<div class="ss">' + esc(s.sub) + '</div>' : ''));
+          // ground:'warning|success|danger|info|neutral' (or true = brand): the tile takes the tone's pastel ground,
+          // words stay fg, figure over label (customer_story _Tile, HR _CountTile, CGlanceStrip grounds).
+          var gd = s.ground != null && s.ground !== false;
+          var st = h(s.open ? 'button' : 'div', 'stat ' + (s.tone || '') + (gd ? ' gd' : ''), strip || nums || gd
+            ? '<div class="sv">' + esc(s.value) + '</div><div class="sl">' + esc(s.label) + '</div>' + (s.sub ? '<div class="ss">' + esc(s.sub) + '</div>' : '')
+            : '<div class="sl">' + esc(s.label) + '</div><div class="sv">' + esc(s.value) + '</div>' + (s.sub ? '<div class="ss">' + esc(s.sub) + '</div>' : ''));
+          if (gd) st.style.background = GROUND[String(s.ground)] || GROUND.brand;
           if (s.open) { st.style.textAlign = 'left'; st.addEventListener('click', function () { run(s.open); }); }
           el.appendChild(st);
         });
+        if (strip || nums) { var fit = function () { el.querySelectorAll('.sv,.sl').forEach(function (v) { var big = v.className === 'sv' ? 20 : 11; v.style.fontSize = ''; var w = v.clientWidth, sw = v.scrollWidth; if (w && sw > w) v.style.fontSize = Math.max(big === 20 ? 12 : 8, Math.floor(big * w / sw * 10) / 10) + 'px'; }); }; setTimeout(fit, 60); setTimeout(fit, 450); }
         return el;
       case 'tiles':
         el = h('div', 'blk tiles'); el.style.gridTemplateColumns = 'repeat(' + (b.cols || 2) + ',1fr)';
@@ -558,24 +731,28 @@
         });
         return el;
       case 'chips': case 'segmented': {
-        var seg = b.t === 'segmented';
-        el = h('div', seg ? 'blk seg' : 'blk chips');
+        // look:'underline' = CUnderlineTabs in the body; chips look:'buttons' = CButtons that wrap, primary when chosen.
+        var ul = b.look === 'underline', seg = b.t === 'segmented' && !ul;
+        el = h('div', ul ? 'blk utabs' : seg ? 'blk seg' : 'blk chips' + (b.quiet ? ' quiet' : '') + (b.look === 'buttons' ? ' btnlook' : ''));
         var holder = b.bodies ? h('div', 'switched') : null;
         var show = function (i) { if (!holder) return; holder.innerHTML = ''; var tb = h('div', 'tbody'); blocks(tb, b.bodies[i] || [], c); holder.appendChild(tb); };
         (b.items || []).forEach(function (t, i) {
           var lab = typeof t === 'string' ? t : t.label;
-          var ch = h('button', (seg ? '' : 'chip') + (i === (b.sel || 0) && b.sel !== -1 ? ' on' : ''), esc(lab));
+          var ch = h('button', (seg || ul ? '' : 'chip') + (i === (b.sel || 0) && b.sel !== -1 ? ' on' : ''), esc(lab));
           ch.addEventListener('click', function () {
-            if (t.say) { var pg = ch.closest('.pg') || document, lst = pg.querySelector('.msgs'), scr = pg.querySelector('.sc'); if (lst) { lst.appendChild(h('div', 'msg me', esc(t.say))); var ty = h('div', 'msg cai typing', '<i></i><i></i><i></i>'); lst.appendChild(ty); if (scr) scr.scrollTop = scr.scrollHeight; setTimeout(function () { ty.className = 'msg cai'; ty.innerHTML = para(t.reply || 'On it. I will show you before anything goes out.'); if (scr) scr.scrollTop = scr.scrollHeight; }, 900); } return; }
+            if (t.say) { var pg = ch.closest('.pg') || document, all = [].slice.call(pg.querySelectorAll('.msgs')), lst = all.filter(function (m) { return m.compareDocumentPosition(ch) & 4; }).pop() || all.pop(), scr = pg.querySelector('.sc'); if (lst) { lst.appendChild(h('div', 'msg me', esc(t.say))); var ty = h('div', 'msg cai typing', '<i></i><i></i><i></i>'); lst.appendChild(ty); if (scr) scr.scrollTop = scr.scrollHeight; setTimeout(function () { ty.className = 'msg cai'; ty.innerHTML = para(t.reply || 'On it. I will show you before anything goes out.'); if (scr) scr.scrollTop = scr.scrollHeight; }, 900); } return; }
             if (t.open) { if (!local(t.open, ch)) run(t.open); return; } el.querySelectorAll('button').forEach(function (x) { x.classList.remove('on'); }); ch.classList.add('on'); show(i); });
           el.appendChild(ch);
         });
+        // segmented `button:{label, style, open}` = a button beside the control on the same line (Zoom: Upcoming/Past + Start now).
+        if (b.button) { var sr = h('div', 'blk segrow'); el.classList.remove('blk'); sr.appendChild(el); sr.appendChild(button(Object.assign({ style: 'primary', size: 'sm' }, b.button))); el = sr; }
         if (!holder) return el;
         var w2 = h('div', ''); w2.appendChild(el); w2.appendChild(holder); show(b.sel > 0 ? b.sel : 0); return w2;
       }
       case 'fold': {
         // A row that opens in place (FAQ answers, "more details"): chevron turns, the answer slides open.
-        el = h('div', 'blk fold' + (b.open ? ' on' : ''));
+        // look:'ghost' = the fold opens from a small ghost button at the end of the line (_EntryRow "Reverse").
+        el = h('div', 'blk fold' + (b.open ? ' on' : '') + (b.look === 'ghost' ? ' ghost' : ''));
         var fh = h('button', 'fh', (b.icon ? '<span class="ico">' + ic(b.icon) + '</span>' : '') + '<span class="ft">' + esc(b.open && b.less ? b.less : b.title) + '</span>' + (b.badge ? badge(b.badge) : '') + ic('chevron-down'));
         var fb = h('div', 'fb'); var fin = h('div', 'fbi');
         if (b.text) fin.appendChild(h('p', 'txt', para(b.text)));
@@ -633,7 +810,13 @@
         el.addEventListener('click', function () { openVideo(b.title || ''); });
         return el;
       }
-      case 'search': el = h('div', 'blk'); el.appendChild(searchBox(b.placeholder || '')); return el;
+      case 'search': {
+        // CListToolbar (phone): `open` = the box opens the search page; tools:[{icon, label, open}] = glyph buttons at its end.
+        el = h('div', 'blk' + (b.tools ? ' srow' : '')); var sb0 = searchBox(b.placeholder || ''); el.appendChild(sb0);
+        if (b.open) { var si = sb0.querySelector('input'); si.readOnly = true; sb0.style.cursor = 'pointer'; sb0.addEventListener('click', function (ev) { ev.preventDefault(); run(b.open); }); }
+        (b.tools || []).forEach(function (t) { var tb1 = h('button', 'ib stool', ic(t.icon || 'ellipsis')); tb1.type = 'button'; tb1.setAttribute('aria-label', t.label || t.tooltip || t.icon); tb1.addEventListener('click', function () { run(t.open); }); el.appendChild(tb1); });
+        return el;
+      }
       case 'field': {
         el = h('label', 'blk fld');
         var lab2 = b.label ? '<span class="fl">' + esc(b.label) + '</span>' : '';
@@ -648,20 +831,33 @@
           var type = { email: 'email', phone: 'tel', password: 'password', money: 'text' }[kind] || 'text';
           el.innerHTML = lab2 + '<div class="fi">' + (kind === 'money' ? '<span>£</span>' : '') + '<input type="' + type + '" value="' + esc(b.value || '') + '" placeholder="' + esc(b.placeholder || '') + '">' + '</div>' + (b.hint ? '<div class="fh">' + esc(b.hint) + '</div>' : '');
         }
+        if (b.half) el.classList.add('half');   // two half fields side by side
         return el;
       }
-      case 'button': el = h('div', 'blk'); el.appendChild(button(b)); return el;
-      case 'buttons': el = h('div', 'blk btnrow'); (b.items || []).forEach(function (x) { el.appendChild(button(x)); }); return el;
+      case 'button':
+        if (b.appbar) { var ab = appbarButton(b, c); if (ab) return ab; }
+        el = h('div', 'blk'); el.appendChild(button(b)); return el;
+      case 'buttons':
+        // align:'end'|'start'|'center' = natural-width buttons at that side (XeroButtons); spread:true = first at the
+        // start, the rest at the far end (Spacer). Plain = the old equal split.
+        el = h('div', 'blk btnrow' + (b.align ? ' al-' + esc(b.align) : '') + (b.spread ? ' spread' : '')); (b.items || []).forEach(function (x) { el.appendChild(button(x)); }); return el;
       case 'empty':
         el = h('div', 'blk empty', '<span class="ico plain">' + ic(b.icon || 'inbox') + '</span>' + (b.title ? '<h4>' + esc(b.title) + '</h4>' : '') + (b.text ? '<p>' + para(b.text) + '</p>' : ''));
         if (b.button) el.appendChild(button(Object.assign({ style: 'primary' }, b.button)));
         return el;
       case 'progress':
-        el = h('div', 'blk prog', '<div class="pl"><span>' + esc(b.label || '') + '</span><span>' + Math.round((b.value || 0) * 100) + '%</span></div><div class="pb"><i style="width:0"></i></div>' + (b.text ? '<p class="txt muted" style="margin-top:6px">' + esc(b.text) + '</p>' : ''));
+        // segments:n = _QuizProgress: the label in brand 500 over n short bars (filled up to value), no percent.
+        if (b.segments) {
+          var on0 = Math.round((b.value || 0) * b.segments), segs = '';
+          for (var si0 = 0; si0 < b.segments; si0++) segs += '<i' + (si0 < on0 ? ' class="on"' : '') + '></i>';
+          return h('div', 'blk prog segd', (b.label ? '<div class="pl"><span>' + esc(b.label) + '</span></div>' : '') + '<div class="psegs">' + segs + '</div>' + (b.text ? '<p class="txt small" style="margin-top:4px">' + esc(b.text) + '</p>' : ''));
+        }
+        el = h('div', 'blk prog', '<div class="pl"><span>' + esc(b.label || '') + '</span>' + (b.pct === false ? '' : '<span>' + Math.round((b.value || 0) * 100) + '%</span>') + '</div><div class="pb"><i style="width:0"></i></div>' + (b.text ? '<p class="txt muted" style="margin-top:6px">' + esc(b.text) + '</p>' : ''));
         setTimeout(function () { var i = el.querySelector('.pb i'); if (i) i.style.width = Math.round((b.value || 0) * 100) + '%'; }, 120);
         return el;
       case 'steps': {
-        el = h('div', 'blk steps'); var sl = h('div', 'list');
+        if (b.rail) return railSteps(b);
+        el = h('div', 'blk steps' + (b.inline ? ' inline' : '')); var sl = h('div', 'list');
         (b.items || []).forEach(function (s, i) {
           var r = row({ title: s.title, sub: s.sub, open: s.open, badge: s.badge });
           var n = h('span', 'num' + (s.done ? ' done' : ''), s.done ? ic('check') : String(i + 1));
@@ -685,7 +881,7 @@
         var vals = b.values || [], max = Math.max.apply(null, vals.concat([1]));
         if (b.kind === 'line') {
           var pts = vals.map(function (v, i) { return (vals.length < 2 ? 0 : i * 300 / (vals.length - 1)) + ',' + (120 - v / max * 110); }).join(' ');
-          el.innerHTML = '<svg viewBox="0 0 300 128" preserveAspectRatio="none"><polyline points="' + pts + '" fill="none" stroke="#1265DC" stroke-width="2" vector-effect="non-scaling-stroke"/></svg><div style="display:flex;justify-content:space-between;font-size:11px;color:#797069;margin-top:6px">' + (b.labels || []).map(function (l) { return '<span>' + esc(l) + '</span>'; }).join('') + '</div>';
+          el.innerHTML = '<svg viewBox="0 0 300 128" preserveAspectRatio="none"><polyline points="' + pts + '" fill="none" stroke="var(--brand)" stroke-width="2" vector-effect="non-scaling-stroke"/></svg><div style="display:flex;justify-content:space-between;font-size:11px;color:var(--subtle);margin-top:6px">' + (b.labels || []).map(function (l) { return '<span>' + esc(l) + '</span>'; }).join('') + '</div>';
         } else {
           el.innerHTML = '<div class="bars">' + vals.map(function (v, i) { return '<div><i style="height:0" data-h="' + Math.max(2, v / max * 100) + '%"></i><span>' + esc((b.labels || [])[i] || '') + '</span></div>'; }).join('') + '</div>';
           setTimeout(function () { el.querySelectorAll('i[data-h]').forEach(function (i) { i.style.height = i.getAttribute('data-h'); }); }, 120);
@@ -694,7 +890,10 @@
         return el;
       }
       case 'kv':
-        el = h('div', 'blk kv', (b.items || []).map(function (p) { return '<div><span>' + esc(p[0]) + '</span><span>' + esc(p[1]) + '</span></div>'; }).join(''));
+        // plain:true = totals with no box (the last line in 500); aged:true = a thin brand bar under each line, by amount.
+        var amt = function (v) { return Math.abs(parseFloat(String(v).replace(/[^0-9.\-]/g, '')) || 0); };
+        var kmax = Math.max.apply(null, (b.items || []).map(function (p) { return amt(p[1]); }).concat([1]));
+        el = h('div', 'blk kv' + (b.plain ? ' plain' : '') + (b.aged ? ' aged' : ''), (b.items || []).map(function (p) { return '<div><span>' + esc(p[0]) + '</span><span>' + esc(p[1]) + '</span>' + (b.aged ? '<i style="width:' + Math.round(amt(p[1]) / kmax * 100) + '%"></i>' : '') + '</div>'; }).join(''));
         if (b.title) { var w = h('div', 'blk'); w.appendChild(h('div', 'lbl', esc(b.title))); el.classList.remove('blk'); w.appendChild(el); return w; }
         return el;
       case 'article':
@@ -704,7 +903,72 @@
         (b.items || []).forEach(function (m) { var mb; el.appendChild(mb = h('div', 'msg ' + (m.from || 'cai'), (m.name ? '<div class="mn">' + esc(m.name) + '</div>' : '') + para(m.text) + (m.time ? '<div class="mt">' + esc(m.time) + '</div>' : ''))); holdable(mb, m.hold); });
         return el;
       case 'composer': el = h('div', 'blk'); el.appendChild(composer(b, c && c.root && c.root.querySelector ? c.root.querySelector('.sc') : null)); return el;
+      case 'choices': {
+        /* One answer of many (do_it_guide.dart _QuizChoice, idea _OptionRow): raised cards, the chosen one brandSubtle with a
+           2px brand edge. letters:true = an A/B/C dot that turns into a tick, and a radio at the end; otherwise a check at
+           the end. Tapping one unselects the others; an item's `open` runs when it is picked. */
+        el = h('div', 'blk choices'); var csel = b.sel != null ? b.sel : -1, radio = b.mark ? b.mark === 'radio' : !!b.letters;
+        (b.items || []).forEach(function (o, i) {
+          var cb = h('button', 'cho');
+          cb.type = 'button'; cb.setAttribute('role', 'radio');
+          var paintC = function () {
+            var on = i === csel; cb.classList.toggle('on', on); cb.setAttribute('aria-checked', on ? 'true' : 'false');
+            cb.innerHTML = (b.letters ? '<span class="cl">' + (on ? ic('check') : esc(o.letter || String.fromCharCode(65 + i))) + '</span>' : '') + '<span class="ctx"><span class="c1">' + esc(o.label || o.title) + '</span>' + (o.sub ? '<span class="c2">' + para(o.sub) + '</span>' : '') + '</span>' + (radio ? ic(on ? 'circle-dot' : 'circle', 'cr') : on ? ic('check', 'cr ck') : '');
+          };
+          cb._paint = paintC; paintC();
+          cb.addEventListener('click', function () { csel = i; [].forEach.call(el.children, function (x) { x._paint(); }); if (o.open) run(o.open); else if (b.toast) toast(b.toast); });
+          el.appendChild(cb);
+        });
+        el.setAttribute('role', 'radiogroup');
+        return el;
+      }
+      case 'copy': {
+        // CCopyField (step_card.dart): small-caps label in fgMuted, the value in body 500, a copy glyph that turns into a green tick.
+        el = h('div', 'blk copyf', '<div class="cpl">' + esc(b.label || '') + '</div><div class="cpr"><span class="cpv">' + esc(b.value || '') + '</span></div>' + (b.note ? '<div class="txt small">' + esc(b.note) + '</div>' : ''));
+        var cpb = h('button', 'ib cpb', ic('copy')); cpb.type = 'button'; cpb.setAttribute('aria-label', 'Copy ' + (b.label || ''));
+        cpb.addEventListener('click', function () { try { navigator.clipboard && navigator.clipboard.writeText(b.value || ''); } catch (e) {} cpb.innerHTML = ic('check'); cpb.classList.add('done'); cpb.setAttribute('aria-label', 'Copied ' + (b.label || '')); if (b.toast) toast(b.toast); });
+        el.querySelector('.cpr').appendChild(cpb);
+        return el;
+      }
+      case 'verdict': {
+        /* The guide's answer. look:'bar' = legal _Plan: a 4px tone bar, the WORD in tone caps, the headline (heading 500), the
+           line. Default = do_it _PhonePlan: the tone's pastel box, a tone glyph + WORD, heading, line, dot bullets. */
+        var vt = b.tone || 'success', vicon = b.icon || { success: 'circle-check', warning: 'triangle-alert', danger: 'circle-alert' }[vt] || 'info';
+        var vin = '<div class="vw' + tn(vt) + '">' + (b.look === 'bar' ? '' : ic(vicon)) + '<span>' + esc(b.word || '') + '</span></div>' + (b.title ? '<div class="vh">' + esc(b.title) + '</div>' : '') + (b.text ? '<div class="vx">' + para(b.text) + '</div>' : '') +
+          (b.items && b.items.length ? '<ul class="vb' + tn(vt) + '">' + b.items.map(function (x) { return '<li>' + esc(x) + '</li>'; }).join('') + '</ul>' : '');
+        el = h('div', 'blk verdict ' + (b.look === 'bar' ? 'vl-bar' : 'vl-box') + ' vt-' + esc(vt), b.look === 'bar' ? '<i class="vbar"></i><div>' + vin + '</div>' : vin);
+        if (b.look !== 'bar') el.style.background = GROUND[vt] || GROUND.success;
+        return el;
+      }
+      case 'dashed': {
+        // CDashedPanel: a dashed edgeStrong outline, radius 18, 32 inside; centred words ("nothing here yet", "UK only").
+        el = h('div', 'blk dashed', (b.icon ? '<span class="dic">' + ic(b.icon) + '</span>' : '') + (b.title ? '<div class="dt">' + esc(b.title) + '</div>' : '') + (b.text ? '<div class="dx">' + para(b.text) + '</div>' : ''));
+        if (b.button) el.appendChild(button(Object.assign({ style: 'secondary' }, b.button)));
+        return el;
+      }
+      case 'alert': {
+        // A tappable strip (HMRC _NeedYouStrip): warningSubtle ground, circle-alert in the tone, caption in fg, a chevron.
+        var at0 = b.tone || 'warning';
+        el = h(b.open ? 'button' : 'div', 'blk alertx' + tn(at0), ic(b.icon || 'circle-alert', 'ai') + '<span>' + para(b.text || '') + '</span>' + (b.open ? ic('chevron-right', 'chev') : ''));
+        el.style.background = GROUND[at0] || GROUND.warning;
+        if (b.open) { el.type = 'button'; el.addEventListener('click', function () { run(b.open); }); }
+        return el;
+      }
+      case 'pills':
+        // Standalone CBadges that wrap and are not tappable (Filed with HMRC, CaiDidForYouCard pills, a theme pill).
+        return h('div', 'blk pills' + (b.align === 'center' ? ' mid' : ''), (b.items || []).map(function (p) { p = typeof p === 'string' ? { label: p } : p; return '<span class="bd ' + esc(p.tone || '') + '">' + (p.icon ? ic(p.icon) : '') + esc(p.label) + '</span>'; }).join(''));
+      case 'factTiles': {
+        // _FactTile: a tinted icon tile on top, the small label (caption, fgMuted), then the value (body, fg). cols default 2.
+        el = h('div', 'blk tiles facts'); el.style.gridTemplateColumns = 'repeat(' + (b.cols || 2) + ',minmax(0,1fr))';
+        (b.items || []).forEach(function (f) {
+          var ft = h(f.open ? 'button' : 'div', 'tile fact', (f.icon ? '<span class="ico ' + esc(f.tone || '') + '">' + ic(f.icon) + '</span>' : '') + '<span class="fl0">' + esc(f.label) + '</span><span class="fv0">' + esc(f.value) + '</span>');
+          if (f.open) ft.addEventListener('click', function () { run(f.open); });
+          el.appendChild(ft);
+        });
+        return el;
+      }
       case 'html': return h('div', 'blk', b.html || '');
+      case 'footer': return h('p', 'blk foot-line', para(b.text || ''));   // the quiet line at the very bottom of a page (e.g. the app version)
       default:
         if (b.title || b.text) return h('div', 'blk card', '<div class="ctt">' + esc(b.title || '') + '</div><div class="cx">' + para(b.text || '') + '</div>');
         return null;
@@ -774,6 +1038,9 @@
     document.body.appendChild(pill); document.body.appendChild(sheet);
   }
 
+  var LIB = { h: h, esc: esc, para: para, ic: ic, run: run, blocks: blocks, button: button, row: row, badge: badge, holdable: holdable, toast: toast, local: local };
+  BB.block = function (name, fn) { EXTRA[name] = fn; };
+  BB.lib = LIB;
   BB._render = renderScreen; BB._blocks = blocks; BB.POPUPS = POPUPS;
   /* ---------- start ---------- */
   BB.start = function () {

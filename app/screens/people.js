@@ -8,7 +8,7 @@ BB.screen('hr', {
   actions: [ { icon: 'upload', label: 'Upload a contract or payslip', open: 'sheet:hrUpload' } ],
   body: [
     { t: 'intro', text: 'Hiring someone, paying them and the contract, with me or with our partner.' },
-    { t: 'stats', items: [
+    { t: 'countTiles', items: [
       { label: 'People', value: '2', tone: 'brand' },
       { label: 'On the books', value: '2', tone: 'success' }
     ] },
@@ -19,10 +19,9 @@ BB.screen('hr', {
     ] },
     { t: 'section', title: 'Help with hiring' },
     { t: 'rows', items: [
-      { icon: 'user-plus', title: 'Hiring or paying someone?', sub: 'Do it yourself with me beside you, or hand the payroll and paperwork to our partner.', chevron: true, open: 'sheet:hrPayrollRoads' },
-      { icon: 'undo', title: 'Back from Deel?', sub: 'Tell CAI who you took on there, and keep their contract or payslips with it. BossBuddy does not connect to Deel or run your payroll, so this is your own record of your people.', chevron: true, open: 'sheet:hrBackFromDeel' }
-    ] },
-    { t: 'text', muted: true, text: 'Empty list shows: Nobody yet. Add the first person you have hired.' }
+      { icon: 'user-plus', tone: 'warning', title: 'Hiring or paying someone?', sub: 'Do it yourself with me beside you, or hand the payroll and paperwork to our partner.', chevron: true, open: 'sheet:hrPayrollRoads' },
+      { icon: 'undo', tone: 'info', title: 'Back from Deel?', sub: 'Tell CAI who you took on there, and keep their contract or payslips with it. BossBuddy does not connect to Deel or run your payroll, so this is your own record of your people.', chevron: true, open: 'sheet:hrBackFromDeel' }
+    ] }
   ],
   footer: [ { label: 'Add a person', icon: 'plus', style: 'primary', open: 'sheet:hrAddPerson' } ]
 });
@@ -91,107 +90,102 @@ BB.sheet('hrUpload', {
 BB.screen('hrPersonTom', {
   title: 'Tom Reid',
   body: [
-    { t: 'card', avatar: 'TR', title: 'Tom Reid', text: 'Marketing assistant', badge: { label: 'On the books', tone: 'success' } },
-    { t: 'tiles', cols: 2, items: [
-      { icon: 'briefcase', title: 'Job', text: 'Marketing assistant' },
-      { icon: 'banknote', title: 'Pay', text: '£28,000 a year' },
-      { icon: 'clock', title: 'Hours', text: 'Full-time' },
-      { icon: 'calendar-days', title: 'Starts', text: '1 Dec 2026' }
-    ] },
-    { t: 'rows', items: [ { icon: 'mail', title: 'Contact', sub: 'tom@brightbakes.co.uk' } ] },
-    { t: 'note', icon: 'file-text', tone: 'brand', text: 'Their offer letter and contract will show here once I have written them. Tell me in the chat when you are ready.', action: { label: 'Talk to CAI', open: 'chat' } }
+    { t: 'profileHead', initial: 'T', name: 'Tom Reid', badge: { label: 'On the books', tone: 'success' } },
+    { t: 'facts', items: [
+      { icon: 'briefcase', tone: 'brand', label: 'Job', value: 'Marketing assistant' },
+      { icon: 'banknote', tone: 'success', label: 'Pay', value: '£28,000 a year' },
+      { icon: 'clock', tone: 'warning', label: 'Hours', value: 'Full-time' },
+      { icon: 'calendar-days', tone: 'info', label: 'Starts', value: '1 Dec 2026' }
+    ], wide: { icon: 'mail', tone: 'danger', label: 'Contact', value: 'tom@brightbakes.co.uk' } },
+    { t: 'note', icon: 'file-text', tone: 'brand', text: 'Their offer letter and contract will show here once I have written them. Tell me in the chat when you are ready.' }
   ]
 });
 
 BB.screen('hrPersonAsha', {
   title: 'Asha Shah',
   body: [
-    { t: 'card', avatar: 'AS', title: 'Asha Shah', text: 'Co-founder', badge: { label: 'On the books', tone: 'success' } },
-    { t: 'tiles', cols: 2, items: [
-      { icon: 'briefcase', title: 'Job', text: 'Co-founder' },
-      { icon: 'banknote', title: 'Pay', text: 'Not set yet' },
-      { icon: 'clock', title: 'Hours', text: 'Full-time' },
-      { icon: 'calendar-days', title: 'Starts', text: '3 Mar 2025' }
-    ] },
-    { t: 'rows', items: [ { icon: 'mail', title: 'Contact', sub: 'No details yet' } ] },
-    { t: 'note', icon: 'file-text', tone: 'brand', text: 'Their offer letter and contract will show here once I have written them. Tell me in the chat when you are ready.', action: { label: 'Talk to CAI', open: 'chat' } }
+    { t: 'profileHead', initial: 'A', name: 'Asha Shah', badge: { label: 'On the books', tone: 'success' } },
+    { t: 'facts', items: [
+      { icon: 'briefcase', tone: 'brand', label: 'Job', value: 'Co-founder' },
+      { icon: 'banknote', tone: 'success', label: 'Pay', value: '' },
+      { icon: 'clock', tone: 'warning', label: 'Hours', value: 'Full-time' },
+      { icon: 'calendar-days', tone: 'info', label: 'Starts', value: '3 Mar 2025' }
+    ], wide: { icon: 'mail', tone: 'danger', label: 'Contact', value: '', empty: 'No details yet' } },
+    { t: 'note', icon: 'file-text', tone: 'brand', text: 'Their offer letter and contract will show here once I have written them. Tell me in the chat when you are ready.' }
   ]
 });
 
 /* Hire guide (CDoItGuidePage with hireGuide) - three questions, then the plan */
 BB.screen('hrHireGuide', {
   title: 'Hire someone and set up payroll',
+  actions: [ { icon: 'x', label: 'Close the guide', open: 'back' } ],
   body: [
-    { t: 'intro', title: 'I\'ll do it myself', text: 'Three quick questions, then the steps in the order to do them, with what to have ready. Written for the UK. About two minutes.' },
+    { t: 'text', muted: true, text: 'I\'LL DO IT MYSELF' },
     { t: 'progress', label: 'Question 1 of 3', value: 0.33 },
-    { t: 'section', title: 'Who are you taking on?' },
-    { t: 'text', muted: true, text: 'An employee and a contractor are treated very differently.' },
-    { t: 'rows', items: [
-      { icon: 'circle', title: 'An employee', open: 'screen:hrHireGuideWhere' },
-      { icon: 'circle', title: 'A self-employed contractor', open: 'screen:hrHireGuideWhere' },
-      { icon: 'circle', title: 'I am not sure which', open: 'screen:hrHireGuideWhere' }
-    ] },
-    { t: 'button', label: 'Close the guide', icon: 'x', style: 'quiet', open: 'back' },
-    { t: 'text', muted: true, text: 'A guide, not advice. It follows the official pages, and the official pages decide.' }
+    { t: 'intro', title: 'Who are you taking on?', text: 'An employee and a contractor are treated very differently.' },
+    { t: 'rows', items: [ { icon: 'circle', title: 'An employee', chevron: false, open: 'screen:hrHireGuideWhere' } ] },
+    { t: 'rows', items: [ { icon: 'circle', title: 'A self-employed contractor', chevron: false, open: 'screen:hrHireGuideWhere' } ] },
+    { t: 'rows', items: [ { icon: 'circle', title: 'I am not sure which', chevron: false, open: 'screen:hrHireGuideWhere' } ] },
+    { t: 'text', muted: true, text: 'Checked 28 Oct 2026' },
+    { t: 'text', text: 'A guide, not advice. It follows the official pages, and the official pages decide.' }
   ]
 });
 
 BB.screen('hrHireGuideWhere', {
   title: 'Hire someone and set up payroll',
+  actions: [ { icon: 'x', label: 'Close the guide', open: 'back' } ],
   body: [
-    { t: 'progress', label: 'Question 2 of 3', value: 0.66 },
-    { t: 'section', title: 'Where will they work?' },
-    { t: 'rows', items: [
-      { icon: 'circle', title: 'In the UK', open: 'screen:hrHireGuidePayroll' },
-      { icon: 'circle', title: 'Outside the UK', open: 'screen:hrHireGuidePayroll' }
-    ] },
-    { t: 'buttons', items: [
-      { label: 'Back', icon: 'arrow-left', style: 'quiet', open: 'back' },
-      { label: 'Start again', icon: 'rotate-ccw', style: 'quiet', open: 'back' }
-    ] },
-    { t: 'text', muted: true, text: 'A guide, not advice. It follows the official pages, and the official pages decide.' }
+    { t: 'text', muted: true, text: 'I\'LL DO IT MYSELF' },
+    { t: 'progress', label: 'Question 2 of 3', value: 0.67 },
+    { t: 'intro', title: 'Where will they work?' },
+    { t: 'rows', items: [ { icon: 'circle', title: 'In the UK', chevron: false, open: 'screen:hrHireGuidePayroll' } ] },
+    { t: 'rows', items: [ { icon: 'circle', title: 'Outside the UK', chevron: false, open: 'screen:hrHireGuidePayroll' } ] },
+    { t: 'buttons', items: [ { label: 'Back', icon: 'arrow-left', style: 'quiet', open: 'back' } ] },
+    { t: 'text', muted: true, text: 'Checked 28 Oct 2026' },
+    { t: 'text', text: 'A guide, not advice. It follows the official pages, and the official pages decide.' }
   ]
 });
 
 BB.screen('hrHireGuidePayroll', {
   title: 'Hire someone and set up payroll',
+  actions: [ { icon: 'x', label: 'Close the guide', open: 'back' } ],
   body: [
-    { t: 'progress', label: 'Question 3 of 3', value: 1 },
-    { t: 'section', title: 'Has the company paid anyone through payroll before?' },
-    { t: 'text', muted: true, text: 'If it has, you already have an employer reference with HMRC.' },
-    { t: 'rows', items: [
-      { icon: 'circle', title: 'No, this is the first', open: 'screen:hrHirePlan' },
-      { icon: 'circle', title: 'Yes', open: 'screen:hrHirePlan' }
-    ] },
-    { t: 'buttons', items: [
-      { label: 'Back', icon: 'arrow-left', style: 'quiet', open: 'back' },
-      { label: 'Start again', icon: 'rotate-ccw', style: 'quiet', open: 'back' }
-    ] },
-    { t: 'text', muted: true, text: 'A guide, not advice. It follows the official pages, and the official pages decide.' }
+    { t: 'text', muted: true, text: 'I\'LL DO IT MYSELF' },
+    { t: 'progress', label: 'Question 3 of 3', value: 1.0 },
+    { t: 'intro', title: 'Has the company paid anyone through payroll before?', text: 'If it has, you already have an employer reference with HMRC.' },
+    { t: 'rows', items: [ { icon: 'circle', title: 'No, this is the first', chevron: false, open: 'screen:hrHirePlan' } ] },
+    { t: 'rows', items: [ { icon: 'circle', title: 'Yes', chevron: false, open: 'screen:hrHirePlan' } ] },
+    { t: 'buttons', items: [ { label: 'Back', icon: 'arrow-left', style: 'quiet', open: 'back' } ] },
+    { t: 'text', muted: true, text: 'Checked 28 Oct 2026' },
+    { t: 'text', text: 'A guide, not advice. It follows the official pages, and the official pages decide.' }
   ]
 });
 
 BB.screen('hrHirePlan', {
   title: 'Hire someone and set up payroll',
+  actions: [ { icon: 'x', label: 'Close the guide', open: 'back' } ],
   body: [
-    { t: 'note', icon: 'circle-check', tone: 'success', text: 'Looks good' },
-    { t: 'intro', title: 'Here is the order to do it in, for a first hire', text: 'These are the steps GOV.UK sets out for a UK employer. CAI does not run your payroll: you do each step, and I stay beside you.' },
+    { t: 'text', muted: true, text: 'I\'LL DO IT MYSELF' },
+    { t: 'card', icon: 'circle-check', tone: 'success', badge: { label: 'Looks good', tone: 'success' }, title: 'Here is the order to do it in, for a first hire', text: 'These are the steps GOV.UK sets out for a UK employer. CAI does not run your payroll: you do each step, and I stay beside you.' },
     { t: 'section', title: 'Your steps' },
     { t: 'progress', label: '0 of 7 ticked off. Ticks last for this visit only.', value: 0 },
-    { t: 'card', title: 'Step 1 · Check they can work in the UK, before they start', text: 'Do the right-to-work check before the first day, either with their share code online or by seeing the original documents with them present. Keep a copy of what you checked and the date, for as long as they work for you and 2 years after.', buttons: [ { label: 'Check a job applicant\'s right to work (opens in your browser)', icon: 'arrow-up-right', style: 'link', open: 'toast:Opens GOV.UK in the browser' } ] },
-    { t: 'card', title: 'Step 2 · Register as an employer with HMRC', text: 'You must register before the first payday, and not more than 2 months before you start paying people. HMRC posts your PAYE reference number to you and its page gives no timescale, so register early. If it has not come by payday, run the payroll anyway and send HMRC a late full payment submission.', buttons: [ { label: 'Register as an employer (opens in your browser)', icon: 'arrow-up-right', style: 'link', open: 'toast:Opens GOV.UK in the browser' } ] },
-    { t: 'card', title: 'Step 3 · Write their terms', text: 'On or before their first day, give them a written statement of the main terms: pay, hours, holiday, where they work, notice and so on. A fuller statement, covering pensions and disciplinary and grievance steps, is due within 2 months of starting.', buttons: [ { label: 'Written statement of employment particulars (opens in your browser)', icon: 'arrow-up-right', style: 'link', open: 'toast:Opens GOV.UK in the browser' } ] },
-    { t: 'card', title: 'Step 4 · Pick how you will run payroll', text: 'Payroll has to report to HMRC every time you pay, on or before the day. Use payroll software, or ask an accountant or a payroll provider to do it. Our partner Deel is another way in.', buttons: [ { label: 'Running payroll (opens in your browser)', icon: 'arrow-up-right', style: 'link', open: 'toast:Opens GOV.UK in the browser' } ] },
-    { t: 'card', title: 'Step 5 · Set up a workplace pension', text: 'Your duties start on the day your first member of staff starts. People aged 22 up to State Pension age who earn at least £10,000 a year must be enrolled, and you pay in too. Staff who become eligible later must be enrolled and written to within 6 weeks.', buttons: [ { label: 'Workplace pensions: your duties (opens in your browser)', icon: 'arrow-up-right', style: 'link', open: 'toast:Opens GOV.UK in the browser' } ] },
-    { t: 'card', title: 'Step 6 · Take out employers\' liability insurance', text: 'You need at least £5 million of cover as soon as you become an employer, from an insurer the FCA authorises. The fine is £2,500 for every day you are not covered. You are exempt if you employ only close family.', buttons: [ { label: 'Employers\' liability insurance (opens in your browser)', icon: 'arrow-up-right', style: 'link', open: 'toast:Opens GOV.UK in the browser' } ] },
-    { t: 'card', title: 'Step 7 · Pay them, and give a payslip', text: 'Pay at least the minimum wage that applies to their age, and give a payslip each time they are paid. Then add them to Manage team so you can see who is on it.', buttons: [ { label: 'Open Manage team', style: 'link', open: 'screen:team' } ] },
-    { t: 'button', label: 'Ask CAI about this', icon: 'sparkles', style: 'primary', open: 'chat' },
-    { t: 'text', muted: true, text: 'CAI takes your answers with you, so you do not start again.' },
+    { t: 'steps', items: [
+      { title: 'Check they can work in the UK, before they start', sub: 'Do the right-to-work check before the first day, either with their share code online or by seeing the original documents with them present. Keep a copy of what you checked and the date, for as long as they work for you and 2 years after.\nCheck a job applicant\'s right to work (opens in your browser)', open: 'toast:Opens GOV.UK in the browser' },
+      { title: 'Register as an employer with HMRC', sub: 'You must register before the first payday, and not more than 2 months before you start paying people. HMRC posts your PAYE reference number to you and its page gives no timescale, so register early. If it has not come by payday, run the payroll anyway and send HMRC a late full payment submission.\nRegister as an employer (opens in your browser)', open: 'toast:Opens GOV.UK in the browser' },
+      { title: 'Write their terms', sub: 'On or before their first day, give them a written statement of the main terms: pay, hours, holiday, where they work, notice and so on. A fuller statement, covering pensions and disciplinary and grievance steps, is due within 2 months of starting.\nWritten statement of employment particulars (opens in your browser)', open: 'toast:Opens GOV.UK in the browser' },
+      { title: 'Pick how you will run payroll', sub: 'Payroll has to report to HMRC every time you pay, on or before the day. Use payroll software, or ask an accountant or a payroll provider to do it. Our partner Deel is another way in.\nRunning payroll (opens in your browser)', open: 'toast:Opens GOV.UK in the browser' },
+      { title: 'Set up a workplace pension', sub: 'Your duties start on the day your first member of staff starts. People aged 22 up to State Pension age who earn at least £10,000 a year must be enrolled, and you pay in too. Staff who become eligible later must be enrolled and written to within 6 weeks.\nWorkplace pensions: your duties (opens in your browser)', open: 'toast:Opens GOV.UK in the browser' },
+      { title: 'Take out employers\' liability insurance', sub: 'You need at least £5 million of cover as soon as you become an employer, from an insurer the FCA authorises. The fine is £2,500 for every day you are not covered. You are exempt if you employ only close family.\nEmployers\' liability insurance (opens in your browser)', open: 'toast:Opens GOV.UK in the browser' },
+      { title: 'Pay them, and give a payslip', sub: 'Pay at least the minimum wage that applies to their age, and give a payslip each time they are paid. Then add them to Manage team so you can see who is on it.\nOpen Manage team', open: 'screen:team' }
+    ] },
+    { t: 'button', label: 'Ask CAI about this', icon: 'message-circle', style: 'primary', open: 'chat' },
+    { t: 'text', text: 'CAI takes your answers with you, so you do not start again.' },
     { t: 'buttons', items: [
       { label: 'Back', icon: 'arrow-left', style: 'quiet', open: 'back' },
       { label: 'Start again', icon: 'rotate-ccw', style: 'quiet', open: 'screen:hrHireGuide' }
     ] },
-    { t: 'text', muted: true, text: 'A guide, not advice. It follows the official pages, and the official pages decide.' }
+    { t: 'text', muted: true, text: 'Checked 28 Oct 2026' },
+    { t: 'text', text: 'A guide, not advice. It follows the official pages, and the official pages decide.' }
   ]
 });
 
@@ -206,47 +200,47 @@ BB.screen('hrTemplates', {
     { t: 'chips', items: ['All', 'Hiring', 'Managing your team', 'Warnings and discipline', 'Leaving'], sel: 0, bodies: [
       [
         { t: 'card', title: 'Offer letter', text: 'Offer someone the job in writing: the role, pay, start date and any conditions.',
-          rows: [ { title: 'Checked 1 Dec 2026', sub: 'A template only. Have a solicitor check it before you use it.' } ],
+          body: [ { t: 'text', text: 'Checked 1 Dec 2026' }, { t: 'text', text: 'A template only. Have a solicitor check it before you use it.' } ],
           buttons: [ { label: 'Use this template', style: 'primary', open: 'screen:hrTplUse' }, { label: 'More actions', icon: 'ellipsis', style: 'quiet', open: 'popup:hrTplCardMenu' } ] },
         { t: 'card', title: 'Employment contract', text: 'The written statement of the main terms, given on or before the first day.',
-          rows: [ { title: 'Checked 1 Dec 2026', sub: 'A template only. Have a solicitor check it before you use it.' } ],
+          body: [ { t: 'text', text: 'Checked 1 Dec 2026' }, { t: 'text', text: 'A template only. Have a solicitor check it before you use it.' } ],
           buttons: [ { label: 'Use this template', style: 'primary', open: 'screen:hrTplUse' }, { label: 'More actions', icon: 'ellipsis', style: 'quiet', open: 'popup:hrTplCardMenu' } ] },
         { t: 'card', title: 'Holiday policy', text: 'How much holiday your team gets, how to book it and what happens at the end of the year.',
-          rows: [ { title: 'Checked 1 Dec 2026', sub: 'A template only. Have a solicitor check it before you use it.' } ],
+          body: [ { t: 'text', text: 'Checked 1 Dec 2026' }, { t: 'text', text: 'A template only. Have a solicitor check it before you use it.' } ],
           buttons: [ { label: 'Use this template', style: 'primary', open: 'screen:hrTplUse' }, { label: 'More actions', icon: 'ellipsis', style: 'quiet', open: 'popup:hrTplCardMenu' } ] },
         { t: 'card', title: 'First written warning', text: 'Put a conduct or performance concern in writing, with what must change and by when.',
-          rows: [ { title: 'Checked 1 Dec 2026', sub: 'A template only. Have a solicitor check it before you use it.' } ],
+          body: [ { t: 'text', text: 'Checked 1 Dec 2026' }, { t: 'text', text: 'A template only. Have a solicitor check it before you use it.' } ],
           buttons: [ { label: 'Use this template', style: 'primary', open: 'screen:hrTplUse' }, { label: 'More actions', icon: 'ellipsis', style: 'quiet', open: 'popup:hrTplCardMenu' } ] },
         { t: 'card', title: 'Resignation acceptance letter', text: 'Accept a resignation and confirm the last day, notice and final pay.',
-          rows: [ { title: 'Checked 1 Dec 2026', sub: 'A template only. Have a solicitor check it before you use it.' } ],
-          buttons: [ { label: 'Use this template', style: 'primary', open: 'screen:hrTplUse' }, { label: 'More actions', icon: 'ellipsis', style: 'quiet', open: 'popup:hrTplCardMenu' } ] },
-        { t: 'text', muted: true, text: 'When the search finds nothing: Nothing matches that. Try other words, or another stage.' }
+          body: [ { t: 'text', text: 'Checked 1 Dec 2026' }, { t: 'text', text: 'A template only. Have a solicitor check it before you use it.' } ],
+          buttons: [ { label: 'Use this template', style: 'primary', open: 'screen:hrTplUse' }, { label: 'More actions', icon: 'ellipsis', style: 'quiet', open: 'popup:hrTplCardMenu' } ] }
       ],
       [
         { t: 'card', title: 'Offer letter', text: 'Offer someone the job in writing: the role, pay, start date and any conditions.',
-          rows: [ { title: 'Checked 1 Dec 2026', sub: 'A template only. Have a solicitor check it before you use it.' } ],
+          body: [ { t: 'text', text: 'Checked 1 Dec 2026' }, { t: 'text', text: 'A template only. Have a solicitor check it before you use it.' } ],
           buttons: [ { label: 'Use this template', style: 'primary', open: 'screen:hrTplUse' }, { label: 'More actions', icon: 'ellipsis', style: 'quiet', open: 'popup:hrTplCardMenu' } ] },
         { t: 'card', title: 'Employment contract', text: 'The written statement of the main terms, given on or before the first day.',
-          rows: [ { title: 'Checked 1 Dec 2026', sub: 'A template only. Have a solicitor check it before you use it.' } ],
+          body: [ { t: 'text', text: 'Checked 1 Dec 2026' }, { t: 'text', text: 'A template only. Have a solicitor check it before you use it.' } ],
           buttons: [ { label: 'Use this template', style: 'primary', open: 'screen:hrTplUse' }, { label: 'More actions', icon: 'ellipsis', style: 'quiet', open: 'popup:hrTplCardMenu' } ] }
       ],
       [
         { t: 'card', title: 'Holiday policy', text: 'How much holiday your team gets, how to book it and what happens at the end of the year.',
-          rows: [ { title: 'Checked 1 Dec 2026', sub: 'A template only. Have a solicitor check it before you use it.' } ],
+          body: [ { t: 'text', text: 'Checked 1 Dec 2026' }, { t: 'text', text: 'A template only. Have a solicitor check it before you use it.' } ],
           buttons: [ { label: 'Use this template', style: 'primary', open: 'screen:hrTplUse' }, { label: 'More actions', icon: 'ellipsis', style: 'quiet', open: 'popup:hrTplCardMenu' } ] }
       ],
       [
         { t: 'card', title: 'First written warning', text: 'Put a conduct or performance concern in writing, with what must change and by when.',
-          rows: [ { title: 'Checked 1 Dec 2026', sub: 'A template only. Have a solicitor check it before you use it.' } ],
+          body: [ { t: 'text', text: 'Checked 1 Dec 2026' }, { t: 'text', text: 'A template only. Have a solicitor check it before you use it.' } ],
           buttons: [ { label: 'Use this template', style: 'primary', open: 'screen:hrTplUse' }, { label: 'More actions', icon: 'ellipsis', style: 'quiet', open: 'popup:hrTplCardMenu' } ] }
       ],
       [
         { t: 'card', title: 'Resignation acceptance letter', text: 'Accept a resignation and confirm the last day, notice and final pay.',
-          rows: [ { title: 'Checked 1 Dec 2026', sub: 'A template only. Have a solicitor check it before you use it.' } ],
+          body: [ { t: 'text', text: 'Checked 1 Dec 2026' }, { t: 'text', text: 'A template only. Have a solicitor check it before you use it.' } ],
           buttons: [ { label: 'Use this template', style: 'primary', open: 'screen:hrTplUse' }, { label: 'More actions', icon: 'ellipsis', style: 'quiet', open: 'popup:hrTplCardMenu' } ] }
       ]
     ] },
-    { t: 'card', icon: 'briefcase', title: 'Paying a contractor? Read about IR35',
+    { t: 'gap' },
+    { t: 'card', title: 'Paying a contractor? Read about IR35',
       text: 'If someone works for you through their own company, the off-payroll working rules can apply. Two quick questions tell you who decides, and what you must do.',
       buttons: [ { label: 'IR35 and contractors', style: 'secondary', open: 'screen:hrIr35' } ] },
     { t: 'section', title: 'Need a contract signed?' },
@@ -276,7 +270,7 @@ BB.sheet('hrTplPreview', {
       { icon: 'external-link', title: 'Employment contracts and conditions (opens in a new tab)', open: 'toast:Opens GOV.UK in the browser' },
       { icon: 'external-link', title: 'Check a job applicant\'s right to work (opens in a new tab)', open: 'toast:Opens GOV.UK in the browser' }
     ] },
-    { t: 'note', tone: 'warning', icon: 'info', text: 'A template only. Have a solicitor check it before you use it.' }
+    { t: 'note', tone: 'neutral', icon: 'info', text: 'A template only. Have a solicitor check it before you use it.' }
   ],
   actions: [ { label: 'Use this template', style: 'primary', open: 'close+screen:hrTplUse' } ]
 });
@@ -286,15 +280,11 @@ BB.screen('hrTplUse', {
   title: 'Offer letter',
   body: [
     { t: 'intro', text: 'Offer someone the job in writing: the role, pay, start date and any conditions.' },
-    { t: 'steps', items: [
-      { title: '1. Who is it for?', sub: 'Now' },
-      { title: '2. The details' },
-      { title: '3. Read it through' }
+    { t: 'text', text: '1. Who is it for?    2. The details    3. Read it through' },
+    { t: 'card', title: 'Who is it for?', text: 'Choose someone on your team and I\'ll fill in their name, job, pay and dates.', body: [
+      { t: 'field', label: 'The person', kind: 'select', value: 'Tom Reid, Marketing assistant', open: 'popup:hrTplPickPerson' },
+      { t: 'button', label: 'Next: the details', style: 'primary', open: 'screen:hrTplUseDetails' }
     ] },
-    { t: 'section', title: 'Who is it for?' },
-    { t: 'text', text: 'Choose someone on your team and I\'ll fill in their name, job, pay and dates.' },
-    { t: 'field', label: 'The person', kind: 'select', value: 'Tom Reid, Marketing assistant', open: 'popup:hrTplPickPerson' },
-    { t: 'button', label: 'Next: the details', style: 'primary', open: 'screen:hrTplUseDetails' },
     { t: 'gap' },
     { t: 'section', title: 'Need it signed?' },
     { t: 'text', text: 'Send the file to be signed online on their site, then upload the signed copy to your Documents.' },
@@ -314,13 +304,8 @@ BB.popup('hrTplPickPerson', { items: [
 BB.screen('hrTplUseDetails', {
   title: 'Offer letter',
   body: [
-    { t: 'steps', items: [
-      { title: '1. Who is it for?', done: true, open: 'back' },
-      { title: '2. The details', sub: 'Now' },
-      { title: '3. Read it through' }
-    ] },
-    { t: 'section', title: 'The details' },
-    { t: 'text', text: 'I\'ve filled in what I already know. Fields marked * are needed.' },
+    { t: 'text', text: '1. Who is it for?    2. The details    3. Read it through' },
+    { t: 'card', title: 'The details', text: 'I\'ve filled in what I already know. Fields marked * are needed.', body: [
     { t: 'field', label: 'Their name *', value: 'Tom Reid' },
     { t: 'field', label: 'Job title *', value: 'Marketing assistant' },
     { t: 'field', label: 'Pay *', kind: 'money', value: '£28,000' },
@@ -336,8 +321,8 @@ BB.screen('hrTplUseDetails', {
     { t: 'buttons', items: [
       { label: 'Back', style: 'secondary', open: 'back' },
       { label: 'Next: read it through', style: 'primary', open: 'screen:hrTplUseRead' }
-    ] },
-    { t: 'text', muted: true, text: 'When a needed field is blank: Still needed: Their name.' }
+    ] }
+    ] }
   ]
 });
 
@@ -350,16 +335,14 @@ BB.popup('hrTplPickHours', { items: [
 BB.screen('hrTplUseRead', {
   title: 'Offer letter',
   body: [
-    { t: 'steps', items: [
-      { title: '1. Who is it for?', done: true },
-      { title: '2. The details', done: true, open: 'back' },
-      { title: '3. Read it through', sub: 'Now' }
-    ] },
+    { t: 'text', text: '1. Who is it for?    2. The details    3. Read it through' },
     { t: 'section', title: 'Read it through' },
+    { t: 'card', body: [
     { t: 'inline', label: 'Offer of employment', kind: 'area', value: 'Dear Tom Reid,\n\nWe are pleased to offer you the job of Marketing assistant at Bright Bakes Ltd, starting on 1 Dec 2026.', hint: 'Edit this paragraph', save: 'Keep my words', cancel: 'Cancel' },
     { t: 'inline', kind: 'area', value: 'Your pay will be £28,000 a year, paid monthly. This offer depends on a satisfactory right-to-work check.', hint: 'Edit this paragraph', save: 'Keep my words', cancel: 'Cancel' },
-    { t: 'inline', kind: 'area', value: 'The first 3 months of your job are a probation period.', hint: 'Edit this paragraph', save: 'Keep my words', cancel: 'Cancel' },
-    { t: 'note', tone: 'warning', icon: 'info', text: 'A template only. Have a solicitor check it before you use it.' },
+    { t: 'inline', kind: 'area', value: 'The first 3 months of your job are a probation period.', hint: 'Edit this paragraph', save: 'Keep my words', cancel: 'Cancel' }
+    ] },
+    { t: 'note', tone: 'neutral', icon: 'info', text: 'A template only. Have a solicitor check it before you use it.' },
     { t: 'buttons', items: [
       { label: 'Back', style: 'secondary', open: 'back' },
       { label: 'Save to Documents', icon: 'check', style: 'primary', open: 'screen:hrTplSaved' }
@@ -392,73 +375,70 @@ BB.screen('hrIr35', {
   large: true,
   body: [
     { t: 'intro', text: 'If you pay a contractor who works through their own company, the off-payroll working rules, known as IR35, can apply. This tells you who decides, and what you must do.' },
-    { t: 'card', icon: 'briefcase', title: 'IR35 and paying a contractor',
+    { t: 'card', title: 'IR35 and paying a contractor',
       text: 'Two quick questions, then who decides whether IR35 applies, what you must do, and the official pages for each step. Written for the UK. About two minutes.',
-      buttons: [ { label: 'I\'ll do it myself', icon: 'arrow-down', style: 'primary', open: 'screen:hrIr35Guide' } ] },
-    { t: 'text', muted: true, text: 'This is a guide. CAI does not do these steps for you.' }
+      body: [
+        { t: 'button', label: 'I\'ll do it myself', icon: 'arrow-down', style: 'primary', open: 'screen:hrIr35Guide' },
+        { t: 'text', text: 'This is a guide. CAI does not do these steps for you.' }
+      ] }
   ]
 });
 
 BB.screen('hrIr35Guide', {
   title: 'IR35 and paying a contractor',
+  actions: [ { icon: 'x', label: 'Close the guide', open: 'back' } ],
   body: [
-    { t: 'intro', title: 'I\'ll do it myself', text: 'Two quick questions, then who decides whether IR35 applies, what you must do, and the official pages for each step. Written for the UK. About two minutes.' },
+    { t: 'text', muted: true, text: 'I\'LL DO IT MYSELF' },
     { t: 'progress', label: 'Question 1 of 2', value: 0.5 },
-    { t: 'section', title: 'How does the contractor work for you?' },
-    { t: 'text', muted: true, text: 'IR35 only applies when a worker supplies their services through their own company or similar.' },
-    { t: 'rows', items: [
-      { icon: 'circle', title: 'Through their own limited company', open: 'screen:hrIr35GuideSize' },
-      { icon: 'circle', title: 'In their own name, as a sole trader', open: 'screen:hrIr35GuideSize' },
-      { icon: 'circle', title: 'Through an agency or an umbrella company', open: 'screen:hrIr35GuideSize' },
-      { icon: 'circle', title: 'I do not know', open: 'screen:hrIr35GuideSize' }
-    ] },
-    { t: 'button', label: 'Close the guide', icon: 'x', style: 'quiet', open: 'back' },
-    { t: 'text', muted: true, text: 'A guide, not advice. It follows the official pages, and the official pages decide.' }
+    { t: 'intro', title: 'How does the contractor work for you?', text: 'IR35 only applies when a worker supplies their services through their own company or similar.' },
+    { t: 'rows', items: [ { icon: 'circle', title: 'Through their own limited company', chevron: false, open: 'screen:hrIr35GuideSize' } ] },
+    { t: 'rows', items: [ { icon: 'circle', title: 'In their own name, as a sole trader', chevron: false, open: 'screen:hrIr35GuideSize' } ] },
+    { t: 'rows', items: [ { icon: 'circle', title: 'Through an agency or an umbrella company', chevron: false, open: 'screen:hrIr35GuideSize' } ] },
+    { t: 'rows', items: [ { icon: 'circle', title: 'I do not know', chevron: false, open: 'screen:hrIr35GuideSize' } ] },
+    { t: 'text', muted: true, text: 'Checked 28 Oct 2026' },
+    { t: 'text', text: 'A guide, not advice. It follows the official pages, and the official pages decide.' }
   ]
 });
 
 BB.screen('hrIr35GuideSize', {
   title: 'IR35 and paying a contractor',
+  actions: [ { icon: 'x', label: 'Close the guide', open: 'back' } ],
   body: [
-    { t: 'progress', label: 'Question 2 of 2', value: 1 },
-    { t: 'section', title: 'How big is your business?' },
-    { t: 'text', muted: true, text: 'Only the client\'s size matters. A small private-sector client does not decide the contractor\'s status.' },
-    { t: 'rows', items: [
-      { icon: 'circle', title: 'Small: it meets fewer than 2 of the 3 limits', open: 'screen:hrIr35Plan' },
-      { icon: 'circle', title: 'Medium or large: it meets 2 or more of the 3 limits', open: 'screen:hrIr35Plan' },
-      { icon: 'circle', title: 'I do not know', open: 'screen:hrIr35Plan' }
-    ] },
-    { t: 'buttons', items: [
-      { label: 'Back', icon: 'arrow-left', style: 'quiet', open: 'back' },
-      { label: 'Start again', icon: 'rotate-ccw', style: 'quiet', open: 'back' }
-    ] },
-    { t: 'text', muted: true, text: 'A guide, not advice. It follows the official pages, and the official pages decide.' }
+    { t: 'text', muted: true, text: 'I\'LL DO IT MYSELF' },
+    { t: 'progress', label: 'Question 2 of 2', value: 1.0 },
+    { t: 'intro', title: 'How big is your business?', text: 'Only the client\'s size matters. A small private-sector client does not decide the contractor\'s status.' },
+    { t: 'rows', items: [ { icon: 'circle', title: 'Small: it meets fewer than 2 of the 3 limits', chevron: false, open: 'screen:hrIr35Plan' } ] },
+    { t: 'rows', items: [ { icon: 'circle', title: 'Medium or large: it meets 2 or more of the 3 limits', chevron: false, open: 'screen:hrIr35Plan' } ] },
+    { t: 'rows', items: [ { icon: 'circle', title: 'I do not know', chevron: false, open: 'screen:hrIr35Plan' } ] },
+    { t: 'buttons', items: [ { label: 'Back', icon: 'arrow-left', style: 'quiet', open: 'back' } ] },
+    { t: 'text', muted: true, text: 'Checked 28 Oct 2026' },
+    { t: 'text', text: 'A guide, not advice. It follows the official pages, and the official pages decide.' }
   ]
 });
 
 BB.screen('hrIr35Plan', {
   title: 'IR35 and paying a contractor',
+  actions: [ { icon: 'x', label: 'Close the guide', open: 'back' } ],
   body: [
-    { t: 'note', icon: 'circle-check', tone: 'success', text: 'Looks good' },
-    { t: 'intro', title: 'The contractor\'s own company decides, not you', text: 'When the client is a small private-sector business, the worker\'s intermediary is responsible for deciding their employment status and whether the rules apply. You do not issue a status determination.' },
-    { t: 'checks', items: [
-      { title: 'If the contractor or their company asks, you must confirm your size.', on: true },
-      { title: 'If your business grows to meet 2 of the 3 limits, the rules change and you become responsible.', on: true }
-    ] },
+    { t: 'text', muted: true, text: 'I\'LL DO IT MYSELF' },
+    { t: 'card', icon: 'circle-check', tone: 'success', badge: { label: 'Looks good', tone: 'success' }, title: 'The contractor\'s own company decides, not you', text: 'When the client is a small private-sector business, the worker\'s intermediary is responsible for deciding their employment status and whether the rules apply. You do not issue a status determination.\n\n• If the contractor or their company asks, you must confirm your size.\n• If your business grows to meet 2 of the 3 limits, the rules change and you become responsible.' },
     { t: 'section', title: 'Your steps' },
     { t: 'progress', label: '0 of 5 ticked off. Ticks last for this visit only.', value: 0 },
-    { t: 'card', title: 'Step 1 · Know what IR35 is', text: 'The off-payroll working rules, often called IR35, make sure a worker pays broadly the same Income Tax and National Insurance as an employee would. They apply when someone supplies their services through their own intermediary, usually a limited company, and would have been an employee if you had hired them directly. They apply contract by contract, and a contract can be written, spoken or implied.', buttons: [ { label: 'Understanding off-payroll working (IR35) (opens in your browser)', icon: 'arrow-up-right', style: 'link', open: 'toast:Opens GOV.UK in the browser' } ] },
-    { t: 'card', title: 'Step 2 · Confirm you are small, and keep proof', text: 'Keep the figures that show you are under the limits. A small client must confirm its size if the worker or the contracting party asks.' },
-    { t: 'card', title: 'Step 3 · Check your business\'s size against the limits', text: 'A company is medium or large if it meets 2 or more of: turnover of more than £10.2 million, a balance sheet total of more than £5.1 million, or more than 50 employees. Public authorities are covered whatever their size. Check the financial year in which your accounts filing period ended, before the start of the tax year. These limits can change, so check the official page for the current ones.', buttons: [ { label: 'Off-payroll working rules for clients (opens in your browser)', icon: 'arrow-up-right', style: 'link', open: 'toast:Opens GOV.UK in the browser' } ] },
-    { t: 'card', title: 'Step 4 · Agree the work in writing', text: 'Write down what they will do, by when, what you will pay and how, and that they invoice you.' },
-    { t: 'card', title: 'Step 5 · Check their right to work', text: 'Check it as you would an employee\'s.', buttons: [ { label: 'Check a job applicant\'s right to work (opens in your browser)', icon: 'arrow-up-right', style: 'link', open: 'toast:Opens GOV.UK in the browser' } ] },
-    { t: 'button', label: 'Ask CAI about this', icon: 'sparkles', style: 'primary', open: 'chat' },
-    { t: 'text', muted: true, text: 'CAI takes your answers with you, so you do not start again.' },
+    { t: 'steps', items: [
+      { title: 'Know what IR35 is', sub: 'The off-payroll working rules, often called IR35, make sure a worker pays broadly the same Income Tax and National Insurance as an employee would. They apply when someone supplies their services through their own intermediary, usually a limited company, and would have been an employee if you had hired them directly. They apply contract by contract, and a contract can be written, spoken or implied.\nUnderstanding off-payroll working (IR35) (opens in your browser)', open: 'toast:Opens GOV.UK in the browser' },
+      { title: 'Confirm you are small, and keep proof', sub: 'Keep the figures that show you are under the limits. A small client must confirm its size if the worker or the contracting party asks.' },
+      { title: 'Check your business\'s size against the limits', sub: 'A company is medium or large if it meets 2 or more of: turnover of more than £10.2 million, a balance sheet total of more than £5.1 million, or more than 50 employees. Public authorities are covered whatever their size. Check the financial year in which your accounts filing period ended, before the start of the tax year. These limits can change, so check the official page for the current ones.\nOff-payroll working rules for clients (opens in your browser)', open: 'toast:Opens GOV.UK in the browser' },
+      { title: 'Agree the work in writing', sub: 'Write down what they will do, by when, what you will pay and how, and that they invoice you.' },
+      { title: 'Check their right to work', sub: 'Check it as you would an employee\'s.\nCheck a job applicant\'s right to work (opens in your browser)', open: 'toast:Opens GOV.UK in the browser' }
+    ] },
+    { t: 'button', label: 'Ask CAI about this', icon: 'message-circle', style: 'primary', open: 'chat' },
+    { t: 'text', text: 'CAI takes your answers with you, so you do not start again.' },
     { t: 'buttons', items: [
       { label: 'Back', icon: 'arrow-left', style: 'quiet', open: 'back' },
       { label: 'Start again', icon: 'rotate-ccw', style: 'quiet', open: 'screen:hrIr35Guide' }
     ] },
-    { t: 'text', muted: true, text: 'A guide, not advice. It follows the official pages, and the official pages decide.' }
+    { t: 'text', muted: true, text: 'Checked 28 Oct 2026' },
+    { t: 'text', text: 'A guide, not advice. It follows the official pages, and the official pages decide.' }
   ]
 });
 
@@ -473,29 +453,20 @@ BB.screen('team', {
   ],
   body: [
     { t: 'text', text: 'Everyone who works on the business with you, in one place. Add everyone here, and choose what each person can see and do.' },
-    { t: 'progress', label: '3 of 4 seats used · 1 free', value: 0.75 },
+    { t: 'seatsLine', value: 0.75, text: '3 of 4 seats used · 1 free' },
     { t: 'chips', items: ['All', 'Active', 'Invited'], sel: 0, bodies: [
-      [ { t: 'rows', title: 'Owner', items: [
-        { avatar: 'RK', title: 'Rajesh Kumar', sub: 'rajesh@brightbakes.co.uk · Active · Last here just now', badge: { label: 'Owner', tone: 'info' } }
-      ] },
-        { t: 'rows', title: 'Members · 1', items: [
-        { avatar: 'AS', title: 'Asha Shah', sub: 'asha@brightbakes.co.uk · Active · Last here 2 hours ago', badge: { label: 'Admin' }, chevron: true, open: 'sheet:teamPerson' }
-      ] },
-        { t: 'rows', title: 'Invited · 1', items: [
-        { avatar: 'TR', title: 'Tom Reid', sub: 'tom@brightbakes.co.uk · Invited · invited 18 Dec 2026', badge: { label: 'Member', tone: 'warning' }, chevron: true, open: 'sheet:teamInviteDetail' },
-        { icon: 'plus', title: 'Invite a teammate', open: 'sheet:teamInvite' }
-      ] } ],
-      [ { t: 'rows', title: 'Owner', items: [
-        { avatar: 'RK', title: 'Rajesh Kumar', sub: 'rajesh@brightbakes.co.uk · Active · Last here just now', badge: { label: 'Owner', tone: 'info' } }
-      ] },
-        { t: 'rows', title: 'Members · 1', items: [
-        { avatar: 'AS', title: 'Asha Shah', sub: 'asha@brightbakes.co.uk · Active · Last here 2 hours ago', badge: { label: 'Admin' }, chevron: true, open: 'sheet:teamPerson' },
-        { icon: 'plus', title: 'Invite a teammate', open: 'sheet:teamInvite' }
-      ] } ],
-      [ { t: 'rows', title: 'Invited · 1', items: [
-        { avatar: 'TR', title: 'Tom Reid', sub: 'tom@brightbakes.co.uk · Invited · invited 18 Dec 2026', badge: { label: 'Member', tone: 'warning' }, chevron: true, open: 'sheet:teamInviteDetail' },
-        { icon: 'plus', title: 'Invite a teammate', open: 'sheet:teamInvite' }
-      ] } ]
+      [ { t: 'teamList', groups: [
+        { title: 'Owner', rows: [ { avatar: 'RK', name: 'Rajesh Kumar', role: { label: 'Owner', tone: 'info' }, email: 'rajesh@brightbakes.co.uk', line: 'Active · Last here just now' } ] },
+        { title: 'Members · 1', rows: [ { avatar: 'AS', name: 'Asha Shah', role: { label: 'Admin' }, email: 'asha@brightbakes.co.uk', line: 'Active · Last here 2 hours ago', open: 'sheet:teamPerson' } ] },
+        { title: 'Invited · 1', rows: [ { avatar: 'TR', name: 'Tom Reid', role: { label: 'Member', tone: 'warning' }, status: 'warning', email: 'tom@brightbakes.co.uk', line: 'Invited · invited 18 Dec 2026', open: 'sheet:teamInviteDetail' } ] }
+      ], invite: { label: 'Invite a teammate', open: 'sheet:teamInvite' } } ],
+      [ { t: 'teamList', groups: [
+        { title: 'Owner', rows: [ { avatar: 'RK', name: 'Rajesh Kumar', role: { label: 'Owner', tone: 'info' }, email: 'rajesh@brightbakes.co.uk', line: 'Active · Last here just now' } ] },
+        { title: 'Members · 1', rows: [ { avatar: 'AS', name: 'Asha Shah', role: { label: 'Admin' }, email: 'asha@brightbakes.co.uk', line: 'Active · Last here 2 hours ago', open: 'sheet:teamPerson' } ] }
+      ], invite: { label: 'Invite a teammate', open: 'sheet:teamInvite' } } ],
+      [ { t: 'teamList', groups: [
+        { title: 'Invited · 1', rows: [ { avatar: 'TR', name: 'Tom Reid', role: { label: 'Member', tone: 'warning' }, status: 'warning', email: 'tom@brightbakes.co.uk', line: 'Invited · invited 18 Dec 2026', open: 'sheet:teamInviteDetail' } ] }
+      ], invite: { label: 'Invite a teammate', open: 'sheet:teamInvite' } } ]
     ] }
   ]
 });
@@ -521,23 +492,18 @@ BB.screen('teamSearch', {
   title: 'Search your team',
   search: 'Search your team',
   body: [
-    { t: 'rows', title: 'Owner', items: [
-      { avatar: 'RK', title: 'Rajesh Kumar', sub: 'rajesh@brightbakes.co.uk · Active · Last here just now', badge: { label: 'Owner', tone: 'info' } }
-    ] },
-    { t: 'rows', title: 'Members · 1', items: [
-      { avatar: 'AS', title: 'Asha Shah', sub: 'asha@brightbakes.co.uk · Active · Last here 2 hours ago', badge: { label: 'Admin' }, chevron: true, open: 'sheet:teamPerson' }
-    ] },
-    { t: 'rows', title: 'Invited · 1', items: [
-      { avatar: 'TR', title: 'Tom Reid', sub: 'tom@brightbakes.co.uk · Invited · invited 18 Dec 2026', badge: { label: 'Member', tone: 'warning' }, chevron: true, open: 'sheet:teamInviteDetail' }
-    ] },
-    { t: 'text', muted: true, text: 'When nothing matches: Nobody on your team matches “Sam”.' }
+    { t: 'teamList', groups: [
+      { title: 'Owner', rows: [ { avatar: 'RK', name: 'Rajesh Kumar', role: { label: 'Owner', tone: 'info' }, email: 'rajesh@brightbakes.co.uk', line: 'Active · Last here just now' } ] },
+      { title: 'Members · 1', rows: [ { avatar: 'AS', name: 'Asha Shah', role: { label: 'Admin' }, email: 'asha@brightbakes.co.uk', line: 'Active · Last here 2 hours ago', open: 'sheet:teamPerson' } ] },
+      { title: 'Invited · 1', rows: [ { avatar: 'TR', name: 'Tom Reid', role: { label: 'Member', tone: 'warning' }, status: 'warning', email: 'tom@brightbakes.co.uk', line: 'Invited · invited 18 Dec 2026', open: 'sheet:teamInviteDetail' } ] }
+    ] }
   ]
 });
 
 BB.sheet('teamPerson', {
   title: 'Asha Shah',
   body: [
-    { t: 'card', avatar: 'AS', title: 'asha@brightbakes.co.uk', text: 'Last here 2 hours ago', badge: { label: 'Admin' } },
+    { t: 'personHead', avatar: 'AS', line: 'asha@brightbakes.co.uk', sub: 'Last here 2 hours ago', badges: [ { label: 'Admin' }, { label: 'Active', tone: 'success' } ] },
     { t: 'kv', items: [ ['Joined', 'October 14, 2026'] ] },
     { t: 'fold', title: 'Change role', body: [
       { t: 'field', label: 'Asha\'s role', value: 'Admin', kind: 'select', open: 'popup:teamRolePick' },
@@ -660,14 +626,14 @@ BB.screen('teamEmpty', {
   ],
   body: [
     { t: 'text', text: 'Everyone who works on the business with you, in one place. Add everyone here, and choose what each person can see and do.' },
-    { t: 'progress', label: '0 of 0 seats used · 0 free', value: 0 },
+    { t: 'seatsLine', value: 0, text: '0 of 0 seats used · 0 free' },
     { t: 'chips', items: ['All', 'Active', 'Invited'], sel: 0 },
-    { t: 'rows', title: 'Owner', items: [
-      { avatar: 'RK', title: 'Rajesh Kumar', sub: 'rajesh@brightbakes.co.uk · Active · Last here just now', badge: { label: 'Owner', tone: 'info' } },
-      { icon: 'plus', title: 'Invite a teammate', open: 'sheet:teamSeats' }
-    ] },
-    { t: 'empty', icon: 'users', title: 'Nobody else yet', text: 'Invite the people you work with, and choose what each person can do. You can also ask me in the chat and I\'ll set it up.', button: { label: 'Invite your team', open: 'sheet:teamSeats' } },
-    { t: 'button', label: 'Add seats', icon: 'plus', style: 'secondary', open: 'sheet:teamSeats' }
+    { t: 'teamList', groups: [ { title: 'Owner', rows: [ { avatar: 'RK', name: 'Rajesh Kumar', role: { label: 'Owner', tone: 'info' }, email: 'rajesh@brightbakes.co.uk', line: 'Active · Last here just now' } ] } ], invite: { label: 'Invite a teammate', open: 'sheet:teamSeats' } },
+    { t: 'empty', icon: 'users', title: 'Nobody else yet', text: 'Invite the people you work with, and choose what each person can do. You can also ask me in the chat and I\'ll set it up.' },
+    { t: 'buttons', items: [
+      { label: 'Invite your team', icon: 'user-plus', style: 'primary', open: 'sheet:teamSeats' },
+      { label: 'Add seats', icon: 'plus', style: 'secondary', open: 'sheet:teamSeats' }
+    ] }
   ]
 });
 
@@ -693,31 +659,30 @@ BB.screen('teamRoleBuiltIn', {
     { t: 'intro', title: 'Admin', text: 'Everything except the plan and payment. Can manage the team. It comes built in, so it stays as it is.' },
     { t: 'note', icon: 'lock', tone: 'brand', text: 'It comes built in, so it stays as it is. Copy it to make one you can change.', action: { label: 'Copy', open: 'screen:teamRoleCopy' } },
     { t: 'section', title: 'For each part of BossBuddy' },
-    { t: 'text', muted: true, text: 'None: hidden · View: look only · Manage: change' },
-    { t: 'rows', items: [
-      { title: 'Sales', value: 'Manage' },
-      { title: 'Customers', value: 'Manage' },
-      { title: 'Find customers', value: 'Manage' },
-      { title: 'Invoicing', value: 'Manage' },
-      { title: 'Money', value: 'Manage' },
-      { title: 'Banking', value: 'Manage' },
-      { title: 'Reports', value: 'Manage' },
-      { title: 'HR', value: 'Manage' },
-      { title: 'Social media', value: 'Manage' },
-      { title: 'Email', value: 'Manage' },
-      { title: 'Research', value: 'Manage' },
-      { title: 'Reminders', value: 'Manage' },
-      { title: 'Calendar', value: 'Manage' },
-      { title: 'Scheduler', value: 'Manage' },
-      { title: 'Your company', value: 'Manage' },
-      { title: 'Shareholding', value: 'Manage' },
-      { title: 'Documents', value: 'Manage' },
-      { title: 'Website', value: 'Manage' },
-      { title: 'App', value: 'Manage' },
-      { title: 'Idea Lab', value: 'Manage' },
-      { title: 'Brand', value: 'Manage' },
-      { title: 'Apps', value: 'Manage' },
-      { title: 'Activity', value: 'View' }
+    { t: 'levelTable', readOnly: true, rows: [
+      ['Sales', 2],
+      ['Customers', 2],
+      ['Find customers', 2],
+      ['Invoicing', 2],
+      ['Money', 2],
+      ['Banking', 2],
+      ['Reports', 2],
+      ['HR', 2],
+      ['Social media', 2],
+      ['Email', 2],
+      ['Research', 2],
+      ['Reminders', 2],
+      ['Calendar', 2],
+      ['Scheduler', 2],
+      ['Your company', 2],
+      ['Shareholding', 2],
+      ['Documents', 2],
+      ['Website', 2],
+      ['App', 2],
+      ['Idea Lab', 2],
+      ['Brand', 2],
+      ['Apps', 2],
+      ['Activity', 1, [0, 1]]
     ] },
     { t: 'section', title: 'Things that go outside the business' },
     { t: 'rows', items: [
@@ -746,15 +711,16 @@ BB.screen('teamRoleNew', {
     { t: 'intro', title: 'A new role', text: 'For each part of BossBuddy, choose what this role can do.' },
     { t: 'field', label: 'Name', placeholder: 'Sales team', kind: 'text' },
     { t: 'section', title: 'For each part of BossBuddy' },
-    { t: 'text', muted: true, text: 'None: hidden · View: look only · Manage: change' },
-    { t: 'text', text: 'Sales' }, { t: 'segmented', items: ['None', 'View', 'Manage'], sel: 0 },
-    { t: 'text', text: 'Customers' }, { t: 'segmented', items: ['None', 'View', 'Manage'], sel: 0 },
-    { t: 'text', text: 'Invoicing' }, { t: 'segmented', items: ['None', 'View', 'Manage'], sel: 0 },
-    { t: 'text', text: 'Money' }, { t: 'segmented', items: ['None', 'View', 'Manage'], sel: 0 },
-    { t: 'text', text: 'Banking' }, { t: 'segmented', items: ['None', 'View', 'Manage'], sel: 0 },
-    { t: 'text', text: 'HR' }, { t: 'segmented', items: ['None', 'View', 'Manage'], sel: 0 },
-    { t: 'text', text: 'Calendar' }, { t: 'segmented', items: ['None', 'View', 'Manage'], sel: 0 },
-    { t: 'text', text: 'Documents' }, { t: 'segmented', items: ['None', 'View', 'Manage'], sel: 0 },
+    { t: 'levelTable', rows: [
+      ['Sales', 0],
+      ['Customers', 0],
+      ['Invoicing', 0],
+      ['Money', 0],
+      ['Banking', 0],
+      ['HR', 0],
+      ['Calendar', 0],
+      ['Documents', 0]
+    ] },
     { t: 'section', title: 'Things that go outside the business' },
     { t: 'rows', items: [
       { title: 'Send invoices and reminders', sub: 'Set Invoicing to Can manage first.', toggle: true, on: false },
@@ -780,13 +746,14 @@ BB.screen('teamRoleCopy', {
     { t: 'intro', title: 'Admin', text: 'For each part of BossBuddy, choose what this role can do.' },
     { t: 'field', label: 'Name', value: 'Admin copy', placeholder: 'Sales team', kind: 'text' },
     { t: 'section', title: 'For each part of BossBuddy' },
-    { t: 'text', muted: true, text: 'None: hidden · View: look only · Manage: change' },
-    { t: 'text', text: 'Sales' }, { t: 'segmented', items: ['None', 'View', 'Manage'], sel: 2 },
-    { t: 'text', text: 'Customers' }, { t: 'segmented', items: ['None', 'View', 'Manage'], sel: 2 },
-    { t: 'text', text: 'Invoicing' }, { t: 'segmented', items: ['None', 'View', 'Manage'], sel: 2 },
-    { t: 'text', text: 'Money' }, { t: 'segmented', items: ['None', 'View', 'Manage'], sel: 2 },
-    { t: 'text', text: 'Banking' }, { t: 'segmented', items: ['None', 'View', 'Manage'], sel: 2 },
-    { t: 'text', text: 'HR' }, { t: 'segmented', items: ['None', 'View', 'Manage'], sel: 2 },
+    { t: 'levelTable', rows: [
+      ['Sales', 2],
+      ['Customers', 2],
+      ['Invoicing', 2],
+      ['Money', 2],
+      ['Banking', 2],
+      ['HR', 2]
+    ] },
     { t: 'section', title: 'Things that go outside the business' },
     { t: 'rows', items: [
       { title: 'Send invoices and reminders', toggle: true, on: true },
@@ -811,13 +778,14 @@ BB.screen('teamRoleEdit', {
     { t: 'intro', title: 'Sales team', text: 'For each part of BossBuddy, choose what this role can do.' },
     { t: 'field', label: 'Name', value: 'Sales team', placeholder: 'Sales team', kind: 'text' },
     { t: 'section', title: 'For each part of BossBuddy' },
-    { t: 'text', muted: true, text: 'None: hidden · View: look only · Manage: change' },
-    { t: 'text', text: 'Sales' }, { t: 'segmented', items: ['None', 'View', 'Manage'], sel: 2 },
-    { t: 'text', text: 'Customers' }, { t: 'segmented', items: ['None', 'View', 'Manage'], sel: 2 },
-    { t: 'text', text: 'Invoicing' }, { t: 'segmented', items: ['None', 'View', 'Manage'], sel: 2 },
-    { t: 'text', text: 'Money' }, { t: 'segmented', items: ['None', 'View', 'Manage'], sel: 0 },
-    { t: 'text', text: 'Banking' }, { t: 'segmented', items: ['None', 'View', 'Manage'], sel: 0 },
-    { t: 'text', text: 'HR' }, { t: 'segmented', items: ['None', 'View', 'Manage'], sel: 0 },
+    { t: 'levelTable', rows: [
+      ['Sales', 2],
+      ['Customers', 2],
+      ['Invoicing', 2],
+      ['Money', 0],
+      ['Banking', 0],
+      ['HR', 0]
+    ] },
     { t: 'section', title: 'Things that go outside the business' },
     { t: 'rows', items: [
       { title: 'Send invoices and reminders', toggle: true, on: true },
@@ -1015,11 +983,7 @@ BB.screen('teamChatRoom', {
       { icon: 'play', title: 'Play voice message, 0:42', sub: 'Voice message', open: 'toast:Playing voice message' }
     ] },
     { t: 'text', text: 'Asha Shah is typing...', muted: true },
-    { t: 'buttons', items: [
-      { label: 'Add files', icon: 'plus', style: 'quiet', open: 'sheet:teamChatRoomAddFiles' },
-      { label: 'Record a voice message', icon: 'mic', style: 'quiet', open: 'replace:teamChatRoomVoice' }
-    ] },
-    { t: 'composer', placeholder: 'Message Asha', open: 'toast:Sent' }
+    { t: 'chatComposer', placeholder: 'Message Asha', add: 'sheet:teamChatRoomAddFiles', addLabel: 'Add files', mic: 'replace:teamChatRoomVoice' }
   ]
 });
 
@@ -1033,11 +997,7 @@ BB.screen('teamChatRoomTom', {
       { from: 'me', text: 'Thanks, see you at 9', time: '18:05' }
     ] },
     { t: 'text', text: 'Seen', muted: true },
-    { t: 'buttons', items: [
-      { label: 'Add files', icon: 'plus', style: 'quiet', open: 'sheet:teamChatRoomTomAddFiles' },
-      { label: 'Record a voice message', icon: 'mic', style: 'quiet', open: 'replace:teamChatRoomTomVoice' }
-    ] },
-    { t: 'composer', placeholder: 'Message Tom', open: 'toast:Sent' }
+    { t: 'chatComposer', placeholder: 'Message Tom', add: 'sheet:teamChatRoomTomAddFiles', addLabel: 'Add files', mic: 'replace:teamChatRoomTomVoice' }
   ]
 });
 
@@ -1053,11 +1013,7 @@ BB.screen('teamChatGroup', {
       { from: 'other', name: 'Tom Reid', text: 'Green Leaf Cafe wants 40 more boxes', time: '16:30' }
     ] },
     { t: 'text', text: 'Seen by 2', muted: true },
-    { t: 'buttons', items: [
-      { label: 'Add files', icon: 'plus', style: 'quiet', open: 'sheet:teamChatGroupAddFiles' },
-      { label: 'Record a voice message', icon: 'mic', style: 'quiet', open: 'replace:teamChatGroupVoice' }
-    ] },
-    { t: 'composer', placeholder: 'Message Christmas orders', open: 'toast:Sent' }
+    { t: 'chatComposer', placeholder: 'Message Christmas orders', add: 'sheet:teamChatGroupAddFiles', addLabel: 'Add files', mic: 'replace:teamChatGroupVoice' }
   ]
 });
 
@@ -1109,7 +1065,7 @@ BB.screen('teamChatRoomEdit', {
       { label: 'Cancel', style: 'quiet', open: 'replace:teamChatRoom' },
       { label: 'Save', style: 'primary', open: 'replace:teamChatRoom' }
     ] },
-    { t: 'composer', placeholder: 'Message Asha' }
+    { t: 'chatComposer', placeholder: 'Message Asha', add: 'sheet:teamChatRoomAddFiles', addLabel: 'Add files', mic: 'replace:teamChatRoomVoice' }
   ]
 });
 
@@ -1120,7 +1076,7 @@ BB.screen('teamChatRoomDeleted', {
     { t: 'text', text: 'Yesterday', muted: true },
     { t: 'chat', items: [ { from: 'other', name: 'Asha Shah', text: 'Did Oak & Co confirm the afternoon tea cakes for January?', time: '17:40' } ] },
     { t: 'note', tone: 'info', text: 'Message deleted' },
-    { t: 'composer', placeholder: 'Message Asha' }
+    { t: 'chatComposer', placeholder: 'Message Asha', add: 'sheet:teamChatRoomAddFiles', addLabel: 'Add files', mic: 'replace:teamChatRoomVoice' }
   ]
 });
 
@@ -1165,7 +1121,7 @@ BB.screen('teamChatRoomDeleted', {
         { icon: 'image', title: 'Cake box.jpg', sub: 'PDF · 180 KB', value: 'Remove', open: 'remove' }
       ] },
       { t: 'text', text: 'You can send 10 files at a time, so only the first 10 were added.', muted: true },
-      { t: 'composer', placeholder: hint },
+      { t: 'chatComposer', placeholder: hint, add: 'sheet:' + room + 'AddFiles', addLabel: 'Add files' },
       { t: 'button', label: 'Send, once the files are up', style: 'primary', open: 'replace:' + room }
     ]
   });
@@ -1244,37 +1200,17 @@ BB.screen('slack', {
   actions: [ { icon: 'square-pen', label: 'New message', open: 'sheet:slackNewMessage' } ],
   body: [
     { t: 'intro', text: 'Read live from Bright Bakes. Nothing here is kept by BossBuddy.' },
-    { t: 'rows', items: [
-      { avatar: 'BB', title: 'Bright Bakes' },
-      { avatar: 'RK', title: 'Rajesh Kumar', sub: 'Baking today' }
-    ] },
+    { t: 'slackHead', workspace: { avatar: 'BB', name: 'Bright Bakes' }, me: { avatar: 'RK', name: 'Rajesh Kumar', status: 'Baking today' } },
     { t: 'search', placeholder: 'Jump to...' },
     { t: 'chips', items: ['Everything', 'Unreads 3'], sel: 0, bodies: [
-      [
-        { t: 'fold', title: 'Channels', open: true, body: [ { t: 'rows', items: [
-          { icon: 'tag', title: 'general', value: '2', chevron: true, open: 'screen:slackChannel' },
-          { icon: 'tag', title: 'orders', value: '1', chevron: true, open: 'screen:slackChannel' },
-          { icon: 'lock', title: 'founders', chevron: true, open: 'screen:slackChannel' },
-          { icon: 'tag', title: 'random', chevron: true, open: 'screen:slackChannel' }
-        ] } ] },
-        { t: 'fold', title: 'Direct messages', open: true, body: [ { t: 'rows', items: [
-          { avatar: 'AS', title: 'Asha Shah', value: '1', chevron: true, open: 'screen:slackDirect' },
-          { avatar: 'TR', title: 'Tom Reid', chevron: true, open: 'screen:slackDirect' }
-        ] } ] },
-        { t: 'fold', title: 'Show more', body: [ { t: 'rows', items: [
-          { icon: 'tag', title: 'deliveries', chevron: true, open: 'screen:slackChannel' }
-        ] } ] }
-      ],
-      [
-        { t: 'fold', title: 'Channels', open: true, body: [ { t: 'rows', items: [
-          { icon: 'tag', title: 'general', value: '2', chevron: true, open: 'screen:slackChannel' },
-          { icon: 'tag', title: 'orders', value: '1', chevron: true, open: 'screen:slackChannel' }
-        ] } ] },
-        { t: 'fold', title: 'Direct messages', open: true, body: [ { t: 'rows', items: [
-          { avatar: 'AS', title: 'Asha Shah', value: '1', chevron: true, open: 'screen:slackDirect' }
-        ] } ] },
-        { t: 'text', muted: true, text: 'You\'re all caught up.' }
-      ]
+      [ { t: 'slackList', sections: [
+          { title: 'Channels', rows: [ { icon: 'tag', name: 'general', unread: '2', open: 'screen:slackChannel' }, { icon: 'tag', name: 'orders', unread: '1', open: 'screen:slackChannel' }, { icon: 'lock', name: 'founders', open: 'screen:slackChannel' }, { icon: 'tag', name: 'random', open: 'screen:slackChannel' } ] },
+          { title: 'Direct messages', rows: [ { avatar: 'AS', name: 'Asha Shah', unread: '1', open: 'screen:slackDirect' }, { avatar: 'TR', name: 'Tom Reid', open: 'screen:slackDirect' } ] }
+        ], more: { label: 'Show more', section: 0, rows: [ { icon: 'tag', name: 'deliveries', open: 'screen:slackChannel' } ] } } ],
+      [ { t: 'slackList', sections: [
+          { title: 'Channels', rows: [ { icon: 'tag', name: 'general', unread: '2', open: 'screen:slackChannel' }, { icon: 'tag', name: 'orders', unread: '1', open: 'screen:slackChannel' } ] },
+          { title: 'Direct messages', rows: [ { avatar: 'AS', name: 'Asha Shah', unread: '1', open: 'screen:slackDirect' } ] }
+        ] } ]
     ] }
   ]
 });
@@ -1283,23 +1219,16 @@ BB.screen('slackChannel', {
   title: '#general',
   search: 'Find a word',
   body: [
-    { t: 'text', muted: true, text: 'Yesterday' },
-    { t: 'chat', items: [
-      { from: 'other', name: 'Tom Reid', text: 'Oven 2 is fixed. Back to full batches tomorrow.', time: '16:40', hold: 'sheet:slackMessageActions' }
+    { t: 'slackMsgs', items: [
+      { day: 'Yesterday' },
+      { avatar: 'TR', name: 'Tom Reid', time: '16:40', text: 'Oven 2 is fixed. Back to full batches tomorrow.', hold: 'sheet:slackMessageActions' },
+      { day: 'Today' },
+      { avatar: 'AS', name: 'Asha Shah', time: '09:12', text: 'Green Leaf Cafe want 40 scones for Friday. Can we do it?', reactions: [ { label: '👍 2' } ], hold: 'sheet:slackMessageActions',
+        thread: { faces: ['TR', 'RK'], replies: '2 replies', last: 'Last reply 1 hour ago', open: 'screen:slackThread' } },
+      { newLine: 'New' },
+      { avatar: 'RK', name: 'Rajesh Kumar', time: '10:05', text: 'Yes, I\'ll add it to the Friday bake.', hold: 'sheet:slackMessageActions' }
     ] },
-    { t: 'text', muted: true, text: 'Today' },
-    { t: 'chat', items: [
-      { from: 'other', name: 'Asha Shah', text: 'Green Leaf Cafe want 40 scones for Friday. Can we do it? 👍 2', time: '09:12', hold: 'sheet:slackMessageActions' }
-    ] },
-    { t: 'rows', items: [
-      { icon: 'messages-square', title: '2 replies', sub: 'Last reply 1 hour ago', chevron: true, open: 'screen:slackThread' }
-    ] },
-    { t: 'text', muted: true, text: 'New' },
-    { t: 'chat', items: [
-      { from: 'me', name: 'Rajesh Kumar', text: 'Yes, I\'ll add it to the Friday bake.', time: '10:05', hold: 'sheet:slackMessageActions' }
-    ] },
-    { t: 'button', label: 'Attach a file', icon: 'plus', style: 'quiet', open: 'popup:slackComposerAdd' },
-    { t: 'composer', placeholder: 'Message #general' }
+    { t: 'chatComposer', kind: 'slack', placeholder: 'Message #general', add: 'popup:slackComposerAdd', addLabel: 'Attach a file', hold: 'sheet:slackMessageActions' }
   ]
 });
 
@@ -1307,27 +1236,25 @@ BB.screen('slackDirect', {
   title: 'Asha Shah',
   search: 'Find a word',
   body: [
-    { t: 'text', muted: true, text: 'Today' },
-    { t: 'chat', items: [
-      { from: 'other', name: 'Asha Shah', text: 'Patel Homes paid the deposit. Shall I chase INV-0001 too?', time: '11:20', hold: 'sheet:slackMessageActions' },
-      { from: 'me', name: 'Rajesh Kumar', text: 'Please do, it\'s 9 days late. (edited)', time: '11:24', hold: 'sheet:slackMessageActions' }
+    { t: 'slackMsgs', items: [
+      { day: 'Today' },
+      { avatar: 'AS', name: 'Asha Shah', time: '11:20', text: 'Patel Homes paid the deposit. Shall I chase INV-0001 too?', hold: 'sheet:slackMessageActions' },
+      { avatar: 'RK', name: 'Rajesh Kumar', time: '11:24', text: 'Please do, it\'s 9 days late.', edited: true, hold: 'sheet:slackMessageActions' }
     ] },
-    { t: 'button', label: 'Attach a file', icon: 'plus', style: 'quiet', open: 'popup:slackComposerAdd' },
-    { t: 'composer', placeholder: 'Message Asha Shah' }
+    { t: 'chatComposer', kind: 'slack', placeholder: 'Message Asha Shah', add: 'popup:slackComposerAdd', addLabel: 'Attach a file', hold: 'sheet:slackMessageActions' }
   ]
 });
 
 BB.screen('slackThread', {
   title: 'Thread',
   body: [
-    { t: 'chat', items: [
-      { from: 'other', name: 'Asha Shah', text: 'Green Leaf Cafe want 40 scones for Friday. Can we do it?', time: '09:12', hold: 'sheet:slackMessageActions' },
-      { from: 'other', name: 'Tom Reid', text: 'Yes if we start at 6.', time: '09:30', hold: 'sheet:slackMessageActions' },
-      { from: 'me', name: 'Rajesh Kumar', text: 'Let\'s do it.', time: '09:41', hold: 'sheet:slackMessageActions' }
+    { t: 'slackMsgs', items: [
+      { avatar: 'AS', name: 'Asha Shah', time: '09:12', text: 'Green Leaf Cafe want 40 scones for Friday. Can we do it?', hold: 'sheet:slackMessageActions' },
+      { avatar: 'TR', name: 'Tom Reid', time: '09:30', text: 'Yes if we start at 6.', hold: 'sheet:slackMessageActions' },
+      { avatar: 'RK', name: 'Rajesh Kumar', time: '09:41', text: 'Let\'s do it.', hold: 'sheet:slackMessageActions' }
     ] },
     { t: 'checks', items: [ { title: 'Also send to #general', on: false } ] },
-    { t: 'button', label: 'Attach a file', icon: 'plus', style: 'quiet', open: 'popup:slackComposerAdd' },
-    { t: 'composer', placeholder: 'Reply...' }
+    { t: 'chatComposer', kind: 'slack', placeholder: 'Reply...', add: 'popup:slackComposerAdd', addLabel: 'Attach a file', hold: 'sheet:slackMessageActions' }
   ]
 });
 
@@ -1434,8 +1361,7 @@ BB.screen('zoom', {
   ],
   body: [
     { t: 'intro', text: 'Your Zoom meetings in one place. Book one here, or just ask me in the chat.' },
-    { t: 'button', label: 'Start now', icon: 'play', style: 'primary', open: 'toast:Opens Zoom in the browser' },
-    { t: 'segmented', items: ['Upcoming', 'Past'], sel: 0, bodies: [
+    { t: 'segAction', items: ['Upcoming', 'Past'], sel: 0, button: { label: 'Start now', icon: 'play', style: 'primary', open: 'toast:Opens Zoom in the browser' }, bodies: [
       [ { t: 'rows', title: 'TODAY', items: [
         { icon: 'video', title: 'Catch-up with Asha', sub: '14:00 · 30 minutes · 1 guest · 1 said yes',
           badge: { label: 'Live now', tone: 'success' }, chevron: true, open: 'sheet:zoomMeeting' }
@@ -1475,7 +1401,7 @@ BB.screen('zoomEmpty', {
   title: 'Video',
   actions: [ { icon: 'video', label: 'New meeting', open: 'sheet:zoomNewMeeting' } ],
   body: [
-    { t: 'segmented', items: ['Upcoming', 'Past'], sel: 0 },
+    { t: 'segAction', items: ['Upcoming', 'Past'], sel: 0, button: { label: 'Start now', icon: 'play', style: 'primary', open: 'toast:Opens Zoom in the browser' } },
     { t: 'empty', icon: 'video', title: 'No meetings yet.', text: 'Book one, or ask me: "set up a Zoom with Priya on Thursday at 3".' }
   ]
 });
@@ -1676,65 +1602,76 @@ BB.screen('calendar', {
     { icon: 'sliders-horizontal', label: 'Choose which calendars to show', open: 'sheet:calendarPanel' },
     { icon: 'plus', label: 'Add an event', open: 'sheet:calendarEventAdd' }
   ],
-  tabs: [
-    { label: 'Day', body: [
-      { t: 'section', title: 'December 2026', action: { label: 'Day', open: 'popup:calendarView' } },
-      { t: 'chips', items: ['Mon 21', 'Tue 22', 'Wed 23', 'Thu 24', 'Fri 25', 'Sat 26', 'Sun 27'], sel: 1 },
-      { t: 'rows', items: [
-        { icon: 'banknote', title: 'INV-0001 · Patel Homes', sub: 'Invoices due' },
-        { icon: 'bell', title: 'Chase Green Leaf Cafe', sub: 'Reminders' }
-      ] },
-      { t: 'rows', title: 'Tuesday 22 December', items: [
-        { icon: 'repeat', title: 'Stand-up with Asha', sub: '09:00 to 09:30 · Rajesh Kumar', chevron: true, hold: 'sheet:calendarEventActions', open: 'sheet:calendarEventRepeating' },
-        { icon: 'calendar', title: 'Bakery suppliers meetup', sub: '11:00 to 12:00 · From Google Calendar', chevron: true, hold: 'sheet:calendarEventActions', open: 'sheet:calendarEventInvite' },
-        { icon: 'video', title: 'Call with Patel Homes', sub: '14:00 to 14:30 · Join', chevron: true, hold: 'sheet:calendarEventActions', open: 'sheet:calendarEvent' },
-        { title: 'Busy', sub: '16:00 to 17:00 · Asha Shah (busy only)' }
-      ] },
-      { t: 'buttons', items: [
-        { label: 'Zoom out', icon: 'minus', style: 'quiet', open: 'toast:Zoom out' },
-        { label: 'Zoom in', icon: 'plus', style: 'quiet', open: 'toast:Zoom in' }
+  body: [
+    { t: 'calToolbar', month: 'December 2026', view: 'Day', menu: 'popup:calendarView', monthOpen: 'replace:calendarMonth',
+      week: { days: [['Mon', '21', 1], ['Tue', '22', 1], ['Wed', '23', 1], ['Thu', '24', 1], ['Fri', '25'], ['Sat', '26'], ['Sun', '27']], sel: 1, today: 1 } },
+    { t: 'calDay', heading: 'Tue 22', now: '10:24', add: 'sheet:calendarEventAdd',
+      layers: [ { icon: 'banknote', title: 'INV-0001 · Patel Homes' }, { icon: 'bell', title: 'Chase Green Leaf Cafe' } ],
+      busy: [ { from: '16:00', to: '17:00' } ],
+      events: [
+        { title: 'Stand-up with Asha', from: '09:00', to: '09:30', tone: 'chart1', repeat: true, hold: 'sheet:calendarEventActions', open: 'sheet:calendarEventRepeating' },
+        { title: 'Bakery suppliers meetup', from: '11:00', to: '12:00', tone: 'chart3', place: 'From Google Calendar', hold: 'sheet:calendarEventActions', open: 'sheet:calendarEventInvite' },
+        { title: 'Call with Patel Homes', from: '14:00', to: '14:30', tone: 'chart2', video: true, hold: 'sheet:calendarEventActions', open: 'sheet:calendarEvent' }
       ] }
-    ] },
-    { label: 'Month', body: [
-      { t: 'section', title: 'December 2026' },
-      { t: 'buttons', items: [
-        { label: 'Today', style: 'secondary', open: 'toast:Today' },
-        { label: 'Back', icon: 'chevron-left', style: 'quiet', open: 'toast:November 2026' },
-        { label: 'Forward', icon: 'chevron-right', style: 'quiet', open: 'toast:January 2027' }
+  ]
+});
+
+/* The other two views. The app switches the view in place from the View menu, so each is a second state of the page (replace:). */
+BB.screen('calendarMonth', {
+  title: 'Calendar',
+  actions: [
+    { icon: 'copy', label: 'Copy Calendly link', open: 'sheet:calendarCalendlyLinks' },
+    { icon: 'sliders-horizontal', label: 'Choose which calendars to show', open: 'sheet:calendarPanel' },
+    { icon: 'plus', label: 'Add an event', open: 'sheet:calendarEventAdd' }
+  ],
+  body: [
+    { t: 'calToolbar', month: 'December 2026', view: 'Month', menu: 'popup:calendarViewMonth',
+      moves: { today: 'toast:Today', back: 'toast:November 2026', forward: 'toast:January 2027' } },
+    { t: 'calMonth', lead: ['30'], days: 31, today: 22,
+      marks: { 1: ['chart1'], 2: ['chart1'], 3: ['chart1'], 4: ['chart1'], 7: ['chart1'], 8: ['chart1'], 9: ['chart1', 'chart5'], 10: ['chart1'], 11: ['chart1'], 14: ['chart1'], 15: ['chart1'], 16: ['chart1', 'chart6'], 17: ['chart1'], 18: ['chart1'], 21: ['chart1', 'muted'], 22: ['chart1', 'chart3', 'chart2', 'muted', 'muted'], 23: ['chart1', 'chart4'], 24: ['chart1'], 28: ['chart1'], 29: ['chart1'], 30: ['chart1', 'muted', 'muted'], 31: ['chart1'] },
+      open: { 25: 'sheet:calendarDayEmpty', '*': 'sheet:calendarDay', empty: 'sheet:calendarDayEmpty' } }
+  ]
+});
+
+BB.screen('calendarAgenda', {
+  title: 'Calendar',
+  actions: [
+    { icon: 'copy', label: 'Copy Calendly link', open: 'sheet:calendarCalendlyLinks' },
+    { icon: 'sliders-horizontal', label: 'Choose which calendars to show', open: 'sheet:calendarPanel' },
+    { icon: 'plus', label: 'Add an event', open: 'sheet:calendarEventAdd' }
+  ],
+  body: [
+    { t: 'calToolbar', month: 'December 2026', view: 'Agenda', menu: 'popup:calendarViewAgenda', monthOpen: 'replace:calendarMonth',
+      week: { days: [['Mon', '21', 1], ['Tue', '22', 1], ['Wed', '23', 1], ['Thu', '24', 1], ['Fri', '25'], ['Sat', '26'], ['Sun', '27']], sel: 1, today: 1 } },
+    { t: 'calAgenda', days: [
+      { title: 'Tuesday 22 December', today: true, events: [
+        { title: 'Stand-up with Asha', from: '09:00', to: '09:30', tone: 'chart1', repeat: true, hold: 'sheet:calendarEventActions', open: 'sheet:calendarEventRepeating' },
+        { title: 'Bakery suppliers meetup', from: '11:00', to: '12:00', tone: 'chart3', place: 'From Google Calendar', hold: 'sheet:calendarEventActions', open: 'sheet:calendarEventInvite' },
+        { title: 'Call with Patel Homes', from: '14:00', to: '14:30', tone: 'chart2', video: true, hold: 'sheet:calendarEventActions', open: 'sheet:calendarEvent' }
+      ], layers: [ { icon: 'banknote', title: 'INV-0001 · Patel Homes' }, { icon: 'bell', title: 'Chase Green Leaf Cafe' } ] },
+      { title: 'Wednesday 23 December', events: [
+        { title: 'Tasting with Oak & Co', from: '10:00', to: '11:00', tone: 'chart4', place: 'Oak & Co, Shoreditch', hold: 'sheet:calendarEventActions', open: 'sheet:calendarEvent' }
       ] },
-      { t: 'rows', items: [
-        { title: 'Mon 21', sub: 'Stand-up with Asha · Busy', chevron: true, open: 'sheet:calendarDay' },
-        { title: 'Tue 22', sub: '09:00 Stand-up with Asha · +2 more', chevron: true, open: 'sheet:calendarDay' },
-        { title: 'Wed 23', sub: '10:00 Tasting with Oak & Co', chevron: true, open: 'sheet:calendarDay' },
-        { title: 'Thu 24', sub: 'Stand-up with Asha', chevron: true, open: 'sheet:calendarDay' },
-        { title: 'Fri 25', sub: 'Nothing on this day.', chevron: true, open: 'sheet:calendarDayEmpty' },
-        { title: 'Wed 30', sub: 'Company deadlines', chevron: true, open: 'sheet:calendarDay' }
-      ] }
-    ] },
-    { label: 'Agenda', body: [
-      { t: 'rows', title: 'Tuesday 22 December', items: [
-        { icon: 'repeat', title: '09:00 Stand-up with Asha', sub: '09:00 to 09:30', chevron: true, hold: 'sheet:calendarEventActions', open: 'sheet:calendarEventRepeating' },
-        { title: '11:00 Bakery suppliers meetup', sub: '11:00 to 12:00 · From Google Calendar', chevron: true, hold: 'sheet:calendarEventActions', open: 'sheet:calendarEventInvite' },
-        { icon: 'video', title: '14:00 Call with Patel Homes', sub: '14:00 to 14:30', chevron: true, hold: 'sheet:calendarEventActions', open: 'sheet:calendarEvent' },
-        { icon: 'banknote', title: 'INV-0001 · Patel Homes', sub: 'Invoices due' }
-      ] },
-      { t: 'rows', title: 'Wednesday 23 December', items: [
-        { title: '10:00 Tasting with Oak & Co', sub: '10:00 to 11:00 · Oak & Co, Shoreditch', chevron: true, hold: 'sheet:calendarEventActions', open: 'sheet:calendarEvent' }
-      ] },
-      { t: 'rows', title: 'Wednesday 30 December', items: [
-        { icon: 'flag', title: 'Confirmation statement', sub: 'Company deadlines' },
-        { icon: 'calendar-arrow-up', title: 'Monthly invoice to Green Leaf Cafe (paused)', sub: 'Scheduled tasks' }
-      ] },
-      { t: 'button', label: 'Show the next weeks', style: 'secondary', open: 'toast:Reading the next weeks…' }
-    ] }
+      { title: 'Wednesday 30 December', layers: [ { icon: 'flag', title: 'Confirmation statement' }, { icon: 'calendar-arrow-up', title: 'Monthly invoice to Green Leaf Cafe (paused)' } ] }
+    ], more: { label: 'Show the next weeks', open: 'toast:Reading the next weeks…' } }
   ]
 });
 
 /* View (PopupMenuButton): the chosen view has a tick; picking one switches the view in place. */
 BB.popup('calendarView', { items: [
-  { label: 'Day', check: true, open: 'tab:0' },
-  { label: 'Month', open: 'tab:1' },
-  { label: 'Agenda', open: 'tab:2' }
+  { label: 'Day', check: true, open: 'replace:calendar' },
+  { label: 'Month', open: 'replace:calendarMonth' },
+  { label: 'Agenda', open: 'replace:calendarAgenda' }
+] });
+BB.popup('calendarViewMonth', { items: [
+  { label: 'Day', open: 'replace:calendar' },
+  { label: 'Month', check: true, open: 'replace:calendarMonth' },
+  { label: 'Agenda', open: 'replace:calendarAgenda' }
+] });
+BB.popup('calendarViewAgenda', { items: [
+  { label: 'Day', open: 'replace:calendar' },
+  { label: 'Month', open: 'replace:calendarMonth' },
+  { label: 'Agenda', check: true, open: 'replace:calendarAgenda' }
 ] });
 
 BB.sheet('calendarCalendlyLinks', {
@@ -1755,13 +1692,13 @@ BB.sheet('calendarPanel', {
   title: 'Calendars',
   full: true,
   body: [
-    { t: 'section', title: 'December 2026' },
-    { t: 'chips', items: ['21', '22', '23', '24', '25', '26', '27'], sel: 1 },
-    { t: 'checks', items: [
-      { title: 'Rajesh Kumar', on: true },
-      { title: 'rajesh@brightbakes.co.uk', on: true },
-      { title: 'Asha Shah (busy only)', on: true },
-      { title: 'Show cancelled meetings', on: false }
+    { t: 'miniMonth', month: 'December 2026', lead: ['30'], days: 31, today: 22, sel: 22, back: 'toast:November 2026', forward: 'toast:January 2027' },
+    { t: 'calTicks', title: 'Calendars', items: [
+      { label: 'Rajesh Kumar', tone: 'chart1', on: true },
+      { label: 'rajesh@brightbakes.co.uk', tone: 'chart3', on: true },
+      { label: 'Asha Shah (busy only)', tone: 'chart2', on: true },
+      '-',
+      { label: 'Show cancelled meetings', on: false }
     ] },
     { t: 'text', text: 'Confirmation statement due 30 December 2026.' },
     { t: 'text', text: 'Times are shown by this phone\'s clock. Your calendar is kept in London.', muted: true },
@@ -1791,21 +1728,22 @@ BB.sheet('calendarPanel', {
 BB.sheet('calendarDay', {
   title: 'Tuesday 22 December',
   body: [
-    { t: 'rows', items: [
-      { icon: 'repeat', title: 'Stand-up with Asha', sub: '09:00 to 09:30', chevron: true, open: 'close+sheet:calendarEventRepeating' },
-      { title: 'Bakery suppliers meetup', sub: '11:00 to 12:00', chevron: true, open: 'close+sheet:calendarEventInvite' },
-      { icon: 'video', title: 'Call with Patel Homes', sub: '14:00 to 14:30', chevron: true, open: 'close+sheet:calendarEvent' }
-    ] },
-    { t: 'chips', items: ['INV-0001 · Patel Homes', 'Chase Green Leaf Cafe'] },
-    { t: 'button', label: 'Open the day view', icon: 'calendar-range', style: 'secondary', open: 'close+tab:0' }
+    { t: 'calEvents', events: [
+      { title: 'Stand-up with Asha', from: '09:00', to: '09:30', tone: 'chart1', repeat: true, hold: 'close+sheet:calendarEventActions', open: 'close+sheet:calendarEventRepeating' },
+      { title: 'Bakery suppliers meetup', from: '11:00', to: '12:00', tone: 'chart3', place: 'From Google Calendar', hold: 'close+sheet:calendarEventActions', open: 'close+sheet:calendarEventInvite' },
+      { title: 'Call with Patel Homes', from: '14:00', to: '14:30', tone: 'chart2', video: true, hold: 'close+sheet:calendarEventActions', open: 'close+sheet:calendarEvent' }
+    ], layers: [ { icon: 'banknote', title: 'INV-0001 · Patel Homes' }, { icon: 'bell', title: 'Chase Green Leaf Cafe' } ] },
+    { t: 'gap' },
+    { t: 'button', label: 'Open the day view', icon: 'calendar-range', style: 'secondary', expand: true, open: 'close+replace:calendar' }
   ]
 });
 
 BB.sheet('calendarDayEmpty', {
   title: 'Friday 25 December',
   body: [
-    { t: 'text', text: 'Nothing on this day.' },
-    { t: 'button', label: 'Open the day view', icon: 'calendar-range', style: 'secondary', open: 'close+tab:0' }
+    { t: 'calEvents', empty: 'Nothing on this day.' },
+    { t: 'gap' },
+    { t: 'button', label: 'Open the day view', icon: 'calendar-range', style: 'secondary', expand: true, open: 'close+replace:calendar' }
   ]
 });
 
@@ -1813,27 +1751,21 @@ BB.sheet('calendarEvent', {
   title: 'Call with Patel Homes',
   full: true,
   body: [
-    { t: 'buttons', items: [
-      { label: 'Edit event', icon: 'pencil', style: 'quiet', open: 'close+sheet:calendarEventEdit' },
-      { label: 'Delete event', icon: 'trash-2', style: 'quiet', open: 'close+sheet:calendarRemoveConfirm' },
-      { label: 'More options', icon: 'ellipsis', style: 'quiet', open: 'popup:calendarEventMore' }
-    ] },
-    { t: 'kv', items: [['Tuesday 22 December 2026', '14:00 to 14:30']] },
-    { t: 'button', label: 'Join with Zoom', icon: 'video', style: 'primary', open: 'toast:Opens Zoom in the browser' },
-    { t: 'rows', items: [
-      { title: 'Meeting ID', sub: '812 3456 7890', icon: 'copy', value: '', flip: { icon: 'check', value: 'Copied' } },
-      { title: 'Passcode', sub: 'bakes22', icon: 'copy', value: '', flip: { icon: 'check', value: 'Copied' } }
-    ] },
+    { t: 'evActions', tone: 'chart1', edit: 'close+sheet:calendarEventEdit', del: 'close+sheet:calendarRemoveConfirm', more: 'popup:calendarEventMore' },
+    { t: 'evWhen', day: 'Tuesday 22 December 2026', time: '14:00 to 14:30' },
+    { t: 'button', label: 'Join with Zoom', icon: 'video', style: 'primary', expand: true, open: 'toast:Opens Zoom in the browser' },
+    { t: 'evCopy', items: [['Meeting ID', '812 3456 7890'], ['Passcode', 'bakes22']] },
     { t: 'fold', title: 'More ways to join', less: 'Fewer ways to join', body: [
       { t: 'rows', items: [ { icon: 'phone', title: '+44 20 3481 5237', sub: 'then 812 3456 7890#', open: 'toast:Opens your phone app' } ] },
       { t: 'button', label: 'Meeting options and more numbers', style: 'link', open: 'toast:Opens Zoom in the browser' }
     ] },
-    { t: 'rows', title: '2 guests · 1 yes, 1 waiting', items: [
-      { avatar: 'RK', title: 'Rajesh Kumar', sub: 'Organiser', icon: 'check' },
-      { avatar: 'PH', title: 'Patel Homes', sub: 'hasn\'t answered', icon: 'circle-help' }
+    { t: 'evGuests', title: '2 guests · 1 yes, 1 waiting', items: [
+      { avatar: 'RK', name: 'Rajesh Kumar', sub: 'Organiser', answer: 'yes' },
+      { avatar: 'PH', name: 'Patel Homes', answer: 'wait' }
     ] },
+    { t: 'gap' },
     { t: 'text', text: 'Talk through the January order and the late invoice INV-0001.' },
-    { t: 'text', text: 'Rajesh Kumar · Busy\n10 minutes before', muted: true }
+    { t: 'evDetails', tone: 'chart1', text: 'Rajesh Kumar · Busy', reminder: '10 minutes before' }
   ]
 });
 
@@ -1841,18 +1773,14 @@ BB.sheet('calendarEventRepeating', {
   title: 'Stand-up with Asha',
   full: true,
   body: [
-    { t: 'buttons', items: [
-      { label: 'Edit event', icon: 'pencil', style: 'quiet', open: 'close+sheet:calendarEventEdit' },
-      { label: 'Delete event', icon: 'trash-2', style: 'quiet', open: 'close+sheet:calendarRemoveScope' },
-      { label: 'More options', icon: 'ellipsis', style: 'quiet', open: 'popup:calendarEventMore' }
+    { t: 'evActions', tone: 'chart1', edit: 'close+sheet:calendarEventEdit', del: 'close+sheet:calendarRemoveScope', more: 'popup:calendarEventMore' },
+    { t: 'evWhen', day: 'Tuesday 22 December 2026', time: '09:00 to 09:30', repeat: 'Every weekday' },
+    { t: 'evGuests', title: '1 guest · 1 yes', items: [
+      { avatar: 'RK', name: 'Rajesh Kumar', sub: 'Organiser', answer: 'yes' },
+      { avatar: 'AS', name: 'Asha Shah', answer: 'yes' }
     ] },
-    { t: 'kv', items: [['Tuesday 22 December 2026', '09:00 to 09:30']] },
-    { t: 'note', icon: 'repeat', tone: 'info', text: 'Every weekday' },
-    { t: 'rows', title: '1 guest · 1 yes', items: [
-      { avatar: 'RK', title: 'Rajesh Kumar', sub: 'Organiser', icon: 'check' },
-      { avatar: 'AS', title: 'Asha Shah', sub: 'going', icon: 'check' }
-    ] },
-    { t: 'text', text: 'Rajesh Kumar · Busy', muted: true }
+    { t: 'gap' },
+    { t: 'evDetails', tone: 'chart1', text: 'Rajesh Kumar · Busy' }
   ]
 });
 
@@ -1860,29 +1788,23 @@ BB.sheet('calendarEventInvite', {
   title: 'Bakery suppliers meetup',
   full: true,
   body: [
-    { t: 'buttons', items: [
-      { label: 'More options', icon: 'ellipsis', style: 'quiet', open: 'popup:calendarEventMore' }
+    { t: 'evActions', tone: 'chart3', more: 'popup:calendarEventMore' },
+    { t: 'evWhen', day: 'Tuesday 22 December 2026', time: '11:00 to 12:00' },
+    { t: 'evWhere', place: 'Borough Market, London SE1', open: 'toast:Opens Maps in the browser' },
+    { t: 'evGuests', title: '6 guests · 3 yes, 1 maybe, 2 waiting', items: [
+      { avatar: 'TR', name: 'Tom Reid', sub: 'Organiser', answer: 'yes' },
+      { avatar: 'RK', name: 'Rajesh Kumar', answer: 'wait' },
+      { avatar: 'GL', name: 'Green Leaf Cafe', answer: 'yes' },
+      { avatar: 'OC', name: 'Oak & Co', answer: 'maybe' },
+      { avatar: 'S', name: 'Someone', answer: 'yes' }
     ] },
-    { t: 'kv', items: [['Tuesday 22 December 2026', '11:00 to 12:00']] },
-    { t: 'rows', items: [
-      { icon: 'map-pin', title: 'Borough Market, London SE1', open: 'toast:Opens Maps in the browser' }
+    { t: 'fold', title: 'Show all 6', less: 'Show fewer', body: [
+      { t: 'evGuests', items: [ { avatar: 'AS', name: 'Asha Shah', answer: 'wait' } ] }
     ] },
-    { t: 'rows', title: '6 guests · 3 yes, 1 maybe, 2 waiting', items: [
-      { avatar: 'TR', title: 'Tom Reid', sub: 'Organiser', icon: 'check' },
-      { avatar: 'RK', title: 'Rajesh Kumar', sub: 'hasn\'t answered', icon: 'circle-help' },
-      { avatar: 'GL', title: 'Green Leaf Cafe', sub: 'going', icon: 'check' },
-      { avatar: 'OC', title: 'Oak & Co', sub: 'maybe', icon: 'circle-help' },
-      { avatar: 'S', title: 'Someone', sub: 'going', icon: 'check' }
-    ] },
-    { t: 'fold', title: 'Show all 6', body: [ { t: 'rows', items: [
-      { avatar: 'AS', title: 'Asha Shah', sub: 'hasn\'t answered', icon: 'circle-help' }
-    ] } ] },
     { t: 'text', text: 'Bring samples of the new range. Coffee from 10:45.' },
     { t: 'fold', title: 'Show more', less: 'Show less', text: 'Park on Stoney Street. Tom has the stall plan and the price list for the new range.' },
-    { t: 'text', text: 'rajesh@brightbakes.co.uk · Tentative\n30 minutes before', muted: true },
-    { t: 'section', title: 'Going?' },
-    { t: 'segmented', items: ['Yes', 'No', 'Maybe'], sel: 0 },
-    { t: 'rows', items: [ { title: 'Tell the organiser', toggle: true, on: true } ] }
+    { t: 'evDetails', tone: 'chart3', text: 'rajesh@brightbakes.co.uk · Tentative', reminder: '30 minutes before' },
+    { t: 'evGoing', sel: 0 }
   ]
 });
 

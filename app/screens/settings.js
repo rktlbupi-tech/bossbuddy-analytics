@@ -7,33 +7,41 @@
 BB.screen('settings', {
   title: 'Settings',
   large: true,
+  page: 'raised',
   body: [
     { t: 'rows', items: [
-      { avatar: 'RK', title: 'Rajesh Kumar', sub: 'rajesh@brightbakes.co.uk', icon: 'pencil', chevron: true, open: 'screen:settingsProfile' }
+      /* _ProfileHeaderV2: avatar, name, email, and a round pencil button (no chevron) */
+      { avatar: 'RK', title: 'Rajesh Kumar', sub: 'rajesh@brightbakes.co.uk', chevron: false,
+        trail: { icon: 'pencil', round: true, tooltip: 'Edit your profile', open: 'screen:settingsProfile' } }
     ] },
-    { t: 'rows', title: 'Your account', items: [
-      { icon: 'loader-circle', title: 'AI Activity', sub: '38% used · starts again on 1 Jan 2027', chevron: true, open: 'screen:usage' },
-      { icon: 'credit-card', title: 'Your plan', sub: 'You\'re on PRO plan', chevron: true, open: 'screen:plan' },
-      { icon: 'user-plus', title: 'Invite a founder', sub: 'Your own link to send to a founder you know.', chevron: true, open: 'screen:settingsInvite' },
-      { icon: 'users', title: 'Team', sub: 'Invite the people you work with, and choose what each of them can do.', chevron: true, open: 'screen:team' },
-      { icon: 'bell', title: 'Updates', sub: 'When I look over your business and leave you a note.', chevron: true, open: 'screen:settingsUpdates' },
-      { icon: 'mail', title: 'Email', sub: 'Where your emails go out from, and your Outlook.', chevron: true, open: 'screen:settingsEmail' },
-      { icon: 'video', title: 'Video meetings', sub: 'Zoom or Google Meet links', chevron: true, open: 'screen:calendarVideo' },
-      { icon: 'brain', title: 'What I remember', sub: 'I use these to help you without asking twice.', chevron: true, open: 'screen:settingsMemory' }
+    /* _SettingsGroup: the label rides above the card as a heading, black */
+    { t: 'section', title: 'Your account' },
+    { t: 'rows', items: [
+      { icon: 'loader-circle', title: 'AI Activity', tone: 'chart1', sub: '38% used · starts again on 1 Jan 2027', chevron: true, open: 'screen:usage' },
+      { icon: 'credit-card', title: 'Your plan', tone: 'chart3', sub: 'You\'re on PRO plan', chevron: true, open: 'screen:plan' },
+      { icon: 'user-plus', title: 'Invite a founder', tone: 'chart2', sub: 'Your own link to send to a founder you know.', chevron: true, open: 'screen:settingsInvite' },
+      { icon: 'users', title: 'Team', tone: 'chart6', sub: 'Invite the people you work with, and choose what each of them can do.', chevron: true, open: 'screen:team' },
+      { icon: 'bell', title: 'Updates', tone: 'chart2', sub: 'When I look over your business and leave you a note.', chevron: true, open: 'screen:settingsUpdates' },
+      { icon: 'mail', title: 'Email', tone: 'chart4', sub: 'Where your emails go out from, and your Outlook.', chevron: true, open: 'screen:settingsEmail' },
+      { icon: 'video', title: 'Video meetings', tone: 'chart1', sub: 'Zoom or Google Meet links', chevron: true, open: 'screen:calendarVideo' },
+      { icon: 'brain', title: 'What I remember', tone: 'chart5', sub: 'I use these to help you without asking twice.', chevron: true, open: 'screen:settingsMemory' }
     ] },
     { t: 'section', title: 'This app' },
-    { t: 'text', text: 'Appearance' },
-    { t: 'segmented', items: ['Follow your device', 'Light', 'Dark'], sel: 0 },
     { t: 'rows', items: [
+      { appearance: true, title: 'Appearance' },
       { icon: 'newspaper', title: 'The small print', sub: 'Privacy and our terms, written to be read.', chevron: true, open: 'screen:settingsLegal' }
     ] },
-    { t: 'rows', title: 'Signing out', items: [
+    { t: 'section', title: 'Signing out' },
+    { t: 'rows', items: [
       { icon: 'log-out', title: 'Logout', sub: 'Only on this phone', chevron: true, open: 'sheet:settingsSignOut' },
       { icon: 'monitor-smartphone', title: 'Sign out everywhere', sub: 'Every phone and computer, this one too', chevron: true, open: 'sheet:settingsSignOutEverywhere' }
     ] },
+    /* _DeleteAccountCard: grey caps eyebrow, then one card (faint red edge) with a red outline Delete */
     { t: 'text', text: 'DANGER ZONE', muted: true },
-    { t: 'card', title: 'Delete account', text: 'Erases the business and everything in it after 30 days.',
-      buttons: [ { label: 'Delete', style: 'danger', open: 'screen:settingsDeleteReason' } ] }
+    { t: 'rows', items: [
+      { title: 'Delete account', sub: 'Erases the business and everything in it after 30 days.',
+        endButton: { label: 'Delete', style: 'dangerOutline', open: 'screen:settingsDeleteReason' } }
+    ] }
   ]
 });
 
@@ -41,8 +49,8 @@ BB.sheet('settingsSignOut', {
   title: 'Sign out of BossBuddy?',
   text: 'Everything is saved. You can sign back in with a six-digit code whenever you like.',
   actions: [
-    { label: 'Not now', style: 'quiet', open: 'close' },
-    { label: 'Yes, sign me out', style: 'primary', open: 'close+toast:Signed out' }
+    { label: 'Not now', style: 'secondary', open: 'close' },
+    { label: 'Yes, sign me out', style: 'danger', open: 'close+toast:Signed out' }
   ]
 });
 
@@ -50,7 +58,7 @@ BB.sheet('settingsSignOutEverywhere', {
   title: 'Sign out everywhere',
   text: 'Sign out on every phone and computer, this one too?',
   actions: [
-    { label: 'Keep me signed in', style: 'quiet', open: 'close' },
+    { label: 'Keep me signed in', style: 'secondary', open: 'close' },
     { label: 'Sign out everywhere', style: 'danger', open: 'close+toast:Signed out everywhere' }
   ]
 });
@@ -63,22 +71,11 @@ BB.screen('settingsAppearance', {
   title: 'Appearance',
   body: [
     { t: 'intro', text: 'Light or dark, or whatever your phone is set to.' },
-    { t: 'segmented', items: ['Follow your device', 'Light', 'Dark'], sel: 0, bodies: [
-      [ { t: 'rows', items: [
-        { title: 'Follow your device', sub: 'BossBuddy turns dark when your phone does, and light again when it does.', icon: 'check' },
-        { title: 'Light', sub: 'Always light, whatever your phone is set to.' },
-        { title: 'Dark', sub: 'Always dark, whatever your phone is set to.' }
-      ] } ],
-      [ { t: 'rows', items: [
-        { title: 'Follow your device', sub: 'BossBuddy turns dark when your phone does, and light again when it does.' },
-        { title: 'Light', sub: 'Always light, whatever your phone is set to.', icon: 'check' },
-        { title: 'Dark', sub: 'Always dark, whatever your phone is set to.' }
-      ] } ],
-      [ { t: 'rows', items: [
-        { title: 'Follow your device', sub: 'BossBuddy turns dark when your phone does, and light again when it does.' },
-        { title: 'Light', sub: 'Always light, whatever your phone is set to.' },
-        { title: 'Dark', sub: 'Always dark, whatever your phone is set to.', icon: 'check' }
-      ] } ]
+    // The tick follows the choice: theme.js finds these three rows by their words and moves it.
+    { t: 'rows', items: [
+      { title: 'Follow your device', sub: 'BossBuddy turns dark when your phone does, and light again when it does.', chevron: false, open: 'theme:follow' },
+      { title: 'Light', sub: 'Always light, whatever your phone is set to.', chevron: false, open: 'theme:light' },
+      { title: 'Dark', sub: 'Always dark, whatever your phone is set to.', chevron: false, open: 'theme:dark' }
     ] },
     { t: 'text', text: 'This is remembered on this phone only. It does not follow you to another device or to the website.' }
   ]
@@ -86,37 +83,67 @@ BB.screen('settingsAppearance', {
 
 /* ---------------- Profile ---------------- */
 
-BB.screen('settingsProfile', {
-  title: 'Your profile',
-  body: [
-    { t: 'card', title: 'Rajesh Kumar', text: 'rajesh@brightbakes.co.uk',
-      rows: [ { avatar: 'RK', title: 'Edit your photo', icon: 'pencil', chevron: true, open: 'sheet:settingsPhoto' } ] },
-    { t: 'section', title: 'Badges  ·  3 of 15', action: { label: 'View all', open: 'screen:settingsBadges' } },
-    { t: 'tiles', cols: 3, items: [
-      { icon: 'award', title: 'Rookie', text: 'Growth · Level 1', open: 'sheet:settingsBadgeRookie' },
-      { icon: 'award', title: 'Hustler', text: 'Growth · Level 2', open: 'sheet:settingsBadgeHustler' },
-      { icon: 'award', title: 'Community Explorer', text: 'Community · Level 1', open: 'sheet:settingsBadgeExplorer' }
-    ] },
-    { t: 'rows', title: 'You', items: [
-      { icon: 'user', title: 'Name', value: 'Rajesh Kumar', chevron: true, open: 'sheet:settingsName' },
-      { icon: 'phone', title: 'Mobile', value: '+44 7700 900123', chevron: true, open: 'sheet:settingsMobile' },
-      { icon: 'mail', title: 'Sign-in email', value: 'rajesh@brightbakes.co.uk', badge: { label: 'Locked', tone: 'neutral' } }
-    ] },
-    { t: 'rows', title: 'How I talk to you', items: [
-      { icon: 'text', title: 'Answers', value: 'Short and simple', chevron: true, open: 'sheet:settingsAnswers' },
-      { icon: 'languages', title: 'Language', value: 'Whatever I write in', chevron: true, open: 'sheet:settingsLanguage' },
-      { icon: 'list-checks', title: 'Help me most with', value: '3 picked', chevron: true, open: 'sheet:settingsHelp' },
-      { icon: 'speech', title: 'CAI\'s voice', value: 'Female voice', chevron: true, open: 'sheet:settingsVoice' },
-      { icon: 'clock', title: 'Working hours', value: 'Mon–Fri · 9:00 AM – 5:30 PM', chevron: true, open: 'sheet:settingsHours' }
-    ] }
-  ]
-});
+/* Your profile (profile_screen.dart). Picking a new Answers length or Language closes the sheet and pins the
+   save bar (_SaveBar): "You have unsaved changes." with Discard and Save changes. Save leaves "Saved. …" in the bar.
+   Each of those is its own state of the page (replace:). */
+(function () {
+  var D = {
+    title: 'Your profile',
+    body: [
+      /* _PhoneProfile identity: big photo circle (tap = Edit your photo), name, email under it, centred on the grey band.
+         The shell has no centred hero yet, so it is the avatar row (see Shell needs). */
+      { t: 'rows', band: true, items: [ { avatar: 'RK', title: 'Rajesh Kumar', sub: 'rajesh@brightbakes.co.uk', chevron: false, open: 'sheet:settingsPhoto' } ] },
+      /* BadgesProfileRow on a phone: "Badges", the grey "3 of 15", the brand "View all", then a strip of five badges with
+         no words (earned first, then what is next), each opening its sheet. Earned in colour, the rest grey. */
+      { t: 'section', title: 'Badges', value: '3 of 15', action: { label: 'View all', open: 'screen:settingsBadges' } },
+      { t: 'buttons', items: [
+        { icon: 'award', round: true, style: 'primary', tooltip: 'Rookie, Growth level 1', open: 'sheet:settingsBadgeRookie' },
+        { icon: 'award', round: true, style: 'primary', tooltip: 'Hustler, Growth level 2', open: 'sheet:settingsBadgeHustler' },
+        { icon: 'award', round: true, style: 'primary', tooltip: 'Community Explorer, Community level 1', open: 'sheet:settingsBadgeExplorer' },
+        { icon: 'award', round: true, tooltip: 'Rockstar, Growth level 3', open: 'sheet:settingsBadgeRockstar' },
+        { icon: 'award', round: true, tooltip: 'Connector, Influence level 1', open: 'sheet:settingsBadgeConnector' }
+      ] },
+      /* _RowsSection: a white band, heading title (black), then _ValueRow lines: bare glyph in fg, title, value in fg on
+         the right, chevron; the sign-in email wears a padlock instead (locked). */
+      { t: 'section', title: 'You' },
+      { t: 'rows', band: true, items: [
+        { icon: 'user', bareIcon: true, title: 'Name', value: 'Rajesh Kumar', chevron: true, open: 'sheet:settingsName' },
+        { icon: 'phone', bareIcon: true, title: 'Mobile', value: '+44 7700 900123', chevron: true, open: 'sheet:settingsMobile' },
+        { icon: 'mail', bareIcon: true, title: 'Sign-in email', value: 'rajesh@brightbakes.co.uk', chevron: false, trail: { icon: 'lock' } }
+      ] },
+      { t: 'section', title: 'How I talk to you' },
+      { t: 'rows', band: true, items: [
+        { icon: 'text', bareIcon: true, title: 'Answers', value: 'Short and simple', chevron: true, open: 'sheet:settingsAnswers' },
+        { icon: 'languages', bareIcon: true, title: 'Language', value: 'Whatever I write in', chevron: true, open: 'sheet:settingsLanguage' },
+        { icon: 'list-checks', bareIcon: true, title: 'Help me most with', value: '3 picked', chevron: true, open: 'sheet:settingsHelp' },
+        { icon: 'speech', bareIcon: true, title: 'CAI\'s voice', value: 'Female voice', chevron: true, open: 'sheet:settingsVoice' },
+        { icon: 'clock', bareIcon: true, title: 'Working hours', value: 'Mon–Fri · 9:00 AM – 5:30 PM', chevron: true, open: 'sheet:settingsHours' }
+      ] }
+    ]
+  };
+  BB.screen('settingsProfile', D);
+  function variant(id, row, value) {
+    var unsaved = JSON.parse(JSON.stringify(D)), saved;
+    unsaved.body.forEach(function (blk) { (blk.items || []).forEach(function (it) { if (it.title === row) it.value = value; }); });
+    saved = JSON.parse(JSON.stringify(unsaved));
+    unsaved.body.push({ t: 'note', tone: 'info', text: 'You have unsaved changes.' });
+    unsaved.footer = [ { label: 'Discard', style: 'quiet', open: 'replace:settingsProfile' },
+                       { label: 'Save changes', style: 'primary', open: 'replace:' + id + 'Saved' } ];
+    saved.body.push({ t: 'note', tone: 'success', icon: 'check', text: 'Saved. I\'ll use this from your next message.' });
+    BB.screen(id, unsaved);
+    BB.screen(id + 'Saved', saved);
+  }
+  variant('settingsProfileAnswersMore', 'Answers', 'A bit more detail');
+  variant('settingsProfileLangEnglish', 'Language', 'English');
+  variant('settingsProfileLangHinglish', 'Language', 'Hinglish');
+  variant('settingsProfileLangHindi', 'Language', 'हिन्दी');
+})();
 
 BB.sheet('settingsPhoto', {
   title: 'Your photo',
   text: 'It appears beside your name. I shrink it before it is sent, so a big photo is fine.',
   body: [
-    { t: 'button', label: 'Take a photo', icon: 'camera', style: 'secondary', open: 'close+screen:settingsPhotoCrop' },
+    { t: 'button', label: 'Take a photo', icon: 'camera', style: 'primary', open: 'close+screen:settingsPhotoCrop' },
     { t: 'button', label: 'Choose an existing photo', icon: 'images', style: 'secondary', open: 'close+screen:settingsPhotoCrop' },
     { t: 'button', label: 'Remove photo', icon: 'trash-2', style: 'danger', open: 'close+toast:Photo removed' }
   ]
@@ -150,7 +177,7 @@ BB.sheet('settingsMobile', {
     { t: 'fold', title: 'Verify it', body: [
       { t: 'text', text: 'Type the 6-digit code I texted to +44 7700 900123.' },
       { t: 'field', label: 'Code', placeholder: '______' },
-      { t: 'button', label: 'Check the code', style: 'primary', open: 'toast:Verified' }
+      { t: 'buttons', items: [ { label: 'Check the code', style: 'primary', open: 'toast:Verified' }, { label: 'Cancel', style: 'quiet', open: 'fold:close' } ] }
     ] }
   ],
   actions: [ { label: 'Save changes', style: 'primary', open: 'close+toast:Saved. I\'ll use this from your next message.' } ]
@@ -162,7 +189,7 @@ BB.sheet('settingsAnswers', {
   body: [
     { t: 'rows', items: [
       { title: 'Short and simple', sub: 'Two lines wherever I can.', badge: { label: 'On', tone: 'brand' }, open: 'close' },
-      { title: 'A bit more detail', sub: 'I\'ll explain why when it helps.', open: 'close' }
+      { title: 'A bit more detail', sub: 'I\'ll explain why when it helps.', open: 'close+replace:settingsProfileAnswersMore' }
     ] }
   ]
 });
@@ -173,9 +200,9 @@ BB.sheet('settingsLanguage', {
   body: [
     { t: 'rows', items: [
       { title: 'Whatever I write in', sub: 'English, Hinglish or Hindi: I\'ll answer in the same one.', badge: { label: 'On', tone: 'brand' }, open: 'close' },
-      { title: 'English', sub: 'Always British English.', open: 'close' },
-      { title: 'Hinglish', sub: 'Hindi in English letters, jaise WhatsApp pe.', open: 'close' },
-      { title: 'हिन्दी', sub: 'हमेशा हिन्दी में।', open: 'close' }
+      { title: 'English', sub: 'Always British English.', open: 'close+replace:settingsProfileLangEnglish' },
+      { title: 'Hinglish', sub: 'Hindi in English letters, jaise WhatsApp pe.', open: 'close+replace:settingsProfileLangHinglish' },
+      { title: 'हिन्दी', sub: 'हमेशा हिन्दी में।', open: 'close+replace:settingsProfileLangHindi' }
     ] }
   ]
 });
@@ -202,13 +229,13 @@ BB.sheet('settingsVoice', {
     { t: 'text', text: 'Which voice would you like?' },
     { t: 'segmented', items: ['Female voice', 'Male voice'], sel: 0, bodies: [
       [ { t: 'card', icon: 'user-round', title: 'Female voice', badge: { label: 'On', tone: 'brand' },
-          buttons: [ { label: 'Hear me', icon: 'play', style: 'secondary', open: 'toast:Pause' } ] },
+          buttons: [ { label: 'Hear me', icon: 'play', style: 'secondary', flip: { label: 'Pause', icon: 'pause' } } ] },
         { t: 'card', icon: 'user-round', title: 'Male voice',
-          buttons: [ { label: 'Hear me', icon: 'play', style: 'secondary', open: 'toast:Pause' } ] } ],
+          buttons: [ { label: 'Hear me', icon: 'play', style: 'secondary', flip: { label: 'Pause', icon: 'pause' } } ] } ],
       [ { t: 'card', icon: 'user-round', title: 'Female voice',
-          buttons: [ { label: 'Hear me', icon: 'play', style: 'secondary', open: 'toast:Pause' } ] },
+          buttons: [ { label: 'Hear me', icon: 'play', style: 'secondary', flip: { label: 'Pause', icon: 'pause' } } ] },
         { t: 'card', icon: 'user-round', title: 'Male voice', badge: { label: 'On', tone: 'brand' },
-          buttons: [ { label: 'Hear me', icon: 'play', style: 'secondary', open: 'toast:Pause' } ] } ]
+          buttons: [ { label: 'Hear me', icon: 'play', style: 'secondary', flip: { label: 'Pause', icon: 'pause' } } ] } ]
     ] },
     { t: 'text', text: 'It changes straight away, in the chat and in Talk.', muted: true }
   ]
@@ -234,45 +261,67 @@ BB.sheet('settingsHours', {
 
 BB.screen('settingsBadges', {
   title: 'Badges',
+  /* badges_screen.dart, phone: summary (ring + "3 of 15 badges earned"), then one band per track:
+     heading, track line, the badge held now (tap = its sheet), the "Up next" box with a bar and its steps;
+     then "See all my badges", then the small print. */
   body: [
-    { t: 'card', icon: 'award', tone: 'brand', value: '3/15', title: '3 of 15 badges earned',
-      text: 'Next up: Rockstar, Connector, Community Regular' },
+    { t: 'card', ring: { value: 0.2, text: '3/15' }, title: '3 of 15 badges earned' },
     { t: 'section', title: 'Growth' },
-    { t: 'text', text: 'For building your business  ·  2 of 5', muted: true },
-    { t: 'tiles', cols: 3, items: [
-      { icon: 'award', title: 'Rookie', text: 'Earned', open: 'sheet:settingsBadgeRookie' },
-      { icon: 'award', title: 'Hustler', text: 'Earned', open: 'sheet:settingsBadgeHustler' },
-      { icon: 'award', title: 'Rockstar', text: '2 of 6 steps', open: 'sheet:settingsBadgeRockstar' },
-      { icon: 'award', title: 'Trailblazer', text: 'Not yet', open: 'sheet:settingsBadgeTrailblazer' },
-      { icon: 'award', title: 'Visionary', text: 'Not yet', open: 'sheet:settingsBadgeVisionary' }
-    ] },
+    { t: 'text', text: 'For building your business' },
+    { t: 'rows', items: [ { icon: 'award', title: 'Hustler', sub: 'Level 2 of 5\nEarned 18 Dec', chevron: false, open: 'sheet:settingsBadgeHustler' } ] },
+    { t: 'card', tint: 'neutral', title: 'Up next: Rockstar', text: '2 of 6 steps', body: [
+      { t: 'progress', value: 0.33 },
+      { t: 'rows', bare: true, items: [
+        { icon: 'circle', bareIcon: true, title: 'Open BossBuddy 15 days in a row.', value: '11 of 15', chevron: false },
+        { icon: 'circle', bareIcon: true, title: 'Add 5 customers and note their interests.', value: '3 of 5', chevron: false },
+        { icon: 'circle-check', bareIcon: true, title: 'Use the Pricing calculator in Knowledge Hub for 3 items or services.', value: 'Done', chevron: false },
+        { icon: 'circle', bareIcon: true, title: 'Save itemised quotes for 2 customers at those prices in Documents.', value: '0 of 2', chevron: false },
+        { icon: 'circle-check', bareIcon: true, title: 'Post on 4 different days.', value: 'Done', chevron: false },
+        { icon: 'circle', bareIcon: true, title: 'Mark each post as done in Social media.', value: '0 of 4', chevron: false }
+      ] }
+    ], open: 'sheet:settingsBadgeRockstar' },
     { t: 'section', title: 'Influence' },
-    { t: 'text', text: 'For bringing other founders in  ·  0 of 5', muted: true },
-    { t: 'text', text: 'No qualified referrals yet. A founder counts once they sign up through your link and finish setting up.' },
-    { t: 'tiles', cols: 3, items: [
-      { icon: 'award', title: 'Connector', text: '0 of 1', open: 'sheet:settingsBadgeConnector' },
-      { icon: 'award', title: 'Hustler', text: '0 of 3', open: 'sheet:settingsBadgeInfluence2' },
-      { icon: 'award', title: 'Influencer', text: '0 of 5', open: 'sheet:settingsBadgeInfluence3' },
-      { icon: 'award', title: 'Ambassador', text: '0 of 10', open: 'sheet:settingsBadgeInfluence4' },
-      { icon: 'award', title: 'Legend', text: '0 of 25', open: 'sheet:settingsBadgeInfluence5' }
-    ] },
+    { t: 'text', text: 'For bringing other founders in' },
+    { t: 'rows', items: [ { icon: 'award', title: 'No badge yet', sub: 'Your first is Connector', chevron: false, open: 'sheet:settingsBadgeConnector' } ] },
+    { t: 'card', tint: 'neutral', title: 'Up next: Connector', text: '0 of 1 steps', body: [
+      { t: 'progress', value: 0 },
+      { t: 'rows', bare: true, items: [
+        { icon: 'circle', bareIcon: true, title: 'Get 1 qualified referral: a founder who signs up through your invite link and finishes setting up.', value: '0 of 1', chevron: false }
+      ] }
+    ], open: 'sheet:settingsBadgeConnector' },
     { t: 'section', title: 'Community' },
-    { t: 'text', text: 'For taking part in Community  ·  1 of 5', muted: true },
-    { t: 'tiles', cols: 3, items: [
-      { icon: 'award', title: 'Community Explorer', text: 'Earned', open: 'sheet:settingsBadgeExplorer' },
-      { icon: 'award', title: 'Community Regular', text: '3 of 7 steps', open: 'sheet:settingsBadgeRegular' },
-      { icon: 'award', title: 'Community Contributor', text: 'Not yet', open: 'sheet:settingsBadgeContributor' },
-      { icon: 'award', title: 'Community Champion', text: 'Not yet', open: 'sheet:settingsBadgeChampion' },
-      { icon: 'award', title: 'Community Icon', text: 'Not yet', open: 'sheet:settingsBadgeIcon' }
-    ] }
+    { t: 'text', text: 'For taking part in Community' },
+    { t: 'rows', items: [ { icon: 'award', title: 'Community Explorer', sub: 'Level 1 of 5\nEarned 12 Dec', chevron: false, open: 'sheet:settingsBadgeExplorer' } ] },
+    { t: 'card', tint: 'neutral', title: 'Up next: Community Regular', text: '3 of 7 steps', body: [
+      { t: 'progress', value: 0.43 },
+      { t: 'rows', bare: true, items: [
+        { icon: 'circle-check', bareIcon: true, title: 'Like 15 posts.', value: 'Done', chevron: false },
+        { icon: 'circle-check', bareIcon: true, title: 'Comment on 5 posts.', value: 'Done', chevron: false },
+        { icon: 'circle', bareIcon: true, title: 'Share 2 posts.', value: '0 of 2', chevron: false },
+        { icon: 'circle-check', bareIcon: true, title: 'Follow 5 members.', value: 'Done', chevron: false },
+        { icon: 'circle', bareIcon: true, title: 'Connect with 3 members.', value: '1 of 3', chevron: false },
+        { icon: 'circle', bareIcon: true, title: 'Message 2 members.', value: '1 of 2', chevron: false },
+        { icon: 'circle', bareIcon: true, title: 'Participate on 7 different days.', value: '4 of 7', chevron: false }
+      ] }
+    ], open: 'sheet:settingsBadgeRegular' },
+    { t: 'fold', title: 'See all my badges (3)', less: 'Hide my badges', body: [
+      { t: 'tiles', cols: 3, items: [
+        { icon: 'award', title: 'Rookie', text: 'Growth · Level 1', open: 'sheet:settingsBadgeRookie' },
+        { icon: 'award', title: 'Hustler', text: 'Growth · Level 2', open: 'sheet:settingsBadgeHustler' },
+        { icon: 'award', title: 'Community Explorer', text: 'Community · Level 1', open: 'sheet:settingsBadgeExplorer' }
+      ] }
+    ] },
+    { t: 'text', text: 'Steps update when you open this page. Your Rank in Community is separate: it comes from points other founders give you on the leaderboard.', muted: true }
   ]
 });
 
 BB.sheet('settingsBadgeRookie', {
   title: 'Rookie',
-  text: 'GROWTH · LEVEL 1  ·  Earned',
   body: [
-    { t: 'section', title: 'What to do' },
+    /* BadgeLevelSheet: picture, name, CAPS eyebrow, status line, then the small grey "What to do" */
+    { t: 'text', text: 'GROWTH · LEVEL 1', muted: true },
+    { t: 'text', text: 'Earned' },
+    { t: 'text', text: 'What to do', muted: true },
     { t: 'checks', items: [
       { title: 'Confirm your location and registration status in Company details.', on: true },
       { title: 'Add your business name and idea.', on: true },
@@ -284,9 +333,11 @@ BB.sheet('settingsBadgeRookie', {
 
 BB.sheet('settingsBadgeHustler', {
   title: 'Hustler',
-  text: 'GROWTH · LEVEL 2  ·  Earned',
   body: [
-    { t: 'section', title: 'What to do' },
+    /* BadgeLevelSheet: picture, name, CAPS eyebrow, status line, then the small grey "What to do" */
+    { t: 'text', text: 'GROWTH · LEVEL 2', muted: true },
+    { t: 'text', text: 'Earned' },
+    { t: 'text', text: 'What to do', muted: true },
     { t: 'checks', items: [
       { title: 'Build your website with the free Launch design.', on: true },
       { title: 'Complete your profile and add a photo.', on: true },
@@ -299,9 +350,11 @@ BB.sheet('settingsBadgeHustler', {
 
 BB.sheet('settingsBadgeRockstar', {
   title: 'Rockstar',
-  text: 'GROWTH · LEVEL 3  ·  2 of 6 steps done.',
   body: [
-    { t: 'section', title: 'What to do' },
+    /* BadgeLevelSheet: picture, name, CAPS eyebrow, status line, then the small grey "What to do" */
+    { t: 'text', text: 'GROWTH · LEVEL 3', muted: true },
+    { t: 'text', text: '2 of 6 steps done.' },
+    { t: 'text', text: 'What to do', muted: true },
     { t: 'checks', items: [
       { title: 'Open BossBuddy 15 days in a row. (11 of 15)', on: false },
       { title: 'Add 5 customers and note their interests. (3 of 5)', on: false },
@@ -315,9 +368,11 @@ BB.sheet('settingsBadgeRockstar', {
 
 BB.sheet('settingsBadgeTrailblazer', {
   title: 'Trailblazer',
-  text: 'GROWTH · LEVEL 4  ·  Still to unlock.',
   body: [
-    { t: 'section', title: 'What to do' },
+    /* BadgeLevelSheet: picture, name, CAPS eyebrow, status line, then the small grey "What to do" */
+    { t: 'text', text: 'GROWTH · LEVEL 4', muted: true },
+    { t: 'text', text: 'Still to unlock.' },
+    { t: 'text', text: 'What to do', muted: true },
     { t: 'checks', items: [
       { title: 'Open BossBuddy 21 days in a row.', on: false },
       { title: 'Grow your list to 10 customers.', on: false },
@@ -331,9 +386,11 @@ BB.sheet('settingsBadgeTrailblazer', {
 
 BB.sheet('settingsBadgeVisionary', {
   title: 'Visionary',
-  text: 'GROWTH · LEVEL 5  ·  Still to unlock.',
   body: [
-    { t: 'section', title: 'What to do' },
+    /* BadgeLevelSheet: picture, name, CAPS eyebrow, status line, then the small grey "What to do" */
+    { t: 'text', text: 'GROWTH · LEVEL 5', muted: true },
+    { t: 'text', text: 'Still to unlock.' },
+    { t: 'text', text: 'What to do', muted: true },
     { t: 'checks', items: [
       { title: 'Open BossBuddy 30 days in a row.', on: false },
       { title: 'Grow your list to 15 customers.', on: false },
@@ -348,9 +405,11 @@ BB.sheet('settingsBadgeVisionary', {
 
 BB.sheet('settingsBadgeConnector', {
   title: 'Connector',
-  text: 'INFLUENCE · LEVEL 1  ·  0 of 1 qualified referrals so far.',
   body: [
-    { t: 'section', title: 'What to do' },
+    /* BadgeLevelSheet: picture, name, CAPS eyebrow, status line, then the small grey "What to do" */
+    { t: 'text', text: 'INFLUENCE · LEVEL 1', muted: true },
+    { t: 'text', text: '0 of 1 qualified referrals so far.' },
+    { t: 'text', text: 'What to do', muted: true },
     { t: 'checks', items: [
       { title: 'Get 1 qualified referral: a founder who signs up through your invite link and finishes setting up.', on: false }
     ] }
@@ -359,9 +418,11 @@ BB.sheet('settingsBadgeConnector', {
 
 BB.sheet('settingsBadgeInfluence2', {
   title: 'Hustler',
-  text: 'INFLUENCE · LEVEL 2  ·  0 of 3 qualified referrals so far.',
   body: [
-    { t: 'section', title: 'What to do' },
+    /* BadgeLevelSheet: picture, name, CAPS eyebrow, status line, then the small grey "What to do" */
+    { t: 'text', text: 'INFLUENCE · LEVEL 2', muted: true },
+    { t: 'text', text: '0 of 3 qualified referrals so far.' },
+    { t: 'text', text: 'What to do', muted: true },
     { t: 'checks', items: [
       { title: 'Get 3 qualified referrals: founders who sign up through your invite link and finish setting up.', on: false }
     ] }
@@ -370,9 +431,11 @@ BB.sheet('settingsBadgeInfluence2', {
 
 BB.sheet('settingsBadgeInfluence3', {
   title: 'Influencer',
-  text: 'INFLUENCE · LEVEL 3  ·  0 of 5 qualified referrals so far.',
   body: [
-    { t: 'section', title: 'What to do' },
+    /* BadgeLevelSheet: picture, name, CAPS eyebrow, status line, then the small grey "What to do" */
+    { t: 'text', text: 'INFLUENCE · LEVEL 3', muted: true },
+    { t: 'text', text: '0 of 5 qualified referrals so far.' },
+    { t: 'text', text: 'What to do', muted: true },
     { t: 'checks', items: [
       { title: 'Get 5 qualified referrals: founders who sign up through your invite link and finish setting up.', on: false }
     ] }
@@ -381,9 +444,11 @@ BB.sheet('settingsBadgeInfluence3', {
 
 BB.sheet('settingsBadgeInfluence4', {
   title: 'Ambassador',
-  text: 'INFLUENCE · LEVEL 4  ·  0 of 10 qualified referrals so far.',
   body: [
-    { t: 'section', title: 'What to do' },
+    /* BadgeLevelSheet: picture, name, CAPS eyebrow, status line, then the small grey "What to do" */
+    { t: 'text', text: 'INFLUENCE · LEVEL 4', muted: true },
+    { t: 'text', text: '0 of 10 qualified referrals so far.' },
+    { t: 'text', text: 'What to do', muted: true },
     { t: 'checks', items: [
       { title: 'Get 10 qualified referrals: founders who sign up through your invite link and finish setting up.', on: false }
     ] }
@@ -392,9 +457,11 @@ BB.sheet('settingsBadgeInfluence4', {
 
 BB.sheet('settingsBadgeInfluence5', {
   title: 'Legend',
-  text: 'INFLUENCE · LEVEL 5  ·  0 of 25 qualified referrals so far.',
   body: [
-    { t: 'section', title: 'What to do' },
+    /* BadgeLevelSheet: picture, name, CAPS eyebrow, status line, then the small grey "What to do" */
+    { t: 'text', text: 'INFLUENCE · LEVEL 5', muted: true },
+    { t: 'text', text: '0 of 25 qualified referrals so far.' },
+    { t: 'text', text: 'What to do', muted: true },
     { t: 'checks', items: [
       { title: 'Get 25 qualified referrals: founders who sign up through your invite link and finish setting up.', on: false }
     ] }
@@ -403,9 +470,11 @@ BB.sheet('settingsBadgeInfluence5', {
 
 BB.sheet('settingsBadgeContributor', {
   title: 'Community Contributor',
-  text: 'COMMUNITY · LEVEL 3  ·  Still to unlock.',
   body: [
-    { t: 'section', title: 'What to do' },
+    /* BadgeLevelSheet: picture, name, CAPS eyebrow, status line, then the small grey "What to do" */
+    { t: 'text', text: 'COMMUNITY · LEVEL 3', muted: true },
+    { t: 'text', text: 'Still to unlock.' },
+    { t: 'text', text: 'What to do', muted: true },
     { t: 'checks', items: [
       { title: 'Like 30 posts.', on: false },
       { title: 'Comment on 10 posts.', on: false },
@@ -422,9 +491,11 @@ BB.sheet('settingsBadgeContributor', {
 
 BB.sheet('settingsBadgeChampion', {
   title: 'Community Champion',
-  text: 'COMMUNITY · LEVEL 4  ·  Still to unlock.',
   body: [
-    { t: 'section', title: 'What to do' },
+    /* BadgeLevelSheet: picture, name, CAPS eyebrow, status line, then the small grey "What to do" */
+    { t: 'text', text: 'COMMUNITY · LEVEL 4', muted: true },
+    { t: 'text', text: 'Still to unlock.' },
+    { t: 'text', text: 'What to do', muted: true },
     { t: 'checks', items: [
       { title: 'Like 50 posts.', on: false },
       { title: 'Comment on 20 posts.', on: false },
@@ -442,9 +513,11 @@ BB.sheet('settingsBadgeChampion', {
 
 BB.sheet('settingsBadgeIcon', {
   title: 'Community Icon',
-  text: 'COMMUNITY · LEVEL 5  ·  Still to unlock.',
   body: [
-    { t: 'section', title: 'What to do' },
+    /* BadgeLevelSheet: picture, name, CAPS eyebrow, status line, then the small grey "What to do" */
+    { t: 'text', text: 'COMMUNITY · LEVEL 5', muted: true },
+    { t: 'text', text: 'Still to unlock.' },
+    { t: 'text', text: 'What to do', muted: true },
     { t: 'checks', items: [
       { title: 'Like 100 posts.', on: false },
       { title: 'Comment on 40 posts.', on: false },
@@ -462,9 +535,11 @@ BB.sheet('settingsBadgeIcon', {
 
 BB.sheet('settingsBadgeExplorer', {
   title: 'Community Explorer',
-  text: 'COMMUNITY · LEVEL 1  ·  Earned',
   body: [
-    { t: 'section', title: 'What to do' },
+    /* BadgeLevelSheet: picture, name, CAPS eyebrow, status line, then the small grey "What to do" */
+    { t: 'text', text: 'COMMUNITY · LEVEL 1', muted: true },
+    { t: 'text', text: 'Earned' },
+    { t: 'text', text: 'What to do', muted: true },
     { t: 'checks', items: [
       { title: 'Like 5 posts. (5 of 5)', on: true },
       { title: 'Comment on 2 posts. (2 of 2)', on: true },
@@ -477,9 +552,11 @@ BB.sheet('settingsBadgeExplorer', {
 
 BB.sheet('settingsBadgeRegular', {
   title: 'Community Regular',
-  text: 'COMMUNITY · LEVEL 2  ·  3 of 7 steps done.',
   body: [
-    { t: 'section', title: 'What to do' },
+    /* BadgeLevelSheet: picture, name, CAPS eyebrow, status line, then the small grey "What to do" */
+    { t: 'text', text: 'COMMUNITY · LEVEL 2', muted: true },
+    { t: 'text', text: '3 of 7 steps done.' },
+    { t: 'text', text: 'What to do', muted: true },
     { t: 'checks', items: [
       { title: 'Like 15 posts. (15 of 15)', on: true },
       { title: 'Comment on 5 posts. (5 of 5)', on: true },
@@ -498,15 +575,16 @@ BB.screen('settingsUpdates', {
   title: 'Updates',
   body: [
     { t: 'intro', text: 'When I look over your business and leave you a note.' },
+    /* _DailyUpdatesCard: brand-edged card, bell tile, title, "Change" in brand on the right, the hours, then a brand-tint "next" pill */
     { t: 'card', icon: 'bell', tone: 'brand', title: 'Daily updates', text: '9 AM – 10 AM and 5 PM – 6 PM',
       badge: { label: 'Change', tone: 'brand' }, open: 'sheet:settingsCheckIn',
-      rows: [ { icon: 'clock', title: 'Next note: today, 5 PM' } ] },
+      body: [ { t: 'note', tone: 'brand', icon: 'clock', text: 'Next note: today, 5 PM' } ] },
     { t: 'rows', items: [
       { icon: 'smartphone', title: 'Tell me on my phone when my morning note is ready', toggle: true, on: true }
     ] },
     { t: 'section', title: 'See today\'s note now' },
     { t: 'text', text: 'Shows the note I would leave if I looked right now. Nothing is saved, and it doesn\'t use up a real update.' },
-    { t: 'fold', title: 'Show me', body: [
+    { t: 'fold', title: 'Show me', icon: 'message-circle', body: [
       { t: 'card', rows: [ { title: 'Not a check-in time right now · 11:40 AM' } ],
         text: 'Patel Homes still owes £420 on INV-0001, now 9 days late. Green Leaf Cafe opened your quote yesterday but has not replied.' },
       { t: 'text', text: 'I would also get this ready for your yes:' },
@@ -516,21 +594,20 @@ BB.screen('settingsUpdates', {
     ] },
     { t: 'section', title: 'Emails you get' },
     { t: 'text', text: 'Choose what BossBuddy sends you. You can change this any time.' },
-    { t: 'rows', items: [
-      { icon: 'shield-check', title: 'Account and security', sub: 'You\'ll always get these, as they\'re about your account.', value: 'Always' },
-      { icon: 'key', title: 'Sign-in codes', sub: 'You\'ll always get these, as they\'re about your account.', value: 'Always' },
-      { icon: 'sunset', title: 'Morning briefs', toggle: true, on: true },
-      { icon: 'chart-bar', title: 'Check-in notes', toggle: true, on: true },
-      { icon: 'file-text', title: 'Reports', toggle: true, on: true },
-      { icon: 'bell', title: 'Reminders', toggle: true, on: true },
-      { icon: 'calendar', title: 'Deadlines', toggle: true, on: true }
-    ] },
+    /* _EmailRow: each kind is its OWN card, with its own tinted tile; locked ones wear an "Always" pill */
+    { t: 'rows', items: [ { icon: 'shield-check', tone: 'neutral', title: 'Account and security', sub: 'You\'ll always get these, as they\'re about your account.', badge: { label: 'Always' } } ] },
+    { t: 'rows', items: [ { icon: 'key', tone: 'neutral', title: 'Sign-in codes', sub: 'You\'ll always get these, as they\'re about your account.', badge: { label: 'Always' } } ] },
+    { t: 'rows', items: [ { icon: 'sunset', tone: 'warning', title: 'Morning briefs', toggle: true, on: true } ] },
+    { t: 'rows', items: [ { icon: 'chart-bar', tone: 'brand', title: 'Check-in notes', toggle: true, on: true } ] },
+    { t: 'rows', items: [ { icon: 'file-text', tone: 'success', title: 'Reports', toggle: true, on: true } ] },
+    { t: 'rows', items: [ { icon: 'bell', tone: 'info', title: 'Reminders', toggle: true, on: true } ] },
+    { t: 'rows', items: [ { icon: 'calendar', tone: 'danger', title: 'Deadlines', toggle: true, on: true } ] },
     { t: 'section', title: 'App notifications' },
     { t: 'text', text: 'Tips and reminders on your phone, from the app.' },
     { t: 'rows', items: [
       { icon: 'smartphone', title: 'Tips and reminders on your phone', sub: 'BossBuddy sends at most one a day, never at night.', toggle: true, on: true }
     ] },
-    { t: 'button', label: 'Open phone settings', icon: 'settings', style: 'link', open: 'toast:Opens your phone\'s settings' }
+    { t: 'button', label: 'Open phone settings', icon: 'settings', style: 'secondary', open: 'toast:Opens your phone\'s settings' }
   ]
 });
 
@@ -539,15 +616,19 @@ BB.sheet('settingsCheckIn', {
   text: 'Pick up to four hours in your day. I only speak up on my own inside them, and never outside them.',
   body: [
     { t: 'text', text: 'Europe/London · it is 11:40 AM for you now', muted: true },
-    { t: 'field', label: 'From', kind: 'select', value: '9 AM' },
-    { t: 'field', label: 'To', kind: 'select', value: '10 AM' },
-    { t: 'button', label: 'Remove this time', icon: 'x', style: 'quiet', open: 'toast:Remove this time' },
-    { t: 'field', label: 'From', kind: 'select', value: '5 PM' },
-    { t: 'field', label: 'To', kind: 'select', value: '6 PM' },
-    { t: 'button', label: 'Remove this time', icon: 'x', style: 'quiet', open: 'toast:Remove this time' },
+    /* Each time is one group; "Remove this time" takes it off in place. */
+    { t: 'card', soft: true, body: [
+      { t: 'field', label: 'From', kind: 'select', value: '9 AM', half: true },
+      { t: 'field', label: 'To', kind: 'select', value: '10 AM', half: true } ],
+      buttons: [ { icon: 'x', style: 'ghost', tooltip: 'Remove this time', open: 'remove' } ] },
+    /* Each time is one group; "Remove this time" takes it off in place. */
+    { t: 'card', soft: true, body: [
+      { t: 'field', label: 'From', kind: 'select', value: '5 PM', half: true },
+      { t: 'field', label: 'To', kind: 'select', value: '6 PM', half: true } ],
+      buttons: [ { icon: 'x', style: 'ghost', tooltip: 'Remove this time', open: 'remove' } ] },
     { t: 'fold', title: 'Add another time', body: [
-      { t: 'field', label: 'From', kind: 'select', value: '6 PM' },
-      { t: 'field', label: 'To', kind: 'select', value: '7 PM' }
+      { t: 'field', label: 'From', kind: 'select', value: '6 PM', half: true },
+      { t: 'field', label: 'To', kind: 'select', value: '7 PM', half: true }
     ] }
   ],
   actions: [ { label: 'Save these times', style: 'primary', open: 'close' } ]
@@ -559,11 +640,11 @@ BB.screen('settingsEmail', {
   title: 'Email settings',
   body: [
     { t: 'intro', text: 'Choose how your emails go out. You can change it any time.' },
-    { t: 'section', title: 'Primary email' },
-    { t: 'text', text: 'Everything BossBuddy sends for you goes out this way. When your Outlook is connected, it\'s your Outlook.' },
+    /* Phone (_phoneChildren): no "Primary email" block; the small grey label, then one card of the three ways
+       (Connect sits under Outlook, "Add an address" under your own address), then the three list rows. */
     { t: 'text', text: 'Three ways. The first one that is ready is used.', muted: true },
     { t: 'rows', items: [
-      { icon: 'mail', title: 'Your Outlook', sub: 'Send from your own mailbox and read your inbox here.', chevron: true, open: 'toast:Opens Outlook in the browser' },
+      { icon: 'mail', title: 'Your Outlook', sub: 'Send from your own mailbox and read your inbox here.', chevron: false },
       { icon: 'at-sign', title: 'Your own address', sub: 'Add an address you own. We check it is yours first.' },
       { icon: 'mail', title: 'BossBuddy', sub: 'From hello@brightbakes.bossbuddy.app, with your company name on it.', badge: { label: 'In use', tone: 'success' } }
     ] },
@@ -651,36 +732,48 @@ BB.screen('settingsMemory', {
     { t: 'intro', text: 'I use these to help you without asking twice. Delete any of them here, or say "forget that" in the chat.' },
     { t: 'chips', items: ['All · 5', 'Our chat so far', 'How you like things', 'Something you decided', 'Something I learnt'], sel: 0, bodies: [
       [
-        { t: 'card', title: 'Our chat so far', text: 'Rajesh runs Bright Bakes Ltd in London, selling afternoon tea cakes on a monthly plan. We chased INV-0001 with Patel Homes and drafted a quote for Green Leaf Cafe.', badge: { label: 'Updated today', tone: 'brand' }, buttons: [ { label: 'Delete', icon: 'trash-2', style: 'quiet', open: 'toast:Forgotten.' } ] },
-        { t: 'card', title: 'How you like things', text: 'Keep emails to customers short and friendly, signed with your first name.', badge: { label: 'Learnt today', tone: 'warning' }, buttons: [ { label: 'Delete', icon: 'trash-2', style: 'quiet', open: 'toast:Forgotten.' } ] },
-        { t: 'card', title: 'Something you decided', text: 'Afternoon tea cakes stay at £180 a month until March.', badge: { label: 'Learnt on 12 Dec 2026', tone: 'success' }, buttons: [ { label: 'Delete', icon: 'trash-2', style: 'quiet', open: 'toast:Forgotten.' } ] },
-        { t: 'card', title: 'Something you decided', text: 'Invoices are due 14 days after they are sent.', badge: { label: 'Learnt on 3 Dec 2026', tone: 'success' }, buttons: [ { label: 'Delete', icon: 'trash-2', style: 'quiet', open: 'toast:Forgotten.' } ] },
-        { t: 'card', title: 'Something I learnt', text: 'Asha Shah is your co-founder and handles the bakery side.', badge: { label: 'Learnt on 28 Nov 2026', tone: 'info' }, buttons: [ { label: 'Delete', icon: 'trash-2', style: 'quiet', open: 'toast:Forgotten.' } ] }
+        { t: 'card', text: 'Rajesh runs Bright Bakes Ltd in London, selling afternoon tea cakes on a monthly plan. We chased INV-0001 with Patel Homes and drafted a quote for Green Leaf Cafe.', badges: [ { label: 'Our chat so far', tone: 'brand' } ], foot: 'Updated today',
+          action: { label: '', icon: 'trash-2', tooltip: 'Delete the summary of our chat', open: 'remove+toast:Forgotten.' } },
+        { t: 'card', text: 'Keep emails to customers short and friendly, signed with your first name.', badges: [ { label: 'How you like things', tone: 'warning' } ], foot: 'Learnt today',
+          action: { label: '', icon: 'trash-2', tooltip: 'Delete: Keep emails to customers short and friendly, signed with your first name.', open: 'remove+toast:Forgotten.' } },
+        { t: 'card', text: 'Afternoon tea cakes stay at £180 a month until March.', badges: [ { label: 'Something you decided', tone: 'success' } ], foot: 'Learnt on 12 Dec 2026',
+          action: { label: '', icon: 'trash-2', tooltip: 'Delete: Afternoon tea cakes stay at £180 a month until March.', open: 'remove+toast:Forgotten.' } },
+        { t: 'card', text: 'Invoices are due 14 days after they are sent.', badges: [ { label: 'Something you decided', tone: 'success' } ], foot: 'Learnt on 3 Dec 2026',
+          action: { label: '', icon: 'trash-2', tooltip: 'Delete: Invoices are due 14 days after they are sent.', open: 'remove+toast:Forgotten.' } },
+        { t: 'card', text: 'Asha Shah is your co-founder and handles the bakery side.', badges: [ { label: 'Something I learnt', tone: 'info' } ], foot: 'Learnt on 28 Nov 2026',
+          action: { label: '', icon: 'trash-2', tooltip: 'Delete: Asha Shah is your co-founder and handles the bakery side.', open: 'remove+toast:Forgotten.' } }
       ],
       [
-        { t: 'card', title: 'Our chat so far', text: 'Rajesh runs Bright Bakes Ltd in London, selling afternoon tea cakes on a monthly plan. We chased INV-0001 with Patel Homes and drafted a quote for Green Leaf Cafe.', badge: { label: 'Updated today', tone: 'brand' }, buttons: [ { label: 'Delete', icon: 'trash-2', style: 'quiet', open: 'toast:Forgotten.' } ] }
+        { t: 'card', text: 'Rajesh runs Bright Bakes Ltd in London, selling afternoon tea cakes on a monthly plan. We chased INV-0001 with Patel Homes and drafted a quote for Green Leaf Cafe.', badges: [ { label: 'Our chat so far', tone: 'brand' } ], foot: 'Updated today',
+          action: { label: '', icon: 'trash-2', tooltip: 'Delete the summary of our chat', open: 'remove+toast:Forgotten.' } }
       ],
       [
-        { t: 'card', title: 'How you like things', text: 'Keep emails to customers short and friendly, signed with your first name.', badge: { label: 'Learnt today', tone: 'warning' }, buttons: [ { label: 'Delete', icon: 'trash-2', style: 'quiet', open: 'toast:Forgotten.' } ] }
+        { t: 'card', text: 'Keep emails to customers short and friendly, signed with your first name.', badges: [ { label: 'How you like things', tone: 'warning' } ], foot: 'Learnt today',
+          action: { label: '', icon: 'trash-2', tooltip: 'Delete: Keep emails to customers short and friendly, signed with your first name.', open: 'remove+toast:Forgotten.' } }
       ],
       [
-        { t: 'card', title: 'Something you decided', text: 'Afternoon tea cakes stay at £180 a month until March.', badge: { label: 'Learnt on 12 Dec 2026', tone: 'success' }, buttons: [ { label: 'Delete', icon: 'trash-2', style: 'quiet', open: 'toast:Forgotten.' } ] },
-        { t: 'card', title: 'Something you decided', text: 'Invoices are due 14 days after they are sent.', badge: { label: 'Learnt on 3 Dec 2026', tone: 'success' }, buttons: [ { label: 'Delete', icon: 'trash-2', style: 'quiet', open: 'toast:Forgotten.' } ] }
+        { t: 'card', text: 'Afternoon tea cakes stay at £180 a month until March.', badges: [ { label: 'Something you decided', tone: 'success' } ], foot: 'Learnt on 12 Dec 2026',
+          action: { label: '', icon: 'trash-2', tooltip: 'Delete: Afternoon tea cakes stay at £180 a month until March.', open: 'remove+toast:Forgotten.' } },
+        { t: 'card', text: 'Invoices are due 14 days after they are sent.', badges: [ { label: 'Something you decided', tone: 'success' } ], foot: 'Learnt on 3 Dec 2026',
+          action: { label: '', icon: 'trash-2', tooltip: 'Delete: Invoices are due 14 days after they are sent.', open: 'remove+toast:Forgotten.' } }
       ],
       [
-        { t: 'card', title: 'Something I learnt', text: 'Asha Shah is your co-founder and handles the bakery side.', badge: { label: 'Learnt on 28 Nov 2026', tone: 'info' }, buttons: [ { label: 'Delete', icon: 'trash-2', style: 'quiet', open: 'toast:Forgotten.' } ] }
+        { t: 'card', text: 'Asha Shah is your co-founder and handles the bakery side.', badges: [ { label: 'Something I learnt', tone: 'info' } ], foot: 'Learnt on 28 Nov 2026',
+          action: { label: '', icon: 'trash-2', tooltip: 'Delete: Asha Shah is your co-founder and handles the bakery side.', open: 'remove+toast:Forgotten.' } }
       ]
     ] },
-    { t: 'button', label: 'Forget everything', style: 'danger', open: 'sheet:settingsMemoryForgetAll' }
+    /* Forget everything: a red text button, centred, under the cards */
+    { t: 'buttons', align: 'center', items: [ { label: 'Forget everything', style: 'dangerText', open: 'sheet:settingsMemoryForgetAll' } ] }
   ]
 });
 
 BB.sheet('settingsMemoryForgetAll', {
   title: 'Forget everything?',
   text: 'I\'ll forget every note here and the summary of our chat. Your chat itself stays. This can\'t be undone.',
+  /* confirmAction (design/confirm_sheet.dart): the red confirm first, Cancel under it as a ghost button */
   actions: [
-    { label: 'Cancel', style: 'quiet', open: 'close' },
-    { label: 'Forget everything', style: 'danger', open: 'close+toast:I\'ve forgotten everything.' }
+    { label: 'Forget everything', style: 'danger', open: 'close+toast:I\'ve forgotten everything.' },
+    { label: 'Cancel', style: 'quiet', open: 'close' }
   ]
 });
 
@@ -810,19 +903,24 @@ BB.screen('settingsDeleteDone', {
 
 BB.screen('notifications', {
   title: 'Notifications',
+  /* notifications_screen.dart: a black group label (Today / Yesterday / Earlier) over one card per group;
+     each row = tinted tile by kind, title with the time on the right, the whole message, then "Open now". No chevron. */
   body: [
       { t: 'text', text: '2 new', muted: true },
-      { t: 'rows', title: 'Today', items: [
-        { icon: 'mail', title: 'Reminder sent to Patel Homes', sub: 'INV-0001 for £420 is 9 days late. I sent the polite reminder you approved. · 12m ago', badge: { label: 'Open now', tone: 'brand' }, chevron: true, open: 'screen:invoicing' },
-        { icon: 'sun', title: 'Your morning note is ready', sub: 'Two things need you today: Patel Homes and the Green Leaf Cafe quote. · 3h ago', badge: { label: 'Open now', tone: 'brand' }, chevron: true, open: 'chat' }
+      { t: 'section', title: 'Today' },
+      { t: 'rows', items: [
+        { icon: 'mail', tone: 'info', title: 'Reminder sent to Patel Homes', value: '12m ago', sub: 'INV-0001 for £420 is 9 days late. I sent the polite reminder you approved.', badge: { label: 'Open now', tone: 'brand' }, chevron: false, open: 'screen:invoicing' },
+        { icon: 'sun', tone: 'warning', title: 'Your morning note is ready', value: '3h ago', sub: 'Two things need you today: Patel Homes and the Green Leaf Cafe quote.', badge: { label: 'Open now', tone: 'brand' }, chevron: false, open: 'chat' }
       ] },
-      { t: 'rows', title: 'Yesterday', items: [
-        { icon: 'file-text', title: 'Quote saved to Documents', sub: 'Quotation for Green Leaf Cafe · 1d ago', chevron: true, open: 'screen:documents' },
-        { icon: 'calendar-clock', title: 'Scheduled post went out', sub: 'Your Instagram post about Christmas cake boxes is live. · 1d ago', chevron: true, open: 'screen:automations' }
+      { t: 'section', title: 'Yesterday' },
+      { t: 'rows', items: [
+        { icon: 'file-text', tone: 'success', title: 'Quote saved to Documents', value: '1d ago', sub: 'Quotation for Green Leaf Cafe', chevron: false, open: 'screen:documents' },
+        { icon: 'calendar-clock', tone: 'brand', title: 'Scheduled post went out', value: '1d ago', sub: 'Your Instagram post about Christmas cake boxes is live.', chevron: false, open: 'screen:automations' }
       ] },
-      { t: 'rows', title: 'Earlier', items: [
-        { icon: 'file-text', title: 'Your November report is ready', sub: 'Sales, money in and money out for November. · 5d ago', chevron: true, open: 'screen:reports' },
-        { icon: 'sparkles', title: 'New in BossBuddy: Find a time', sub: 'CAI now suggests meeting times inside your working hours. · 6d ago', chevron: true, open: 'screen:settingsProfile' }
+      { t: 'section', title: 'Earlier' },
+      { t: 'rows', items: [
+        { icon: 'file-text', tone: 'success', title: 'Your November report is ready', value: '5d ago', sub: 'Sales, money in and money out for November.', chevron: false, open: 'screen:reports' },
+        { icon: 'sparkles', tone: 'brand', title: 'New in BossBuddy: Find a time', value: '6d ago', sub: 'CAI now suggests meeting times inside your working hours.', chevron: false, open: 'screen:settingsProfile' }
       ] }
   ]
 });
@@ -853,8 +951,8 @@ BB.sheet('search', {
       { icon: 'message-circle', title: 'Ask CAI: “patel”', chevron: true, open: 'close+screen:chat' }
     ] },
     { t: 'text', text: 'Nothing matches “xyz”.', muted: true }
-  ],
-  actions: [ { label: 'Close the search', style: 'quiet', open: 'close' } ]
+  ]
+  /* "Close the search" is the X icon button beside the field (header_search.dart), which the sheet's own X draws. */
 });
 
 BB.sheet('getApp', {
@@ -923,7 +1021,7 @@ BB.screen('chat', {
     { t: 'inline', label: 'Change the words', value: 'Hi Patel Homes, a quick reminder that invoice INV-0001 for £420 was due on 13 Dec 2026. You can pay by bank transfer to the details on the invoice. Thanks, Rajesh', kind: 'area' },
     { t: 'text', text: 'Nothing has gone yet. Read it, change anything you like, and tap Send when you\'re happy.', muted: true },
     { t: 'buttons', items: [
-      { label: 'Send', icon: 'send', style: 'primary', open: 'toast:Sent.' },
+      { label: 'Send', icon: 'send', style: 'primary', open: 'remove+toast:Sent.' },
       { label: 'Send it later', style: 'secondary', open: 'sheet:automationsNewEmail' },
       { label: 'Copy', icon: 'copy', style: 'secondary', open: 'toast:Copied' }
     ] },
@@ -932,11 +1030,12 @@ BB.screen('chat', {
       { from: 'cai', text: 'I can raise it now. Shall I?', time: '09:20' }
     ] },
     { t: 'card', icon: 'file-text', title: 'Raise an invoice for Green Leaf Cafe for £180',
-      text: 'Why: their monthly box of afternoon tea cakes starts on 1 January.',
-      buttons: [
-        { label: 'Yes, raise it as a draft', style: 'primary', open: 'toast:Raise an invoice for Green Leaf Cafe for £180 - done' },
-        { label: 'No, don\'t', style: 'secondary', open: 'toast:You said no to: Raise an invoice for Green Leaf Cafe for £180. Nothing was done.' }
-      ] },
+      text: 'Why: their monthly box of afternoon tea cakes starts on 1 January.' },
+    /* Either answer takes the buttons away and leaves the card's done / declined line (shown as a toast here). */
+    { t: 'buttons', items: [
+      { label: 'Yes, raise it as a draft', style: 'primary', open: 'remove+toast:Raise an invoice for Green Leaf Cafe for £180 - done' },
+      { label: 'No, don\'t', style: 'secondary', open: 'remove+toast:You said no to: Raise an invoice for Green Leaf Cafe for £180. Nothing was done.' }
+    ] },
     { t: 'chat', items: [
       { from: 'cai', text: 'Added Oak & Co to your customers.', time: '09:31' }
     ] },
@@ -952,15 +1051,17 @@ BB.screen('chat', {
         { label: 'Copy the Instagram header', icon: 'copy', style: 'secondary', open: 'toast:Copied' },
         { label: 'Copy the Instagram description', icon: 'copy', style: 'secondary', open: 'toast:Copied' },
         { label: 'Save picture', icon: 'download', style: 'secondary', open: 'toast:Opens your phone\'s share sheet' },
-        { label: 'I posted it', icon: 'check', style: 'primary', open: 'toast:Posted' }
+        { label: 'I posted it', icon: 'check', style: 'secondary', flip: { label: 'Not posted yet', icon: 'undo', style: 'quiet' } }
       ] },
-    { t: 'chips', items: ['What should I do first?', 'Show me my numbers'] },
-    { t: 'composer', placeholder: 'Talk to CAI...', open: 'toast:Sent' },
-    { t: 'buttons', items: [
-      { label: 'Add', icon: 'plus', style: 'quiet', open: 'sheet:chatPlus' },
-      { label: 'Talk with CAI', icon: 'audio-lines', style: 'secondary', open: 'screen:chatVoice' }
-    ] }
-  ]
+    { t: 'chips', items: ['What should I do first?', 'Show me my numbers'] }
+  ],
+  /* The composer is pinned at the foot of the chat, not part of the scrolling list. */
+  /* DictationComposer: + (Add) at the start inside the bar, the mic (Speak instead of typing), then Talk with CAI
+     (audio-lines, the filled circle that swaps with send). */
+  footer: [ { t: 'composer', placeholder: 'Talk to CAI...', open: 'toast:Sent',
+    add: 'sheet:chatPlus', addLabel: 'Add',
+    mic: 'toast:Listening. Say it however you like, then check it before sending.', micLabel: 'Speak instead of typing',
+    talk: 'screen:chatVoice', talkLabel: 'Talk with CAI' } ]
 });
 
 BB.sheet('chatPlus', {
@@ -1050,43 +1151,45 @@ BB.screen('knowledgeTemplates', {
     { t: 'intro', text: 'Editable templates for the documents a business writes again and again: plans, forecasts, proposals, quotations, emails and more. Fill in the boxes, change any paragraph, and save it to your Documents.' },
     { t: 'note', tone: 'info', icon: 'info', text: 'A starting point to help you, not legal advice. Check anything important with an adviser.' },
     { t: 'search', placeholder: 'Search' },
+    /* LibraryCardTile: each one is its OWN card (gap between), the topic above the name (grey italics in the app;
+       the shell's eyebrow is grey small caps), a 40 tile in the topic's chart colour */
     { t: 'chips', items: ['All', 'Plans and forecasts', 'Raising money', 'Sales and marketing', 'Running the business', 'Employment', 'HR letters and job descriptions'], sel: 0, bodies: [
-      [ { t: 'rows', items: [
-          { icon: 'chart-line', title: 'Business plan', sub: 'A plan a bank, an investor or you can read in ten minutes: the problem, your answer, the market, the money.', chevron: true, open: 'screen:knowledgeTemplateUse' },
-          { icon: 'piggy-bank', title: 'Investor pitch deck outline', sub: 'The twelve slides investors expect, in order, with what each one must say.', chevron: true, open: 'screen:knowledgeTemplateUse' },
-          { icon: 'megaphone', title: 'Sales proposal', sub: 'A proposal that shows the customer you understood them, then what you will do, by when, for how much.', chevron: true, open: 'screen:knowledgeTemplateUse' },
-          { icon: 'megaphone', title: 'Quotation', sub: 'A clear price for a piece of work or an order, with what is included and how long it stands.', chevron: true, open: 'screen:knowledgeTemplateUse' },
-          { icon: 'megaphone', title: 'Marketing plan', sub: 'Who you are selling to, what you will say, where, how much it costs and how you will know it works.', chevron: true, open: 'screen:knowledgeTemplateUse' },
-          { icon: 'chart-line', title: 'Financial forecast and budget', sub: 'Your expected sales, costs and cash for the year, with the assumptions written down so you can check them.', chevron: true, open: 'screen:knowledgeTemplateUse' },
-          { icon: 'store', title: 'Standard operating procedure', sub: 'Write down how a job is done, step by step, so anyone can do it the same way every time.', chevron: true, open: 'screen:knowledgeTemplateUse' },
-          { icon: 'megaphone', title: 'Business emails', sub: 'Five emails every business sends: an introduction, a follow-up, a quote, a payment reminder and a thank you.', chevron: true, open: 'screen:knowledgeTemplateUse' },
-          { icon: 'megaphone', title: 'Presentation outline', sub: 'A simple structure for any business presentation: the point, the story, the proof and the ask.', chevron: true, open: 'screen:knowledgeTemplateUse' },
-          { icon: 'briefcase', title: 'Offer letter', sub: 'Employment', chevron: true, open: 'screen:hrTemplates' },
-          { icon: 'mail', title: 'Job description', sub: 'HR letters and job descriptions', chevron: true, open: 'screen:hrTemplates' }
-        ] } ],
-      [ { t: 'rows', items: [
-          { icon: 'chart-line', title: 'Business plan', sub: 'A plan a bank, an investor or you can read in ten minutes: the problem, your answer, the market, the money.', chevron: true, open: 'screen:knowledgeTemplateUse' },
-          { icon: 'chart-line', title: 'Financial forecast and budget', sub: 'Your expected sales, costs and cash for the year, with the assumptions written down so you can check them.', chevron: true, open: 'screen:knowledgeTemplateUse' }
-        ] } ],
-      [ { t: 'rows', items: [
-          { icon: 'piggy-bank', title: 'Investor pitch deck outline', sub: 'The twelve slides investors expect, in order, with what each one must say.', chevron: true, open: 'screen:knowledgeTemplateUse' }
-        ] } ],
-      [ { t: 'rows', items: [
-          { icon: 'megaphone', title: 'Sales proposal', sub: 'A proposal that shows the customer you understood them, then what you will do, by when, for how much.', chevron: true, open: 'screen:knowledgeTemplateUse' },
-          { icon: 'megaphone', title: 'Quotation', sub: 'A clear price for a piece of work or an order, with what is included and how long it stands.', chevron: true, open: 'screen:knowledgeTemplateUse' },
-          { icon: 'megaphone', title: 'Marketing plan', sub: 'Who you are selling to, what you will say, where, how much it costs and how you will know it works.', chevron: true, open: 'screen:knowledgeTemplateUse' },
-          { icon: 'megaphone', title: 'Business emails', sub: 'Five emails every business sends: an introduction, a follow-up, a quote, a payment reminder and a thank you.', chevron: true, open: 'screen:knowledgeTemplateUse' },
-          { icon: 'megaphone', title: 'Presentation outline', sub: 'A simple structure for any business presentation: the point, the story, the proof and the ask.', chevron: true, open: 'screen:knowledgeTemplateUse' }
-        ] } ],
-      [ { t: 'rows', items: [
-          { icon: 'store', title: 'Standard operating procedure', sub: 'Write down how a job is done, step by step, so anyone can do it the same way every time.', chevron: true, open: 'screen:knowledgeTemplateUse' }
-        ] } ],
-      [ { t: 'rows', items: [
-          { icon: 'briefcase', title: 'Offer letter', sub: 'Employment', chevron: true, open: 'screen:hrTemplates' }
-        ] } ],
-      [ { t: 'rows', items: [
-          { icon: 'mail', title: 'Job description', sub: 'HR letters and job descriptions', chevron: true, open: 'screen:hrTemplates' }
-        ] } ]
+      [
+          { t: 'rows', items: [ { icon: 'chart-line', tone: 'chart1', eyebrow: 'Plans and forecasts', title: 'Business plan', sub: 'A plan a bank, an investor or you can read in ten minutes: the problem, your answer, the market, the money.', chevron: true, open: 'screen:knowledgeTemplateUse' } ] },
+          { t: 'rows', items: [ { icon: 'piggy-bank', tone: 'chart3', eyebrow: 'Raising money', title: 'Investor pitch deck outline', sub: 'The twelve slides investors expect, in order, with what each one must say.', chevron: true, open: 'screen:knowledgeTemplateUse' } ] },
+          { t: 'rows', items: [ { icon: 'megaphone', tone: 'chart2', eyebrow: 'Sales and marketing', title: 'Sales proposal', sub: 'A proposal that shows the customer you understood them, then what you will do, by when, for how much.', chevron: true, open: 'screen:knowledgeTemplateUse' } ] },
+          { t: 'rows', items: [ { icon: 'megaphone', tone: 'chart2', eyebrow: 'Sales and marketing', title: 'Quotation', sub: 'A clear price for a piece of work or an order, with what is included and how long it stands.', chevron: true, open: 'screen:knowledgeTemplateUse' } ] },
+          { t: 'rows', items: [ { icon: 'megaphone', tone: 'chart2', eyebrow: 'Sales and marketing', title: 'Marketing plan', sub: 'Who you are selling to, what you will say, where, how much it costs and how you will know it works.', chevron: true, open: 'screen:knowledgeTemplateUse' } ] },
+          { t: 'rows', items: [ { icon: 'chart-line', tone: 'chart1', eyebrow: 'Plans and forecasts', title: 'Financial forecast and budget', sub: 'Your expected sales, costs and cash for the year, with the assumptions written down so you can check them.', chevron: true, open: 'screen:knowledgeTemplateUse' } ] },
+          { t: 'rows', items: [ { icon: 'store', tone: 'chart6', eyebrow: 'Running the business', title: 'Standard operating procedure', sub: 'Write down how a job is done, step by step, so anyone can do it the same way every time.', chevron: true, open: 'screen:knowledgeTemplateUse' } ] },
+          { t: 'rows', items: [ { icon: 'megaphone', tone: 'chart2', eyebrow: 'Sales and marketing', title: 'Business emails', sub: 'Five emails every business sends: an introduction, a follow-up, a quote, a payment reminder and a thank you.', chevron: true, open: 'screen:knowledgeTemplateUse' } ] },
+          { t: 'rows', items: [ { icon: 'megaphone', tone: 'chart2', eyebrow: 'Sales and marketing', title: 'Presentation outline', sub: 'A simple structure for any business presentation: the point, the story, the proof and the ask.', chevron: true, open: 'screen:knowledgeTemplateUse' } ] },
+          { t: 'rows', items: [ { icon: 'briefcase', tone: 'chart4', eyebrow: 'Employment', title: 'Offer letter', chevron: true, open: 'screen:hrTemplates' } ] },
+          { t: 'rows', items: [ { icon: 'mail', tone: 'chart5', eyebrow: 'HR letters and job descriptions', title: 'Job description', chevron: true, open: 'screen:hrTemplates' } ] }
+        ],
+      [
+          { t: 'rows', items: [ { icon: 'chart-line', tone: 'chart1', eyebrow: 'Plans and forecasts', title: 'Business plan', sub: 'A plan a bank, an investor or you can read in ten minutes: the problem, your answer, the market, the money.', chevron: true, open: 'screen:knowledgeTemplateUse' } ] },
+          { t: 'rows', items: [ { icon: 'chart-line', tone: 'chart1', eyebrow: 'Plans and forecasts', title: 'Financial forecast and budget', sub: 'Your expected sales, costs and cash for the year, with the assumptions written down so you can check them.', chevron: true, open: 'screen:knowledgeTemplateUse' } ] }
+        ],
+      [
+          { t: 'rows', items: [ { icon: 'piggy-bank', tone: 'chart3', eyebrow: 'Raising money', title: 'Investor pitch deck outline', sub: 'The twelve slides investors expect, in order, with what each one must say.', chevron: true, open: 'screen:knowledgeTemplateUse' } ] }
+        ],
+      [
+          { t: 'rows', items: [ { icon: 'megaphone', tone: 'chart2', eyebrow: 'Sales and marketing', title: 'Sales proposal', sub: 'A proposal that shows the customer you understood them, then what you will do, by when, for how much.', chevron: true, open: 'screen:knowledgeTemplateUse' } ] },
+          { t: 'rows', items: [ { icon: 'megaphone', tone: 'chart2', eyebrow: 'Sales and marketing', title: 'Quotation', sub: 'A clear price for a piece of work or an order, with what is included and how long it stands.', chevron: true, open: 'screen:knowledgeTemplateUse' } ] },
+          { t: 'rows', items: [ { icon: 'megaphone', tone: 'chart2', eyebrow: 'Sales and marketing', title: 'Marketing plan', sub: 'Who you are selling to, what you will say, where, how much it costs and how you will know it works.', chevron: true, open: 'screen:knowledgeTemplateUse' } ] },
+          { t: 'rows', items: [ { icon: 'megaphone', tone: 'chart2', eyebrow: 'Sales and marketing', title: 'Business emails', sub: 'Five emails every business sends: an introduction, a follow-up, a quote, a payment reminder and a thank you.', chevron: true, open: 'screen:knowledgeTemplateUse' } ] },
+          { t: 'rows', items: [ { icon: 'megaphone', tone: 'chart2', eyebrow: 'Sales and marketing', title: 'Presentation outline', sub: 'A simple structure for any business presentation: the point, the story, the proof and the ask.', chevron: true, open: 'screen:knowledgeTemplateUse' } ] }
+        ],
+      [
+          { t: 'rows', items: [ { icon: 'store', tone: 'chart6', eyebrow: 'Running the business', title: 'Standard operating procedure', sub: 'Write down how a job is done, step by step, so anyone can do it the same way every time.', chevron: true, open: 'screen:knowledgeTemplateUse' } ] }
+        ],
+      [
+          { t: 'rows', items: [ { icon: 'briefcase', tone: 'chart4', eyebrow: 'Employment', title: 'Offer letter', chevron: true, open: 'screen:hrTemplates' } ] }
+        ],
+      [
+          { t: 'rows', items: [ { icon: 'mail', tone: 'chart5', eyebrow: 'HR letters and job descriptions', title: 'Job description', chevron: true, open: 'screen:hrTemplates' } ] }
+        ]
     ] }
   ]
 });
@@ -1095,11 +1198,12 @@ BB.screen('knowledgeTemplateUse', {
   title: 'Quotation',
   body: [
     { t: 'text', text: 'STEP 1 OF 2 · THE DETAILS', muted: true },
+    { t: 'progress', value: 0.5, pct: false },
     { t: 'text', text: 'I\'ve filled in what I already know. Fields marked * are needed.' },
-    { t: 'section', title: 'What I already know', action: { label: 'Filled in by CAI', open: 'toast:Filled in by CAI' } },
+    { t: 'section', title: 'What I already know', value: 'Filled in by CAI' },
     { t: 'field', label: 'Company name *', value: 'Bright Bakes Ltd' },
     { t: 'field', label: 'Company address *', value: '12 Baker Street, London W1U 3BW' },
-    { t: 'field', label: 'Date *', kind: 'date', value: '22 Dec 2026', open: 'toast:Pick a day' },
+    { t: 'field', label: 'Date *', kind: 'date', value: '22 December 2026', open: 'toast:Pick a day' },
     { t: 'section', title: 'Your answers' },
     { t: 'field', label: 'Quotation number *', value: 'Q-0003' },
     { t: 'field', label: 'Customer\'s name *', value: 'Green Leaf Cafe' },
@@ -1112,14 +1216,17 @@ BB.screen('knowledgeTemplateUse', {
   ],
   footer: [
     { label: '2 left · Tap to go to the next one', style: 'quiet', open: 'toast:Tap to go to the next one' },
-    { label: 'Next: read it through', style: 'primary', open: 'screen:knowledgeTemplateRead' }
+    { label: 'Next: read it through', style: 'primary', open: 'replace:knowledgeTemplateRead' }
   ]
 });
 
-BB.screen('knowledgeTemplateRead', {
+/* Steps 1, 2 and Saved switch in place inside one page in the app (cubit.goTo), so each step replaces the last. */
+(function () {
+  var READ = {
   title: 'Quotation',
   body: [
     { t: 'text', text: 'STEP 2 OF 2 · READ IT THROUGH', muted: true },
+    { t: 'progress', value: 1, pct: false },
     { t: 'card', title: 'Quotation', text: 'Bright Bakes Ltd for Green Leaf Cafe',
       rows: [ { title: 'Quotation number', value: 'Q-0003' }, { title: 'Date', value: '22 Dec 2026' }, { title: 'Valid until', value: '21 Jan 2027' } ] },
     { t: 'section', title: 'What this covers' },
@@ -1130,10 +1237,16 @@ BB.screen('knowledgeTemplateRead', {
     { t: 'note', tone: 'info', icon: 'info', text: 'A starting point to help you, not legal advice. Check anything important with an adviser.' }
   ],
   footer: [
-    { label: 'Back', style: 'quiet', open: 'back' },
-    { label: 'Save to Documents', style: 'primary', open: 'screen:knowledgeTemplateSaved' }
+    { label: 'Back', style: 'quiet', open: 'replace:knowledgeTemplateUse' },
+    { label: 'Save to Documents', style: 'primary', open: 'replace:knowledgeTemplateSaved' }
   ]
-});
+};
+  BB.screen('knowledgeTemplateRead', READ);
+  /* The contract flow reads through the same step; its Back returns to the contract's details. */
+  var c = JSON.parse(JSON.stringify(READ));
+  c.footer[0].open = 'replace:knowledgeContractUse';
+  BB.screen('knowledgeContractRead', c);
+})();
 
 BB.screen('knowledgeTemplateSaved', {
   title: 'Saved',
@@ -1157,39 +1270,41 @@ BB.screen('knowledgeContracts', {
     { t: 'intro', text: 'Editable contracts and letters for founders, the people you work with, suppliers, partners and your website. Fill them in, change any clause, and save them to your Documents.' },
     { t: 'note', tone: 'info', icon: 'info', text: 'A starting point to help you, not legal advice. Check anything important with a solicitor.' },
     { t: 'search', placeholder: 'Search' },
+    /* LibraryCardTile: each one is its OWN card (gap between), the topic above the name (grey italics in the app;
+       the shell's eyebrow is grey small caps), a 40 tile in the topic's chart colour */
     { t: 'chips', items: ['All', 'Founders and shareholders', 'People you work with', 'Suppliers and partners', 'Your website', 'Employment', 'Customers'], sel: 0, bodies: [
-      [ { t: 'rows', items: [
-          { icon: 'users-round', title: 'Founders\' agreement', sub: 'Agree between co-founders who owns what, who does what, how shares vest, and what happens if someone leaves.', chevron: true, open: 'screen:knowledgeContractUse' },
-          { icon: 'id-card', title: 'Consultancy agreement', sub: 'Engage a consultant or freelancer for a piece of work: what they do, what they are paid, and who owns the results.', chevron: true, open: 'screen:knowledgeContractUse' },
-          { icon: 'id-card', title: 'Termination letter', sub: 'Confirm in writing that an employment is ending, why, the last day, final pay and the right to appeal.', chevron: true, open: 'screen:knowledgeContractUse' },
-          { icon: 'truck', title: 'Supplier agreement', sub: 'Buy goods or services from a supplier on clear terms: what you order, quality, delivery, price and payment.', chevron: true, open: 'screen:knowledgeContractUse' },
-          { icon: 'truck', title: 'Partnership and reseller agreement', sub: 'Let a partner resell or refer your product: the territory, the commission or discount, and how the brand is used.', chevron: true, open: 'screen:knowledgeContractUse' },
-          { icon: 'globe', title: 'Website privacy policy', sub: 'Your website', chevron: true, open: 'screen:knowledgeContractUse' },
-          { icon: 'globe', title: 'Website disclaimer', sub: 'Set out the limits of the information on your website: that it is general, may change, and that links lead elsewhere.', chevron: true, open: 'screen:knowledgeContractUse' },
-          { icon: 'briefcase', title: 'Employment contract', sub: 'Employment', chevron: true, open: 'screen:hrTemplates' },
-          { icon: 'handshake', title: 'Customer service agreement', sub: 'Customers', chevron: true, open: 'screen:contracts' }
-        ] } ],
-      [ { t: 'rows', items: [
-          { icon: 'users-round', title: 'Founders\' agreement', sub: 'Agree between co-founders who owns what, who does what, how shares vest, and what happens if someone leaves.', chevron: true, open: 'screen:knowledgeContractUse' }
-        ] } ],
-      [ { t: 'rows', items: [
-          { icon: 'id-card', title: 'Consultancy agreement', sub: 'Engage a consultant or freelancer for a piece of work: what they do, what they are paid, and who owns the results.', chevron: true, open: 'screen:knowledgeContractUse' },
-          { icon: 'id-card', title: 'Termination letter', sub: 'Confirm in writing that an employment is ending, why, the last day, final pay and the right to appeal.', chevron: true, open: 'screen:knowledgeContractUse' }
-        ] } ],
-      [ { t: 'rows', items: [
-          { icon: 'truck', title: 'Supplier agreement', sub: 'Buy goods or services from a supplier on clear terms: what you order, quality, delivery, price and payment.', chevron: true, open: 'screen:knowledgeContractUse' },
-          { icon: 'truck', title: 'Partnership and reseller agreement', sub: 'Let a partner resell or refer your product: the territory, the commission or discount, and how the brand is used.', chevron: true, open: 'screen:knowledgeContractUse' }
-        ] } ],
-      [ { t: 'rows', items: [
-          { icon: 'globe', title: 'Website privacy policy', sub: 'Your website', chevron: true, open: 'screen:knowledgeContractUse' },
-          { icon: 'globe', title: 'Website disclaimer', sub: 'Set out the limits of the information on your website: that it is general, may change, and that links lead elsewhere.', chevron: true, open: 'screen:knowledgeContractUse' }
-        ] } ],
-      [ { t: 'rows', items: [
-          { icon: 'briefcase', title: 'Employment contract', sub: 'Employment', chevron: true, open: 'screen:hrTemplates' }
-        ] } ],
-      [ { t: 'rows', items: [
-          { icon: 'handshake', title: 'Customer service agreement', sub: 'Customers', chevron: true, open: 'screen:contracts' }
-        ] } ]
+      [
+          { t: 'rows', items: [ { icon: 'users-round', tone: 'chart1', eyebrow: 'Founders and shareholders', title: 'Founders\' agreement', sub: 'Agree between co-founders who owns what, who does what, how shares vest, and what happens if someone leaves.', chevron: true, open: 'screen:knowledgeContractUse' } ] },
+          { t: 'rows', items: [ { icon: 'id-card', tone: 'chart6', eyebrow: 'People you work with', title: 'Consultancy agreement', sub: 'Engage a consultant or freelancer for a piece of work: what they do, what they are paid, and who owns the results.', chevron: true, open: 'screen:knowledgeContractUse' } ] },
+          { t: 'rows', items: [ { icon: 'id-card', tone: 'chart6', eyebrow: 'People you work with', title: 'Termination letter', sub: 'Confirm in writing that an employment is ending, why, the last day, final pay and the right to appeal.', chevron: true, open: 'screen:knowledgeContractUse' } ] },
+          { t: 'rows', items: [ { icon: 'truck', tone: 'chart2', eyebrow: 'Suppliers and partners', title: 'Supplier agreement', sub: 'Buy goods or services from a supplier on clear terms: what you order, quality, delivery, price and payment.', chevron: true, open: 'screen:knowledgeContractUse' } ] },
+          { t: 'rows', items: [ { icon: 'truck', tone: 'chart2', eyebrow: 'Suppliers and partners', title: 'Partnership and reseller agreement', sub: 'Let a partner resell or refer your product: the territory, the commission or discount, and how the brand is used.', chevron: true, open: 'screen:knowledgeContractUse' } ] },
+          { t: 'rows', items: [ { icon: 'globe', tone: 'chart3', eyebrow: 'Your website', title: 'Website privacy policy', chevron: true, open: 'screen:knowledgeContractUse' } ] },
+          { t: 'rows', items: [ { icon: 'globe', tone: 'chart3', eyebrow: 'Your website', title: 'Website disclaimer', sub: 'Set out the limits of the information on your website: that it is general, may change, and that links lead elsewhere.', chevron: true, open: 'screen:knowledgeContractUse' } ] },
+          { t: 'rows', items: [ { icon: 'briefcase', tone: 'chart4', eyebrow: 'Employment', title: 'Employment contract', chevron: true, open: 'screen:hrTemplates' } ] },
+          { t: 'rows', items: [ { icon: 'handshake', tone: 'chart3', eyebrow: 'Customers', title: 'Customer service agreement', chevron: true, open: 'screen:contracts' } ] }
+        ],
+      [
+          { t: 'rows', items: [ { icon: 'users-round', tone: 'chart1', eyebrow: 'Founders and shareholders', title: 'Founders\' agreement', sub: 'Agree between co-founders who owns what, who does what, how shares vest, and what happens if someone leaves.', chevron: true, open: 'screen:knowledgeContractUse' } ] }
+        ],
+      [
+          { t: 'rows', items: [ { icon: 'id-card', tone: 'chart6', eyebrow: 'People you work with', title: 'Consultancy agreement', sub: 'Engage a consultant or freelancer for a piece of work: what they do, what they are paid, and who owns the results.', chevron: true, open: 'screen:knowledgeContractUse' } ] },
+          { t: 'rows', items: [ { icon: 'id-card', tone: 'chart6', eyebrow: 'People you work with', title: 'Termination letter', sub: 'Confirm in writing that an employment is ending, why, the last day, final pay and the right to appeal.', chevron: true, open: 'screen:knowledgeContractUse' } ] }
+        ],
+      [
+          { t: 'rows', items: [ { icon: 'truck', tone: 'chart2', eyebrow: 'Suppliers and partners', title: 'Supplier agreement', sub: 'Buy goods or services from a supplier on clear terms: what you order, quality, delivery, price and payment.', chevron: true, open: 'screen:knowledgeContractUse' } ] },
+          { t: 'rows', items: [ { icon: 'truck', tone: 'chart2', eyebrow: 'Suppliers and partners', title: 'Partnership and reseller agreement', sub: 'Let a partner resell or refer your product: the territory, the commission or discount, and how the brand is used.', chevron: true, open: 'screen:knowledgeContractUse' } ] }
+        ],
+      [
+          { t: 'rows', items: [ { icon: 'globe', tone: 'chart3', eyebrow: 'Your website', title: 'Website privacy policy', chevron: true, open: 'screen:knowledgeContractUse' } ] },
+          { t: 'rows', items: [ { icon: 'globe', tone: 'chart3', eyebrow: 'Your website', title: 'Website disclaimer', sub: 'Set out the limits of the information on your website: that it is general, may change, and that links lead elsewhere.', chevron: true, open: 'screen:knowledgeContractUse' } ] }
+        ],
+      [
+          { t: 'rows', items: [ { icon: 'briefcase', tone: 'chart4', eyebrow: 'Employment', title: 'Employment contract', chevron: true, open: 'screen:hrTemplates' } ] }
+        ],
+      [
+          { t: 'rows', items: [ { icon: 'handshake', tone: 'chart3', eyebrow: 'Customers', title: 'Customer service agreement', chevron: true, open: 'screen:contracts' } ] }
+        ]
     ] },
   ]
 });
@@ -1198,20 +1313,21 @@ BB.screen('knowledgeContractUse', {
   title: 'Founders\' agreement',
   body: [
     { t: 'text', text: 'STEP 1 OF 2 · THE DETAILS', muted: true },
+    { t: 'progress', value: 0.5, pct: false },
     { t: 'text', text: 'I\'ve filled in what I already know. Fields marked * are needed.' },
-    { t: 'section', title: 'What I already know', action: { label: 'Filled in by CAI', open: 'toast:Filled in by CAI' } },
+    { t: 'section', title: 'What I already know', value: 'Filled in by CAI' },
     { t: 'field', label: 'Company name *', value: 'Bright Bakes Ltd' },
-    { t: 'field', label: 'Date *', kind: 'date', value: '22 Dec 2026', open: 'toast:Pick a day' },
+    { t: 'field', label: 'Date *', kind: 'date', value: '22 December 2026', open: 'toast:Pick a day' },
     { t: 'section', title: 'Your answers' },
     { t: 'card', title: 'Each founder: name, role and percentage of shares *', rows: [
       { title: 'Rajesh Kumar', sub: 'CEO', value: '60%' },
       { title: 'Asha Shah', sub: 'Co-founder', value: '40%' }
     ], buttons: [ { label: 'Add a founder', icon: 'plus', style: 'link', open: 'toast:Added' } ] },
     { t: 'text', text: 'Shares: 100% of 100%', muted: true },
-    { t: 'segmented', items: ['3', '4'], sel: 1 },
-    { t: 'text', text: 'Years over which shares vest *', muted: true },
-    { t: 'segmented', items: ['6', '12'], sel: 1 },
-    { t: 'text', text: 'Months before any shares vest (the cliff) *', muted: true },
+    { t: 'text', text: 'Years over which shares vest *' },
+    { t: 'chips', quiet: true, items: ['3', '4'], sel: 1 },
+    { t: 'text', text: 'Months before any shares vest (the cliff) *' },
+    { t: 'chips', quiet: true, items: ['6', '12'], sel: 1 },
     { t: 'field', label: 'Decisions that need every founder to agree *', kind: 'area' },
     { t: 'field', label: 'Time each founder commits, for example full time *', kind: 'area', value: 'Both full time' },
     { t: 'section', title: 'Clauses you can leave out' },
@@ -1220,7 +1336,7 @@ BB.screen('knowledgeContractUse', {
   ],
   footer: [
     { label: '1 left · Tap to go to the next one', style: 'quiet', open: 'toast:Tap to go to the next one' },
-    { label: 'Next: read it through', style: 'primary', open: 'screen:knowledgeTemplateRead' }
+    { label: 'Next: read it through', style: 'primary', open: 'replace:knowledgeContractRead' }
   ]
 });
 
@@ -1234,7 +1350,7 @@ BB.screen('knowledgeInsights', {
     { t: 'intro', text: 'How other founders won, what went wrong for some, and ideas to grow your business. Written from public sources, with each one listed.' },
     { t: 'section', title: 'Browse by topic' },
     { t: 'chips', items: ['All stories · 10 stories', 'Startup case studies · 2 stories', 'Founder success stories · 2 stories', 'Lessons from failed startups · 2 stories', 'Business growth strategies · 1 story', 'Industry research and trends · 1 story', 'Emerging technology and AI · 1 story', 'Business white papers · 1 story'], sel: 0, bodies: [
-      [ { t: 'rows', title: 'Latest stories', items: [
+      [ { t: 'section', title: 'Latest stories' }, { t: 'rows', items: [
           { icon: 'building-2', title: 'Zerodha: building a giant without outside investors', sub: 'How an Indian stockbroker grew to millions of customers on low prices, its own technology and free education, without raising venture capital.', chevron: true, open: 'screen:knowledgeInsightArticle' },
           { icon: 'building-2', title: 'Airbnb: from air mattresses and cereal boxes to a global brand', sub: 'How three founders kept a struggling idea alive long enough to find what worked, and what a small business can take from it.', chevron: true, open: 'screen:knowledgeInsightArticle' },
           { icon: 'star', title: 'Sara Blakely and Spanx: an idea, savings and a lot of persistence', sub: 'How a door-to-door fax machine saleswoman built a global brand from her own savings, and the habits that got her there.', chevron: true, open: 'screen:knowledgeInsightArticle' },
@@ -1246,28 +1362,28 @@ BB.screen('knowledgeInsights', {
           { icon: 'sparkles', title: 'How a small business can use AI today', sub: 'Practical, low-risk ways to save time with AI in writing, customer service, research and admin, and the rules to keep you safe.', chevron: true, open: 'screen:knowledgeInsightArticle' },
           { icon: 'file-text', title: 'Pricing for small businesses: a practical white paper', sub: 'The three ways to set a price, why most small businesses charge too little, and a step-by-step method to set and raise prices with confidence.', chevron: true, open: 'screen:knowledgeInsightArticle' }
         ] } ],
-      [ { t: 'rows', title: 'Startup case studies', items: [
+      [ { t: 'section', title: 'Startup case studies' }, { t: 'rows', items: [
           { icon: 'building-2', title: 'Zerodha: building a giant without outside investors', sub: 'How an Indian stockbroker grew to millions of customers on low prices, its own technology and free education, without raising venture capital.', chevron: true, open: 'screen:knowledgeInsightArticle' },
           { icon: 'building-2', title: 'Airbnb: from air mattresses and cereal boxes to a global brand', sub: 'How three founders kept a struggling idea alive long enough to find what worked, and what a small business can take from it.', chevron: true, open: 'screen:knowledgeInsightArticle' }
         ] } ],
-      [ { t: 'rows', title: 'Founder success stories', items: [
+      [ { t: 'section', title: 'Founder success stories' }, { t: 'rows', items: [
           { icon: 'star', title: 'Sara Blakely and Spanx: an idea, savings and a lot of persistence', sub: 'How a door-to-door fax machine saleswoman built a global brand from her own savings, and the habits that got her there.', chevron: true, open: 'screen:knowledgeInsightArticle' },
           { icon: 'star', title: 'Zoho: a global software company built from India without venture capital', sub: 'How Sridhar Vembu grew Zoho from Chennai into software used around the world, and moved work to small towns and villages.', chevron: true, open: 'screen:knowledgeInsightArticle' }
         ] } ],
-      [ { t: 'rows', title: 'Lessons from failed startups', items: [
+      [ { t: 'section', title: 'Lessons from failed startups' }, { t: 'rows', items: [
           { icon: 'triangle-alert', title: 'Quibi: $1.75 billion, six months', sub: 'A short-form video app with star backers and huge funding closed six months after launch. The lessons are about customers, not money.', chevron: true, open: 'screen:knowledgeInsightArticle' },
           { icon: 'triangle-alert', title: 'Juicero: when the product is more than the problem needs', sub: 'A start-up raised about $120 million for a connected juice press, then closed within 18 months of launch. What went wrong and what to learn.', chevron: true, open: 'screen:knowledgeInsightArticle' }
         ] } ],
-      [ { t: 'rows', title: 'Business growth strategies', items: [
+      [ { t: 'section', title: 'Business growth strategies' }, { t: 'rows', items: [
           { icon: 'trending-up', title: 'The four ways a business grows', sub: 'Every growth plan is one of four moves: sell more of the same, find new customers, make new things, or both. How to choose, and the risk in each.', chevron: true, open: 'screen:knowledgeInsightArticle' }
         ] } ],
-      [ { t: 'rows', title: 'Industry research and trends', items: [
+      [ { t: 'section', title: 'Industry research and trends' }, { t: 'rows', items: [
           { icon: 'chart-bar', title: 'Where to find reliable data about your market', sub: 'The free, official sources for market size, business numbers and trends in the UK and India, and how to use them in a plan.', chevron: true, open: 'screen:knowledgeInsightArticle' }
         ] } ],
-      [ { t: 'rows', title: 'Emerging technology and AI', items: [
+      [ { t: 'section', title: 'Emerging technology and AI' }, { t: 'rows', items: [
           { icon: 'sparkles', title: 'How a small business can use AI today', sub: 'Practical, low-risk ways to save time with AI in writing, customer service, research and admin, and the rules to keep you safe.', chevron: true, open: 'screen:knowledgeInsightArticle' }
         ] } ],
-      [ { t: 'rows', title: 'Business white papers', items: [
+      [ { t: 'section', title: 'Business white papers' }, { t: 'rows', items: [
           { icon: 'file-text', title: 'Pricing for small businesses: a practical white paper', sub: 'The three ways to set a price, why most small businesses charge too little, and a step-by-step method to set and raise prices with confidence.', chevron: true, open: 'screen:knowledgeInsightArticle' }
         ] } ]
     ] }
@@ -1278,14 +1394,13 @@ BB.screen('knowledgeInsightArticle', {
   hub: 'Insights & case studies',
   title: 'Zerodha: building a giant without outside investors',
   body: [
-    { t: 'text', text: 'Startup case studies · 6 min read', muted: true },
+    { t: 'text', icon: 'clock', small: true, text: '6 min read' },
     { t: 'intro', text: 'How an Indian stockbroker grew to millions of customers on low prices, its own technology and free education, without raising venture capital.' },
     { t: 'article', title: 'What they did', text: 'Zerodha charged a small flat fee where other brokers took a percentage, built its own trading tools, and taught investing for free so that customers came to it.' },
     { t: 'article', title: 'What a small business can take from it', text: 'A clear, simple price can be the product. Teaching your customers for free builds trust that advertising cannot buy. Growing from your own profits keeps the decisions yours.' },
-    { t: 'section', title: 'Sources' },
-    { t: 'rows', items: [ { icon: 'external-link', title: 'Zerodha: About us', chevron: true, open: 'toast:Opens Zerodha in the browser' } ] },
-    { t: 'text', text: 'A guide to help you think it through, not legal, tax or financial advice.', muted: true },
-    { t: 'button', label: 'Ask CAI about this', icon: 'message-circle', style: 'secondary', open: 'chat' }
+    { t: 'card', title: 'Sources', body: [
+      { t: 'button', label: 'Zerodha: About us', icon: 'external-link', iconAfter: true, style: 'link', open: 'toast:Opens Zerodha in the browser' } ] },
+    { t: 'text', text: 'A guide to help you think it through, not legal, tax or financial advice.', small: true }
   ]
 });
 
@@ -1349,7 +1464,7 @@ BB.screen('knowledgeArticle', {
   hub: 'Business playbooks',
   title: 'How to win your first 100 customers',
   body: [
-    { t: 'text', text: 'Customers and sales · 4 min read', muted: true },
+    { t: 'text', icon: 'clock', small: true, text: '4 min read' },
     { t: 'intro', text: 'The first hundred customers come from doing things that do not scale. Here is where to find them and how to keep them.' },
     { t: 'text', text: 'Your first hundred customers rarely come from advertising. They come from you: your contacts, your conversations and your follow-ups. It is slow, personal work, and it is the fastest way to learn what sells.' },
     { t: 'article', title: 'Customers 1 to 10: people you can reach directly', text: 'List everyone you know who has the problem, or knows someone who does.\n\nMessage each one personally.\n\nOffer something to say yes to: a first order at a fair price, a free trial week, or a quick call.\n\nDo the work by hand.' },
@@ -1357,8 +1472,7 @@ BB.screen('knowledgeArticle', {
     { t: 'article', title: 'Customers 50 to 100: make it repeatable', text: 'Turn what worked into a routine.\n\nMake buying easy.\n\nFollow up.\n\nLook after the ones you have.' },
     { t: 'article', title: 'Measures to watch', text: 'Conversations had each week\n\nHow many of those become customers\n\nWhere your best customers came from\n\nHow many come back or refer someone' },
     { t: 'article', title: 'How Cerebera helps', text: 'Find customers in Sales lists businesses that match your ideal customer, CAI drafts personal emails for you to approve, and Manage customers keeps every conversation in one place.' },
-    { t: 'text', text: 'A guide to help you think it through, not legal, tax or financial advice.', muted: true },
-    { t: 'button', label: 'Back to Business playbooks', icon: 'arrow-left', style: 'link', open: 'back' }
+    { t: 'text', text: 'A guide to help you think it through, not legal, tax or financial advice.', small: true }
   ]
 });
 
@@ -1370,37 +1484,62 @@ BB.screen('knowledgeTools', {
   actions: [ { icon: 'search', label: 'Search the calculators', open: 'screen:knowledgeToolsSearch' } ],
   body: [
     { t: 'intro', text: 'Quick answers to the sums every founder does. Type your own numbers and the answer updates as you go. Nothing you type is saved.' },
+    /* knowledge_tools_screen.dart, phone: under each group a grey label, then a 2-across tile grid (short name + its line) */
     { t: 'chips', items: ['All', 'Raising money', 'Cash and profit', 'Pricing and growth', 'Tax and people'], sel: 0, bodies: [
-      [ { t: 'tiles', cols: 2, items: [
-          { icon: 'trending-up', title: 'Valuation', text: 'Raising money', open: 'screen:knowledgeToolValuation' },
-          { icon: 'chart-pie', title: 'Dilution', text: 'Raising money', open: 'screen:knowledgeToolDilution' },
-          { icon: 'clock', title: 'Cash runway', text: 'Cash and profit', open: 'screen:knowledgeToolRunway' },
-          { icon: 'scale', title: 'Break-even', text: 'Cash and profit', open: 'screen:knowledgeToolBreakEven' },
-          { icon: 'percent', title: 'Profit margin', text: 'Cash and profit', open: 'screen:knowledgeToolMargin' },
-          { icon: 'tag', title: 'Pricing', text: 'Pricing and growth', open: 'screen:knowledgeToolPricing' },
-          { icon: 'user-plus', title: 'Customer cost', text: 'Pricing and growth', open: 'screen:knowledgeToolCac' },
-          { icon: 'refresh-cw', title: 'SaaS revenue', text: 'Pricing and growth', open: 'screen:knowledgeToolSaas' },
-          { icon: 'receipt', title: 'VAT and GST', text: 'Tax and people', open: 'screen:knowledgeToolVat' },
-          { icon: 'briefcase', title: 'Employee cost', text: 'Tax and people', open: 'screen:knowledgeToolEmployee' }
-        ] } ],
-      [ { t: 'tiles', cols: 2, items: [
-          { icon: 'trending-up', title: 'Valuation', text: 'Raising money', open: 'screen:knowledgeToolValuation' },
-          { icon: 'chart-pie', title: 'Dilution', text: 'Raising money', open: 'screen:knowledgeToolDilution' }
-        ] } ],
-      [ { t: 'tiles', cols: 2, items: [
-          { icon: 'clock', title: 'Cash runway', text: 'Cash and profit', open: 'screen:knowledgeToolRunway' },
-          { icon: 'scale', title: 'Break-even', text: 'Cash and profit', open: 'screen:knowledgeToolBreakEven' },
-          { icon: 'percent', title: 'Profit margin', text: 'Cash and profit', open: 'screen:knowledgeToolMargin' }
-        ] } ],
-      [ { t: 'tiles', cols: 2, items: [
-          { icon: 'tag', title: 'Pricing', text: 'Pricing and growth', open: 'screen:knowledgeToolPricing' },
-          { icon: 'user-plus', title: 'Customer cost', text: 'Pricing and growth', open: 'screen:knowledgeToolCac' },
-          { icon: 'refresh-cw', title: 'SaaS revenue', text: 'Pricing and growth', open: 'screen:knowledgeToolSaas' }
-        ] } ],
-      [ { t: 'tiles', cols: 2, items: [
-          { icon: 'receipt', title: 'VAT and GST', text: 'Tax and people', open: 'screen:knowledgeToolVat' },
-          { icon: 'briefcase', title: 'Employee cost', text: 'Tax and people', open: 'screen:knowledgeToolEmployee' }
-        ] } ]
+      [
+        { t: 'text', text: 'Raising money', muted: true },
+        { t: 'tiles', cols: 2, items: [
+          { icon: 'trending-up', title: 'Valuation', text: 'What a round says your company is worth, before and after the money.', open: 'screen:knowledgeToolValuation' },
+          { icon: 'chart-pie', title: 'Dilution', text: 'How much of your company you keep after each funding round.', open: 'screen:knowledgeToolDilution' }
+        ] },
+        { t: 'text', text: 'Cash and profit', muted: true },
+        { t: 'tiles', cols: 2, items: [
+          { icon: 'clock', title: 'Cash runway', text: 'How many months your cash lasts at today\'s spending.', open: 'screen:knowledgeToolRunway' },
+          { icon: 'scale', title: 'Break-even', text: 'How many sales a month cover your costs.', open: 'screen:knowledgeToolBreakEven' },
+          { icon: 'percent', title: 'Profit margin', text: 'Your profit, margin and markup from what you sell and what it costs.', open: 'screen:knowledgeToolMargin' }
+        ] },
+        { t: 'text', text: 'Pricing and growth', muted: true },
+        { t: 'tiles', cols: 2, items: [
+          { icon: 'tag', title: 'Pricing', text: 'The price to charge for the margin or markup you want, with tax on top.', open: 'screen:knowledgeToolPricing' },
+          { icon: 'user-plus', title: 'Customer cost', text: 'What each new customer costs you, and how fast they pay it back.', open: 'screen:knowledgeToolCac' },
+          { icon: 'refresh-cw', title: 'SaaS revenue', text: 'Monthly and yearly recurring revenue as customers join and leave.', open: 'screen:knowledgeToolSaas' }
+        ] },
+        { t: 'text', text: 'Tax and people', muted: true },
+        { t: 'tiles', cols: 2, items: [
+          { icon: 'receipt', title: 'VAT and GST', text: 'Add VAT or GST to a price, or take it out of one.', open: 'screen:knowledgeToolVat' },
+          { icon: 'briefcase', title: 'Employee cost', text: 'What one employee really costs you a year, on top of their pay.', open: 'screen:knowledgeToolEmployee' }
+        ] }
+      ],
+      [
+        { t: 'text', text: 'Raising money', muted: true },
+        { t: 'tiles', cols: 2, items: [
+          { icon: 'trending-up', title: 'Valuation', text: 'What a round says your company is worth, before and after the money.', open: 'screen:knowledgeToolValuation' },
+          { icon: 'chart-pie', title: 'Dilution', text: 'How much of your company you keep after each funding round.', open: 'screen:knowledgeToolDilution' }
+        ] }
+      ],
+      [
+        { t: 'text', text: 'Cash and profit', muted: true },
+        { t: 'tiles', cols: 2, items: [
+          { icon: 'clock', title: 'Cash runway', text: 'How many months your cash lasts at today\'s spending.', open: 'screen:knowledgeToolRunway' },
+          { icon: 'scale', title: 'Break-even', text: 'How many sales a month cover your costs.', open: 'screen:knowledgeToolBreakEven' },
+          { icon: 'percent', title: 'Profit margin', text: 'Your profit, margin and markup from what you sell and what it costs.', open: 'screen:knowledgeToolMargin' }
+        ] }
+      ],
+      [
+        { t: 'text', text: 'Pricing and growth', muted: true },
+        { t: 'tiles', cols: 2, items: [
+          { icon: 'tag', title: 'Pricing', text: 'The price to charge for the margin or markup you want, with tax on top.', open: 'screen:knowledgeToolPricing' },
+          { icon: 'user-plus', title: 'Customer cost', text: 'What each new customer costs you, and how fast they pay it back.', open: 'screen:knowledgeToolCac' },
+          { icon: 'refresh-cw', title: 'SaaS revenue', text: 'Monthly and yearly recurring revenue as customers join and leave.', open: 'screen:knowledgeToolSaas' }
+        ] }
+      ],
+      [
+        { t: 'text', text: 'Tax and people', muted: true },
+        { t: 'tiles', cols: 2, items: [
+          { icon: 'receipt', title: 'VAT and GST', text: 'Add VAT or GST to a price, or take it out of one.', open: 'screen:knowledgeToolVat' },
+          { icon: 'briefcase', title: 'Employee cost', text: 'What one employee really costs you a year, on top of their pay.', open: 'screen:knowledgeToolEmployee' }
+        ] }
+      ]
     ] }
   ]
 });
@@ -1422,24 +1561,30 @@ BB.screen('knowledgeToolBreakEven', {
   title: 'Break-even calculator',
   body: [
     { t: 'intro', text: 'How many sales a month cover your costs.' },
-    { t: 'stats', items: [
-      { label: 'Sales to break even', value: '100', sub: 'a month', tone: 'brand' },
-      { label: 'Revenue at break-even', value: '£5,000' }
+    /* _AnswerStrip: pinned under the bar in the calculator's colour, its icon, the answer large, then the other figures as small white tiles */
+    { t: 'card', tint: 'warning', icon: 'scale', tone: 'warning', text: 'Sales to break even', value: '100', body: [
+      { t: 'stats', strip: false, cols: 2, items: [ { label: 'Each sale leaves', value: '£30' }, { label: 'Revenue at break-even', value: '£5,000' } ] }
     ] },
     { t: 'field', label: 'Fixed costs a month', kind: 'money', value: '£3,000', hint: 'Rent, salaries, software: what you pay whatever you sell.' },
     { t: 'field', label: 'Price of one sale', kind: 'money', value: '£50' },
     { t: 'field', label: 'Cost of one sale', kind: 'money', value: '£20', hint: 'Materials, delivery, payment fees: what each sale costs you.' },
-    { t: 'kv', items: [ ['Each sale leaves', '£30'], ['Sales to break even', '100'], ['Revenue at break-even', '£5,000'] ] },
     { t: 'note', tone: 'brand', text: 'Every sale after that point is profit, before tax.' },
+    /* _WhatIfSell: five counts side by side (chosen in brand), what you make or lose, the bar, the cover line */
     { t: 'section', title: 'What if you sell' },
-    { t: 'chips', items: ['50 sales a month', '100 sales a month', '150 sales a month'], sel: 2, bodies: [
-      [ { t: 'text', text: 'You lose £1,500 a month' }, { t: 'progress', label: 'Your sales cover 50% of your fixed costs.', value: 0.5 } ],
-      [ { t: 'text', text: 'You make £0 a month' }, { t: 'progress', label: 'Your sales cover 100% of your fixed costs.', value: 1 } ],
-      [ { t: 'text', text: 'You make £1,500 a month' }, { t: 'progress', label: 'Your sales cover 150% of your fixed costs.', value: 1 } ]
+    { t: 'chips', look: 'buttons', items: ['50', '80', '100', '120', '200'], sel: 3, bodies: [
+      [ { t: 'text', ask: true, text: 'You lose £1,500 a month' }, { t: 'progress', value: 0.5, pct: false }, { t: 'text', text: 'Your sales cover 50% of your fixed costs.', small: true } ],
+      [ { t: 'text', ask: true, text: 'You lose £600 a month' }, { t: 'progress', value: 0.8, pct: false }, { t: 'text', text: 'Your sales cover 80% of your fixed costs.', small: true } ],
+      [ { t: 'text', ask: true, text: 'You make £0 a month' }, { t: 'progress', value: 1, pct: false }, { t: 'text', text: 'Your sales cover 100% of your fixed costs.', small: true } ],
+      [ { t: 'text', ask: true, text: 'You make £600 a month' }, { t: 'progress', value: 1, pct: false }, { t: 'text', text: 'Your sales cover 120% of your fixed costs.', small: true } ],
+      [ { t: 'text', ask: true, text: 'You make £3,000 a month' }, { t: 'progress', value: 1, pct: false }, { t: 'text', text: 'Your sales cover 200% of your fixed costs.', small: true } ]
     ] },
-    { t: 'section', title: 'How it is worked out' },
-    { t: 'text', text: 'Each sale leaves = price − cost of one sale\n\nSales to break even = fixed costs ÷ what each sale leaves, rounded up\n\nRevenue at break-even = sales × price' },
-    { t: 'text', text: 'A quick guide to help you plan, not financial or tax advice.', muted: true }
+    /* _Fold "How it is worked out" (closed on a phone): dot lines, the rates date and source, then the not-advice line */
+    { t: 'fold', title: 'How it is worked out', body: [
+      { t: 'text', text: 'Each sale leaves = price − cost of one sale' },
+      { t: 'text', text: 'Sales to break even = fixed costs ÷ what each sale leaves, rounded up' },
+      { t: 'text', text: 'Revenue at break-even = sales × price' },
+      { t: 'text', text: 'A quick guide to help you plan, not financial or tax advice.', small: true }
+    ] }
   ]
 });
 
@@ -1448,14 +1593,20 @@ BB.screen('knowledgeToolMargin', {
   title: 'Profit margin calculator',
   body: [
     { t: 'intro', text: 'Your profit, margin and markup from what you sell and what it costs.' },
-    { t: 'stats', items: [ { label: 'Profit margin', value: '40%', tone: 'brand' }, { label: 'Profit', value: '£40' } ] },
+    /* _AnswerStrip: pinned under the bar in the calculator's colour, its icon, the answer large, then the other figures as small white tiles */
+    { t: 'card', tint: 'warning', icon: 'percent', tone: 'warning', text: 'Profit margin', value: '40%', body: [
+      { t: 'stats', strip: false, cols: 2, items: [ { label: 'Profit', value: '£40' }, { label: 'Markup', value: '66.7%' } ] }
+    ] },
     { t: 'field', label: 'Revenue (or price)', kind: 'money', value: '£100' },
     { t: 'field', label: 'Cost', kind: 'money', value: '£60' },
-    { t: 'kv', items: [ ['Profit', '£40'], ['Profit margin', '40%'], ['Markup', '66.7%'] ] },
     { t: 'note', tone: 'brand', text: 'Margin is profit as a share of the price; markup is profit as a share of the cost. A 50% markup is only a 33% margin.' },
-    { t: 'section', title: 'How it is worked out' },
-    { t: 'text', text: 'Profit = revenue − cost\n\nMargin = profit ÷ revenue × 100\n\nMarkup = profit ÷ cost × 100' },
-    { t: 'text', text: 'A quick guide to help you plan, not financial or tax advice.', muted: true }
+    /* _Fold "How it is worked out" (closed on a phone): dot lines, the rates date and source, then the not-advice line */
+    { t: 'fold', title: 'How it is worked out', body: [
+      { t: 'text', text: 'Profit = revenue − cost' },
+      { t: 'text', text: 'Margin = profit ÷ revenue × 100' },
+      { t: 'text', text: 'Markup = profit ÷ cost × 100' },
+      { t: 'text', text: 'A quick guide to help you plan, not financial or tax advice.', small: true }
+    ] }
   ]
 });
 
@@ -1464,17 +1615,23 @@ BB.screen('knowledgeToolPricing', {
   title: 'Pricing calculator',
   body: [
     { t: 'intro', text: 'The price to charge for the margin or markup you want, with tax on top.' },
-    { t: 'stats', items: [ { label: 'Price your customer pays', value: '£120', tone: 'brand' }, { label: 'Price before VAT', value: '£100' } ] },
+    /* _AnswerStrip: pinned under the bar in the calculator's colour, its icon, the answer large, then the other figures as small white tiles */
+    { t: 'card', tint: 'success', icon: 'tag', tone: 'success', text: 'Price your customer pays', value: '£120', body: [
+      { t: 'stats', strip: false, cols: 2, items: [ { label: 'Price before VAT', value: '£100' }, { label: 'Profit', value: '£40' }, { label: 'Margin', value: '40%' }, { label: 'Markup', value: '66.7%' } ] }
+    ] },
     { t: 'field', label: 'Cost of one item or hour', kind: 'money', value: '£60' },
-    { t: 'text', text: 'Work it out from', muted: true },
+    { t: 'text', text: 'Work it out from' },
     { t: 'segmented', items: ['A margin', 'A markup'], sel: 0 },
     { t: 'field', label: 'Margin or markup you want', value: '40%' },
     { t: 'field', label: 'VAT or GST on top', kind: 'select', value: '20% standard', open: 'sheet:knowledgeToolUkRates' },
-    { t: 'kv', items: [ ['Price before VAT', '£100'], ['Price your customer pays', '£120'], ['Profit', '£40'], ['Margin', '40%'], ['Markup', '66.7%'] ] },
     { t: 'note', tone: 'brand', text: 'Check the price against what your competitors charge before you settle on it.' },
-    { t: 'section', title: 'How it is worked out' },
-    { t: 'text', text: 'From a margin: price = cost ÷ (1 − margin)\n\nFrom a markup: price = cost × (1 + markup)\n\nPrice with tax = price × (1 + tax rate)' },
-    { t: 'text', text: 'A quick guide to help you plan, not financial or tax advice.', muted: true }
+    /* _Fold "How it is worked out" (closed on a phone): dot lines, the rates date and source, then the not-advice line */
+    { t: 'fold', title: 'How it is worked out', body: [
+      { t: 'text', text: 'From a margin: price = cost ÷ (1 − margin)' },
+      { t: 'text', text: 'From a markup: price = cost × (1 + markup)' },
+      { t: 'text', text: 'Price with tax = price × (1 + tax rate)' },
+      { t: 'text', text: 'A quick guide to help you plan, not financial or tax advice.', small: true }
+    ] }
   ]
 });
 
@@ -1492,17 +1649,23 @@ BB.screen('knowledgeToolRunway', {
   title: 'Cash runway calculator',
   body: [
     { t: 'intro', text: 'How many months your cash lasts at today\'s spending.' },
-    { t: 'stats', items: [ { label: 'Runway', value: '12 months', tone: 'brand' }, { label: 'Net burn a month', value: '£5,000' } ] },
+    /* _AnswerStrip: pinned under the bar in the calculator's colour, its icon, the answer large, then the other figures as small white tiles */
+    { t: 'card', tint: 'warning', icon: 'clock', tone: 'warning', text: 'Runway', value: '12 months', body: [
+      { t: 'chart', kind: 'line', labels: ['Month 1', '3', '6', '9', 'Month 12'], values: [55000, 45000, 30000, 15000, 0], caption: 'Cash in the bank' },
+      { t: 'stats', strip: false, cols: 2, items: [ { label: 'Net burn a month', value: '£5,000' }, { label: 'Cash runs out around', value: 'Dec 2027' } ] }
+    ] },
     { t: 'field', label: 'Cash in the bank', kind: 'money', value: '£60,000' },
     { t: 'field', label: 'Costs a month', kind: 'money', value: '£8,000' },
     { t: 'field', label: 'Income a month', kind: 'money', value: '£3,000' },
     { t: 'field', label: 'Income growth a month', value: '0%', hint: 'Optional. 0 keeps income flat.' },
-    { t: 'kv', items: [ ['Runway', '12 months'], ['Net burn a month', '£5,000'], ['Cash runs out around', 'Dec 2027'] ] },
     { t: 'note', tone: 'brand', text: 'Six to twelve months: plan your next raise or your route to profit soon.' },
-    { t: 'chart', kind: 'line', labels: ['Month 1', '3', '6', '9', 'Month 12'], values: [55000, 45000, 30000, 15000, 0], caption: 'Cash in the bank' },
-    { t: 'section', title: 'How it is worked out' },
-    { t: 'text', text: 'Net burn = costs a month − income a month\n\nRunway = cash ÷ net burn, in whole months\n\nWith growth, income rises each month and the months are counted one by one' },
-    { t: 'text', text: 'A quick guide to help you plan, not financial or tax advice.', muted: true }
+    /* _Fold "How it is worked out" (closed on a phone): dot lines, the rates date and source, then the not-advice line */
+    { t: 'fold', title: 'How it is worked out', body: [
+      { t: 'text', text: 'Net burn = costs a month − income a month' },
+      { t: 'text', text: 'Runway = cash ÷ net burn, in whole months' },
+      { t: 'text', text: 'With growth, income rises each month and the months are counted one by one' },
+      { t: 'text', text: 'A quick guide to help you plan, not financial or tax advice.', small: true }
+    ] }
   ]
 });
 
@@ -1511,18 +1674,24 @@ BB.screen('knowledgeToolVat', {
   title: 'VAT and GST calculator',
   body: [
     { t: 'intro', text: 'Add VAT or GST to a price, or take it out of one.' },
-    { t: 'stats', items: [ { label: 'With VAT', value: '£120', tone: 'brand' }, { label: 'VAT', value: '£20' } ] },
-    { t: 'text', text: 'Rules for', muted: true },
+    /* _AnswerStrip: pinned under the bar in the calculator's colour, its icon, the answer large, then the other figures as small white tiles */
+    { t: 'card', tint: 'info', icon: 'receipt', tone: 'info', text: 'With VAT', value: '£120', body: [
+      { t: 'stats', strip: false, cols: 2, items: [ { label: 'Before VAT', value: '£100' }, { label: 'VAT', value: '£20' } ] }
+    ] },
+    { t: 'text', text: 'Rules for' },
     { t: 'segmented', items: ['UK', 'India', 'Elsewhere'], sel: 0 },
     { t: 'field', label: 'Amount', kind: 'money', value: '£100' },
     { t: 'segmented', items: ['Has no VAT yet', 'Already includes VAT'], sel: 0 },
     { t: 'field', label: 'Rate', kind: 'select', value: '20% standard', open: 'sheet:knowledgeToolUkRates' },
-    { t: 'kv', items: [ ['Before VAT', '£100'], ['VAT', '£20'], ['With VAT', '£120'] ] },
     { t: 'note', tone: 'brand', text: 'You charge VAT only once you are VAT registered, which you must be above £90,000 of sales in a year.' },
-    { t: 'section', title: 'How it is worked out' },
-    { t: 'text', text: 'Adding: tax = amount × rate; total = amount + tax\n\nTaking out: amount before tax = total ÷ (1 + rate); tax = total − that\n\nIndia: CGST = SGST = half the GST inside a state; IGST = all of it between states' },
-    { t: 'text', text: 'Rates checked on 1 Dec 2026, from: GOV.UK: VAT rates', muted: true },
-    { t: 'text', text: 'A quick guide to help you plan, not financial or tax advice.', muted: true }
+    /* _Fold "How it is worked out" (closed on a phone): dot lines, the rates date and source, then the not-advice line */
+    { t: 'fold', title: 'How it is worked out', body: [
+      { t: 'text', text: 'Adding: tax = amount × rate; total = amount + tax' },
+      { t: 'text', text: 'Taking out: amount before tax = total ÷ (1 + rate); tax = total − that' },
+      { t: 'text', text: 'India: CGST = SGST = half the GST inside a state; IGST = all of it between states' },
+      { t: 'text', text: 'Rates checked on 1 December 2026, from: GOV.UK: VAT rates', small: true },
+      { t: 'text', text: 'A quick guide to help you plan, not financial or tax advice.', small: true }
+    ] }
   ]
 });
 
@@ -1531,16 +1700,23 @@ BB.screen('knowledgeToolValuation', {
   title: 'Startup valuation calculator',
   body: [
     { t: 'intro', text: 'What a round says your company is worth, before and after the money.' },
-    { t: 'stats', items: [ { label: 'Post-money valuation', value: '£1,000,000', tone: 'brand' }, { label: 'Pre-money valuation', value: '£800,000' } ] },
+    /* _AnswerStrip: pinned under the bar in the calculator's colour, its icon, the answer large, then the other figures as small white tiles */
+    { t: 'card', tint: 'brand', icon: 'trending-up', tone: 'brand', text: 'Post-money valuation', value: '£1,000,000', body: [
+      { t: 'progress', label: 'You keep 80%', value: 0.8, pct: false, text: 'New investor 20%' },
+      { t: 'stats', strip: false, cols: 2, items: [ { label: 'Pre-money valuation', value: '£800,000' } ] }
+    ] },
     { t: 'field', label: 'Investment', kind: 'money', value: '£200,000' },
     { t: 'field', label: 'Equity you give for it', value: '20%' },
     { t: 'field', label: 'Revenue in the last 12 months', kind: 'money', value: '£0', hint: 'Optional, for a check against your sales.' },
     { t: 'field', label: 'Revenue multiple for your sector', value: '3', hint: 'Often 1 to 3 for services and shops, 5 to 10 for growing software.' },
     { t: 'note', tone: 'brand', text: 'Investors usually agree the pre-money value first, then the share follows from it.' },
-    { t: 'chart', kind: 'bars', labels: ['You keep', 'New investor'], values: [80, 20], caption: 'Share after the round (%)' },
-    { t: 'section', title: 'How it is worked out' },
-    { t: 'text', text: 'Post-money valuation = investment ÷ share given\n\nPre-money valuation = post-money − investment\n\nValue from revenue = last 12 months\' revenue × sector multiple' },
-    { t: 'text', text: 'A quick guide to help you plan, not financial or tax advice.', muted: true }
+    /* _Fold "How it is worked out" (closed on a phone): dot lines, the rates date and source, then the not-advice line */
+    { t: 'fold', title: 'How it is worked out', body: [
+      { t: 'text', text: 'Post-money valuation = investment ÷ share given' },
+      { t: 'text', text: 'Pre-money valuation = post-money − investment' },
+      { t: 'text', text: 'Value from revenue = last 12 months\' revenue × sector multiple' },
+      { t: 'text', text: 'A quick guide to help you plan, not financial or tax advice.', small: true }
+    ] }
   ]
 });
 
@@ -1549,19 +1725,26 @@ BB.screen('knowledgeToolDilution', {
   title: 'Equity dilution calculator',
   body: [
     { t: 'intro', text: 'How much of your company you keep after each funding round.' },
-    { t: 'stats', items: [ { label: 'Founders after the last round', value: '80%', tone: 'brand' }, { label: 'Valuation after the last round', value: '£1,250,000' } ] },
+    /* _AnswerStrip: pinned under the bar in the calculator's colour, its icon, the answer large, then the other figures as small white tiles */
+    { t: 'card', tint: 'brand', icon: 'chart-pie', tone: 'brand', text: 'Founders after the last round', value: '80%', body: [
+      { t: 'progress', label: 'Founders 80%', value: 0.8, pct: false, text: 'New investors 20%' },
+      { t: 'stats', strip: false, cols: 2, items: [ { label: 'All investors', value: '20%' }, { label: 'Option pool and others', value: '0%' }, { label: 'Valuation after the last round', value: '£1,250,000' } ] }
+    ] },
     { t: 'field', label: 'Founders own today', value: '100%' },
     { t: 'field', label: 'Round 1: investment', kind: 'money', value: '£250,000' },
     { t: 'field', label: 'Round 1: pre-money valuation', kind: 'money', value: '£1,000,000' },
     { t: 'field', label: 'Round 1: new option pool', value: '0%', hint: 'Leave at 0 to skip.' },
     { t: 'field', label: 'Round 2: investment', kind: 'money', value: '£0' },
-    { t: 'kv', items: [ ['Founders after the last round', '80%'], ['All investors', '20%'], ['Option pool and others', '0%'], ['Valuation after the last round', '£1,250,000'] ] },
     { t: 'note', tone: 'brand', text: 'Your share falls from 100% to 80%, but it is a share of a company worth more.' },
     { t: 'section', title: 'Step by step' },
     { t: 'kv', items: [ ['Round 1 · Founders', '80%'], ['Round 1 · New investors', '20%'], ['Round 1 · Post-money', '£1,250,000'] ] },
-    { t: 'section', title: 'How it is worked out' },
-    { t: 'text', text: 'New investors\' share = investment ÷ (pre-money + investment)\n\nEveryone already there keeps (100% − new investors − new pool) of what they had\n\nA new option pool is a share of the company after the round' },
-    { t: 'text', text: 'A quick guide to help you plan, not financial or tax advice.', muted: true }
+    /* _Fold "How it is worked out" (closed on a phone): dot lines, the rates date and source, then the not-advice line */
+    { t: 'fold', title: 'How it is worked out', body: [
+      { t: 'text', text: 'New investors\' share = investment ÷ (pre-money + investment)' },
+      { t: 'text', text: 'Everyone already there keeps (100% − new investors − new pool) of what they had' },
+      { t: 'text', text: 'A new option pool is a share of the company after the round' },
+      { t: 'text', text: 'A quick guide to help you plan, not financial or tax advice.', small: true }
+    ] }
   ]
 });
 
@@ -1570,17 +1753,24 @@ BB.screen('knowledgeToolCac', {
   title: 'Customer acquisition cost calculator',
   body: [
     { t: 'intro', text: 'What each new customer costs you, and how fast they pay it back.' },
-    { t: 'stats', items: [ { label: 'Customer acquisition cost', value: '£100', tone: 'brand' }, { label: 'Lifetime value to CAC', value: '8 : 1' } ] },
+    /* _AnswerStrip: pinned under the bar in the calculator's colour, its icon, the answer large, then the other figures as small white tiles */
+    { t: 'card', tint: 'success', icon: 'user-plus', tone: 'success', text: 'Customer acquisition cost', value: '£100', body: [
+      { t: 'stats', strip: false, cols: 2, items: [ { label: 'Months to pay it back', value: '2.5 months' }, { label: 'Lifetime value of a customer', value: '£800' }, { label: 'Lifetime value to CAC', value: '8 : 1' } ] }
+    ] },
     { t: 'field', label: 'Sales and marketing spend', kind: 'money', value: '£5,000', hint: 'Over a period: ads, tools, salespeople\'s pay.' },
     { t: 'field', label: 'New customers in that period', value: '50' },
     { t: 'field', label: 'Revenue from one customer a month', kind: 'money', value: '£50' },
     { t: 'field', label: 'Gross margin', value: '80%' },
     { t: 'field', label: 'Customers lost a month', value: '5%' },
-    { t: 'kv', items: [ ['Customer acquisition cost', '£100'], ['Months to pay it back', '2.5 months'], ['Lifetime value of a customer', '£800'], ['Lifetime value to CAC', '8 : 1'] ] },
     { t: 'note', tone: 'brand', text: 'At 3 : 1 or better, each customer earns well over what they cost to win.' },
-    { t: 'section', title: 'How it is worked out' },
-    { t: 'text', text: 'CAC = sales and marketing spend ÷ new customers\n\nMonthly profit per customer = revenue a month × gross margin\n\nPayback = CAC ÷ monthly profit per customer\n\nLifetime value = monthly profit per customer ÷ customers lost a month' },
-    { t: 'text', text: 'A quick guide to help you plan, not financial or tax advice.', muted: true }
+    /* _Fold "How it is worked out" (closed on a phone): dot lines, the rates date and source, then the not-advice line */
+    { t: 'fold', title: 'How it is worked out', body: [
+      { t: 'text', text: 'CAC = sales and marketing spend ÷ new customers' },
+      { t: 'text', text: 'Monthly profit per customer = revenue a month × gross margin' },
+      { t: 'text', text: 'Payback = CAC ÷ monthly profit per customer' },
+      { t: 'text', text: 'Lifetime value = monthly profit per customer ÷ customers lost a month' },
+      { t: 'text', text: 'A quick guide to help you plan, not financial or tax advice.', small: true }
+    ] }
   ]
 });
 
@@ -1589,18 +1779,24 @@ BB.screen('knowledgeToolSaas', {
   title: 'SaaS revenue calculator',
   body: [
     { t: 'intro', text: 'Monthly and yearly recurring revenue as customers join and leave.' },
-    { t: 'stats', items: [ { label: 'MRR after 12 months', value: '£3,429', tone: 'brand' }, { label: 'ARR after 12 months', value: '£41,145' } ] },
+    /* _AnswerStrip: pinned under the bar in the calculator's colour, its icon, the answer large, then the other figures as small white tiles */
+    { t: 'card', tint: 'success', icon: 'refresh-cw', tone: 'success', text: 'MRR after 12 months', value: '£3,429', body: [
+      { t: 'chart', kind: 'line', labels: ['Month 1', '3', '6', '9', 'Month 12'], values: [2140, 2400, 2760, 3100, 3429], caption: 'MRR' },
+      { t: 'stats', strip: false, cols: 2, items: [ { label: 'MRR today', value: '£2,000' }, { label: 'ARR today', value: '£24,000' }, { label: 'ARR after 12 months', value: '£41,145' }, { label: 'Customers then', value: '171' } ] }
+    ] },
     { t: 'field', label: 'Customers today', value: '100' },
     { t: 'field', label: 'Price a month', kind: 'money', value: '£20' },
     { t: 'field', label: 'New customers a month', value: '10' },
     { t: 'field', label: 'Customers lost a month', value: '3%' },
     { t: 'field', label: 'Months to look ahead', value: '12' },
-    { t: 'kv', items: [ ['MRR today', '£2,000'], ['ARR today', '£24,000'], ['MRR after 12 months', '£3,429'], ['ARR after 12 months', '£41,145'], ['Customers then', '171'] ] },
     { t: 'note', tone: 'brand', text: 'Growth stops at about 333 customers, where the ones you lose match the ones you win.' },
-    { t: 'chart', kind: 'line', labels: ['Month 1', '3', '6', '9', 'Month 12'], values: [2140, 2400, 2760, 3100, 3429], caption: 'MRR' },
-    { t: 'section', title: 'How it is worked out' },
-    { t: 'text', text: 'MRR = customers × price a month; ARR = MRR × 12\n\nEach month: customers × (1 − churn) + new customers\n\nGrowth levels off where new customers = customers × churn' },
-    { t: 'text', text: 'A quick guide to help you plan, not financial or tax advice.', muted: true }
+    /* _Fold "How it is worked out" (closed on a phone): dot lines, the rates date and source, then the not-advice line */
+    { t: 'fold', title: 'How it is worked out', body: [
+      { t: 'text', text: 'MRR = customers × price a month; ARR = MRR × 12' },
+      { t: 'text', text: 'Each month: customers × (1 − churn) + new customers' },
+      { t: 'text', text: 'Growth levels off where new customers = customers × churn' },
+      { t: 'text', text: 'A quick guide to help you plan, not financial or tax advice.', small: true }
+    ] }
   ]
 });
 
@@ -1609,17 +1805,22 @@ BB.screen('knowledgeToolEmployee', {
   title: 'Employee cost calculator',
   body: [
     { t: 'intro', text: 'What one employee really costs you a year, on top of their pay.' },
-    { t: 'stats', items: [ { label: 'Total cost a year', value: '£34,463', tone: 'brand' }, { label: 'Total cost a month', value: '£2,872' } ] },
-    { t: 'text', text: 'Rules for', muted: true },
+    /* _AnswerStrip: pinned under the bar in the calculator's colour, its icon, the answer large, then the other figures as small white tiles */
+    { t: 'card', tint: 'info', icon: 'briefcase', tone: 'info', text: 'Total cost a year', value: '£34,463', body: [
+      { t: 'stats', strip: false, cols: 2, items: [ { label: 'Salary', value: '£30,000' }, { label: 'Employer National Insurance', value: '£3,750' }, { label: 'Workplace pension (employer)', value: '£713' }, { label: 'Total cost a month', value: '£2,872' } ] }
+    ] },
+    { t: 'text', text: 'Rules for' },
     { t: 'segmented', items: ['UK', 'India', 'Elsewhere'], sel: 0 },
     { t: 'field', label: 'Salary a year', kind: 'money', value: '£30,000' },
-    { t: 'text', text: 'Workplace pension', muted: true },
+    { t: 'text', text: 'Workplace pension' },
     { t: 'segmented', items: ['The legal minimum, 3%', 'Leave it out'], sel: 0 },
-    { t: 'kv', items: [ ['Salary', '£30,000'], ['Employer National Insurance', '£3,750'], ['Workplace pension (employer)', '£713'], ['Total cost a year', '£34,463'], ['Total cost a month', '£2,872'] ] },
     { t: 'note', tone: 'brand', text: 'For 2026 to 2027. The Employment Allowance can take up to £10,500 off your National Insurance bill if you qualify.' },
-    { t: 'section', title: 'How it is worked out' },
-    { t: 'text', text: 'UK: National Insurance = 15% of salary above £5,000\n\nUK: pension = 3% of salary between £6,240 and £50,270, for pay of £10,000 or more' },
-    { t: 'text', text: 'Rates checked on 1 Dec 2026, from: GOV.UK: Rates and thresholds for employers 2026 to 2027 · The Pensions Regulator: earnings thresholds', muted: true },
-    { t: 'text', text: 'A quick guide to help you plan, not financial or tax advice.', muted: true }
+    /* _Fold "How it is worked out" (closed on a phone): dot lines, the rates date and source, then the not-advice line */
+    { t: 'fold', title: 'How it is worked out', body: [
+      { t: 'text', text: 'UK: National Insurance = 15% of salary above £5,000' },
+      { t: 'text', text: 'UK: pension = 3% of salary between £6,240 and £50,270, for pay of £10,000 or more' },
+      { t: 'text', text: 'Rates checked on 1 December 2026, from: GOV.UK: Rates and thresholds for employers 2026 to 2027 · The Pensions Regulator: earnings thresholds', small: true },
+      { t: 'text', text: 'A quick guide to help you plan, not financial or tax advice.', small: true }
+    ] }
   ]
 });

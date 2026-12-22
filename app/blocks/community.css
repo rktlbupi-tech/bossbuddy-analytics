@@ -1,0 +1,153 @@
+/* community blocks — theme variables only (light Dawn + dark Midnight). lib/features/community. */
+/* Pages with the community top bar or a post card sit on the band (communityBand = lerp(surface, skeleton, .5));
+   the app's sections are white (surfaceRaised) and run edge to edge. */
+.pg:has(.cm-top),.pg:has(.cm-post){--cmBand:color-mix(in srgb,var(--surface) 50%,var(--skeleton))}
+.pg:has(.cm-top)>.sc,.pg:has(.cm-post)>.sc{background:var(--cmBand)}
+.pg:has(.cm-top)>.sc{padding-top:0}
+.pg:has(.cm-top) .phd{display:none}
+.cm-sec{display:block;margin:0 calc(var(--pad) * -1) 6px;background:var(--raised);color:var(--fg);border:0;border-radius:0;width:calc(100% + var(--pad) * 2);text-align:left;font:inherit}
+
+/* _TopBar */
+.cm-top{position:sticky;top:0;z-index:3;display:flex;align-items:center;height:calc(env(safe-area-inset-top) + 56px);padding:env(safe-area-inset-top) 4px 0 8px;margin:0 calc(var(--pad) * -1) 0;background:var(--raised);border-bottom:1px solid var(--edge)}
+.cm-back{flex:none;width:40px;height:40px;border:0;background:none;border-radius:999px;display:grid;place-items:center;color:var(--muted);padding:0}
+.cm-back svg{width:20px;height:20px}
+.cm-mark{flex:none;width:28px;height:28px;margin-left:4px;border-radius:999px;background:var(--brand);display:grid;place-items:center}
+.cm-mark i{display:block;width:15px;height:17px;background:#141414;-webkit-mask:url(../a/56622b7e3d4cfc89e9c75ea0be8d5f01.svg) no-repeat center/contain;mask:url(../a/56622b7e3d4cfc89e9c75ea0be8d5f01.svg) no-repeat center/contain}
+.cm-title{flex:1;min-width:0;margin-left:8px;font-size:15px;font-weight:500;line-height:1.3;letter-spacing:-.005em;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.cm-act{flex:none;position:relative;width:44px;height:44px;border:0;background:none;border-radius:999px;display:grid;place-items:center;color:var(--fg);padding:0}
+.cm-act:active,.cm-back:active,.cm-more:active{background:var(--sunken)}
+.cm-act svg{width:22px;height:22px}
+.cm-act b{position:absolute;top:8px;right:6px;min-width:16px;height:16px;padding:0 4px;border-radius:999px;background:var(--danger);color:var(--onBrand);font-size:11px;font-weight:300;line-height:16px;text-align:center}
+
+/* Feed filter chips (_Chips): a white strip, 32 pills, chosen sunken, words caption fg. */
+.pg:has(.cm-top) .chips.quiet{background:var(--raised);padding:8px 12px;margin-bottom:0}
+.pg:has(.cm-top) .chips.quiet .chip{height:32px;padding:0 12px;border-radius:999px;border:1px solid var(--edge);background:var(--raised);color:var(--fg);font-size:12px;font-weight:300}
+.pg:has(.cm-top) .chips.quiet .chip.on{background:var(--sunken);border-color:var(--sunken);color:var(--fg)}
+
+/* Avatars: CInitialsAvatar (brandSubtle circle, brand initials). */
+.cm-av{flex:none;width:38px;height:38px;border-radius:999px;display:grid;place-items:center;background:var(--brandSubtle);color:var(--brand);font-size:12px;font-weight:300;line-height:1}
+.cm-role{flex:none;padding:1px 6px;border-radius:5px;font-size:11px;font-weight:300;line-height:1.4}
+.cm-role.mentor{background:var(--warningSubtle);color:var(--warning)}
+.cm-role.team{background:var(--fg);color:var(--raised)}
+
+/* _StartPost */
+.cm-start{display:flex;align-items:center;gap:10px;padding:0 12px 12px}
+.cm-startbox{flex:1;min-width:0;height:40px;padding:0 14px;border:1px solid var(--edge);border-radius:999px;background:none;text-align:left;color:var(--muted);font-size:13px;font-weight:300;line-height:1.5;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+
+/* PostCard */
+.cm-post{padding-top:12px}
+.cm-ph{display:flex;align-items:flex-start;gap:8px;padding:0 14px}
+.cm-who{flex:1;min-width:0;display:flex;align-items:flex-start;gap:10px;border:0;background:none;padding:0;text-align:left;color:var(--fg)}
+.cm-post .cm-who .cm-av{width:44px;height:44px}
+.cm-wt{flex:1;min-width:0;display:flex;flex-direction:column}
+.cm-wt .n{display:flex;align-items:center;gap:6px;min-width:0}
+.cm-wt .n>span:first-child{min-width:0;font-size:13px;font-weight:500;line-height:1.5;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.cm-wt .h{font-size:12px;font-weight:300;line-height:1.4;color:var(--fg);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.cm-wt .m{font-size:12px;font-weight:300;line-height:1.4;color:var(--muted);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.cm-pr{flex:none;display:flex;align-items:center;gap:0}
+/* _FollowButton: 32 pill; Follow = brand edge and words, Following = edge and muted words. */
+.cm-follow{height:32px;margin-left:8px;padding:0 12px;display:inline-flex;align-items:center;gap:4px;border:1px solid var(--brand);border-radius:999px;background:none;color:var(--brand);font-size:13px;font-weight:300;line-height:1.4;white-space:nowrap}
+.cm-follow svg{width:14px;height:14px}
+.cm-follow.on{border-color:var(--edge);color:var(--muted)}
+.cm-more{flex:none;width:36px;height:36px;border:0;background:none;border-radius:999px;display:grid;place-items:center;color:var(--fg);padding:0}
+.cm-more svg{width:20px;height:20px}
+.cm-solved{display:inline-flex;align-items:center;gap:4px;margin:8px 14px 0;padding:2px 8px;border-radius:999px;background:var(--successSubtle);color:var(--successText);font-size:12px;font-weight:300;line-height:1.4}
+.cm-solved svg{width:14px;height:14px}
+.cm-words{display:block;width:100%;padding:10px 14px;border:0;background:none;text-align:left;color:var(--fg)}
+.cm-words .t{display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;font-size:13px;font-weight:500;line-height:1.35;margin-bottom:4px}
+.cm-words .x{display:-webkit-box;-webkit-line-clamp:5;-webkit-box-orient:vertical;overflow:hidden;font-size:11.5px;font-weight:300;line-height:1.45}
+.cm-words.full .t,.cm-words.full .x{display:block;-webkit-line-clamp:unset}
+.cm-media{padding:0 14px 8px}
+.cm-media>*:last-child{margin-bottom:0}
+/* Reactions line: dots 18 overlapping by 6, "X and N others" muted, counts muted at the right. */
+.cm-rxl{display:flex;align-items:center;gap:8px;padding:0 14px}
+.cm-wholine{flex:1;min-width:0;display:flex;align-items:center;gap:6px;padding:8px 0;border:0;background:none;text-align:left;color:var(--muted);font-size:12px;font-weight:300;line-height:1.4}
+.cm-wholine>span:last-child{min-width:0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.cm-rx{flex:none;display:flex}
+.cm-rx i{width:18px;height:18px;border-radius:999px;display:grid;place-items:center;color:var(--onBrand);border:1.5px solid var(--raised);margin-left:-6px}
+.cm-rx i:first-child{margin-left:0}
+.cm-rx i svg{width:10px;height:10px}
+.cm-rx .like{background:var(--brand)}
+.cm-rx .celebrate{background:var(--chart3)}
+.cm-rx .insightful{background:var(--warning)}
+.cm-counts{flex:none;padding:8px 0;border:0;background:none;color:var(--muted);font-size:12px;font-weight:300;line-height:1.4}
+/* The four actions: one row, flat, icon 18 + caption in fg; Like turns brand. */
+.cm-acts{display:flex;padding:0 6px;border-top:1px solid var(--edge)}
+.cm-a{flex:1;min-width:0;height:44px;display:flex;align-items:center;justify-content:center;gap:6px;border:0;background:none;color:var(--fg);font-size:12px;font-weight:300;line-height:1.4;padding:0}
+.cm-a svg{flex:none;width:18px;height:18px}
+.cm-a span{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.cm-a.on{color:var(--brand)}
+.cm-a:active{background:var(--pressRow)}
+/* CommunityGallery: photos edge to edge. */
+.cm-gal{display:grid;gap:2px;width:calc(100% + 28px);margin:0 -14px;height:220px;border:0;padding:0;background:none}
+.cm-gal.n2{grid-template-columns:1fr 1fr}
+.cm-gal.n3{grid-template-columns:2fr 1fr;grid-template-rows:1fr 1fr}
+.cm-gal.n3 span:first-child{grid-row:1 / span 2}
+.cm-gal span{display:grid;place-items:center;background:var(--cmBand,var(--sunken));color:var(--subtle)}
+.cm-gal svg{width:24px;height:24px}
+
+/* MemberRow */
+.cm-mem{display:flex;align-items:center;gap:8px;padding:12px 14px;margin-bottom:1px}
+.cm-avw{flex:none;position:relative}
+.cm-mem .cm-av{width:48px;height:48px;font-size:13px}
+.cm-avw i{position:absolute;right:0;bottom:0;width:11px;height:11px;border-radius:999px;background:var(--success);border:2px solid var(--raised)}
+.cm-mem .cm-who{align-items:center;gap:12px}
+/* ConnectPill: 36 pill; Connect = brand edge + words, Requested = edge + muted, Message = filled brand. */
+.cm-conn{flex:none;height:36px;padding:0 14px;display:inline-flex;align-items:center;gap:6px;border:1px solid var(--brand);border-radius:999px;background:var(--raised);color:var(--brand);font-size:13px;font-weight:300;line-height:1.4;white-space:nowrap}
+.cm-conn svg{width:16px;height:16px}
+.cm-conn.on{border-color:var(--edge);color:var(--muted)}
+.cm-conn.filled{background:var(--brand);border-color:var(--brand);color:var(--onBrand)}
+
+/* Events */
+.cm-picks{padding:0}
+.cm-pickrow{display:flex;gap:8px;overflow-x:auto;scrollbar-width:none;padding:12px}
+.cm-pickrow::-webkit-scrollbar{display:none}
+.cm-pick{flex:none;height:32px;padding:0 12px;display:inline-flex;align-items:center;gap:4px;border:1px solid var(--edge);border-radius:999px;background:none;color:var(--fg);font-size:13px;font-weight:300;line-height:1.4;white-space:nowrap}
+.cm-pick svg{width:16px;height:16px}
+.cm-pick.city svg:first-child{color:var(--danger)}
+.cm-pick.on{background:var(--sunken);border-color:var(--sunken)}
+.cm-srcl{margin:0;padding:0 14px 12px;font-size:12px;font-weight:300;line-height:1.4;color:var(--muted)}
+.cm-head{padding:8px 0 6px;font-size:12px;font-weight:300;line-height:1.4;color:var(--muted)}
+.cm-feat{position:relative;height:170px;padding:0;overflow:hidden}
+.cm-feat .cv{position:absolute;inset:0;background:linear-gradient(135deg,var(--brand),var(--brandOn))}
+.cm-feat .cv::after{content:"";position:absolute;inset:0;background:linear-gradient(to bottom,transparent 30%,rgba(0,0,0,.55))}
+.cm-feat .tx{position:absolute;left:14px;right:14px;bottom:12px;display:flex;flex-direction:column;color:#fff}
+.cm-feat .l{font-size:12px;font-weight:300;line-height:1.4;opacity:.85}
+.cm-feat .t{margin-top:4px;font-size:20px;font-weight:500;line-height:1.3;letter-spacing:-.015em;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+.cm-feat .g{margin-top:4px;font-size:12px;font-weight:300;line-height:1.4;opacity:.9}
+.cm-ev{display:flex;align-items:flex-start;gap:12px;padding:12px 14px}
+.cm-ev .th{flex:none;position:relative;width:96px;height:96px;border-radius:10px;background:linear-gradient(135deg,var(--brandSubtle),var(--cmBand,var(--sunken)))}
+.cm-ev .stamp{position:absolute;left:6px;top:6px;width:36px;height:38px;border-radius:7px;background:var(--raised);display:flex;flex-direction:column;align-items:center;justify-content:center}
+.cm-ev .mo{font-size:9px;line-height:1.2;color:var(--danger)}
+.cm-ev .d{font-size:13px;font-weight:500;line-height:1.1;color:var(--fg)}
+.cm-ev .eb{flex:1;min-width:0;display:flex;flex-direction:column}
+.cm-ev .fr{font-size:11px;font-weight:300;line-height:1.4;color:var(--muted)}
+.cm-ev .t{margin-top:2px;font-size:13px;font-weight:500;line-height:1.3;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+.cm-ev .w{margin-top:2px;font-size:12px;font-weight:300;line-height:1.4;color:var(--fg)}
+.cm-ev .pl{display:flex;align-items:center;gap:4px;font-size:12px;font-weight:300;line-height:1.4;color:var(--muted);min-width:0}
+.cm-ev .pl svg{flex:none;width:14px;height:14px}
+.cm-ev .pl span{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.cm-ev .bgs{margin-top:4px}
+.cm-ev .ft{display:flex;align-items:center;gap:6px;margin-top:8px}
+.cm-ev .fc{flex:none;display:flex}
+.cm-ev .fc i{width:24px;height:24px;margin-left:-8px;border-radius:999px;border:1.5px solid var(--raised);background:var(--brandSubtle);color:var(--brand);font-size:9px;font-style:normal;display:grid;place-items:center}
+.cm-ev .fc i:first-child{margin-left:0}
+.cm-ev .gw{flex:1;min-width:0;font-size:12px;font-weight:300;line-height:1.4;color:var(--muted);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.cm-ev .gw .free{color:var(--success)}
+/* GoingButton: 32 pill, brand edge + words; Going = filled brand. */
+.cm-going{flex:none;height:32px;padding:0 12px;display:inline-flex;align-items:center;gap:4px;border:1px solid var(--brand);border-radius:999px;background:var(--raised);color:var(--brand);font-size:13px;font-weight:300;line-height:1.4;white-space:nowrap}
+.cm-going svg{width:14px;height:14px}
+.cm-going.on{background:var(--brand);color:var(--onBrand)}
+
+/* The Community bottom bar (_BottomBar): white, hairline on top, five even 62 x 52 slots, icon 24 over the name
+   (footnote), black; the open tab blue on a soft blue box (radius 14); Post = a 44 x 30 blue block, name in blue. */
+.pg .bnav{align-items:center;padding:6px 8px calc(env(safe-area-inset-bottom) + 0px);background:var(--raised);border-top:1px solid var(--edge)}
+.pg .bnav .bn{flex:1;min-height:0;height:52px;max-width:62px;margin:0 auto;padding:0;gap:3px;border-radius:14px;color:var(--fg);font-size:11px;font-weight:300;line-height:1.1;transition:background .2s}
+.pg .bnav .bn svg{width:24px;height:24px}
+.pg .bnav .bn.on{background:var(--brandSubtle);color:var(--brand)}
+.pg .bnav .bn.pri{color:var(--fg)}
+.pg .bnav .bn.pri .bpi{width:44px;height:30px;margin:0;border-radius:10px;background:var(--brand);color:var(--onBrand);box-shadow:none}
+.pg .bnav .bn.pri .bpi svg{width:24px;height:24px}
+.cm-conn.plain{border-color:var(--edge);color:var(--fg)}
+.cm-picks.plain{margin:0 0 4px}
+.cm-picks.plain .cm-pickrow{padding:4px 0 8px}

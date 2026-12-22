@@ -156,37 +156,28 @@
           ],
           [
             {
-              t: 'card',
-              icon: 'image',
-              title: 'Shop front.jpg',
-              text: 'uploaded · 1.8 MB · Dec 15, 2026',
-              open: 'screen:documentsViewShop',
-              buttons: [
-                { label: 'More for Shop front.jpg', style: 'quiet', icon: 'ellipsis', open: 'sheet:documentsMoreShop' }
-              ]
-            },
-            {
-              t: 'card',
-              icon: 'file-text',
-              title: 'Lease agreement.pdf',
-              text: 'uploaded · 840 KB · Dec 2, 2026',
-              open: 'screen:documentsViewLease',
-              buttons: [
-                { label: 'More for Lease agreement.pdf', style: 'quiet', icon: 'ellipsis', open: 'sheet:documentsMoreLease' }
-              ]
-            },
-            {
-              t: 'card',
-              icon: 'file-text',
-              title: 'Supplier prices.xlsx',
-              text: 'uploaded · 46 KB · Nov 30, 2026',
-              open: 'toast:Opening it.',
-              buttons: [
+              t: 'rows',
+              items: [
                 {
-                  label: 'More for Supplier prices.xlsx',
-                  style: 'quiet',
-                  icon: 'ellipsis',
-                  open: 'sheet:documentsMorePrices'
+                  icon: 'image',
+                  title: 'Shop front.jpg',
+                  sub: 'uploaded · 1.8 MB · Dec 15, 2026',
+                  chevron: false,
+                  open: 'screen:documentsViewShop'
+                },
+                {
+                  icon: 'file-text',
+                  title: 'Lease agreement.pdf',
+                  sub: 'uploaded · 840 KB · Dec 2, 2026',
+                  chevron: false,
+                  open: 'screen:documentsViewLease'
+                },
+                {
+                  icon: 'file-text',
+                  title: 'Supplier prices.xlsx',
+                  sub: 'uploaded · 46 KB · Nov 30, 2026',
+                  chevron: false,
+                  open: 'toast:Opening it.'
                 }
               ]
             }
@@ -204,13 +195,9 @@
         title: 'Signable',
         text: 'Send a contract, a letter or a form to be signed online, and keep the signed copy. A UK service.',
         badge: { label: 'Our partner', tone: 'info' },
-        buttons: [
-          {
-            label: 'Open Signable',
-            style: 'secondary',
-            icon: 'arrow-up-right',
-            open: 'toast:Opens Signable in the browser'
-          }
+        body: [
+          { t: 'button', label: 'Open Signable', style: 'secondary', icon: 'arrow-up-right', open: 'toast:Opens Signable in the browser' },
+          { t: 'text', text: 'Signable is a BossBuddy partner. We may earn a fee if you sign up, at no extra cost to you.' }
         ]
       },
       {
@@ -219,17 +206,35 @@
         title: 'Zoho Sign',
         text: 'Send a document to be signed online, and keep the signed copy.',
         badge: { label: 'Our partner', tone: 'info' },
-        buttons: [
-          {
-            label: 'Open Zoho Sign',
-            style: 'secondary',
-            icon: 'arrow-up-right',
-            open: 'toast:Opens Zoho Sign in the browser'
-          }
+        body: [
+          { t: 'button', label: 'Open Zoho Sign', style: 'secondary', icon: 'arrow-up-right', open: 'toast:Opens Zoho Sign in the browser' },
+          { t: 'text', text: 'Zoho Sign is a BossBuddy partner. We may earn a fee if you sign up, at no extra cost to you.' }
         ]
       }
     ]
   };
+  /* _DocSquare: a file's square is tinted by its place in the list (brand, success, warning, info, danger). */
+  (function tint(n) {
+    if (Array.isArray(n)) return n.forEach(tint);
+    if (n && typeof n === 'object') {
+      if (n.t === 'rows' || n.t === 'tiles') n.items.forEach(function (x, i) { x.tone = ['brand', 'success', 'warning', 'info', 'danger'][i % 5]; });
+      for (var k in n) if (k !== 'items') tint(n[k]);
+    }
+  })(D.body);
+  /* The end of each row (documents_screen.dart): your own uploads get the ⋯ (_MoreButton, "More for X" sheet),
+     everything else the download glyph (DocumentDownloadButton, "Download X"). */
+  var MORE = { 'Shop front.jpg': 'documentsMoreShop', 'Lease agreement.pdf': 'documentsMoreLease', 'Supplier prices.xlsx': 'documentsMorePrices' };
+  function ends(n) {
+    if (Array.isArray(n)) return n.forEach(ends);
+    if (n && typeof n === 'object') {
+      if (n.t === 'rows') n.items.forEach(function (x) {
+        x.trail = MORE[x.title] ? { icon: 'ellipsis', tooltip: 'More for ' + x.title, open: 'sheet:' + MORE[x.title] }
+          : { icon: 'download', tooltip: 'Download ' + x.title, open: 'toast:Downloaded. Opening it now.' };
+      });
+      for (var k in n) if (k !== 'items') ends(n[k]);
+    }
+  }
+  ends(D.body);
   BB.screen('documents', D);
   function conv(n, toGrid) {
     if (Array.isArray(n)) return n.map(function (x) { return conv(x, toGrid); });
@@ -242,6 +247,7 @@
   }
   function state(id, toGrid, tools) {
     var d = conv(JSON.parse(JSON.stringify(D)), toGrid);
+    ends(d.body);
     d.actions = d.actions.map(function (x) { return x.label === 'Sort, list or grid' ? { icon: x.icon, label: x.label, open: 'sheet:' + tools } : x; });
     BB.screen(id, d);
   }
@@ -253,8 +259,9 @@
       body: [
         { t: 'text', muted: true, text: 'How to show them' },
         { t: 'segmented', items: [ sel === 0 ? 'List' : { label: 'List', open: 'replace:documentsList' }, sel === 1 ? 'Grid' : { label: 'Grid', open: 'replace:documentsGrid' } ], sel: sel },
-        { t: 'text', muted: true, text: 'Sort' },
-        { t: 'chips', items: ['Newest first', 'Oldest first', 'Name A to Z', 'Largest first'], sel: 0 }
+        { t: 'rows', title: 'Sort', items: ['Newest first', 'Oldest first', 'Name A to Z', 'Largest first'].map(function (w, i) {
+          return { title: w, chosen: i === 0, chevron: false, open: 'close' };
+        }) }
       ]
     });
   }
@@ -538,7 +545,7 @@ BB.sheet('documentsUploadDone', {
 (function () {
   var INTRO = { t: 'intro', text: 'The things I do on my own, once or on a repeat. Set one up here, or just ask me in the chat: “send me a competitor report every Monday”.' };
   var KINDS = ['All', 'Send', 'Share', 'Money', 'Reports'];
-  var HEADS_OFF = { icon: 'bell-off', title: 'No heads-up before it runs.' }, HEADS_ON = { icon: 'bell', title: 'I\'ll email you 15 minutes before.' };
+  var HEADS_OFF = { icon: 'bell-off', title: 'No heads-up before it runs.' }, HEADS_ON = { icon: 'mail', title: 'I\'ll email you 15 minutes before.' };
   /* Repeating tasks, in "Next to run" order. */
   var TASKS = [
     { k: 'Brief', icon: 'sun', title: 'Morning brief', rep: 'Every weekday at 8:00', next: 'Wed 23 Dec at 8:00', kind: 'Reports', on: 'automationsTaskBrief', off: 'automationsTaskBriefPaused', heads: HEADS_OFF },
@@ -557,6 +564,8 @@ BB.sheet('documentsUploadDone', {
     return 'automationsOff' + (keys.length ? keys.join('') : 'None');
   }
   function withOne(paused, k, v) { var p = {}; for (var x in paused) p[x] = paused[x]; p[k] = v; return p; }
+  /* _PhoneTaskRow: each square tinted by its place in its section (warning, success, brand, danger, info). */
+  var TONES = ['warning', 'success', 'brand', 'danger', 'info'];
   function list(paused, tab, kind) {
     var match = function (x) { return kind === 'All' || x.kind === kind; };
     var on = TASKS.filter(function (t) { return !paused[t.k] && match(t); });
@@ -566,26 +575,28 @@ BB.sheet('documentsUploadDone', {
     if (tab === 'All' || tab === 'Running') {
       if (on.length) {
         var n = on[0];
-        out.push({ t: 'card', icon: n.icon, tone: 'brand', title: n.title, text: n.rep + ' · next ' + n.next + ' · ' + n.kind, open: 'sheet:' + n.on,
-          rows: [ n.heads ],
-          buttons: [ { label: 'Pause', style: 'secondary', icon: 'pause', open: 'replace:' + idFor(withOne(paused, n.k, true)) },
-                     { label: 'More actions', style: 'quiet', icon: 'ellipsis', open: 'sheet:' + n.on } ] });
+        /* _NextUpCard: brandSubtle ground; the heads-up line ends in two round icon buttons, Pause then More actions. */
+        out.push({ t: 'card', tint: 'brand', icon: n.icon, tone: 'brand', title: n.title, text: n.rep + ' · next ' + n.next + ' · ' + n.kind, open: 'sheet:' + n.on,
+          rows: [ { icon: n.heads.icon, bareIcon: true, title: n.heads.title,
+            endButton: { round: true, size: 'md', style: 'secondary', icon: 'pause', tooltip: 'Pause', open: 'replace:' + idFor(withOne(paused, n.k, true)) },
+            trail: { icon: 'ellipsis', round: true, tooltip: 'More actions', open: 'sheet:' + n.on } } ] });
       }
       var rest = on.slice(1);
       if (rest.length) {
-        out.push({ t: 'section', title: 'On ' + rest.length });
-        out.push({ t: 'rows', items: rest.map(function (t) { return { icon: t.icon, title: t.title, sub: t.rep + ' · next ' + t.next + ' · ' + t.kind, toggle: true, on: true,
+        /* _SectionHead: the word on the left, the count on the right; each group one white band (_band). */
+        out.push({ t: 'section', title: 'On', value: String(rest.length) });
+        out.push({ t: 'rows', band: true, items: rest.map(function (t, i) { return { icon: t.icon, tone: TONES[i % 5], title: t.title, sub: t.rep + ' · next ' + t.next + ' · ' + t.kind, toggle: true, on: true,
           rowOpen: 'sheet:' + t.on, openOff: 'replace:' + idFor(withOne(paused, t.k, true)) }; }) });
       }
     }
     if ((tab === 'All' || tab === 'Paused') && off.length) {
-      out.push({ t: 'section', title: 'Paused ' + off.length });
-      out.push({ t: 'rows', items: off.map(function (t) { return { icon: t.icon, title: t.title, sub: t.rep + ' · ' + t.kind, toggle: true, on: false,
+      out.push({ t: 'section', title: 'Paused', value: String(off.length) });
+      out.push({ t: 'rows', band: true, items: off.map(function (t, i) { return { icon: t.icon, tone: TONES[i % 5], title: t.title, sub: t.rep + ' · ' + t.kind, toggle: true, on: false,
         rowOpen: 'sheet:' + t.off, openOn: 'replace:' + idFor(withOne(paused, t.k, false)) }; }) });
     }
     if ((tab === 'All' || tab === 'Finished') && done.length) {
-      out.push({ t: 'section', title: 'Done ' + done.length });
-      out.push({ t: 'rows', items: done.map(function (d) { return { icon: d.icon, title: d.title, sub: d.sub, chevron: true, open: d.open }; }) });
+      out.push({ t: 'section', title: 'Done', value: String(done.length) });
+      out.push({ t: 'rows', band: true, items: done.map(function (d, i) { return { icon: d.icon, tone: TONES[i % 5], title: d.title, sub: d.sub, chevron: true, open: d.open }; }) });
     }
     if (!out.length) out.push({ t: 'text', text: 'Nothing here right now.' });
     return out;
@@ -623,7 +634,6 @@ BB.sheet('automationsTaskBriefHeadsUp', {
   body: [
     {
       t: 'card',
-      icon: 'sun',
       title: 'Every weekday at 8:00 · next Wed 23 Dec at 8:00',
       text: 'Reports',
       badge: { label: 'On', tone: 'success' }
@@ -658,7 +668,6 @@ BB.sheet('automationsTaskBriefHeadsUpSkipped', {
   body: [
     {
       t: 'card',
-      icon: 'sun',
       title: 'Every weekday at 8:00 · next Thu 24 Dec at 8:00',
       text: 'Reports',
       badge: { label: 'On', tone: 'success' }
@@ -693,7 +702,6 @@ BB.sheet('automationsTaskBrief', {
   body: [
     {
       t: 'card',
-      icon: 'sun',
       title: 'Every weekday at 8:00 · next Wed 23 Dec at 8:00',
       text: 'Reports',
       badge: { label: 'On', tone: 'success' }
@@ -728,7 +736,6 @@ BB.sheet('automationsTaskBriefSkipped', {
   body: [
     {
       t: 'card',
-      icon: 'sun',
       title: 'Every weekday at 8:00 · next Thu 24 Dec at 8:00',
       text: 'Reports',
       badge: { label: 'On', tone: 'success' }
@@ -763,7 +770,6 @@ BB.sheet('automationsTaskBriefPausedHeadsUp', {
   body: [
     {
       t: 'card',
-      icon: 'sun',
       title: 'Every weekday at 8:00',
       text: 'Reports',
       badge: { label: 'Paused', tone: 'warning' }
@@ -791,7 +797,6 @@ BB.sheet('automationsTaskBriefPaused', {
   body: [
     {
       t: 'card',
-      icon: 'sun',
       title: 'Every weekday at 8:00',
       text: 'Reports',
       badge: { label: 'Paused', tone: 'warning' }
@@ -813,7 +818,6 @@ BB.sheet('automationsTaskRemindHeadsUp', {
   body: [
     {
       t: 'card',
-      icon: 'receipt',
       title: 'Every 7 days until paid · next Thu 24 Dec at 9:00',
       text: 'Money',
       badge: { label: 'On', tone: 'success' }
@@ -848,7 +852,6 @@ BB.sheet('automationsTaskRemindHeadsUpSkipped', {
   body: [
     {
       t: 'card',
-      icon: 'receipt',
       title: 'Every 7 days until paid · next Thu 31 Dec at 9:00',
       text: 'Money',
       badge: { label: 'On', tone: 'success' }
@@ -883,7 +886,6 @@ BB.sheet('automationsTaskRemind', {
   body: [
     {
       t: 'card',
-      icon: 'receipt',
       title: 'Every 7 days until paid · next Thu 24 Dec at 9:00',
       text: 'Money',
       badge: { label: 'On', tone: 'success' }
@@ -918,7 +920,6 @@ BB.sheet('automationsTaskRemindSkipped', {
   body: [
     {
       t: 'card',
-      icon: 'receipt',
       title: 'Every 7 days until paid · next Thu 31 Dec at 9:00',
       text: 'Money',
       badge: { label: 'On', tone: 'success' }
@@ -953,7 +954,6 @@ BB.sheet('automationsTaskRemindPausedHeadsUp', {
   body: [
     {
       t: 'card',
-      icon: 'receipt',
       title: 'Every 7 days until paid',
       text: 'Money',
       badge: { label: 'Paused', tone: 'warning' }
@@ -981,7 +981,6 @@ BB.sheet('automationsTaskRemindPaused', {
   body: [
     {
       t: 'card',
-      icon: 'receipt',
       title: 'Every 7 days until paid',
       text: 'Money',
       badge: { label: 'Paused', tone: 'warning' }
@@ -1003,7 +1002,6 @@ BB.sheet('automationsTaskSales', {
   body: [
     {
       t: 'card',
-      icon: 'file-text',
       title: 'Every Monday at 9:00 · next Mon 28 Dec at 9:00',
       text: 'Reports',
       badge: { label: 'On', tone: 'success' }
@@ -1038,7 +1036,6 @@ BB.sheet('automationsTaskSalesSkipped', {
   body: [
     {
       t: 'card',
-      icon: 'file-text',
       title: 'Every Monday at 9:00 · next Mon 4 Jan at 9:00',
       text: 'Reports',
       badge: { label: 'On', tone: 'success' }
@@ -1073,7 +1070,6 @@ BB.sheet('automationsTaskSalesNoHeadsUp', {
   body: [
     {
       t: 'card',
-      icon: 'file-text',
       title: 'Every Monday at 9:00 · next Mon 28 Dec at 9:00',
       text: 'Reports',
       badge: { label: 'On', tone: 'success' }
@@ -1108,7 +1104,6 @@ BB.sheet('automationsTaskSalesNoHeadsUpSkipped', {
   body: [
     {
       t: 'card',
-      icon: 'file-text',
       title: 'Every Monday at 9:00 · next Mon 4 Jan at 9:00',
       text: 'Reports',
       badge: { label: 'On', tone: 'success' }
@@ -1143,7 +1138,6 @@ BB.sheet('automationsTaskSalesPaused', {
   body: [
     {
       t: 'card',
-      icon: 'file-text',
       title: 'Every Monday at 9:00',
       text: 'Reports',
       badge: { label: 'Paused', tone: 'warning' }
@@ -1165,7 +1159,6 @@ BB.sheet('automationsTaskSalesPausedNoHeadsUp', {
   body: [
     {
       t: 'card',
-      icon: 'file-text',
       title: 'Every Monday at 9:00',
       text: 'Reports',
       badge: { label: 'Paused', tone: 'warning' }
@@ -1193,7 +1186,6 @@ BB.sheet('automationsTaskInvoiceOn', {
   body: [
     {
       t: 'card',
-      icon: 'repeat',
       title: 'Every month on the 1st at 9:00 · next Fri 1 Jan at 9:00',
       text: 'Money',
       badge: { label: 'On', tone: 'success' }
@@ -1228,7 +1220,6 @@ BB.sheet('automationsTaskInvoiceOnSkipped', {
   body: [
     {
       t: 'card',
-      icon: 'repeat',
       title: 'Every month on the 1st at 9:00 · next Mon 1 Feb at 9:00',
       text: 'Money',
       badge: { label: 'On', tone: 'success' }
@@ -1263,7 +1254,6 @@ BB.sheet('automationsTaskInvoiceOnNoHeadsUp', {
   body: [
     {
       t: 'card',
-      icon: 'repeat',
       title: 'Every month on the 1st at 9:00 · next Fri 1 Jan at 9:00',
       text: 'Money',
       badge: { label: 'On', tone: 'success' }
@@ -1298,7 +1288,6 @@ BB.sheet('automationsTaskInvoiceOnNoHeadsUpSkipped', {
   body: [
     {
       t: 'card',
-      icon: 'repeat',
       title: 'Every month on the 1st at 9:00 · next Mon 1 Feb at 9:00',
       text: 'Money',
       badge: { label: 'On', tone: 'success' }
@@ -1333,7 +1322,6 @@ BB.sheet('automationsTaskInvoice', {
   body: [
     {
       t: 'card',
-      icon: 'repeat',
       title: 'Every month on the 1st at 9:00',
       text: 'Money',
       badge: { label: 'Paused', tone: 'warning' }
@@ -1361,7 +1349,6 @@ BB.sheet('automationsTaskInvoiceNoHeadsUp', {
   body: [
     {
       t: 'card',
-      icon: 'repeat',
       title: 'Every month on the 1st at 9:00',
       text: 'Money',
       badge: { label: 'Paused', tone: 'warning' }
@@ -1389,7 +1376,6 @@ BB.sheet('automationsTaskEmail', {
   body: [
     {
       t: 'card',
-      icon: 'mail',
       title: 'Thu 17 Dec at 10:00',
       text: 'Send',
       badge: { label: 'Done', tone: 'neutral' }
@@ -1401,7 +1387,6 @@ BB.sheet('automationsTaskPost', {
   body: [
     {
       t: 'card',
-      icon: 'megaphone',
       title: 'Mon 14 Dec at 12:00',
       text: 'Share',
       badge: { label: 'Done', tone: 'neutral' }
@@ -1419,14 +1404,7 @@ BB.sheet('automationsNewWhat', {
   title: 'Schedule something',
   full: true,
   body: [
-    {
-      t: 'steps',
-      items: [
-        { title: 'What', sub: 'Step 1 of 3', done: false },
-        { title: 'Details', sub: '', done: false },
-        { title: 'When', sub: '', done: false }
-      ]
-    },
+    { t: 'text', words: ['1. What', '2. Details', '3. When'], at: 0 },
     { t: 'section', title: 'What should I do?' },
     {
       t: 'rows',
@@ -1436,7 +1414,7 @@ BB.sheet('automationsNewWhat', {
           icon: 'mail',
           title: 'Schedule an email',
           sub: 'One email to one person, sent at the time you pick, exactly as you read it.',
-          chevron: true,
+          chevron: false,
           open: 'sheet:automationsNewEmail'
         }
       ]
@@ -1449,7 +1427,7 @@ BB.sheet('automationsNewWhat', {
           icon: 'megaphone',
           title: 'Schedule a social media post',
           sub: 'A reminder at post time with your words ready to copy, then you mark it posted.',
-          chevron: true,
+          chevron: false,
           open: 'sheet:automationsNewPost'
         }
       ]
@@ -1462,7 +1440,7 @@ BB.sheet('automationsNewWhat', {
           icon: 'user-check',
           title: 'Schedule a follow-up with someone',
           sub: 'A follow-up on your calendar, and a reminder at the time. I can draft the email for you then.',
-          chevron: true,
+          chevron: false,
           open: 'sheet:automationsNewFollow'
         }
       ]
@@ -1475,14 +1453,14 @@ BB.sheet('automationsNewWhat', {
           icon: 'receipt',
           title: 'Schedule a payment reminder',
           sub: 'A polite reminder about one unpaid invoice. A repeat stops by itself once it is paid.',
-          chevron: true,
+          chevron: false,
           open: 'sheet:automationsNewRemind'
         },
         {
           icon: 'repeat',
           title: 'Schedule a repeating invoice',
           sub: 'The same invoice raised for a customer at the time you pick, every week or month.',
-          chevron: true,
+          chevron: false,
           open: 'sheet:automationsNewInvoice'
         }
       ]
@@ -1495,14 +1473,14 @@ BB.sheet('automationsNewWhat', {
           icon: 'file-text',
           title: 'Schedule a report',
           sub: 'Your sales, funds due, customers or the full summary, emailed to you with the PDF.',
-          chevron: true,
+          chevron: false,
           open: 'sheet:automationsNewReport'
         },
         {
           icon: 'sun',
           title: 'Schedule the morning brief',
           sub: 'What needs you today and what is coming up, emailed first thing.',
-          chevron: true,
+          chevron: false,
           open: 'sheet:automationsNewBrief'
         }
       ]
@@ -1516,14 +1494,7 @@ BB.sheet('automationsNewEmail', {
   title: 'Schedule something',
   full: true,
   body: [
-    {
-      t: 'steps',
-      items: [
-        { title: 'What', sub: 'Done', done: true },
-        { title: 'Details', sub: 'Step 2 of 3', done: false },
-        { title: 'When', sub: '', done: false }
-      ]
-    },
+    { t: 'text', words: ['1. What', '2. Details', '3. When'], at: 1 },
     { t: 'section', title: 'Schedule an email' },
     { t: 'field', label: 'Who it\'s for', kind: 'select', value: 'A customer', open: 'sheet:automationsPickWho' },
     {
@@ -1548,23 +1519,17 @@ BB.sheet('automationsNewEmail', {
       text: 'Your January order\n\nHi Oak & Co, shall I put you down for the same afternoon tea cakes in January? Rajesh'
     }
   ],
+  actionsRow: 'spread',
   actions: [
-    { label: 'Next', style: 'primary', open: 'sheet:automationsNewWhenOnceEmail' },
-    { label: 'Back', style: 'quiet', open: 'close' }
+    { label: 'Back', style: 'secondary', open: 'close' },
+    { label: 'Next', style: 'primary', open: 'sheet:automationsNewWhenOnceEmail' }
   ]
 });
 BB.sheet('automationsNewPost', {
   title: 'Schedule something',
   full: true,
   body: [
-    {
-      t: 'steps',
-      items: [
-        { title: 'What', sub: 'Done', done: true },
-        { title: 'Details', sub: 'Step 2 of 3', done: false },
-        { title: 'When', sub: '', done: false }
-      ]
-    },
+    { t: 'text', words: ['1. What', '2. Details', '3. When'], at: 1 },
     { t: 'section', title: 'Schedule a social media post' },
     {
       t: 'field',
@@ -1590,23 +1555,17 @@ BB.sheet('automationsNewPost', {
     { t: 'section', title: 'HOW IT WILL LOOK' },
     { t: 'text', muted: true, text: 'Fill in the details and I\'ll show you exactly how it will go.' }
   ],
+  actionsRow: 'spread',
   actions: [
-    { label: 'Next', style: 'primary', open: 'sheet:automationsNewWhenOncePost' },
-    { label: 'Back', style: 'quiet', open: 'close' }
+    { label: 'Back', style: 'secondary', open: 'close' },
+    { label: 'Next', style: 'primary', open: 'sheet:automationsNewWhenOncePost' }
   ]
 });
 BB.sheet('automationsNewFollow', {
   title: 'Schedule something',
   full: true,
   body: [
-    {
-      t: 'steps',
-      items: [
-        { title: 'What', sub: 'Done', done: true },
-        { title: 'Details', sub: 'Step 2 of 3', done: false },
-        { title: 'When', sub: '', done: false }
-      ]
-    },
+    { t: 'text', words: ['1. What', '2. Details', '3. When'], at: 1 },
     { t: 'section', title: 'Schedule a follow-up with someone' },
     { t: 'segmented', items: ['A lead', 'A customer'], sel: 1 },
     {
@@ -1632,23 +1591,17 @@ BB.sheet('automationsNewFollow', {
     { t: 'section', title: 'HOW IT WILL LOOK' },
     { t: 'text', muted: true, text: 'Fill in the details and I\'ll show you exactly how it will go.' }
   ],
+  actionsRow: 'spread',
   actions: [
-    { label: 'Next', style: 'primary', open: 'sheet:automationsNewWhenOnceFollow' },
-    { label: 'Back', style: 'quiet', open: 'close' }
+    { label: 'Back', style: 'secondary', open: 'close' },
+    { label: 'Next', style: 'primary', open: 'sheet:automationsNewWhenOnceFollow' }
   ]
 });
 BB.sheet('automationsNewRemind', {
   title: 'Schedule something',
   full: true,
   body: [
-    {
-      t: 'steps',
-      items: [
-        { title: 'What', sub: 'Done', done: true },
-        { title: 'Details', sub: 'Step 2 of 3', done: false },
-        { title: 'When', sub: '', done: false }
-      ]
-    },
+    { t: 'text', words: ['1. What', '2. Details', '3. When'], at: 1 },
     { t: 'section', title: 'Schedule a payment reminder' },
     {
       t: 'field',
@@ -1668,23 +1621,17 @@ BB.sheet('automationsNewRemind', {
       text: 'A gentle reminder that INV-0001 for £420 is 9 days late.'
     }
   ],
+  actionsRow: 'spread',
   actions: [
-    { label: 'Next', style: 'primary', open: 'sheet:automationsNewWhenRepeatRemind' },
-    { label: 'Back', style: 'quiet', open: 'close' }
+    { label: 'Back', style: 'secondary', open: 'close' },
+    { label: 'Next', style: 'primary', open: 'sheet:automationsNewWhenRepeatRemind' }
   ]
 });
 BB.sheet('automationsNewInvoice', {
   title: 'Schedule something',
   full: true,
   body: [
-    {
-      t: 'steps',
-      items: [
-        { title: 'What', sub: 'Done', done: true },
-        { title: 'Details', sub: 'Step 2 of 3', done: false },
-        { title: 'When', sub: '', done: false }
-      ]
-    },
+    { t: 'text', words: ['1. What', '2. Details', '3. When'], at: 1 },
     { t: 'section', title: 'Schedule a repeating invoice' },
     {
       t: 'field',
@@ -1711,23 +1658,17 @@ BB.sheet('automationsNewInvoice', {
     { t: 'section', title: 'HOW IT WILL LOOK' },
     { t: 'text', muted: true, text: 'Fill in the details and I\'ll show you exactly how it will go.' }
   ],
+  actionsRow: 'spread',
   actions: [
-    { label: 'Next', style: 'primary', open: 'sheet:automationsNewWhenRepeatInvoice' },
-    { label: 'Back', style: 'quiet', open: 'close' }
+    { label: 'Back', style: 'secondary', open: 'close' },
+    { label: 'Next', style: 'primary', open: 'sheet:automationsNewWhenRepeatInvoice' }
   ]
 });
 BB.sheet('automationsNewReport', {
   title: 'Schedule something',
   full: true,
   body: [
-    {
-      t: 'steps',
-      items: [
-        { title: 'What', sub: 'Done', done: true },
-        { title: 'Details', sub: 'Step 2 of 3', done: false },
-        { title: 'When', sub: '', done: false }
-      ]
-    },
+    { t: 'text', words: ['1. What', '2. Details', '3. When'], at: 1 },
     { t: 'section', title: 'Schedule a report' },
     {
       t: 'field',
@@ -1746,45 +1687,33 @@ BB.sheet('automationsNewReport', {
     { t: 'section', title: 'HOW IT WILL LOOK' },
     { t: 'text', text: 'Reaches: rajesh@brightbakes.co.uk' }
   ],
+  actionsRow: 'spread',
   actions: [
-    { label: 'Next', style: 'primary', open: 'sheet:automationsNewWhenRepeatReport' },
-    { label: 'Back', style: 'quiet', open: 'close' }
+    { label: 'Back', style: 'secondary', open: 'close' },
+    { label: 'Next', style: 'primary', open: 'sheet:automationsNewWhenRepeatReport' }
   ]
 });
 BB.sheet('automationsNewBrief', {
   title: 'Schedule something',
   full: true,
   body: [
-    {
-      t: 'steps',
-      items: [
-        { title: 'What', sub: 'Done', done: true },
-        { title: 'Details', sub: 'Step 2 of 3', done: false },
-        { title: 'When', sub: '', done: false }
-      ]
-    },
+    { t: 'text', words: ['1. What', '2. Details', '3. When'], at: 1 },
     { t: 'section', title: 'Schedule the morning brief' },
     { t: 'note', tone: 'info', icon: 'info', text: 'There\'s nothing to fill in. Here\'s what it covers.' },
     { t: 'section', title: 'HOW IT WILL LOOK' },
     { t: 'text', text: 'What needs you today and what is coming up, emailed first thing.' }
   ],
+  actionsRow: 'spread',
   actions: [
-    { label: 'Next', style: 'primary', open: 'sheet:automationsNewWhenRepeatBrief' },
-    { label: 'Back', style: 'quiet', open: 'close' }
+    { label: 'Back', style: 'secondary', open: 'close' },
+    { label: 'Next', style: 'primary', open: 'sheet:automationsNewWhenRepeatBrief' }
   ]
 });
 BB.sheet('automationsNewWhenOnceEmail', {
   title: 'Schedule something',
   full: true,
   body: [
-    {
-      t: 'steps',
-      items: [
-        { title: 'What', sub: 'Done', done: true },
-        { title: 'Details', sub: 'Done', done: true },
-        { title: 'When', sub: 'Step 3 of 3', done: false }
-      ]
-    },
+    { t: 'text', words: ['1. What', '2. Details', '3. When'], at: 2 },
     { t: 'section', title: 'When should it happen?' },
     {
       t: 'buttons',
@@ -1810,27 +1739,21 @@ BB.sheet('automationsNewWhenOnceEmail', {
     { t: 'section', title: 'CHECK IT BEFORE I SET IT UP' },
     { t: 'text', text: 'Wed 23 Dec at 9:00' }
   ],
+  actionsRow: 'spread',
   actions: [
+    { label: 'Back', style: 'secondary', open: 'close' },
     {
       label: 'Schedule it',
       style: 'primary',
       open: 'close+toast:Scheduled for tomorrow at 9:00: Email Oak & Co.'
-    },
-    { label: 'Back', style: 'quiet', open: 'close' }
+    }
   ]
 });
 BB.sheet('automationsNewWhenOncePost', {
   title: 'Schedule something',
   full: true,
   body: [
-    {
-      t: 'steps',
-      items: [
-        { title: 'What', sub: 'Done', done: true },
-        { title: 'Details', sub: 'Done', done: true },
-        { title: 'When', sub: 'Step 3 of 3', done: false }
-      ]
-    },
+    { t: 'text', words: ['1. What', '2. Details', '3. When'], at: 2 },
     { t: 'section', title: 'When should it happen?' },
     {
       t: 'buttons',
@@ -1856,27 +1779,21 @@ BB.sheet('automationsNewWhenOncePost', {
     { t: 'section', title: 'CHECK IT BEFORE I SET IT UP' },
     { t: 'text', text: 'Wed 23 Dec at 9:00' }
   ],
+  actionsRow: 'spread',
   actions: [
+    { label: 'Back', style: 'secondary', open: 'close' },
     {
       label: 'Schedule it',
       style: 'primary',
       open: 'close+toast:Scheduled for tomorrow at 9:00: New year, new cakes.'
-    },
-    { label: 'Back', style: 'quiet', open: 'close' }
+    }
   ]
 });
 BB.sheet('automationsNewWhenOnceFollow', {
   title: 'Schedule something',
   full: true,
   body: [
-    {
-      t: 'steps',
-      items: [
-        { title: 'What', sub: 'Done', done: true },
-        { title: 'Details', sub: 'Done', done: true },
-        { title: 'When', sub: 'Step 3 of 3', done: false }
-      ]
-    },
+    { t: 'text', words: ['1. What', '2. Details', '3. When'], at: 2 },
     { t: 'section', title: 'When should it happen?' },
     {
       t: 'buttons',
@@ -1902,27 +1819,21 @@ BB.sheet('automationsNewWhenOnceFollow', {
     { t: 'section', title: 'CHECK IT BEFORE I SET IT UP' },
     { t: 'text', text: 'Wed 23 Dec at 9:00' }
   ],
+  actionsRow: 'spread',
   actions: [
+    { label: 'Back', style: 'secondary', open: 'close' },
     {
       label: 'Schedule it',
       style: 'primary',
       open: 'close+toast:Scheduled for tomorrow at 9:00: Follow up with Green Leaf Cafe.'
-    },
-    { label: 'Back', style: 'quiet', open: 'close' }
+    }
   ]
 });
 BB.sheet('automationsNewWhenRepeatRemind', {
   title: 'Schedule something',
   full: true,
   body: [
-    {
-      t: 'steps',
-      items: [
-        { title: 'What', sub: 'Done', done: true },
-        { title: 'Details', sub: 'Done', done: true },
-        { title: 'When', sub: 'Step 3 of 3', done: false }
-      ]
-    },
+    { t: 'text', words: ['1. What', '2. Details', '3. When'], at: 2 },
     { t: 'section', title: 'When should it happen?' },
     {
       t: 'buttons',
@@ -1963,27 +1874,21 @@ BB.sheet('automationsNewWhenRepeatRemind', {
       ]
     }
   ],
+  actionsRow: 'spread',
   actions: [
+    { label: 'Back', style: 'secondary', open: 'close' },
     {
       label: 'Schedule it',
       style: 'primary',
       open: 'close+toast:Scheduled every Monday at 9:00: Payment reminder to Patel Homes.'
-    },
-    { label: 'Back', style: 'quiet', open: 'close' }
+    }
   ]
 });
 BB.sheet('automationsNewRepeatRemind', {
   title: 'Schedule something',
   full: true,
   body: [
-    {
-      t: 'steps',
-      items: [
-        { title: 'What', sub: 'Done', done: true },
-        { title: 'Details', sub: 'Done', done: true },
-        { title: 'When', sub: 'Step 3 of 3', done: false }
-      ]
-    },
+    { t: 'text', words: ['1. What', '2. Details', '3. When'], at: 2 },
     { t: 'section', title: 'When should it happen?' },
     { t: 'button', label: 'Type it instead', style: 'secondary', open: 'close' },
     {
@@ -2048,13 +1953,14 @@ BB.sheet('automationsNewRepeatRemind', {
       ]
     }
   ],
+  actionsRow: 'spread',
   actions: [
+    { label: 'Back', style: 'secondary', open: 'close' },
     {
       label: 'Schedule it',
       style: 'primary',
       open: 'close+toast:Scheduled every Monday at 9:00: Payment reminder to Patel Homes.'
-    },
-    { label: 'Back', style: 'quiet', open: 'close' }
+    }
   ]
 });
 BB.popup('automationsNewRepeatRemindEndsMenu', {
@@ -2076,14 +1982,7 @@ BB.sheet('automationsNewWhenRepeatInvoice', {
   title: 'Schedule something',
   full: true,
   body: [
-    {
-      t: 'steps',
-      items: [
-        { title: 'What', sub: 'Done', done: true },
-        { title: 'Details', sub: 'Done', done: true },
-        { title: 'When', sub: 'Step 3 of 3', done: false }
-      ]
-    },
+    { t: 'text', words: ['1. What', '2. Details', '3. When'], at: 2 },
     { t: 'section', title: 'When should it happen?' },
     {
       t: 'buttons',
@@ -2124,27 +2023,21 @@ BB.sheet('automationsNewWhenRepeatInvoice', {
       ]
     }
   ],
+  actionsRow: 'spread',
   actions: [
+    { label: 'Back', style: 'secondary', open: 'close' },
     {
       label: 'Schedule it',
       style: 'primary',
       open: 'close+toast:Scheduled every Monday at 9:00: Afternoon tea cakes for Green Leaf Cafe.'
-    },
-    { label: 'Back', style: 'quiet', open: 'close' }
+    }
   ]
 });
 BB.sheet('automationsNewRepeatInvoice', {
   title: 'Schedule something',
   full: true,
   body: [
-    {
-      t: 'steps',
-      items: [
-        { title: 'What', sub: 'Done', done: true },
-        { title: 'Details', sub: 'Done', done: true },
-        { title: 'When', sub: 'Step 3 of 3', done: false }
-      ]
-    },
+    { t: 'text', words: ['1. What', '2. Details', '3. When'], at: 2 },
     { t: 'section', title: 'When should it happen?' },
     { t: 'button', label: 'Type it instead', style: 'secondary', open: 'close' },
     {
@@ -2209,13 +2102,14 @@ BB.sheet('automationsNewRepeatInvoice', {
       ]
     }
   ],
+  actionsRow: 'spread',
   actions: [
+    { label: 'Back', style: 'secondary', open: 'close' },
     {
       label: 'Schedule it',
       style: 'primary',
       open: 'close+toast:Scheduled every Monday at 9:00: Afternoon tea cakes for Green Leaf Cafe.'
-    },
-    { label: 'Back', style: 'quiet', open: 'close' }
+    }
   ]
 });
 BB.popup('automationsNewRepeatInvoiceEndsMenu', {
@@ -2237,14 +2131,7 @@ BB.sheet('automationsNewWhenRepeatReport', {
   title: 'Schedule something',
   full: true,
   body: [
-    {
-      t: 'steps',
-      items: [
-        { title: 'What', sub: 'Done', done: true },
-        { title: 'Details', sub: 'Done', done: true },
-        { title: 'When', sub: 'Step 3 of 3', done: false }
-      ]
-    },
+    { t: 'text', words: ['1. What', '2. Details', '3. When'], at: 2 },
     { t: 'section', title: 'When should it happen?' },
     {
       t: 'buttons',
@@ -2285,23 +2172,17 @@ BB.sheet('automationsNewWhenRepeatReport', {
       ]
     }
   ],
+  actionsRow: 'spread',
   actions: [
-    { label: 'Schedule it', style: 'primary', open: 'close+toast:Scheduled every Monday at 9:00: Sales report.' },
-    { label: 'Back', style: 'quiet', open: 'close' }
+    { label: 'Back', style: 'secondary', open: 'close' },
+    { label: 'Schedule it', style: 'primary', open: 'close+toast:Scheduled every Monday at 9:00: Sales report.' }
   ]
 });
 BB.sheet('automationsNewRepeatReport', {
   title: 'Schedule something',
   full: true,
   body: [
-    {
-      t: 'steps',
-      items: [
-        { title: 'What', sub: 'Done', done: true },
-        { title: 'Details', sub: 'Done', done: true },
-        { title: 'When', sub: 'Step 3 of 3', done: false }
-      ]
-    },
+    { t: 'text', words: ['1. What', '2. Details', '3. When'], at: 2 },
     { t: 'section', title: 'When should it happen?' },
     { t: 'button', label: 'Type it instead', style: 'secondary', open: 'close' },
     {
@@ -2366,9 +2247,10 @@ BB.sheet('automationsNewRepeatReport', {
       ]
     }
   ],
+  actionsRow: 'spread',
   actions: [
-    { label: 'Schedule it', style: 'primary', open: 'close+toast:Scheduled every Monday at 9:00: Sales report.' },
-    { label: 'Back', style: 'quiet', open: 'close' }
+    { label: 'Back', style: 'secondary', open: 'close' },
+    { label: 'Schedule it', style: 'primary', open: 'close+toast:Scheduled every Monday at 9:00: Sales report.' }
   ]
 });
 BB.popup('automationsNewRepeatReportEndsMenu', {
@@ -2390,14 +2272,7 @@ BB.sheet('automationsNewWhenRepeatBrief', {
   title: 'Schedule something',
   full: true,
   body: [
-    {
-      t: 'steps',
-      items: [
-        { title: 'What', sub: 'Done', done: true },
-        { title: 'Details', sub: 'Done', done: true },
-        { title: 'When', sub: 'Step 3 of 3', done: false }
-      ]
-    },
+    { t: 'text', words: ['1. What', '2. Details', '3. When'], at: 2 },
     { t: 'section', title: 'When should it happen?' },
     {
       t: 'buttons',
@@ -2438,27 +2313,21 @@ BB.sheet('automationsNewWhenRepeatBrief', {
       ]
     }
   ],
+  actionsRow: 'spread',
   actions: [
+    { label: 'Back', style: 'secondary', open: 'close' },
     {
       label: 'Schedule it',
       style: 'primary',
       open: 'close+toast:Scheduled every Monday at 9:00: Morning brief.'
-    },
-    { label: 'Back', style: 'quiet', open: 'close' }
+    }
   ]
 });
 BB.sheet('automationsNewRepeatBrief', {
   title: 'Schedule something',
   full: true,
   body: [
-    {
-      t: 'steps',
-      items: [
-        { title: 'What', sub: 'Done', done: true },
-        { title: 'Details', sub: 'Done', done: true },
-        { title: 'When', sub: 'Step 3 of 3', done: false }
-      ]
-    },
+    { t: 'text', words: ['1. What', '2. Details', '3. When'], at: 2 },
     { t: 'section', title: 'When should it happen?' },
     { t: 'button', label: 'Type it instead', style: 'secondary', open: 'close' },
     {
@@ -2523,13 +2392,14 @@ BB.sheet('automationsNewRepeatBrief', {
       ]
     }
   ],
+  actionsRow: 'spread',
   actions: [
+    { label: 'Back', style: 'secondary', open: 'close' },
     {
       label: 'Schedule it',
       style: 'primary',
       open: 'close+toast:Scheduled every Monday at 9:00: Morning brief.'
-    },
-    { label: 'Back', style: 'quiet', open: 'close' }
+    }
   ]
 });
 BB.popup('automationsNewRepeatBriefEndsMenu', {
@@ -2654,9 +2524,11 @@ BB.screen('reports', {
       t: 'card',
       icon: 'sun',
       tone: 'brand',
+      solid: true,
       title: 'Daily snapshot',
       text: 'Yesterday at a glance: money in and out, your funds due, and what\'s coming up.',
-      badge: { label: 'Every plan', tone: 'success' },
+      badge: { label: 'Every plan' },
+      chevron: true,
       open: 'screen:reportsSnapshot'
     },
     { t: 'section', title: 'Your reports' },
@@ -2665,41 +2537,46 @@ BB.screen('reports', {
       items: [
         {
           icon: 'layout-dashboard',
+          tone: 'brand',
           title: 'Executive summary',
           sub: 'Sales, funds due and customers on one page, and what to do first.',
-          badge: { label: 'With PRO', tone: 'brand' },
+          badge: { label: 'PRO' },
           chevron: true,
           open: 'screen:reportsExecutive'
         },
         {
           icon: 'chart-bar',
+          tone: 'success',
           title: 'Sales report',
           sub: 'What you invoiced and were paid, and who bought the most.',
-          badge: { label: 'With PRO', tone: 'brand' },
+          badge: { label: 'PRO' },
           chevron: true,
           open: 'screen:reportsSales'
         },
         {
           icon: 'banknote',
+          tone: 'warning',
           title: 'Funds due report',
           sub: 'Funds due: who still has to pay, how much, and how late each one is.',
-          badge: { label: 'With PRO', tone: 'brand' },
+          badge: { label: 'PRO' },
           chevron: true,
           open: 'screen:reportsOutstanding'
         },
         {
           icon: 'users',
+          tone: 'info',
           title: 'Customer report',
           sub: 'New customers, the ones who came back, and the ones gone quiet.',
-          badge: { label: 'With PRO', tone: 'brand' },
+          badge: { label: 'PRO' },
           chevron: true,
           open: 'screen:reportsCustomers'
         },
         {
           icon: 'calendar-check',
+          tone: 'danger',
           title: 'Compliance report',
           sub: 'Every filing date for your company, and what each one is.',
-          badge: { label: 'With PRO', tone: 'brand' },
+          badge: { label: 'PRO' },
           chevron: true,
           open: 'screen:reportsCompliance'
         }
@@ -2709,12 +2586,8 @@ BB.screen('reports', {
     { t: 'text', muted: true, text: 'Up to 3 at once on your plan.' },
     {
       t: 'card',
-      icon: 'clock',
       title: 'Sales report',
       text: 'Every Monday at 9:00',
-      rows: [
-        { title: 'Next one', value: 'Mon 28 Dec' }
-      ],
       buttons: [
         { label: 'Pause', style: 'secondary', flip: { label: 'Start again' } },
         { label: 'Stop it', style: 'quiet', open: 'remove' }
@@ -2754,6 +2627,7 @@ BB.sheet('reportsPdfs', {
 });
 BB.screen('reportsSnapshot', {
   title: 'Daily snapshot',
+  large: true,
   body: [
     { t: 'text', muted: true, text: 'Mon 21 Dec' },
     { t: 'text', text: 'Here\'s yesterday at a glance.' },
@@ -2787,9 +2661,10 @@ BB.screen('reportsSnapshot', {
 });
 BB.screen('reportsExecutive', {
   title: 'Executive summary',
+  large: true,
   body: [
     {
-      t: 'segmented',
+      t: 'chips',
       items: ['Last 7 days', 'Last 30 days', 'Last 90 days'],
       sel: 1,
       bodies: [
@@ -2798,7 +2673,7 @@ BB.screen('reportsExecutive', {
           { t: 'text', text: 'A steady month: Green Leaf Cafe\'s monthly order came in, and one invoice is late.' },
           {
             t: 'note',
-            tone: 'warning',
+            tone: 'info',
             icon: 'info',
             text: 'Do this first: Chase Patel Homes for INV-0001, £420, 9 days late.'
           },
@@ -2813,22 +2688,19 @@ BB.screen('reportsExecutive', {
               ['Next filing', 'Confirmation statement, 3 Mar 2027']
             ]
           },
-          { t: 'section', title: 'What changed' },
-          {
-            t: 'rows',
-            items: [
-              { icon: 'chevron-right', title: 'Invoiced is up £360 on the 7 days before.' },
-              { icon: 'chevron-right', title: 'Patel Homes is the only invoice past its date.' }
-            ]
-          },
-          { t: 'text', muted: true, text: 'Read from your own numbers above.' }
+          /* _WhatChanged: the label, brand chevron lines, then the small line, in one card. */
+          { t: 'card', title: 'What changed', body: [
+              { t: 'text', icon: 'chevron-right', tone: 'brand', text: 'Invoiced is up £360 on the 7 days before.' },
+              { t: 'text', icon: 'chevron-right', tone: 'brand', text: 'Patel Homes is the only invoice past its date.' },
+              { t: 'text', small: true, text: 'Read from your own numbers above.' }
+          ] }
         ],
         [
           { t: 'text', muted: true, text: 'The last 30 days' },
           { t: 'text', text: 'A steady month: Green Leaf Cafe\'s monthly order came in, and one invoice is late.' },
           {
             t: 'note',
-            tone: 'warning',
+            tone: 'info',
             icon: 'info',
             text: 'Do this first: Chase Patel Homes for INV-0001, £420, 9 days late.'
           },
@@ -2843,22 +2715,19 @@ BB.screen('reportsExecutive', {
               ['Next filing', 'Confirmation statement, 3 Mar 2027']
             ]
           },
-          { t: 'section', title: 'What changed' },
-          {
-            t: 'rows',
-            items: [
-              { icon: 'chevron-right', title: 'Invoiced is up £360 on the 30 days before.' },
-              { icon: 'chevron-right', title: 'Patel Homes is the only invoice past its date.' }
-            ]
-          },
-          { t: 'text', muted: true, text: 'Read from your own numbers above.' }
+          /* _WhatChanged: the label, brand chevron lines, then the small line, in one card. */
+          { t: 'card', title: 'What changed', body: [
+              { t: 'text', icon: 'chevron-right', tone: 'brand', text: 'Invoiced is up £360 on the 30 days before.' },
+              { t: 'text', icon: 'chevron-right', tone: 'brand', text: 'Patel Homes is the only invoice past its date.' },
+              { t: 'text', small: true, text: 'Read from your own numbers above.' }
+          ] }
         ],
         [
           { t: 'text', muted: true, text: 'The last 90 days' },
           { t: 'text', text: 'A steady month: Green Leaf Cafe\'s monthly order came in, and one invoice is late.' },
           {
             t: 'note',
-            tone: 'warning',
+            tone: 'info',
             icon: 'info',
             text: 'Do this first: Chase Patel Homes for INV-0001, £420, 9 days late.'
           },
@@ -2873,15 +2742,12 @@ BB.screen('reportsExecutive', {
               ['Next filing', 'Confirmation statement, 3 Mar 2027']
             ]
           },
-          { t: 'section', title: 'What changed' },
-          {
-            t: 'rows',
-            items: [
-              { icon: 'chevron-right', title: 'Invoiced is up £360 on the 90 days before.' },
-              { icon: 'chevron-right', title: 'Patel Homes is the only invoice past its date.' }
-            ]
-          },
-          { t: 'text', muted: true, text: 'Read from your own numbers above.' }
+          /* _WhatChanged: the label, brand chevron lines, then the small line, in one card. */
+          { t: 'card', title: 'What changed', body: [
+              { t: 'text', icon: 'chevron-right', tone: 'brand', text: 'Invoiced is up £360 on the 90 days before.' },
+              { t: 'text', icon: 'chevron-right', tone: 'brand', text: 'Patel Homes is the only invoice past its date.' },
+              { t: 'text', small: true, text: 'Read from your own numbers above.' }
+          ] }
         ]
       ]
     }
@@ -2893,15 +2759,16 @@ BB.screen('reportsExecutive', {
       icon: 'file-text',
       open: 'toast:Your PDF is ready, and it is in Documents too.'
     },
-    { label: 'Send it to me every Monday', style: 'secondary', icon: 'send-horizontal', open: 'chat' },
-    { label: 'Another report', style: 'quiet', icon: 'layout-grid', open: 'back' }
+    { round: true, tooltip: 'Send it to me every Monday', style: 'secondary', icon: 'send-horizontal', open: 'chat' },
+    { round: true, tooltip: 'Another report', style: 'secondary', icon: 'layout-grid', open: 'back' }
   ]
 });
 BB.screen('reportsSales', {
   title: 'Sales report',
+  large: true,
   body: [
     {
-      t: 'segmented',
+      t: 'chips',
       items: ['Last 7 days', 'Last 30 days', 'Last 90 days'],
       sel: 1,
       bodies: [
@@ -2936,15 +2803,12 @@ BB.screen('reportsSales', {
               { title: 'Celebration cake', value: '£240' }
             ]
           },
-          { t: 'section', title: 'What changed' },
-          {
-            t: 'rows',
-            items: [
-              { icon: 'chevron-right', title: 'Green Leaf Cafe bought the most.' },
-              { icon: 'chevron-right', title: 'Paid to you is up a third.' }
-            ]
-          },
-          { t: 'text', muted: true, text: 'Read from your own numbers above.' }
+          /* _WhatChanged: the label, brand chevron lines, then the small line, in one card. */
+          { t: 'card', title: 'What changed', body: [
+              { t: 'text', icon: 'chevron-right', tone: 'brand', text: 'Green Leaf Cafe bought the most.' },
+              { t: 'text', icon: 'chevron-right', tone: 'brand', text: 'Paid to you is up a third.' },
+              { t: 'text', small: true, text: 'Read from your own numbers above.' }
+          ] }
         ],
         [
           { t: 'text', muted: true, text: 'The last 30 days' },
@@ -2977,15 +2841,12 @@ BB.screen('reportsSales', {
               { title: 'Celebration cake', value: '£240' }
             ]
           },
-          { t: 'section', title: 'What changed' },
-          {
-            t: 'rows',
-            items: [
-              { icon: 'chevron-right', title: 'Green Leaf Cafe bought the most.' },
-              { icon: 'chevron-right', title: 'Paid to you is up a third.' }
-            ]
-          },
-          { t: 'text', muted: true, text: 'Read from your own numbers above.' }
+          /* _WhatChanged: the label, brand chevron lines, then the small line, in one card. */
+          { t: 'card', title: 'What changed', body: [
+              { t: 'text', icon: 'chevron-right', tone: 'brand', text: 'Green Leaf Cafe bought the most.' },
+              { t: 'text', icon: 'chevron-right', tone: 'brand', text: 'Paid to you is up a third.' },
+              { t: 'text', small: true, text: 'Read from your own numbers above.' }
+          ] }
         ],
         [
           { t: 'text', muted: true, text: 'The last 90 days' },
@@ -3018,15 +2879,12 @@ BB.screen('reportsSales', {
               { title: 'Celebration cake', value: '£240' }
             ]
           },
-          { t: 'section', title: 'What changed' },
-          {
-            t: 'rows',
-            items: [
-              { icon: 'chevron-right', title: 'Green Leaf Cafe bought the most.' },
-              { icon: 'chevron-right', title: 'Paid to you is up a third.' }
-            ]
-          },
-          { t: 'text', muted: true, text: 'Read from your own numbers above.' }
+          /* _WhatChanged: the label, brand chevron lines, then the small line, in one card. */
+          { t: 'card', title: 'What changed', body: [
+              { t: 'text', icon: 'chevron-right', tone: 'brand', text: 'Green Leaf Cafe bought the most.' },
+              { t: 'text', icon: 'chevron-right', tone: 'brand', text: 'Paid to you is up a third.' },
+              { t: 'text', small: true, text: 'Read from your own numbers above.' }
+          ] }
         ]
       ]
     }
@@ -3038,15 +2896,16 @@ BB.screen('reportsSales', {
       icon: 'file-text',
       open: 'toast:Your PDF is ready, and it is in Documents too.'
     },
-    { label: 'Send it to me every Monday', style: 'secondary', icon: 'send-horizontal', open: 'chat' },
-    { label: 'Another report', style: 'quiet', icon: 'layout-grid', open: 'back' }
+    { round: true, tooltip: 'Send it to me every Monday', style: 'secondary', icon: 'send-horizontal', open: 'chat' },
+    { round: true, tooltip: 'Another report', style: 'secondary', icon: 'layout-grid', open: 'back' }
   ]
 });
 BB.screen('reportsOutstanding', {
   title: 'Funds due report',
+  large: true,
   body: [
     {
-      t: 'segmented',
+      t: 'chips',
       items: ['Last 7 days', 'Last 30 days', 'Last 90 days'],
       sel: 1,
       bodies: [
@@ -3073,14 +2932,11 @@ BB.screen('reportsOutstanding', {
               { title: 'Green Leaf Cafe', sub: 'Oldest: not due yet', value: '£180' }
             ]
           },
-          { t: 'section', title: 'What changed' },
-          {
-            t: 'rows',
-            items: [
-              { icon: 'chevron-right', title: 'One invoice is late: Patel Homes, £420.' }
-            ]
-          },
-          { t: 'text', muted: true, text: 'Read from your own numbers above.' }
+          /* _WhatChanged: the label, brand chevron lines, then the small line, in one card. */
+          { t: 'card', title: 'What changed', body: [
+              { t: 'text', icon: 'chevron-right', tone: 'brand', text: 'One invoice is late: Patel Homes, £420.' },
+              { t: 'text', small: true, text: 'Read from your own numbers above.' }
+          ] }
         ],
         [
           { t: 'text', muted: true, text: 'The last 30 days' },
@@ -3105,14 +2961,11 @@ BB.screen('reportsOutstanding', {
               { title: 'Green Leaf Cafe', sub: 'Oldest: not due yet', value: '£180' }
             ]
           },
-          { t: 'section', title: 'What changed' },
-          {
-            t: 'rows',
-            items: [
-              { icon: 'chevron-right', title: 'One invoice is late: Patel Homes, £420.' }
-            ]
-          },
-          { t: 'text', muted: true, text: 'Read from your own numbers above.' }
+          /* _WhatChanged: the label, brand chevron lines, then the small line, in one card. */
+          { t: 'card', title: 'What changed', body: [
+              { t: 'text', icon: 'chevron-right', tone: 'brand', text: 'One invoice is late: Patel Homes, £420.' },
+              { t: 'text', small: true, text: 'Read from your own numbers above.' }
+          ] }
         ],
         [
           { t: 'text', muted: true, text: 'The last 90 days' },
@@ -3137,14 +2990,11 @@ BB.screen('reportsOutstanding', {
               { title: 'Green Leaf Cafe', sub: 'Oldest: not due yet', value: '£180' }
             ]
           },
-          { t: 'section', title: 'What changed' },
-          {
-            t: 'rows',
-            items: [
-              { icon: 'chevron-right', title: 'One invoice is late: Patel Homes, £420.' }
-            ]
-          },
-          { t: 'text', muted: true, text: 'Read from your own numbers above.' }
+          /* _WhatChanged: the label, brand chevron lines, then the small line, in one card. */
+          { t: 'card', title: 'What changed', body: [
+              { t: 'text', icon: 'chevron-right', tone: 'brand', text: 'One invoice is late: Patel Homes, £420.' },
+              { t: 'text', small: true, text: 'Read from your own numbers above.' }
+          ] }
         ]
       ]
     }
@@ -3156,15 +3006,16 @@ BB.screen('reportsOutstanding', {
       icon: 'file-text',
       open: 'toast:Your PDF is ready, and it is in Documents too.'
     },
-    { label: 'Send it to me every Monday', style: 'secondary', icon: 'send-horizontal', open: 'chat' },
-    { label: 'Another report', style: 'quiet', icon: 'layout-grid', open: 'back' }
+    { round: true, tooltip: 'Send it to me every Monday', style: 'secondary', icon: 'send-horizontal', open: 'chat' },
+    { round: true, tooltip: 'Another report', style: 'secondary', icon: 'layout-grid', open: 'back' }
   ]
 });
 BB.screen('reportsCustomers', {
   title: 'Customer report',
+  large: true,
   body: [
     {
-      t: 'segmented',
+      t: 'chips',
       items: ['Last 7 days', 'Last 30 days', 'Last 90 days'],
       sel: 1,
       bodies: [
@@ -3197,14 +3048,11 @@ BB.screen('reportsCustomers', {
               { title: 'Oak & Co', value: '41 days ago' }
             ]
           },
-          { t: 'section', title: 'What changed' },
-          {
-            t: 'rows',
-            items: [
-              { icon: 'chevron-right', title: 'Oak & Co has not bought for over a month.' }
-            ]
-          },
-          { t: 'text', muted: true, text: 'Read from your own numbers above.' }
+          /* _WhatChanged: the label, brand chevron lines, then the small line, in one card. */
+          { t: 'card', title: 'What changed', body: [
+              { t: 'text', icon: 'chevron-right', tone: 'brand', text: 'Oak & Co has not bought for over a month.' },
+              { t: 'text', small: true, text: 'Read from your own numbers above.' }
+          ] }
         ],
         [
           { t: 'text', muted: true, text: 'The last 30 days' },
@@ -3235,14 +3083,11 @@ BB.screen('reportsCustomers', {
               { title: 'Oak & Co', value: '41 days ago' }
             ]
           },
-          { t: 'section', title: 'What changed' },
-          {
-            t: 'rows',
-            items: [
-              { icon: 'chevron-right', title: 'Oak & Co has not bought for over a month.' }
-            ]
-          },
-          { t: 'text', muted: true, text: 'Read from your own numbers above.' }
+          /* _WhatChanged: the label, brand chevron lines, then the small line, in one card. */
+          { t: 'card', title: 'What changed', body: [
+              { t: 'text', icon: 'chevron-right', tone: 'brand', text: 'Oak & Co has not bought for over a month.' },
+              { t: 'text', small: true, text: 'Read from your own numbers above.' }
+          ] }
         ],
         [
           { t: 'text', muted: true, text: 'The last 90 days' },
@@ -3273,14 +3118,11 @@ BB.screen('reportsCustomers', {
               { title: 'Oak & Co', value: '41 days ago' }
             ]
           },
-          { t: 'section', title: 'What changed' },
-          {
-            t: 'rows',
-            items: [
-              { icon: 'chevron-right', title: 'Oak & Co has not bought for over a month.' }
-            ]
-          },
-          { t: 'text', muted: true, text: 'Read from your own numbers above.' }
+          /* _WhatChanged: the label, brand chevron lines, then the small line, in one card. */
+          { t: 'card', title: 'What changed', body: [
+              { t: 'text', icon: 'chevron-right', tone: 'brand', text: 'Oak & Co has not bought for over a month.' },
+              { t: 'text', small: true, text: 'Read from your own numbers above.' }
+          ] }
         ]
       ]
     }
@@ -3292,12 +3134,13 @@ BB.screen('reportsCustomers', {
       icon: 'file-text',
       open: 'toast:Your PDF is ready, and it is in Documents too.'
     },
-    { label: 'Send it to me every Monday', style: 'secondary', icon: 'send-horizontal', open: 'chat' },
-    { label: 'Another report', style: 'quiet', icon: 'layout-grid', open: 'back' }
+    { round: true, tooltip: 'Send it to me every Monday', style: 'secondary', icon: 'send-horizontal', open: 'chat' },
+    { round: true, tooltip: 'Another report', style: 'secondary', icon: 'layout-grid', open: 'back' }
   ]
 });
 BB.screen('reportsCompliance', {
   title: 'Compliance report',
+  large: true,
   body: [
     { t: 'text', muted: true, text: 'Every date on your calendar' },
     { t: 'section', title: 'Filing dates' },
@@ -3779,11 +3622,16 @@ BB.screen('reportsCompliance', {
       }
     ]
   };
+  /* _AppRow: the category in small capitals; the phone list is one card per app (CCard, no border), not one grouped list. */
+  (function caps(n) {
+    if (Array.isArray(n)) return n.forEach(caps);
+    if (n && typeof n === 'object') { if (n.t === 'tiles') n.items.forEach(function (x) { x.text = String(x.text || '').toUpperCase(); }); for (var k in n) caps(n[k]); }
+  })(D.body);
   BB.screen('integration', D);
   function rows(n) {
-    if (Array.isArray(n)) return n.map(rows);
+    if (Array.isArray(n)) return [].concat.apply([], n.map(function (x) { return x && x.t === 'tiles' ? rows(x) : [rows(x)]; }));
     if (n && typeof n === 'object') {
-      if (n.t === 'tiles') return { t: 'rows', items: n.items.map(function (x) { return { icon: x.icon, title: x.title, sub: x.text, badge: x.badge, chevron: true, open: x.open }; }) };
+      if (n.t === 'tiles') return n.items.map(function (x) { return { t: 'card', icon: x.icon, title: x.title, text: x.text, badge: x.badge, open: x.open }; });
       var o = {}; for (var k in n) o[k] = rows(n[k]); return o;
     }
     return n;
@@ -3850,11 +3698,16 @@ BB.screen('reportsCompliance', {
       }
     ]
   };
+  /* _AppRow: the category in small capitals; the phone list is one card per app (CCard, no border), not one grouped list. */
+  (function caps(n) {
+    if (Array.isArray(n)) return n.forEach(caps);
+    if (n && typeof n === 'object') { if (n.t === 'tiles') n.items.forEach(function (x) { x.text = String(x.text || '').toUpperCase(); }); for (var k in n) caps(n[k]); }
+  })(D.body);
   BB.screen('appsMine', D);
   function rows(n) {
-    if (Array.isArray(n)) return n.map(rows);
+    if (Array.isArray(n)) return [].concat.apply([], n.map(function (x) { return x && x.t === 'tiles' ? rows(x) : [rows(x)]; }));
     if (n && typeof n === 'object') {
-      if (n.t === 'tiles') return { t: 'rows', items: n.items.map(function (x) { return { icon: x.icon, title: x.title, sub: x.text, badge: x.badge, chevron: true, open: x.open }; }) };
+      if (n.t === 'tiles') return n.items.map(function (x) { return { t: 'card', icon: x.icon, title: x.title, text: x.text, badge: x.badge, open: x.open }; });
       var o = {}; for (var k in n) o[k] = rows(n[k]); return o;
     }
     return n;
@@ -3871,11 +3724,12 @@ BB.screen('integrationAppCalendly', {
       t: 'card',
       icon: 'calendar-clock',
       tone: 'brand',
+      disc: true,
       title: 'Calendly',
       text: 'See who booked a call with you, share your booking links, and cancel from here.',
-      badge: { label: 'Connected', tone: 'success' }
+      badges: [ { label: 'Connected', tone: 'success' } ],
+      foot: 'MEETINGS'
     },
-    { t: 'text', muted: true, text: 'MEETINGS' },
     { t: 'button', label: 'Open Calendly', style: 'secondary', icon: 'arrow-right', open: 'screen:calendly' }
   ]
 });
@@ -3886,9 +3740,10 @@ BB.screen('integrationAppFacebook', {
       t: 'card',
       icon: 'thumbs-up',
       tone: 'brand',
+      disc: true,
       title: 'Facebook',
       text: 'Put a post on your page, and read what people reply.',
-      badge: { label: 'Upcoming', tone: 'neutral' }
+      badges: [ { label: 'Upcoming', tone: 'neutral' } ]
     },
     {
       t: 'note',
@@ -3905,21 +3760,17 @@ BB.screen('integrationAppGmail', {
       t: 'card',
       icon: 'mail',
       tone: 'brand',
+      disc: true,
       title: 'Gmail',
       text: 'Send the emails you approve from your own Gmail address.',
-      badge: { label: 'Connected', tone: 'success' }
-    },
-    { t: 'section', title: 'Account' },
-    {
-      t: 'rows',
-      items: [
-        { icon: 'circle-check', title: 'rajesh@brightbakes.co.uk' }
-      ]
+      badges: [ { label: 'Connected', tone: 'success' } ]
     },
     {
       t: 'rows',
+      title: 'ACCOUNT',
       items: [
-        { title: 'Disconnect Gmail', danger: true, open: 'sheet:integrationGmailDisconnect' }
+        { icon: 'user', title: 'rajesh@brightbakes.co.uk', trail: { icon: 'circle-check', tone: 'success' } },
+        { title: 'Disconnect Gmail', titleTone: 'brand', chevron: false, open: 'sheet:integrationGmailDisconnect' }
       ]
     },
     {
@@ -3936,11 +3787,12 @@ BB.screen('integrationAppGoogleCalendar', {
       t: 'card',
       icon: 'calendar-days',
       tone: 'brand',
+      disc: true,
       title: 'Google Calendar',
       text: 'Your Google calendars beside your BossBuddy ones, and changes made in either kept in step.',
-      badge: { label: 'Connected', tone: 'success' }
+      badges: [ { label: 'Connected', tone: 'success' } ],
+      foot: 'EMAIL & CALENDAR'
     },
-    { t: 'text', muted: true, text: 'EMAIL & CALENDAR' },
     { t: 'text', text: '1 calendar shows on your Calendar.' },
     { t: 'button', label: 'Choose calendars', style: 'secondary', open: 'screen:calendarExternal' }
   ]
@@ -3952,6 +3804,7 @@ BB.screen('integrationAppGoogleMeet', {
       t: 'card',
       icon: 'video',
       tone: 'brand',
+      disc: true,
       title: 'Google Meet',
       text: 'Put a Google Meet link on meetings in your Google Calendar, here or from the chat, and send it with the invite.'
     },
@@ -3970,9 +3823,10 @@ BB.screen('integrationAppInstagram', {
       t: 'card',
       icon: 'camera',
       tone: 'brand',
+      disc: true,
       title: 'Instagram',
       text: 'Post what CAI writes for you, without copying it across.',
-      badge: { label: 'Upcoming', tone: 'neutral' }
+      badges: [ { label: 'Upcoming', tone: 'neutral' } ]
     },
     {
       t: 'note',
@@ -3989,10 +3843,11 @@ BB.screen('integrationAppLinkedin', {
       t: 'card',
       icon: 'briefcase-business',
       tone: 'brand',
+      disc: true,
       title: 'LinkedIn',
-      text: 'Post your BossBuddy posts to LinkedIn, as you or as your company page, when you say so.'
-    },
-    { t: 'text', muted: true, text: 'MARKETING' }
+      text: 'Post your BossBuddy posts to LinkedIn, as you or as your company page, when you say so.',
+      foot: 'MARKETING'
+    }
   ],
   footer: [
     { label: 'Install LinkedIn', style: 'primary', icon: 'download', open: 'screen:integrationReadyLinkedin' }
@@ -4005,6 +3860,7 @@ BB.screen('integrationAppOutlook', {
       t: 'card',
       icon: 'mail',
       tone: 'brand',
+      disc: true,
       title: 'Microsoft Outlook',
       text: 'Send invoice and client emails from your Outlook account, each one after you approve it.'
     }
@@ -4020,9 +3876,10 @@ BB.screen('integrationAppQuickbooks', {
       t: 'card',
       icon: 'book',
       tone: 'brand',
+      disc: true,
       title: 'QuickBooks Online',
       text: 'Send reviewed invoices and their customers to QuickBooks, once you approve them.',
-      badge: { label: 'Upcoming', tone: 'neutral' }
+      badges: [ { label: 'Upcoming', tone: 'neutral' } ]
     },
     { t: 'note', tone: 'info', icon: 'info', text: 'Upcoming' }
   ]
@@ -4034,16 +3891,17 @@ BB.screen('integrationAppSlack', {
       t: 'card',
       icon: 'tag',
       tone: 'brand',
+      disc: true,
       title: 'Slack',
       text: 'Choose a channel and BossBuddy can tell you when an invoice is paid, or when something is waiting on your yes. Nothing is posted until you switch it on.',
-      badge: { label: 'Connected', tone: 'success' }
+      badges: [ { label: 'Connected', tone: 'success' } ],
+      foot: 'COMMUNICATION'
     },
-    { t: 'text', muted: true, text: 'COMMUNICATION' },
-    { t: 'section', title: 'Account' },
     {
       t: 'rows',
+      title: 'ACCOUNT',
       items: [
-        { icon: 'circle-check', title: 'Bright Bakes' }
+        { icon: 'user', title: 'Bright Bakes', trail: { icon: 'circle-check', tone: 'success' } }
       ]
     },
     {
@@ -4087,7 +3945,7 @@ BB.screen('integrationAppSlack', {
     {
       t: 'rows',
       items: [
-        { title: 'Disconnect Slack', danger: true, open: 'sheet:integrationSlackDisconnect' }
+        { title: 'Disconnect Slack', titleTone: 'brand', chevron: false, open: 'sheet:integrationSlackDisconnect' }
       ]
     },
     {
@@ -4104,22 +3962,18 @@ BB.screen('integrationAppXero', {
       t: 'card',
       icon: 'book',
       tone: 'brand',
+      disc: true,
       title: 'Xero',
       text: 'Send invoices to Xero as you send them and see payments come back, or export one at a time to review as a draft first.',
-      badge: { label: 'Connected', tone: 'success' }
-    },
-    { t: 'section', title: 'Account' },
-    {
-      t: 'rows',
-      items: [
-        { icon: 'circle-check', title: 'Company: Bright Bakes Ltd' }
-      ]
+      badges: [ { label: 'Connected', tone: 'success' } ]
     },
     {
       t: 'rows',
+      title: 'ACCOUNT',
       items: [
-        { title: 'Open Xero settings', chevron: true, open: 'screen:accountingXero' },
-        { title: 'Disconnect Xero', danger: true, open: 'sheet:integrationXeroDisconnect' }
+        { icon: 'user', title: 'Company: Bright Bakes Ltd', trail: { icon: 'circle-check', tone: 'success' } },
+        { title: 'Open Xero settings', titleTone: 'brand', chevron: false, open: 'screen:accountingXero' },
+        { title: 'Disconnect Xero', titleTone: 'brand', chevron: false, open: 'sheet:integrationXeroDisconnect' }
       ]
     },
     {
@@ -4136,6 +3990,7 @@ BB.screen('integrationAppZoom', {
       t: 'card',
       icon: 'video',
       tone: 'brand',
+      disc: true,
       title: 'Zoom',
       text: 'Keep your Zoom account ready for when CAI can set up meetings.'
     }
@@ -4151,6 +4006,7 @@ BB.screen('integrationReadyOutlook', {
       t: 'card',
       icon: 'mail',
       tone: 'brand',
+      disc: true,
       title: 'Microsoft Outlook',
       text: 'Send emails from your Outlook account, and see the replies in Email. CAI prepares each draft; you review it and choose when to send.'
     },
@@ -4174,10 +4030,11 @@ BB.screen('integrationReadyLinkedin', {
       t: 'card',
       icon: 'briefcase-business',
       tone: 'brand',
+      disc: true,
       title: 'LinkedIn',
-      text: 'Post your BossBuddy posts to LinkedIn, as you or as your company page, when you say so.'
+      text: 'Post your BossBuddy posts to LinkedIn, as you or as your company page, when you say so.',
+      foot: 'MARKETING'
     },
-    { t: 'text', muted: true, text: 'MARKETING' },
     {
       t: 'note',
       tone: 'info',
@@ -4199,6 +4056,7 @@ BB.screen('integrationReadyZoom', {
       t: 'card',
       icon: 'video',
       tone: 'brand',
+      disc: true,
       title: 'Zoom',
       text: 'CAI doesn\'t schedule Zoom meetings yet; this keeps your account connected and ready for when it does.'
     },
@@ -4217,19 +4075,14 @@ BB.screen('appsMineCalendly', {
       t: 'card',
       icon: 'calendar-clock',
       tone: 'brand',
+      disc: true,
       title: 'Calendly',
       text: 'See who booked a call with you, share your booking links, and cancel from here.',
-      badge: { label: 'Connected', tone: 'success' }
+      badges: [ { label: 'Connected', tone: 'success' } ],
+      foot: 'MEETINGS'
     },
-    { t: 'text', muted: true, text: 'MEETINGS' },
     { t: 'button', label: 'Open Calendly', style: 'secondary', icon: 'arrow-right', open: 'screen:calendly' },
-    {
-      t: 'button',
-      label: 'Uninstall Calendly',
-      style: 'danger',
-      icon: 'trash-2',
-      open: 'sheet:appsMineUninstallCalendly'
-    }
+    { t: 'rows', items: [ { icon: 'trash-2', title: 'Uninstall Calendly', danger: true, chevron: false, open: 'sheet:appsMineUninstallCalendly' } ] }
   ]
 });
 BB.screen('appsMineGmail', {
@@ -4239,21 +4092,17 @@ BB.screen('appsMineGmail', {
       t: 'card',
       icon: 'mail',
       tone: 'brand',
+      disc: true,
       title: 'Gmail',
       text: 'Send the emails you approve from your own Gmail address.',
-      badge: { label: 'Connected', tone: 'success' }
-    },
-    { t: 'section', title: 'Account' },
-    {
-      t: 'rows',
-      items: [
-        { icon: 'circle-check', title: 'rajesh@brightbakes.co.uk' }
-      ]
+      badges: [ { label: 'Connected', tone: 'success' } ]
     },
     {
       t: 'rows',
+      title: 'ACCOUNT',
       items: [
-        { title: 'Disconnect Gmail', danger: true, open: 'sheet:integrationGmailDisconnect' }
+        { icon: 'user', title: 'rajesh@brightbakes.co.uk', trail: { icon: 'circle-check', tone: 'success' } },
+        { title: 'Disconnect Gmail', titleTone: 'brand', chevron: false, open: 'sheet:integrationGmailDisconnect' }
       ]
     },
     {
@@ -4261,13 +4110,7 @@ BB.screen('appsMineGmail', {
       muted: true,
       text: 'BossBuddy only sends the emails you approve from your Gmail. It never reads your inbox. Disconnect any time, here or in your Google account.'
     },
-    {
-      t: 'button',
-      label: 'Uninstall Gmail',
-      style: 'danger',
-      icon: 'trash-2',
-      open: 'sheet:appsMineUninstallGmail'
-    }
+    { t: 'rows', items: [ { icon: 'trash-2', title: 'Uninstall Gmail', danger: true, chevron: false, open: 'sheet:appsMineUninstallGmail' } ] }
   ]
 });
 BB.screen('appsMineGoogleCalendar', {
@@ -4277,20 +4120,15 @@ BB.screen('appsMineGoogleCalendar', {
       t: 'card',
       icon: 'calendar-days',
       tone: 'brand',
+      disc: true,
       title: 'Google Calendar',
       text: 'Your Google calendars beside your BossBuddy ones, and changes made in either kept in step.',
-      badge: { label: 'Connected', tone: 'success' }
+      badges: [ { label: 'Connected', tone: 'success' } ],
+      foot: 'EMAIL & CALENDAR'
     },
-    { t: 'text', muted: true, text: 'EMAIL & CALENDAR' },
     { t: 'text', text: '1 calendar shows on your Calendar.' },
     { t: 'button', label: 'Choose calendars', style: 'secondary', open: 'screen:calendarExternal' },
-    {
-      t: 'button',
-      label: 'Uninstall Google Calendar',
-      style: 'danger',
-      icon: 'trash-2',
-      open: 'sheet:appsMineUninstallGoogleCalendar'
-    }
+    { t: 'rows', items: [ { icon: 'trash-2', title: 'Uninstall Google Calendar', danger: true, chevron: false, open: 'sheet:appsMineUninstallGoogleCalendar' } ] }
   ]
 });
 BB.screen('appsMineGoogleMeet', {
@@ -4300,6 +4138,7 @@ BB.screen('appsMineGoogleMeet', {
       t: 'card',
       icon: 'video',
       tone: 'brand',
+      disc: true,
       title: 'Google Meet',
       text: 'Put a Google Meet link on meetings in your Google Calendar, here or from the chat, and send it with the invite.'
     },
@@ -4309,13 +4148,7 @@ BB.screen('appsMineGoogleMeet', {
       muted: true,
       text: 'Uses your Google Calendar connection. Disconnect any time; Google Calendar stays connected.'
     },
-    {
-      t: 'button',
-      label: 'Uninstall Google Meet',
-      style: 'danger',
-      icon: 'trash-2',
-      open: 'sheet:appsMineUninstallGoogleMeet'
-    }
+    { t: 'rows', items: [ { icon: 'trash-2', title: 'Uninstall Google Meet', danger: true, chevron: false, open: 'sheet:appsMineUninstallGoogleMeet' } ] }
   ]
 });
 BB.screen('appsMineSlack', {
@@ -4325,16 +4158,17 @@ BB.screen('appsMineSlack', {
       t: 'card',
       icon: 'tag',
       tone: 'brand',
+      disc: true,
       title: 'Slack',
       text: 'Choose a channel and BossBuddy can tell you when an invoice is paid, or when something is waiting on your yes. Nothing is posted until you switch it on.',
-      badge: { label: 'Connected', tone: 'success' }
+      badges: [ { label: 'Connected', tone: 'success' } ],
+      foot: 'COMMUNICATION'
     },
-    { t: 'text', muted: true, text: 'COMMUNICATION' },
-    { t: 'section', title: 'Account' },
     {
       t: 'rows',
+      title: 'ACCOUNT',
       items: [
-        { icon: 'circle-check', title: 'Bright Bakes' }
+        { icon: 'user', title: 'Bright Bakes', trail: { icon: 'circle-check', tone: 'success' } }
       ]
     },
     {
@@ -4378,7 +4212,7 @@ BB.screen('appsMineSlack', {
     {
       t: 'rows',
       items: [
-        { title: 'Disconnect Slack', danger: true, open: 'sheet:integrationSlackDisconnect' }
+        { title: 'Disconnect Slack', titleTone: 'brand', chevron: false, open: 'sheet:integrationSlackDisconnect' }
       ]
     },
     {
@@ -4386,13 +4220,7 @@ BB.screen('appsMineSlack', {
       muted: true,
       text: 'Disconnect any time. You can also remove BossBuddy from your workspace in Slack.'
     },
-    {
-      t: 'button',
-      label: 'Uninstall Slack',
-      style: 'danger',
-      icon: 'trash-2',
-      open: 'sheet:appsMineUninstallSlack'
-    }
+    { t: 'rows', items: [ { icon: 'trash-2', title: 'Uninstall Slack', danger: true, chevron: false, open: 'sheet:appsMineUninstallSlack' } ] }
   ]
 });
 BB.screen('appsMineXero', {
@@ -4402,22 +4230,18 @@ BB.screen('appsMineXero', {
       t: 'card',
       icon: 'book',
       tone: 'brand',
+      disc: true,
       title: 'Xero',
       text: 'Send invoices to Xero as you send them and see payments come back, or export one at a time to review as a draft first.',
-      badge: { label: 'Connected', tone: 'success' }
-    },
-    { t: 'section', title: 'Account' },
-    {
-      t: 'rows',
-      items: [
-        { icon: 'circle-check', title: 'Company: Bright Bakes Ltd' }
-      ]
+      badges: [ { label: 'Connected', tone: 'success' } ]
     },
     {
       t: 'rows',
+      title: 'ACCOUNT',
       items: [
-        { title: 'Open Xero settings', chevron: true, open: 'screen:accountingXero' },
-        { title: 'Disconnect Xero', danger: true, open: 'sheet:integrationXeroDisconnect' }
+        { icon: 'user', title: 'Company: Bright Bakes Ltd', trail: { icon: 'circle-check', tone: 'success' } },
+        { title: 'Open Xero settings', titleTone: 'brand', chevron: false, open: 'screen:accountingXero' },
+        { title: 'Disconnect Xero', titleTone: 'brand', chevron: false, open: 'sheet:integrationXeroDisconnect' }
       ]
     },
     {
@@ -4425,13 +4249,7 @@ BB.screen('appsMineXero', {
       muted: true,
       text: 'Choose Export to accounting on an invoice to review it first. Disconnecting removes BossBuddy\'s stored access; you can also revoke the app in Xero.'
     },
-    {
-      t: 'button',
-      label: 'Uninstall Xero',
-      style: 'danger',
-      icon: 'trash-2',
-      open: 'sheet:appsMineUninstallXero'
-    }
+    { t: 'rows', items: [ { icon: 'trash-2', title: 'Uninstall Xero', danger: true, chevron: false, open: 'sheet:appsMineUninstallXero' } ] }
   ]
 });
 BB.sheet('appsMineUninstallCalendly', {
@@ -4683,42 +4501,36 @@ BB.screen('usage', {
   large: true,
   body: [
     { t: 'intro', text: 'How much of this month\'s AI you\'ve used, and how much I do on my own.' },
-    { t: 'section', title: 'THIS MONTH' },
+    /* _MonthHeroV2: one card outlined in brand - the dial (38% used), THIS MONTH, the headline, the reset line, See the plans at its foot. */
     {
       t: 'card',
-      tone: 'brand',
+      ring: { value: 0.38, text: '38%' },
       title: 'Plenty of AI left this month',
-      value: '38% used',
-      text: 'It all starts again on 1 Jan 2027. You\'re on PRO.'
+      text: 'It all starts again on 1 Jan 2027. You\'re on PRO.',
+      body: [
+        { t: 'buttons', align: 'end', items: [ { label: 'See the plans', style: 'primary', open: 'screen:plan' } ] }
+      ]
     },
-    { t: 'progress', label: '38%', value: 0.38, text: 'used' },
-    { t: 'button', label: 'See the plans', style: 'primary', open: 'screen:plan' },
+    /* _KeepsWorkingV2: a soft card, the shield in brand, the words small and black. */
     {
       t: 'note',
       tone: 'brand',
       icon: 'shield-check',
       text: 'Your screens and records keep working whatever this shows. Only my AI work uses it up: replies, drafts and searches. Quick answers about your usage don\'t use any.'
     },
-    { t: 'section', title: 'Your team this month' },
+    /* _TeamList v2: one card titled inside, the owner left out (withoutOwner), each person with a percent chip
+       (warning once nearly used up, brand otherwise), then the allowance line inside the same card. */
     {
-      t: 'rows',
-      items: [
-        { avatar: 'RK', title: 'Rajesh Kumar', sub: 'Owner', value: '38%' },
-        { avatar: 'AS', title: 'Asha Shah', sub: 'Co-founder', value: '22%' },
-        {
-          avatar: 'TR',
-          title: 'Tom Reid',
-          sub: 'Member',
-          value: '91%',
-          badge: { label: 'Nearly used up', tone: 'warning' }
-        }
+      t: 'card',
+      title: 'Your team this month',
+      rows: [
+        { avatar: 'AS', title: 'Asha Shah', sub: 'Co-founder', badge: { label: '22%', tone: 'brand' } },
+        { avatar: 'TR', title: 'Tom Reid', sub: 'Member · Nearly used up', badge: { label: '91%', tone: 'warning' } }
       ]
     },
-    {
-      t: 'text',
-      muted: true,
-      text: 'Each person has their own allowance, so nobody uses up anyone else\'s. It resets on 1 Jan 2027.'
-    },
+    { t: 'text', text: 'Each person has their own allowance, so nobody uses up anyone else\'s. It resets on 1 Jan 2027.' },
+    { t: 'gap' },
+    /* HowIWorkDoor (CSheetDoor): the sliders glyph, How I work, "You're on Auto", a chevron. */
     {
       t: 'rows',
       items: [
@@ -4726,7 +4538,6 @@ BB.screen('usage', {
           icon: 'sliders-horizontal',
           title: 'How I work',
           sub: 'You\'re on Auto',
-          value: 'Auto',
           chevron: true,
           open: 'sheet:usageHowIWork'
         }
@@ -5148,39 +4959,51 @@ BB.screen('activity', {
   large: true,
   body: [
     { t: 'intro', text: 'Everything that happened, newest first, with the reason it happened.' },
+    /* AuditRow: rows straight on the page with full-width hairlines; a bare glyph, no tile. The actor's glyph (You green, CAI brand, Automatic grey), the action, "Why: …", the time on its own line. */
     {
       t: 'rows',
+      bare: true,
       items: [
         {
           icon: 'sparkles',
+          bareIcon: true,
           title: 'Sent a payment reminder to Patel Homes for INV-0001',
-          sub: 'CAI · Why: INV-0001 is 9 days late and the Scheduler runs this reminder every 7 days. · Dec 22, 2026 at 09:00'
+          sub: 'Why: INV-0001 is 9 days late and the Scheduler runs this reminder every 7 days.\nDec 22, 2026 at 09:00'
         },
         {
           icon: 'circle-check',
+          bareIcon: true,
+          tone: 'success',
           title: 'Approved the January post for LinkedIn',
-          sub: 'You · Why: You said yes on its card. · Dec 21, 2026 at 17:42'
+          sub: 'Why: You said yes on its card.\nDec 21, 2026 at 17:42'
         },
         {
           icon: 'sparkles',
+          bareIcon: true,
           title: 'Replied to a new enquiry from Green Leaf Cafe',
-          sub: 'CAI · Why: You are on Auto and replying to new enquiries is switched on. · Dec 21, 2026 at 11:05'
+          sub: 'Why: You are on Auto and replying to new enquiries is switched on.\nDec 21, 2026 at 11:05'
         },
         {
           icon: 'clock',
+          bareIcon: true,
+          tone: 'plain',
           title: 'Emailed you the daily snapshot',
-          sub: 'Automatic · Why: Email me the daily snapshot is on. · Dec 21, 2026 at 07:00'
+          sub: 'Why: Email me the daily snapshot is on.\nDec 21, 2026 at 07:00'
         },
         {
           icon: 'circle-check',
+          bareIcon: true,
+          tone: 'success',
           title: 'Sent invoice INV-0003 to Green Leaf Cafe for £180',
-          sub: 'You · Why: You said yes on its card. · Dec 18, 2026 at 10:12'
+          sub: 'Why: You said yes on its card.\nDec 18, 2026 at 10:12'
         },
         {
           icon: 'sparkles',
+          bareIcon: true,
           title: 'Drafted a chase letter for Patel Homes',
-          sub: 'CAI · Why: Drafting money paperwork is switched on. · Dec 17, 2026 at 09:30\nSimulated, so nothing was really filed, sent or paid for.',
-          badge: { label: 'Simulated', tone: 'warning' }
+          sub: 'Why: Drafting money paperwork is switched on.\nDec 17, 2026 at 09:30\nSimulated, so nothing was really filed, sent or paid for.',
+          badge: { label: 'Simulated', tone: 'warning' },
+          badgeUnder: true
         }
       ]
     }
@@ -5190,54 +5013,54 @@ BB.screen('activity', {
 /* Your plan (lib/features/billing): PlanScreen phone layout, payment sheet, cancel flow, move sheet, PRO page, pass code page, Stripe return page */
 BB.screen('plan', {
   title: 'Your plan',
+  large: true,
   body: [
+    /* CaiDidForYouCard: the eyebrow, the big brand number and its words, then each kind as a small outlined pill.
+       Open the chat shows only when there is nothing yet. */
     {
       t: 'card',
-      tone: 'brand',
-      title: '23 things done for you',
-      text: 'What CAI did for you · last 30 days',
-      rows: [
-        { title: '9 emails written' },
-        { title: '6 emails sent' },
-        { title: '4 enquiries answered' },
-        { title: '2 invoices drafted' },
-        { title: '2 reminders set' }
-      ],
-      buttons: [
-        { label: 'Open the chat', style: 'secondary', icon: 'message-square', open: 'chat' }
+      body: [
+        { t: 'text', muted: true, text: 'What CAI did for you · last 30 days' },
+        { t: 'intro', title: '23 things done for you' },
+        { t: 'pills', items: ['9 emails written', '6 emails sent', '4 enquiries answered', '2 invoices drafted', '2 reminders set'] }
       ]
     },
     { t: 'text', text: 'What each plan does for you, and how to change yours.' },
+    /* _Standing._phoneCard (design A): CURRENT PLAN eyebrow, the plan's name with Running, its lines,
+       then I already paid and Cancel subscription side by side, both outlined. */
     {
       t: 'card',
-      icon: 'credit-card',
-      title: 'PRO',
-      text: 'CURRENT PLAN\n£9.99 a month + VAT. Renews on 14 Jan 2027.\nYou pay for PRO through the App Store. Change or cancel it there.',
       badge: { label: 'Running', tone: 'success' },
-      buttons: [
-        { label: 'Cancel subscription', style: 'secondary', open: 'sheet:planExitSurvey' },
+      body: [
+        { t: 'text', muted: true, text: 'CURRENT PLAN' },
+        { t: 'intro', title: 'PRO', text: '£9.99 a month + VAT. Renews on 14 Jan 2027.\nYou pay for PRO through the App Store. Change or cancel it there.' },
         {
-          label: 'I already paid',
-          style: 'quiet',
-          icon: 'rotate-ccw',
-          open: 'toast:Found it. Your plan is up to date.'
+          t: 'buttons',
+          items: [
+            { label: 'I already paid', style: 'secondary', icon: 'rotate-ccw', open: 'toast:Found it. Your plan is up to date.' },
+            { label: 'Cancel subscription', style: 'secondary', open: 'sheet:planExitSurvey' }
+          ]
         }
       ]
     },
     { t: 'section', title: 'Plans' },
+    { t: 'text', text: 'Free runs your company, customers, invoices and money. PRO and MAX add Email, the Scheduler, Research, finding customers, the Idea Lab, Apps and every website look, and more of my help each month.' },
     {
       t: 'card',
       title: 'Free',
       value: 'Nothing to pay',
       text: 'Everything you need to set up and start trading.',
-      rows: [
-        { icon: 'check', title: 'Chat with CAI', sub: 'Ask anything, with a monthly allowance.' },
-        { icon: 'check', title: 'Business Setup', sub: 'From your idea to your first sale.' },
-        { icon: 'check', title: 'Name, Logo & Brand', sub: 'Ideas and a look that fits.' },
-        { icon: 'check', title: 'Your Website', sub: 'One website, drafted by CAI.' },
-        { icon: 'check', title: 'Customers & Invoices', sub: 'Deals and invoices in one place.' },
-        { icon: 'check', title: 'Reminders', sub: 'Never miss a date that matters.' },
-        { icon: 'check', title: 'Daily Snapshot', sub: 'Your business at a glance.' }
+      /* ChoiceCard: the one button, then the points folded behind the WHAT YOU GET eyebrow, small brand checks, no tile. */
+      body: [
+        { t: 'fold', title: 'WHAT YOU GET', body: [ { t: 'rows', bare: true, items: [
+            { icon: 'check', bareIcon: true, tone: 'brand', title: 'Chat with CAI', sub: 'Ask anything, with a monthly allowance.' },
+            { icon: 'check', bareIcon: true, tone: 'brand', title: 'Business Setup', sub: 'From your idea to your first sale.' },
+            { icon: 'check', bareIcon: true, tone: 'brand', title: 'Name, Logo & Brand', sub: 'Ideas and a look that fits.' },
+            { icon: 'check', bareIcon: true, tone: 'brand', title: 'Your Website', sub: 'One website, drafted by CAI.' },
+            { icon: 'check', bareIcon: true, tone: 'brand', title: 'Customers & Invoices', sub: 'Deals and invoices in one place.' },
+            { icon: 'check', bareIcon: true, tone: 'brand', title: 'Reminders', sub: 'Never miss a date that matters.' },
+            { icon: 'check', bareIcon: true, tone: 'brand', title: 'Daily Snapshot', sub: 'Your business at a glance.' }
+        ] } ] }
       ]
     },
     { t: 'text', muted: true, text: 'To stop paying, cancel in the App Store. Nothing you\'ve made is lost.' },
@@ -5247,19 +5070,20 @@ BB.screen('plan', {
       value: '£9.99 each month',
       text: 'CAI drafts the work. You approve it.',
       badge: { label: 'Your plan', tone: 'brand' },
-      rows: [
-        { icon: 'check', title: 'Email on Approval', sub: 'Drafts and sends on your yes.' },
-        { icon: 'check', title: 'Research & Find Customers', sub: 'Finds leads and checks the market.' },
-        { icon: 'check', title: 'Idea Lab', sub: 'New ideas, who would pay and what to charge.' },
-        { icon: 'check', title: 'Scheduler', sub: 'Runs routine jobs at the time you pick.' },
-        { icon: 'check', title: 'Connected Apps', sub: 'Gmail, Outlook, Calendar, Xero and more.' },
-        { icon: 'check', title: 'Every Website Look', sub: 'Change your site\'s look any time.' },
-        { icon: 'check', title: 'Reports & Tax Dates', sub: 'PDF reports and filing reminders.' },
-        { icon: 'check', title: 'Voice with CAI', sub: 'Talk to CAI out loud.' },
-        { icon: 'check', title: 'More AI Time', sub: 'Plenty of AI for chat and writing.' }
-      ],
-      buttons: [
-        { label: 'You\'re on PRO', style: 'secondary', open: 'toast:You\'re on PRO' }
+      /* ChoiceCard: the one button, then the points folded behind the WHAT YOU GET eyebrow, small brand checks, no tile. */
+      body: [
+        { t: 'button', label: 'You\'re on PRO', style: 'secondary', open: 'toast:You\'re on PRO' },
+        { t: 'fold', title: 'WHAT YOU GET', body: [ { t: 'rows', bare: true, items: [
+            { icon: 'check', bareIcon: true, tone: 'brand', title: 'Email on Approval', sub: 'Drafts and sends on your yes.' },
+            { icon: 'check', bareIcon: true, tone: 'brand', title: 'Research & Find Customers', sub: 'Finds leads and checks the market.' },
+            { icon: 'check', bareIcon: true, tone: 'brand', title: 'Idea Lab', sub: 'New ideas, who would pay and what to charge.' },
+            { icon: 'check', bareIcon: true, tone: 'brand', title: 'Scheduler', sub: 'Runs routine jobs at the time you pick.' },
+            { icon: 'check', bareIcon: true, tone: 'brand', title: 'Connected Apps', sub: 'Gmail, Outlook, Calendar, Xero and more.' },
+            { icon: 'check', bareIcon: true, tone: 'brand', title: 'Every Website Look', sub: 'Change your site\'s look any time.' },
+            { icon: 'check', bareIcon: true, tone: 'brand', title: 'Reports & Tax Dates', sub: 'PDF reports and filing reminders.' },
+            { icon: 'check', bareIcon: true, tone: 'brand', title: 'Voice with CAI', sub: 'Talk to CAI out loud.' },
+            { icon: 'check', bareIcon: true, tone: 'brand', title: 'More AI Time', sub: 'Plenty of AI for chat and writing.' }
+        ] } ] }
       ]
     },
     {
@@ -5267,21 +5091,24 @@ BB.screen('plan', {
       title: 'MAX',
       value: '£49.95 each month',
       text: 'Built for growing businesses, busy founders and their teams.',
-      rows: [
-        { icon: 'check', title: 'Automated Call Handling', sub: 'Answers calls, resolves queries and takes action.' },
-        { icon: 'check', title: 'Chat Automation', sub: 'Handles WhatsApp, SMS and website chats.' },
-        { icon: 'check', title: 'Vendor & Supplier Support', sub: 'Handles enquiries and requests.' },
-        { icon: 'check', title: 'Employee & Team Support', sub: 'Resolves routine team queries.' },
-        { icon: 'check', title: 'Overnight Automation', sub: 'Gets approved tasks done while you sleep.' },
-        {
-          icon: 'check',
-          title: 'Advanced Business Intelligence',
-          sub: 'Analyses performance and delivers insights.'
-        },
-        { icon: 'check', title: 'Maximum AI Time', sub: 'Greater AI capacity for intensive daily use.' }
-      ],
-      buttons: [
-        { label: 'Upgrade to MAX', style: 'primary', icon: 'arrow-up-right', open: 'sheet:planMoveUp' }
+      /* ChoiceCard: the one button, then the points folded behind the WHAT YOU GET eyebrow, small brand checks, no tile. */
+      body: [
+        { t: 'button', label: 'Upgrade to MAX', style: 'primary', icon: 'arrow-up-right', open: 'sheet:planMoveUp' },
+        { t: 'fold', title: 'WHAT YOU GET', body: [ { t: 'rows', bare: true, items: [
+            { icon: 'check', bareIcon: true, tone: 'brand', title: 'Automated Call Handling', sub: 'Answers calls, resolves queries and takes action.' },
+            { icon: 'check', bareIcon: true, tone: 'brand', title: 'Chat Automation', sub: 'Handles WhatsApp, SMS and website chats.' },
+            { icon: 'check', bareIcon: true, tone: 'brand', title: 'Vendor & Supplier Support', sub: 'Handles enquiries and requests.' },
+            { icon: 'check', bareIcon: true, tone: 'brand', title: 'Employee & Team Support', sub: 'Resolves routine team queries.' },
+            { icon: 'check', bareIcon: true, tone: 'brand', title: 'Overnight Automation', sub: 'Gets approved tasks done while you sleep.' },
+            {
+              icon: 'check',
+              bareIcon: true,
+              tone: 'brand',
+              title: 'Advanced Business Intelligence',
+              sub: 'Analyses performance and delivers insights.'
+            },
+            { icon: 'check', bareIcon: true, tone: 'brand', title: 'Maximum AI Time', sub: 'Greater AI capacity for intensive daily use.' }
+        ] } ] }
       ]
     },
     {

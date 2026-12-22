@@ -2,35 +2,36 @@
 
 /* ---- sales.js ---- */
 (function () {
-  // One card per lead (leads_tab.dart LeadRow._phoneCard): name, person, phone line, email line, stage;
+  // One card per lead (leads_tab.dart LeadRow._phoneCard, blocks/money.js leadCard): initials, name, person, phone
+  // line, the grey four-bar stage track at the top right, the email line;
   // footer = newest note's date (opens the notes), Write them an email, and the ⋯ menu (CPopupMenuButton).
-  var riverside = { t: 'card', title: 'Riverside Deli', text: 'Maya Collins · 020 7946 0182 · maya@riversidedeli.co.uk',
-    badge: { label: 'New', tone: 'neutral' }, open: 'sheet:salesLead',
-    buttons: [
-      { label: 'Add a note', style: 'link', open: 'sheet:salesNotes' },
-      { icon: 'mail', label: 'Write them an email', style: 'quiet', open: 'sheet:salesEmail' },
-      { icon: 'ellipsis', label: 'More for Riverside Deli', style: 'quiet', open: 'popup:salesLeadMenu' }
+  var riverside = { t: 'leadCard', avatar: 'RD', title: 'Riverside Deli', person: 'Maya Collins', phone: '020 7946 0182', email: 'maya@riversidedeli.co.uk',
+    stage: { label: 'New', step: 0 }, open: 'sheet:salesLead',
+    note: { label: 'Add a note', open: 'sheet:salesNotes' },
+    actions: [
+      { icon: 'mail', label: 'Write an email to Riverside Deli', open: 'sheet:salesEmail' },
+      { icon: 'ellipsis', label: 'More for Riverside Deli', open: 'popup:salesLeadMenu' }
     ] };
-  var hill = { t: 'card', title: 'Hill Street Hotel', text: 'James Ward · 020 7946 0347 · james@hillstreethotel.co.uk',
-    badge: { label: 'In touch', tone: 'info' }, open: 'sheet:salesLead',
-    buttons: [
-      { label: 'Dec 18, 2026 10:24 AM', style: 'link', open: 'sheet:salesNotes' },
-      { icon: 'mail', label: 'Write them an email', style: 'quiet', open: 'sheet:salesEmail' },
-      { icon: 'ellipsis', label: 'More for Hill Street Hotel', style: 'quiet', open: 'popup:salesLeadMenu' }
+  var hill = { t: 'leadCard', avatar: 'HS', title: 'Hill Street Hotel', person: 'James Ward', phone: '020 7946 0347', email: 'james@hillstreethotel.co.uk',
+    stage: { label: 'In touch', step: 1 }, open: 'sheet:salesLead',
+    note: { label: 'Dec 18, 2026 10:24 AM', open: 'sheet:salesNotes' },
+    actions: [
+      { icon: 'mail', label: 'Write an email to Hill Street Hotel', open: 'sheet:salesEmail' },
+      { icon: 'ellipsis', label: 'More for Hill Street Hotel', open: 'popup:salesLeadMenu' }
     ] };
-  var bloom = { t: 'card', title: 'Bloom Florists', text: 'Sara Ahmed · 07700 900412 · sara@bloomflorists.co.uk',
-    badge: { label: 'Interested', tone: 'info' }, open: 'sheet:salesLead',
-    buttons: [
-      { label: 'Dec 20, 2026 3:10 PM · Added by CAI', style: 'link', open: 'sheet:salesNotes' },
-      { icon: 'mail', label: 'Write them an email', style: 'quiet', open: 'sheet:salesEmail' },
-      { icon: 'ellipsis', label: 'More for Bloom Florists', style: 'quiet', open: 'popup:salesLeadMenu' }
+  var bloom = { t: 'leadCard', avatar: 'BF', title: 'Bloom Florists', person: 'Sara Ahmed', phone: '07700 900412', email: 'sara@bloomflorists.co.uk',
+    stage: { label: 'Interested', step: 2 }, open: 'sheet:salesLead',
+    note: { label: 'Dec 20, 2026 3:10 PM · Added by CAI', open: 'sheet:salesNotes' },
+    actions: [
+      { icon: 'mail', label: 'Write an email to Bloom Florists', open: 'sheet:salesEmail' },
+      { icon: 'ellipsis', label: 'More for Bloom Florists', open: 'popup:salesLeadMenu' }
     ] };
-  var camden = { t: 'card', title: 'Camden Coffee Co', text: 'Leo Grant · No phone number · leo@camdencoffee.co.uk',
-    badge: { label: 'Quote sent', tone: 'warning' }, open: 'sheet:salesLead',
-    buttons: [
-      { label: 'Dec 21, 2026 11:02 AM', style: 'link', open: 'sheet:salesNotes' },
-      { icon: 'mail', label: 'Write them an email', style: 'quiet', open: 'sheet:salesEmail' },
-      { icon: 'ellipsis', label: 'More for Camden Coffee Co', style: 'quiet', open: 'popup:salesLeadMenu' }
+  var camden = { t: 'leadCard', avatar: 'CC', title: 'Camden Coffee Co', person: 'Leo Grant', phone: 'No phone number', email: 'leo@camdencoffee.co.uk',
+    stage: { label: 'Quote sent', step: 3 }, open: 'sheet:salesLead',
+    note: { label: 'Dec 21, 2026 11:02 AM', open: 'sheet:salesNotes' },
+    actions: [
+      { icon: 'mail', label: 'Write an email to Camden Coffee Co', open: 'sheet:salesEmail' },
+      { icon: 'ellipsis', label: 'More for Camden Coffee Co', open: 'popup:salesLeadMenu' }
     ] };
 
   BB.screen('sales', {
@@ -45,16 +46,15 @@
     body: [
       { t: 'intro', text: 'Everyone you want to sell to, in one book. Add them as you find them, and I\'ll write the first email for you to send.' },
       // CGlanceStrip: counts the list the filter shows (Active = the four below).
-      { t: 'stats', items: [
+      { t: 'stats', strip: true, items: [
         { label: 'Not contacted', value: '1' },
         { label: 'In touch', value: '3' },
         { label: 'Leads', value: '4' }
       ] },
       // Phone toolbar: search, then the assignee glyph and the sort glyph (both pop-up menus), then the status pills.
-      { t: 'search', placeholder: 'Search leads' },
-      { t: 'buttons', items: [
-        { icon: 'users', label: 'Show who it is given to', style: 'quiet', open: 'popup:salesAssigneeMenu' },
-        { icon: 'arrow-up-down', label: 'Sort leads', style: 'quiet', open: 'popup:salesSortMenu' }
+      { t: 'search', placeholder: 'Search leads', tools: [
+        { icon: 'users', label: 'Show who it is given to', open: 'popup:salesAssigneeMenu' },
+        { icon: 'arrow-up-down', label: 'Sort leads', open: 'popup:salesSortMenu' }
       ] },
       { t: 'chips', items: ['Active', 'New', 'In touch', 'Interested', 'Quote sent', 'Customer', 'Archived'], sel: 0,
         bodies: [
@@ -242,7 +242,8 @@ BB.sheet('salesScheduleWhat', {
   full: true,
   body: [
     {
-      t: "steps",
+      t: "moneySteps",
+      // schedule_flow _Steps (blocks/money.js moneySteps): numbered circles in one row joined by a line, the word under each.
       items: [
         {
           title: "What",
@@ -344,7 +345,9 @@ BB.sheet('salesScheduleWhat', {
       style: "primary",
       open: "close+sheet:salesSchedule"
     }
-  ]
+  ],
+  // Back (secondary) on the left, Next or Save on the right, one row with a gap between.
+  actionsRow: "spread"
 });
 
 BB.popup('salesScheduleLeadMenu', {
@@ -390,7 +393,8 @@ BB.sheet('salesSchedule', {
   full: true,
   body: [
     {
-      t: "steps",
+      t: "moneySteps",
+      // schedule_flow _Steps (blocks/money.js moneySteps): numbered circles in one row joined by a line, the word under each.
       items: [
         {
           title: "What",
@@ -475,16 +479,18 @@ BB.sheet('salesSchedule', {
   ],
   actions: [
     {
+      label: "Back",
+      style: "secondary",
+      open: "close+sheet:salesScheduleWhat"
+    },
+    {
       label: "Next",
       style: "primary",
       open: "close+sheet:salesScheduleWhen"
-    },
-    {
-      label: "Back",
-      style: "quiet",
-      open: "close+sheet:salesScheduleWhat"
     }
-  ]
+  ],
+  // Back (secondary) on the left, Next or Save on the right, one row with a gap between.
+  actionsRow: "spread"
 });
 
 BB.sheet('salesScheduleWhen', {
@@ -492,7 +498,8 @@ BB.sheet('salesScheduleWhen', {
   full: true,
   body: [
     {
-      t: "steps",
+      t: "moneySteps",
+      // schedule_flow _Steps (blocks/money.js moneySteps): numbered circles in one row joined by a line, the word under each.
       items: [
         {
           title: "What",
@@ -563,16 +570,18 @@ BB.sheet('salesScheduleWhen', {
   ],
   actions: [
     {
+      label: "Back",
+      style: "secondary",
+      open: "close+sheet:salesSchedule"
+    },
+    {
       label: "Schedule it",
       style: "primary",
       disabled: true
-    },
-    {
-      label: "Back",
-      style: "quiet",
-      open: "close+sheet:salesSchedule"
     }
-  ]
+  ],
+  // Back (secondary) on the left, Next or Save on the right, one row with a gap between.
+  actionsRow: "spread"
 });
 
 BB.sheet('salesScheduleWhenTomorrow', {
@@ -580,7 +589,8 @@ BB.sheet('salesScheduleWhenTomorrow', {
   full: true,
   body: [
     {
-      t: "steps",
+      t: "moneySteps",
+      // schedule_flow _Steps (blocks/money.js moneySteps): numbered circles in one row joined by a line, the word under each.
       items: [
         {
           title: "What",
@@ -652,16 +662,18 @@ BB.sheet('salesScheduleWhenTomorrow', {
   ],
   actions: [
     {
+      label: "Back",
+      style: "secondary",
+      open: "close+sheet:salesSchedule"
+    },
+    {
       label: "Schedule it",
       style: "primary",
       open: "close+toast:Scheduled for tomorrow at 9:00 am: Follow up with Hill Street Hotel."
-    },
-    {
-      label: "Back",
-      style: "quiet",
-      open: "close+sheet:salesSchedule"
     }
-  ]
+  ],
+  // Back (secondary) on the left, Next or Save on the right, one row with a gap between.
+  actionsRow: "spread"
 });
 
 BB.sheet('salesScheduleWhenMonday', {
@@ -669,7 +681,8 @@ BB.sheet('salesScheduleWhenMonday', {
   full: true,
   body: [
     {
-      t: "steps",
+      t: "moneySteps",
+      // schedule_flow _Steps (blocks/money.js moneySteps): numbered circles in one row joined by a line, the word under each.
       items: [
         {
           title: "What",
@@ -741,16 +754,18 @@ BB.sheet('salesScheduleWhenMonday', {
   ],
   actions: [
     {
+      label: "Back",
+      style: "secondary",
+      open: "close+sheet:salesSchedule"
+    },
+    {
       label: "Schedule it",
       style: "primary",
       open: "close+toast:Scheduled for Monday 28 December at 9:00 am: Follow up with Hill Street Hotel."
-    },
-    {
-      label: "Back",
-      style: "quiet",
-      open: "close+sheet:salesSchedule"
     }
-  ]
+  ],
+  // Back (secondary) on the left, Next or Save on the right, one row with a gap between.
+  actionsRow: "spread"
 });
 
 
@@ -967,11 +982,12 @@ BB.screen('salesKit', {
         { label: 'View template', icon: 'eye', style: 'secondary', open: 'screen:salesKitDoc' },
         { label: 'Choose a lead', icon: 'user', style: 'primary', open: 'sheet:salesKitPickQuotation' }
       ] },
+    // _MadeForLeads: each paper a row with a small secondary View button at its end (not a 'View' value).
     { t: 'section', title: 'Made for your leads' },
     { t: 'search', placeholder: 'Search what you made for your leads' },
     { t: 'rows', items: [
-      { title: 'Camden Coffee Co', sub: 'Quotation · yours · 21 Dec', value: 'View', open: 'screen:salesKitDoc' },
-      { title: 'Hill Street Hotel', sub: 'Proposal · by CAI · 19 Dec', value: 'View', open: 'screen:salesKitDoc' }
+      { title: 'Camden Coffee Co', sub: 'Quotation · yours · 21 Dec', tool: { label: 'View', icon: 'eye', style: 'secondary', size: 'sm', open: 'screen:salesKitDoc' }, open: 'screen:salesKitDoc' },
+      { title: 'Hill Street Hotel', sub: 'Proposal · by CAI · 19 Dec', tool: { label: 'View', icon: 'eye', style: 'secondary', size: 'sm', open: 'screen:salesKitDoc' }, open: 'screen:salesKitDoc' }
     ] }
   ]
 });
@@ -1014,23 +1030,27 @@ BB.screen('salesKitDoc', {
 });
 
 (function () {
+  /* Phone rows: avatar, name (500), what they want, the why line, then the status chip with the time and source beside it
+     (badgeInline: the badge sits on that last line, not at the row's end). */
   var lucy = { avatar: 'LE', title: 'Lucy Evans', sub: 'A wedding cake for 80 guests on 12 June\nI need a booking app to offer her a call.\n21 Dec, 4:18pm · Website',
-    badge: { label: 'Waiting for you', tone: 'warning' }, chevron: true, open: 'sheet:salesEnquiry' };
+    badge: { label: 'Waiting for you', tone: 'warning' }, badgeInline: true, chevron: true, open: 'sheet:salesEnquiry' };
   var dan = { avatar: 'DP', title: 'Dan Price', sub: 'Weekly pastries for an office of 30\nHe asked for a price, which I won\'t make up.\n20 Dec, 9:05am · By email',
-    badge: { label: 'CAI replied, your turn', tone: 'info' }, chevron: true, open: 'sheet:salesEnquiry' };
+    badge: { label: 'CAI replied, your turn', tone: 'info' }, badgeInline: true, chevron: true, open: 'sheet:salesEnquiry' };
   var james = { avatar: 'JW', title: 'James Ward', sub: 'A tasting call about cakes for the hotel lounge\n18 Dec, 10:02am · Website',
-    badge: { label: 'Call booked', tone: 'success' }, chevron: true, open: 'sheet:salesEnquiryBooked' };
+    badge: { label: 'Call booked', tone: 'success' }, badgeInline: true, chevron: true, open: 'sheet:salesEnquiryBooked' };
   var none = { t: 'text', text: 'Nothing here right now. Choose All to see every enquiry.' };
 
   BB.screen('salesEnquiries', {
     title: 'Enquiries',
     large: true,
     body: [
-      { t: 'stats', items: [
-        { label: 'Waiting for you', value: '2', tone: 'warning' },
-        { label: 'Answered by CAI', value: '0', tone: 'info' },
-        { label: 'Calls booked', value: '1', tone: 'success' }
+      // CGlanceRow: three tinted tiles (warning, info, success grounds), label in small caps over the figure.
+      { t: 'stats', strip: true, items: [
+        { label: 'Waiting for you', value: '2', ground: 'warning' },
+        { label: 'Answered by CAI', value: '0', ground: 'info' },
+        { label: 'Calls booked', value: '1', ground: 'success' }
       ] },
+      // CListToolbar: the search box, then the pills under it.
       { t: 'search', placeholder: 'Search enquiries' },
       // CPillTabs: each pill narrows the list in place. "Waiting for you" holds both waiting and "CAI replied, your turn".
       { t: 'chips', items: ['Waiting for you', 'All', 'Answered', 'Booked', 'Closed'], sel: 0,
@@ -1049,19 +1069,23 @@ BB.sheet('salesEnquiry', {
   title: 'Lucy Evans',
   full: true,
   body: [
-    { t: 'note', tone: 'warning', text: 'I need a booking app to offer her a call.', action: { label: 'Open Apps', open: 'screen:integration' } },
-    { t: 'kv', items: [
-      ['Status', 'Waiting for you'],
-      ['From', 'Lucy Evans\nlucy.evans@example.com'],
-      ['Came in', '21 Dec, 4:18pm, website'],
-      ['What they want', 'A wedding cake for 80 guests on 12 June']
-    ] },
-    { t: 'section', title: 'What they asked' },
+    // EnquiryWaitingWhy: a sunken box with the words and a link button, not an amber note.
+    { t: 'note', tone: 'neutral', text: 'I need a booking app to offer her a call.', action: { label: 'Open Apps', open: 'screen:integration' } },
+    // The facts, each label over its words (the status as its chip), not a two-column list.
+    { t: 'text', muted: true, text: 'Status' },
+    { t: 'text', badge: { label: 'Waiting for you', tone: 'warning' }, text: '' },
+    { t: 'text', muted: true, text: 'From' },
+    { t: 'text', text: 'Lucy Evans\nlucy.evans@example.com' },
+    { t: 'text', muted: true, text: 'Came in' },
+    { t: 'text', text: '21 Dec, 4:18pm, website' },
+    { t: 'text', muted: true, text: 'What they want' },
+    { t: 'text', text: 'A wedding cake for 80 guests on 12 June' },
+    { t: 'text', muted: true, text: 'What they asked' },
     { t: 'text', text: '•  Do you deliver to Greenwich?\n•  Can you do a three-tier lemon and elderflower cake?' },
     { t: 'section', title: 'The conversation' },
     { t: 'card', title: 'From them · 21 Dec, 4:18pm', text: 'Their message came in through your website.\n\nHi, we are getting married on 12 June and would love a three-tier lemon and elderflower cake for about 80 guests. Do you deliver to Greenwich?' },
     // Mark done toasts, the sheet stays open and is re-read, and the button goes (closed has no Mark done).
-    { t: 'button', label: 'Mark done', icon: 'check', style: 'primary', open: 'remove+toast:Marked done.' }
+    { t: 'button', label: 'Mark done', icon: 'check', style: 'primary', inline: true, open: 'remove+toast:Marked done.' }
   ]
 });
 
@@ -1069,14 +1093,19 @@ BB.sheet('salesEnquiryBooked', {
   title: 'James Ward',
   full: true,
   body: [
-    { t: 'kv', items: [
-      ['Status', 'Call booked'],
-      ['From', 'James Ward\njames@hillstreethotel.co.uk'],
-      ['Came in', '18 Dec, 10:02am, website'],
-      ['What they want', 'A tasting call about cakes for the hotel lounge'],
-      ['Lead', 'Hill Street Hotel'],
-      ['Booking', 'Booked through Calendly']
-    ] },
+    // The facts, each label over its words (the status as its chip), not a two-column list.
+    { t: 'text', muted: true, text: 'Status' },
+    { t: 'text', badge: { label: 'Call booked', tone: 'success' }, text: '' },
+    { t: 'text', muted: true, text: 'From' },
+    { t: 'text', text: 'James Ward\njames@hillstreethotel.co.uk' },
+    { t: 'text', muted: true, text: 'Came in' },
+    { t: 'text', text: '18 Dec, 10:02am, website' },
+    { t: 'text', muted: true, text: 'What they want' },
+    { t: 'text', text: 'A tasting call about cakes for the hotel lounge' },
+    { t: 'text', muted: true, text: 'Lead' },
+    { t: 'text', text: 'Hill Street Hotel' },
+    { t: 'text', muted: true, text: 'Booking' },
+    { t: 'text', text: 'Booked through Calendly' },
     { t: 'section', title: 'The conversation' },
     { t: 'card', title: 'From them · 18 Dec, 10:02am', text: 'Their message came in through your website.\n\nCould we have a quick call about afternoon tea cakes for our lounge?' },
     { t: 'card', title: 'CAI replied · 18 Dec, 10:03am', text: 'Sent your booking link.\n\nHi James, thanks for getting in touch. Pick a time that suits you here and Rajesh will call you.',
@@ -1097,29 +1126,32 @@ BB.screen('salesFindCustomers', {
     { t: 'intro', text: 'Tell me what you sell and who buys it. I search the web, open real contact pages and business listings, and bring back five buyers with the details they publish. Every one links to the page it came from, so you can check it.' },
     { t: 'field', label: '1. What do you sell?', placeholder: 'Glass bottles, PET jars', value: 'Afternoon tea cakes, delivered fresh' },
     { t: 'field', label: '2. Who buys it?', placeholder: 'Juice makers, pharma companies, water plants', value: 'Hotels, cafes and offices' },
-    { t: 'section', title: '3. Where should I look?' },
-    { t: 'segmented', items: ['My city', 'My country', 'Anywhere'], sel: 0 },
-    { t: 'section', title: '4. How do they buy?' },
-    { t: 'segmented', items: ['Face to face', 'Online', 'Both'], sel: 2 },
+    // _Choices: a small label, then the options as buttons (primary when chosen), not a segmented control.
+    { t: 'text', muted: true, text: '3. Where should I look?' },
+    { t: 'chips', look: 'buttons', items: ['My city', 'My country', 'Anywhere'], sel: 0 },
+    // _Choices: a small label, then the options as buttons (primary when chosen), not a segmented control.
+    { t: 'text', muted: true, text: '4. How do they buy?' },
+    { t: 'chips', look: 'buttons', items: ['Face to face', 'Online', 'Both'], sel: 2 },
     { t: 'field', label: '5. Your price (optional)', placeholder: 'Rs 12 per bottle', value: '£180 a month' },
     { t: 'field', label: 'City', value: 'London' },
     { t: 'field', label: 'State' },
     { t: 'field', label: 'Country', value: 'United Kingdom' },
     { t: 'button', label: 'Find 5 customers', icon: 'globe-lock', style: 'primary', open: 'toast:Searching the web for businesses that buy this - 0 seconds so far. A look usually takes one to two minutes.' },
     { t: 'text', muted: true, text: '5 found, after 6 searches and 14 pages read.' },
+    // _Found: one card per business - its name as a heading, then why, who, email, phone and where, each on its own line.
     { t: 'section', title: '5 customers found' },
-    { t: 'card', title: 'The Ivy Lounge', text: 'Hotel lounge serving afternoon tea daily · Claire Dunn, Events manager · events@ivylounge.example · 020 7946 0512 · Covent Garden, London',
+    { t: 'card', title: 'The Ivy Lounge', text: 'Hotel lounge serving afternoon tea daily\nClaire Dunn, Events manager\nevents@ivylounge.example\n020 7946 0512\nCovent Garden, London',
       buttons: [
         { label: 'Source page', icon: 'external-link', style: 'quiet', open: 'toast:Opens the source page in the browser' },
         { label: 'Their website', icon: 'globe', style: 'quiet', open: 'toast:Opens their website in the browser' },
         { label: 'Save to leads', icon: 'user-plus', style: 'secondary', flip: { label: 'Saved to leads', icon: 'check', style: 'quiet' } }
       ] },
-    { t: 'card', title: 'Brew & Co Coffee House', text: 'Independent cafe chain with three London sites · No email published · 020 7946 0633 · Shoreditch, London',
+    { t: 'card', title: 'Brew & Co Coffee House', text: 'Independent cafe chain with three London sites\nNo email published\n020 7946 0633\nShoreditch, London',
       buttons: [
         { label: 'Source page', icon: 'external-link', style: 'quiet', open: 'toast:Opens the source page in the browser' },
         { label: 'Save to leads', icon: 'user-plus', style: 'secondary', flip: { label: 'Saved to leads', icon: 'check', style: 'quiet' } }
       ] },
-    { t: 'card', title: 'Kingsway Workspace', text: 'Co-working space with a members\' kitchen · Ben Lowe, Community lead · hello@kingsway.example · Holborn, London',
+    { t: 'card', title: 'Kingsway Workspace', text: 'Co-working space with a members\' kitchen\nBen Lowe, Community lead\nhello@kingsway.example\nHolborn, London',
       buttons: [
         { label: 'Source page', icon: 'external-link', style: 'quiet', open: 'toast:Opens the source page in the browser' },
         { label: 'Their website', icon: 'globe', style: 'quiet', open: 'toast:Opens their website in the browser' },
@@ -1158,56 +1190,38 @@ BB.screen('customers', {
   ],
   body: [
     { t: 'intro', text: 'Everyone who buys from you, with the most due first - so you always know who to chase.' },
-    { t: 'stats', items: [
-      { label: 'FUNDS DUE', value: '£0', tone: 'warning' },
-      { label: 'FUNDS RECEIVED', value: '£0', tone: 'success' },
-      { label: 'CUSTOMERS', value: '3', tone: 'brand' }
+    { t: 'stats', strip: true, items: [
+      { label: 'FUNDS DUE', value: '£0' },
+      { label: 'FUNDS RECEIVED', value: '£0' },
+      { label: 'CUSTOMERS', value: '3' }
     ] },
     { t: 'note', text: '2 of 3 customers have a phone number, so CAI can greet them by name when they ring. Add the rest by opening a customer and adding their phone.' },
-    { t: 'search', placeholder: 'Search customers' },
-    { t: 'button', label: 'Show who it is given to', icon: 'users', style: 'quiet', open: 'popup:customersAssigneePopup' },
+    // On a phone, a person glyph at the end of the search row.
+    { t: 'search', placeholder: 'Search customers', tools: [ { icon: 'users', label: 'Show who it is given to', open: 'popup:customersAssigneePopup' } ] },
     { t: 'chips', items: ['Active', 'New', 'Regular', 'Archived'], sel: 0, bodies: [
       [
         { t: 'buttons', items: [
           { label: 'Today', icon: 'calendar-days', style: 'secondary', open: 'popup:customersPeriodPopup' },
           { label: 'Highest due first', icon: 'arrow-up-down', style: 'secondary', open: 'popup:customersSortPopup' }
         ] },
-        { t: 'rows', items: [
-          { avatar: 'PH', title: 'Patel Homes', sub: 'Ravi Patel · ravi@patelhomes.co.uk', chevron: false, open: 'screen:customersStory' },
-          { icon: 'ellipsis', title: 'More for Patel Homes', chevron: false, open: 'popup:customersRowPopup' }
-        ] },
-        { t: 'rows', items: [
-          { avatar: 'GL', title: 'Green Leaf Cafe', sub: 'Mia Green · mia@greenleafcafe.co.uk', chevron: false, open: 'screen:customersStoryGreenLeaf' },
-          { icon: 'ellipsis', title: 'More for Green Leaf Cafe', chevron: false, open: 'popup:customersRowPopupGreenLeaf' }
-        ] },
-        { t: 'rows', items: [
-          { avatar: 'OC', title: 'Oak & Co', sub: 'Daniel Oak · daniel@oakandco.co.uk', chevron: false, open: 'screen:customersStoryOak' },
-          { icon: 'ellipsis', title: 'More for Oak & Co', chevron: false, open: 'popup:customersRowPopupOak' }
-        ] }
+        { t: 'customerCard', avatar: 'PH', title: 'Patel Homes', sub: 'Ravi Patel · ravi@patelhomes.co.uk', open: 'screen:customersStory', hold: 'popup:customersRowPopup', actions: [ { icon: 'ellipsis', label: 'More for Patel Homes', open: 'popup:customersRowPopup' } ] },
+        { t: 'customerCard', avatar: 'GL', title: 'Green Leaf Cafe', sub: 'Mia Green · mia@greenleafcafe.co.uk', open: 'screen:customersStoryGreenLeaf', hold: 'popup:customersRowPopupGreenLeaf', actions: [ { icon: 'ellipsis', label: 'More for Green Leaf Cafe', open: 'popup:customersRowPopupGreenLeaf' } ] },
+        { t: 'customerCard', avatar: 'OC', title: 'Oak & Co', sub: 'Daniel Oak · daniel@oakandco.co.uk', open: 'screen:customersStoryOak', hold: 'popup:customersRowPopupOak', actions: [ { icon: 'ellipsis', label: 'More for Oak & Co', open: 'popup:customersRowPopupOak' } ] }
       ],
       [
         { t: 'buttons', items: [
           { label: 'Today', icon: 'calendar-days', style: 'secondary', open: 'popup:customersPeriodPopup' },
           { label: 'Highest due first', icon: 'arrow-up-down', style: 'secondary', open: 'popup:customersSortPopup' }
         ] },
-        { t: 'rows', items: [
-          { avatar: 'OC', title: 'Oak & Co', sub: 'Daniel Oak · daniel@oakandco.co.uk', chevron: false, open: 'screen:customersStoryOak' },
-          { icon: 'ellipsis', title: 'More for Oak & Co', chevron: false, open: 'popup:customersRowPopupOak' }
-        ] }
+        { t: 'customerCard', avatar: 'OC', title: 'Oak & Co', sub: 'Daniel Oak · daniel@oakandco.co.uk', open: 'screen:customersStoryOak', hold: 'popup:customersRowPopupOak', actions: [ { icon: 'ellipsis', label: 'More for Oak & Co', open: 'popup:customersRowPopupOak' } ] }
       ],
       [
         { t: 'buttons', items: [
           { label: 'Today', icon: 'calendar-days', style: 'secondary', open: 'popup:customersPeriodPopup' },
           { label: 'Highest due first', icon: 'arrow-up-down', style: 'secondary', open: 'popup:customersSortPopup' }
         ] },
-        { t: 'rows', items: [
-          { avatar: 'PH', title: 'Patel Homes', sub: 'Ravi Patel · ravi@patelhomes.co.uk', chevron: false, open: 'screen:customersStory' },
-          { icon: 'ellipsis', title: 'More for Patel Homes', chevron: false, open: 'popup:customersRowPopup' }
-        ] },
-        { t: 'rows', items: [
-          { avatar: 'GL', title: 'Green Leaf Cafe', sub: 'Mia Green · mia@greenleafcafe.co.uk', chevron: false, open: 'screen:customersStoryGreenLeaf' },
-          { icon: 'ellipsis', title: 'More for Green Leaf Cafe', chevron: false, open: 'popup:customersRowPopupGreenLeaf' }
-        ] }
+        { t: 'customerCard', avatar: 'PH', title: 'Patel Homes', sub: 'Ravi Patel · ravi@patelhomes.co.uk', open: 'screen:customersStory', hold: 'popup:customersRowPopup', actions: [ { icon: 'ellipsis', label: 'More for Patel Homes', open: 'popup:customersRowPopup' } ] },
+        { t: 'customerCard', avatar: 'GL', title: 'Green Leaf Cafe', sub: 'Mia Green · mia@greenleafcafe.co.uk', open: 'screen:customersStoryGreenLeaf', hold: 'popup:customersRowPopupGreenLeaf', actions: [ { icon: 'ellipsis', label: 'More for Green Leaf Cafe', open: 'popup:customersRowPopupGreenLeaf' } ] }
       ],
       [
         { t: 'buttons', items: [
@@ -1583,7 +1597,8 @@ BB.sheet('customersScheduleWhat', {
   full: true,
   body: [
     {
-      t: "steps",
+      t: "moneySteps",
+      // schedule_flow _Steps (blocks/money.js moneySteps): numbered circles in one row joined by a line, the word under each.
       items: [
         {
           title: "What",
@@ -1685,7 +1700,9 @@ BB.sheet('customersScheduleWhat', {
       style: "primary",
       open: "close+sheet:customersSchedule"
     }
-  ]
+  ],
+  // Back (secondary) on the left, Next or Save on the right, one row with a gap between.
+  actionsRow: "spread"
 });
 
 BB.popup('customersScheduleLeadMenu', {
@@ -1731,7 +1748,8 @@ BB.sheet('customersSchedule', {
   full: true,
   body: [
     {
-      t: "steps",
+      t: "moneySteps",
+      // schedule_flow _Steps (blocks/money.js moneySteps): numbered circles in one row joined by a line, the word under each.
       items: [
         {
           title: "What",
@@ -1816,16 +1834,18 @@ BB.sheet('customersSchedule', {
   ],
   actions: [
     {
+      label: "Back",
+      style: "secondary",
+      open: "close+sheet:customersScheduleWhat"
+    },
+    {
       label: "Next",
       style: "primary",
       open: "close+sheet:customersScheduleWhen"
-    },
-    {
-      label: "Back",
-      style: "quiet",
-      open: "close+sheet:customersScheduleWhat"
     }
-  ]
+  ],
+  // Back (secondary) on the left, Next or Save on the right, one row with a gap between.
+  actionsRow: "spread"
 });
 
 BB.sheet('customersScheduleWhen', {
@@ -1833,7 +1853,8 @@ BB.sheet('customersScheduleWhen', {
   full: true,
   body: [
     {
-      t: "steps",
+      t: "moneySteps",
+      // schedule_flow _Steps (blocks/money.js moneySteps): numbered circles in one row joined by a line, the word under each.
       items: [
         {
           title: "What",
@@ -1904,16 +1925,18 @@ BB.sheet('customersScheduleWhen', {
   ],
   actions: [
     {
+      label: "Back",
+      style: "secondary",
+      open: "close+sheet:customersSchedule"
+    },
+    {
       label: "Schedule it",
       style: "primary",
       disabled: true
-    },
-    {
-      label: "Back",
-      style: "quiet",
-      open: "close+sheet:customersSchedule"
     }
-  ]
+  ],
+  // Back (secondary) on the left, Next or Save on the right, one row with a gap between.
+  actionsRow: "spread"
 });
 
 BB.sheet('customersScheduleWhenTomorrow', {
@@ -1921,7 +1944,8 @@ BB.sheet('customersScheduleWhenTomorrow', {
   full: true,
   body: [
     {
-      t: "steps",
+      t: "moneySteps",
+      // schedule_flow _Steps (blocks/money.js moneySteps): numbered circles in one row joined by a line, the word under each.
       items: [
         {
           title: "What",
@@ -1993,16 +2017,18 @@ BB.sheet('customersScheduleWhenTomorrow', {
   ],
   actions: [
     {
+      label: "Back",
+      style: "secondary",
+      open: "close+sheet:customersSchedule"
+    },
+    {
       label: "Schedule it",
       style: "primary",
       open: "close+toast:Scheduled for tomorrow at 9:00 am: Follow up with Patel Homes."
-    },
-    {
-      label: "Back",
-      style: "quiet",
-      open: "close+sheet:customersSchedule"
     }
-  ]
+  ],
+  // Back (secondary) on the left, Next or Save on the right, one row with a gap between.
+  actionsRow: "spread"
 });
 
 BB.sheet('customersScheduleWhenMonday', {
@@ -2010,7 +2036,8 @@ BB.sheet('customersScheduleWhenMonday', {
   full: true,
   body: [
     {
-      t: "steps",
+      t: "moneySteps",
+      // schedule_flow _Steps (blocks/money.js moneySteps): numbered circles in one row joined by a line, the word under each.
       items: [
         {
           title: "What",
@@ -2082,16 +2109,18 @@ BB.sheet('customersScheduleWhenMonday', {
   ],
   actions: [
     {
+      label: "Back",
+      style: "secondary",
+      open: "close+sheet:customersSchedule"
+    },
+    {
       label: "Schedule it",
       style: "primary",
       open: "close+toast:Scheduled for Monday 28 December at 9:00 am: Follow up with Patel Homes."
-    },
-    {
-      label: "Back",
-      style: "quiet",
-      open: "close+sheet:customersSchedule"
     }
-  ]
+  ],
+  // Back (secondary) on the left, Next or Save on the right, one row with a gap between.
+  actionsRow: "spread"
 });
 
 /* Schedule something (scheduler/schedule_flow.dart): the one Schedule popup, opened on step 2 with this one already chosen.
@@ -2101,7 +2130,8 @@ BB.sheet('customersScheduleWhatGreenLeaf', {
   full: true,
   body: [
     {
-      t: "steps",
+      t: "moneySteps",
+      // schedule_flow _Steps (blocks/money.js moneySteps): numbered circles in one row joined by a line, the word under each.
       items: [
         {
           title: "What",
@@ -2203,7 +2233,9 @@ BB.sheet('customersScheduleWhatGreenLeaf', {
       style: "primary",
       open: "close+sheet:customersScheduleGreenLeaf"
     }
-  ]
+  ],
+  // Back (secondary) on the left, Next or Save on the right, one row with a gap between.
+  actionsRow: "spread"
 });
 
 BB.popup('customersScheduleGreenLeafLeadMenu', {
@@ -2249,7 +2281,8 @@ BB.sheet('customersScheduleGreenLeaf', {
   full: true,
   body: [
     {
-      t: "steps",
+      t: "moneySteps",
+      // schedule_flow _Steps (blocks/money.js moneySteps): numbered circles in one row joined by a line, the word under each.
       items: [
         {
           title: "What",
@@ -2334,16 +2367,18 @@ BB.sheet('customersScheduleGreenLeaf', {
   ],
   actions: [
     {
+      label: "Back",
+      style: "secondary",
+      open: "close+sheet:customersScheduleWhatGreenLeaf"
+    },
+    {
       label: "Next",
       style: "primary",
       open: "close+sheet:customersScheduleWhenGreenLeaf"
-    },
-    {
-      label: "Back",
-      style: "quiet",
-      open: "close+sheet:customersScheduleWhatGreenLeaf"
     }
-  ]
+  ],
+  // Back (secondary) on the left, Next or Save on the right, one row with a gap between.
+  actionsRow: "spread"
 });
 
 BB.sheet('customersScheduleWhenGreenLeaf', {
@@ -2351,7 +2386,8 @@ BB.sheet('customersScheduleWhenGreenLeaf', {
   full: true,
   body: [
     {
-      t: "steps",
+      t: "moneySteps",
+      // schedule_flow _Steps (blocks/money.js moneySteps): numbered circles in one row joined by a line, the word under each.
       items: [
         {
           title: "What",
@@ -2422,16 +2458,18 @@ BB.sheet('customersScheduleWhenGreenLeaf', {
   ],
   actions: [
     {
+      label: "Back",
+      style: "secondary",
+      open: "close+sheet:customersScheduleGreenLeaf"
+    },
+    {
       label: "Schedule it",
       style: "primary",
       disabled: true
-    },
-    {
-      label: "Back",
-      style: "quiet",
-      open: "close+sheet:customersScheduleGreenLeaf"
     }
-  ]
+  ],
+  // Back (secondary) on the left, Next or Save on the right, one row with a gap between.
+  actionsRow: "spread"
 });
 
 BB.sheet('customersScheduleGreenLeafWhenTomorrow', {
@@ -2439,7 +2477,8 @@ BB.sheet('customersScheduleGreenLeafWhenTomorrow', {
   full: true,
   body: [
     {
-      t: "steps",
+      t: "moneySteps",
+      // schedule_flow _Steps (blocks/money.js moneySteps): numbered circles in one row joined by a line, the word under each.
       items: [
         {
           title: "What",
@@ -2511,16 +2550,18 @@ BB.sheet('customersScheduleGreenLeafWhenTomorrow', {
   ],
   actions: [
     {
+      label: "Back",
+      style: "secondary",
+      open: "close+sheet:customersScheduleGreenLeaf"
+    },
+    {
       label: "Schedule it",
       style: "primary",
       open: "close+toast:Scheduled for tomorrow at 9:00 am: Follow up with Green Leaf Cafe."
-    },
-    {
-      label: "Back",
-      style: "quiet",
-      open: "close+sheet:customersScheduleGreenLeaf"
     }
-  ]
+  ],
+  // Back (secondary) on the left, Next or Save on the right, one row with a gap between.
+  actionsRow: "spread"
 });
 
 BB.sheet('customersScheduleGreenLeafWhenMonday', {
@@ -2528,7 +2569,8 @@ BB.sheet('customersScheduleGreenLeafWhenMonday', {
   full: true,
   body: [
     {
-      t: "steps",
+      t: "moneySteps",
+      // schedule_flow _Steps (blocks/money.js moneySteps): numbered circles in one row joined by a line, the word under each.
       items: [
         {
           title: "What",
@@ -2600,16 +2642,18 @@ BB.sheet('customersScheduleGreenLeafWhenMonday', {
   ],
   actions: [
     {
+      label: "Back",
+      style: "secondary",
+      open: "close+sheet:customersScheduleGreenLeaf"
+    },
+    {
       label: "Schedule it",
       style: "primary",
       open: "close+toast:Scheduled for Monday 28 December at 9:00 am: Follow up with Green Leaf Cafe."
-    },
-    {
-      label: "Back",
-      style: "quiet",
-      open: "close+sheet:customersScheduleGreenLeaf"
     }
-  ]
+  ],
+  // Back (secondary) on the left, Next or Save on the right, one row with a gap between.
+  actionsRow: "spread"
 });
 
 /* Schedule something (scheduler/schedule_flow.dart): the one Schedule popup, opened on step 2 with this one already chosen.
@@ -2619,7 +2663,8 @@ BB.sheet('customersScheduleWhatOak', {
   full: true,
   body: [
     {
-      t: "steps",
+      t: "moneySteps",
+      // schedule_flow _Steps (blocks/money.js moneySteps): numbered circles in one row joined by a line, the word under each.
       items: [
         {
           title: "What",
@@ -2721,7 +2766,9 @@ BB.sheet('customersScheduleWhatOak', {
       style: "primary",
       open: "close+sheet:customersScheduleOak"
     }
-  ]
+  ],
+  // Back (secondary) on the left, Next or Save on the right, one row with a gap between.
+  actionsRow: "spread"
 });
 
 BB.popup('customersScheduleOakLeadMenu', {
@@ -2767,7 +2814,8 @@ BB.sheet('customersScheduleOak', {
   full: true,
   body: [
     {
-      t: "steps",
+      t: "moneySteps",
+      // schedule_flow _Steps (blocks/money.js moneySteps): numbered circles in one row joined by a line, the word under each.
       items: [
         {
           title: "What",
@@ -2852,16 +2900,18 @@ BB.sheet('customersScheduleOak', {
   ],
   actions: [
     {
+      label: "Back",
+      style: "secondary",
+      open: "close+sheet:customersScheduleWhatOak"
+    },
+    {
       label: "Next",
       style: "primary",
       open: "close+sheet:customersScheduleWhenOak"
-    },
-    {
-      label: "Back",
-      style: "quiet",
-      open: "close+sheet:customersScheduleWhatOak"
     }
-  ]
+  ],
+  // Back (secondary) on the left, Next or Save on the right, one row with a gap between.
+  actionsRow: "spread"
 });
 
 BB.sheet('customersScheduleWhenOak', {
@@ -2869,7 +2919,8 @@ BB.sheet('customersScheduleWhenOak', {
   full: true,
   body: [
     {
-      t: "steps",
+      t: "moneySteps",
+      // schedule_flow _Steps (blocks/money.js moneySteps): numbered circles in one row joined by a line, the word under each.
       items: [
         {
           title: "What",
@@ -2940,16 +2991,18 @@ BB.sheet('customersScheduleWhenOak', {
   ],
   actions: [
     {
+      label: "Back",
+      style: "secondary",
+      open: "close+sheet:customersScheduleOak"
+    },
+    {
       label: "Schedule it",
       style: "primary",
       disabled: true
-    },
-    {
-      label: "Back",
-      style: "quiet",
-      open: "close+sheet:customersScheduleOak"
     }
-  ]
+  ],
+  // Back (secondary) on the left, Next or Save on the right, one row with a gap between.
+  actionsRow: "spread"
 });
 
 BB.sheet('customersScheduleOakWhenTomorrow', {
@@ -2957,7 +3010,8 @@ BB.sheet('customersScheduleOakWhenTomorrow', {
   full: true,
   body: [
     {
-      t: "steps",
+      t: "moneySteps",
+      // schedule_flow _Steps (blocks/money.js moneySteps): numbered circles in one row joined by a line, the word under each.
       items: [
         {
           title: "What",
@@ -3029,16 +3083,18 @@ BB.sheet('customersScheduleOakWhenTomorrow', {
   ],
   actions: [
     {
+      label: "Back",
+      style: "secondary",
+      open: "close+sheet:customersScheduleOak"
+    },
+    {
       label: "Schedule it",
       style: "primary",
       open: "close+toast:Scheduled for tomorrow at 9:00 am: Follow up with Oak & Co."
-    },
-    {
-      label: "Back",
-      style: "quiet",
-      open: "close+sheet:customersScheduleOak"
     }
-  ]
+  ],
+  // Back (secondary) on the left, Next or Save on the right, one row with a gap between.
+  actionsRow: "spread"
 });
 
 BB.sheet('customersScheduleOakWhenMonday', {
@@ -3046,7 +3102,8 @@ BB.sheet('customersScheduleOakWhenMonday', {
   full: true,
   body: [
     {
-      t: "steps",
+      t: "moneySteps",
+      // schedule_flow _Steps (blocks/money.js moneySteps): numbered circles in one row joined by a line, the word under each.
       items: [
         {
           title: "What",
@@ -3118,16 +3175,18 @@ BB.sheet('customersScheduleOakWhenMonday', {
   ],
   actions: [
     {
+      label: "Back",
+      style: "secondary",
+      open: "close+sheet:customersScheduleOak"
+    },
+    {
       label: "Schedule it",
       style: "primary",
       open: "close+toast:Scheduled for Monday 28 December at 9:00 am: Follow up with Oak & Co."
-    },
-    {
-      label: "Back",
-      style: "quiet",
-      open: "close+sheet:customersScheduleOak"
     }
-  ]
+  ],
+  // Back (secondary) on the left, Next or Save on the right, one row with a gap between.
+  actionsRow: "spread"
 });
 
 /* Kept for old links: the customer picker is now a pop-up (customersScheduleCustomerMenu) and typing is the When field itself. */
@@ -3145,14 +3204,14 @@ BB.screen('customersStory', {
   actions: [ { icon: 'ellipsis', label: 'More actions', open: 'sheet:customersStoryMore' } ],
   body: [
     { t: 'stats', items: [
-      { label: 'Funds due from them', value: '£420.00', tone: 'warning' },
-      { label: 'They have paid', value: '£0.00', tone: 'success' }
+      { label: 'Funds due from them', value: '£420.00', ground: 'warning' },
+      { label: 'They have paid', value: '£0.00', ground: 'success' }
     ] },
     { t: 'card', tone: 'danger', title: 'Overdue', value: '£420.00 · 1 late' },
     { t: 'text', text: 'Ravi Patel · ravi@patelhomes.co.uk · 020 7946 0321 · 14 Elm Road, London N1 4QT' },
-    { t: 'section', title: 'Deals' },
+    { t: 'section', title: 'DEALS' },
     { t: 'card', title: 'Afternoon tea cakes, monthly', value: '£180.00', badge: { label: 'They said yes', tone: 'success' } },
-    { t: 'section', title: 'Invoices' },
+    { t: 'section', title: 'INVOICES' },
     { t: 'card', title: 'INV-0001', text: 'Pay by 13 Dec 2026', value: '£420.00', badge: { label: 'Overdue', tone: 'danger' } },
     { t: 'section', title: 'FOLLOW-UPS', action: { label: 'Plan a follow-up', open: 'sheet:customersFollowUpPlan' } },
     { t: 'card', title: 'Call Ravi about the January order', text: 'With a customer · 23 Dec, 10:00', buttons: [
@@ -3213,14 +3272,14 @@ BB.screen('customersStoryGreenLeaf', {
   actions: [ { icon: 'ellipsis', label: 'More actions', open: 'sheet:customersStoryMoreGreenLeaf' } ],
   body: [
     { t: 'stats', items: [
-      { label: 'Funds due from them', value: '£0.00', tone: 'warning' },
-      { label: 'They have paid', value: '£360.00', tone: 'success' }
+      { label: 'Funds due from them', value: '£0.00', ground: 'warning' },
+      { label: 'They have paid', value: '£360.00', ground: 'success' }
     ] },
     { t: 'card', title: 'Overdue', value: 'None' },
     { t: 'text', text: 'Mia Green · mia@greenleafcafe.co.uk · 020 7946 0458 · 3 Market Lane, London E8 2LP' },
-    { t: 'section', title: 'Deals' },
+    { t: 'section', title: 'DEALS' },
     { t: 'empty', icon: 'handshake', text: 'Nothing in the pipeline with them yet.' },
-    { t: 'section', title: 'Invoices' },
+    { t: 'section', title: 'INVOICES' },
     { t: 'card', title: 'INV-0002', text: 'Pay by 8 Dec 2026', value: '£180.00', badge: { label: 'Paid', tone: 'success' } },
     { t: 'card', title: 'INV-0003', text: 'Pay by 15 Dec 2026', value: '£180.00', badge: { label: 'Paid', tone: 'success' } },
     { t: 'section', title: 'FOLLOW-UPS', action: { label: 'Plan a follow-up', open: 'sheet:customersFollowUpPlanGreenLeaf' } },
@@ -3394,14 +3453,14 @@ BB.screen('customersStoryOak', {
   actions: [ { icon: 'ellipsis', label: 'More actions', open: 'sheet:customersStoryMoreOak' } ],
   body: [
     { t: 'stats', items: [
-      { label: 'Funds due from them', value: '£0.00', tone: 'warning' },
-      { label: 'They have paid', value: '£0.00', tone: 'success' }
+      { label: 'Funds due from them', value: '£0.00', ground: 'warning' },
+      { label: 'They have paid', value: '£0.00', ground: 'success' }
     ] },
     { t: 'card', title: 'Overdue', value: 'None' },
     { t: 'text', text: 'Daniel Oak · daniel@oakandco.co.uk' },
-    { t: 'section', title: 'Deals' },
+    { t: 'section', title: 'DEALS' },
     { t: 'card', title: 'Office party cake order', value: '£240.00', badge: { label: 'Priced it up', tone: 'warning' } },
-    { t: 'section', title: 'Invoices' },
+    { t: 'section', title: 'INVOICES' },
     { t: 'empty', icon: 'receipt', text: 'Nothing billed to them yet.' },
     { t: 'section', title: 'FOLLOW-UPS', action: { label: 'Plan a follow-up', open: 'sheet:customersFollowUpPlanOak' } },
     { t: 'text', muted: true, text: 'Nothing planned. Plan one and it shows here until you mark it done.' }
@@ -3576,13 +3635,15 @@ BB.sheet('customersDeleteOak', {
     Inv4: { no: 'INV-0004', who: 'Oak & Co', value: '£180.00', text: 'INV-0004 · Afternoon tea cakes, monthly\nDue 5 Jan 2027', badge: { label: 'Draft', tone: 'info' } }
   };
 
-  // InvoiceCard._phoneCard: the whole card opens the invoice; the ⋯ is the row's pop-up menu.
+  // InvoiceCard._phoneCard (blocks/money.js invoiceCard): the grey receipt mark, the name with the amount on the
+  // same line, the meta line, then "Due …" with "9d late" in red and the badge and ⋯ at the end. The whole card
+  // opens the invoice; the ⋯ is the row's pop-up menu.
   function card(k) {
-    var i = INV[k];
+    var i = INV[k], ln = i.text.split('\n'), due = ln[1].split(' · ');
     return {
-      t: 'card', icon: 'receipt', title: i.who, value: i.value, text: i.text, badge: i.badge,
+      t: 'invoiceCard', who: i.who, value: i.value, meta: ln[0], due: due[0], late: due[1] || '', badge: i.badge,
       open: 'screen:invoicingDetail' + k,
-      buttons: [ { icon: 'ellipsis', label: 'More for ' + i.no, style: 'quiet', open: 'popup:invoicingRowMenu' + k } ]
+      actions: [ { icon: 'ellipsis', label: 'More for ' + i.no, open: 'popup:invoicingRowMenu' + k } ]
     };
   }
   function line(words) { return [ { t: 'text', muted: true, text: words } ]; }
@@ -3591,16 +3652,12 @@ BB.sheet('customersDeleteOak', {
   // customer and sort icons (each a pop-up menu), then the status pills, which re-filter in place.
   function toolbar(bodies) {
     return [
-      { t: 'field', placeholder: 'Search invoices', open: 'screen:invoicingSearch' },
-      {
-        t: 'buttons',
-        items: [
-          { icon: 'users', label: 'Show who it is given to', style: 'quiet', open: 'popup:invoicingAssigneeMenu' },
-          { icon: 'calendar-days', label: 'Show invoices from', style: 'quiet', open: 'popup:invoicingPeriodMenu' },
-          { icon: 'list-filter', label: 'Customer', style: 'quiet', open: 'popup:invoicingCustomerMenu' },
-          { icon: 'arrow-up-down', label: 'Sort invoices', style: 'quiet', open: 'popup:invoicingSortMenu' }
-        ]
-      },
+      { t: 'search', placeholder: 'Search invoices', open: 'screen:invoicingSearch', tools: [
+        { icon: 'users', label: 'Show who it is given to', open: 'popup:invoicingAssigneeMenu' },
+        { icon: 'calendar-days', label: 'Show invoices from', open: 'popup:invoicingPeriodMenu' },
+        { icon: 'list-filter', label: 'Customer', open: 'popup:invoicingCustomerMenu' },
+        { icon: 'arrow-up-down', label: 'Sort invoices', open: 'popup:invoicingSortMenu' }
+      ] },
       { t: 'chips', items: ['All', 'Waiting', 'Overdue', 'Paid', 'Drafts'], sel: 0, bodies: bodies }
     ];
   }
@@ -3617,7 +3674,7 @@ BB.sheet('customersDeleteOak', {
       body: [
         { t: 'intro', text: LEAD },
         {
-          t: 'stats',
+          t: 'stats', strip: true,
           items: [
             { label: 'Waiting to be paid', value: '£180.00' },
             { label: 'Overdue', value: '£420.00' },
@@ -3883,32 +3940,28 @@ BB.screen('invoicingSearch', {
   search: 'Search invoices',
   body: [
     {
-      t: 'card', icon: 'receipt', title: 'Patel Homes', value: '£420.00',
-      text: 'INV-0001 · Afternoon tea cakes\nDue 13 Dec 2026 · 9d late',
+      t: 'invoiceCard', who: 'Patel Homes', value: '£420.00', meta: 'INV-0001 · Afternoon tea cakes', due: 'Due 13 Dec 2026', late: '9d late',
       badge: { label: 'Overdue', tone: 'danger' },
       open: 'screen:invoicingDetail',
-      buttons: [ { icon: 'ellipsis', label: 'More for INV-0001', style: 'quiet', open: 'popup:invoicingRowMenu' } ]
+      actions: [ { icon: 'ellipsis', label: 'More for INV-0001', open: 'popup:invoicingRowMenu' } ]
     },
     {
-      t: 'card', icon: 'receipt', title: 'Green Leaf Cafe', value: '£180.00',
-      text: 'INV-0002 · Afternoon tea cakes, monthly\nDue 29 Dec 2026',
+      t: 'invoiceCard', who: 'Green Leaf Cafe', value: '£180.00', meta: 'INV-0002 · Afternoon tea cakes, monthly', due: 'Due 29 Dec 2026',
       badge: { label: 'Waiting to be paid', tone: 'warning' },
       open: 'screen:invoicingDetailInv2',
-      buttons: [ { icon: 'ellipsis', label: 'More for INV-0002', style: 'quiet', open: 'popup:invoicingRowMenuInv2' } ]
+      actions: [ { icon: 'ellipsis', label: 'More for INV-0002', open: 'popup:invoicingRowMenuInv2' } ]
     },
     {
-      t: 'card', icon: 'receipt', title: 'Oak & Co', value: '£96.00',
-      text: 'INV-0003 · Celebration cake\nDue 30 Nov 2026',
+      t: 'invoiceCard', who: 'Oak & Co', value: '£96.00', meta: 'INV-0003 · Celebration cake', due: 'Due 30 Nov 2026',
       badge: { label: 'Paid', tone: 'success' },
       open: 'screen:invoicingDetailInv3',
-      buttons: [ { icon: 'ellipsis', label: 'More for INV-0003', style: 'quiet', open: 'popup:invoicingRowMenuInv3' } ]
+      actions: [ { icon: 'ellipsis', label: 'More for INV-0003', open: 'popup:invoicingRowMenuInv3' } ]
     },
     {
-      t: 'card', icon: 'receipt', title: 'Oak & Co', value: '£180.00',
-      text: 'INV-0004 · Afternoon tea cakes, monthly\nDue 5 Jan 2027',
+      t: 'invoiceCard', who: 'Oak & Co', value: '£180.00', meta: 'INV-0004 · Afternoon tea cakes, monthly', due: 'Due 5 Jan 2027',
       badge: { label: 'Draft', tone: 'info' },
       open: 'screen:invoicingDetailInv4',
-      buttons: [ { icon: 'ellipsis', label: 'More for INV-0004', style: 'quiet', open: 'popup:invoicingRowMenuInv4' } ]
+      actions: [ { icon: 'ellipsis', label: 'More for INV-0004', open: 'popup:invoicingRowMenuInv4' } ]
     }
   ]
 });
@@ -3956,7 +4009,7 @@ BB.screen('invoicingDetail', {
       title: 'Bright Bakes Ltd',
       text: 'INVOICE\nINV-0001',
       body: [
-        { t: 'kv', items: [ ['BILL TO', 'Patel Homes'], ['DUE DATE', '13 Dec 2026'] ] },
+        { t: 'text', muted: true, text: 'BILL TO' }, { t: 'text', text: 'Patel Homes' }, { t: 'text', muted: true, text: 'DUE DATE' }, { t: 'text', text: '13 Dec 2026' },
         { t: 'rows', items: [ { title: 'Afternoon tea cakes', sub: '2 × £210.00', value: '£420.00' } ] },
         { t: 'kv', items: [ ['Subtotal', '£420.00'], ['Total', '£420.00'] ] }
       ]
@@ -4023,7 +4076,8 @@ BB.sheet('invoicingScheduleWhat', {
   full: true,
   body: [
     {
-      t: "steps",
+      t: "moneySteps",
+      // schedule_flow _Steps (blocks/money.js moneySteps): numbered circles in one row joined by a line, the word under each.
       items: [
         {
           title: "What",
@@ -4125,7 +4179,9 @@ BB.sheet('invoicingScheduleWhat', {
       style: "primary",
       open: "close+sheet:invoicingSchedule"
     }
-  ]
+  ],
+  // Back (secondary) on the left, Next or Save on the right, one row with a gap between.
+  actionsRow: "spread"
 });
 
 BB.popup('invoicingScheduleInvoiceMenu', {
@@ -4146,7 +4202,8 @@ BB.sheet('invoicingSchedule', {
   full: true,
   body: [
     {
-      t: "steps",
+      t: "moneySteps",
+      // schedule_flow _Steps (blocks/money.js moneySteps): numbered circles in one row joined by a line, the word under each.
       items: [
         {
           title: "What",
@@ -4206,16 +4263,18 @@ BB.sheet('invoicingSchedule', {
   ],
   actions: [
     {
+      label: "Back",
+      style: "secondary",
+      open: "close+sheet:invoicingScheduleWhat"
+    },
+    {
       label: "Next",
       style: "primary",
       open: "close+sheet:invoicingScheduleWhen"
-    },
-    {
-      label: "Back",
-      style: "quiet",
-      open: "close+sheet:invoicingScheduleWhat"
     }
-  ]
+  ],
+  // Back (secondary) on the left, Next or Save on the right, one row with a gap between.
+  actionsRow: "spread"
 });
 
 BB.popup('invoicingScheduleRepeatsDaily', {
@@ -4282,7 +4341,8 @@ BB.sheet('invoicingScheduleWhen', {
   full: true,
   body: [
     {
-      t: "steps",
+      t: "moneySteps",
+      // schedule_flow _Steps (blocks/money.js moneySteps): numbered circles in one row joined by a line, the word under each.
       items: [
         {
           title: "What",
@@ -4361,16 +4421,18 @@ BB.sheet('invoicingScheduleWhen', {
   ],
   actions: [
     {
+      label: "Back",
+      style: "secondary",
+      open: "close+sheet:invoicingSchedule"
+    },
+    {
       label: "Schedule it",
       style: "primary",
       disabled: true
-    },
-    {
-      label: "Back",
-      style: "quiet",
-      open: "close+sheet:invoicingSchedule"
     }
-  ]
+  ],
+  // Back (secondary) on the left, Next or Save on the right, one row with a gap between.
+  actionsRow: "spread"
 });
 
 BB.sheet('invoicingScheduleWhenTomorrow', {
@@ -4378,7 +4440,8 @@ BB.sheet('invoicingScheduleWhenTomorrow', {
   full: true,
   body: [
     {
-      t: "steps",
+      t: "moneySteps",
+      // schedule_flow _Steps (blocks/money.js moneySteps): numbered circles in one row joined by a line, the word under each.
       items: [
         {
           title: "What",
@@ -4458,16 +4521,18 @@ BB.sheet('invoicingScheduleWhenTomorrow', {
   ],
   actions: [
     {
+      label: "Back",
+      style: "secondary",
+      open: "close+sheet:invoicingSchedule"
+    },
+    {
       label: "Schedule it",
       style: "primary",
       open: "close+toast:Scheduled for tomorrow at 9:00 am: Payment reminder to Patel Homes."
-    },
-    {
-      label: "Back",
-      style: "quiet",
-      open: "close+sheet:invoicingSchedule"
     }
-  ]
+  ],
+  // Back (secondary) on the left, Next or Save on the right, one row with a gap between.
+  actionsRow: "spread"
 });
 
 BB.sheet('invoicingScheduleWhenMonday', {
@@ -4475,7 +4540,8 @@ BB.sheet('invoicingScheduleWhenMonday', {
   full: true,
   body: [
     {
-      t: "steps",
+      t: "moneySteps",
+      // schedule_flow _Steps (blocks/money.js moneySteps): numbered circles in one row joined by a line, the word under each.
       items: [
         {
           title: "What",
@@ -4555,16 +4621,18 @@ BB.sheet('invoicingScheduleWhenMonday', {
   ],
   actions: [
     {
+      label: "Back",
+      style: "secondary",
+      open: "close+sheet:invoicingSchedule"
+    },
+    {
       label: "Schedule it",
       style: "primary",
       open: "close+toast:Scheduled for Monday 28 December at 9:00 am: Payment reminder to Patel Homes."
-    },
-    {
-      label: "Back",
-      style: "quiet",
-      open: "close+sheet:invoicingSchedule"
     }
-  ]
+  ],
+  // Back (secondary) on the left, Next or Save on the right, one row with a gap between.
+  actionsRow: "spread"
 });
 
 BB.sheet('invoicingScheduleWhenUntilPaid', {
@@ -4572,7 +4640,8 @@ BB.sheet('invoicingScheduleWhenUntilPaid', {
   full: true,
   body: [
     {
-      t: "steps",
+      t: "moneySteps",
+      // schedule_flow _Steps (blocks/money.js moneySteps): numbered circles in one row joined by a line, the word under each.
       items: [
         {
           title: "What",
@@ -4729,16 +4798,18 @@ BB.sheet('invoicingScheduleWhenUntilPaid', {
   ],
   actions: [
     {
+      label: "Back",
+      style: "secondary",
+      open: "close+sheet:invoicingSchedule"
+    },
+    {
       label: "Schedule it",
       style: "primary",
       open: "close+toast:Scheduled every 7 days at 9:00 am: Payment reminder to Patel Homes."
-    },
-    {
-      label: "Back",
-      style: "quiet",
-      open: "close+sheet:invoicingSchedule"
     }
-  ]
+  ],
+  // Back (secondary) on the left, Next or Save on the right, one row with a gap between.
+  actionsRow: "spread"
 });
 
 BB.sheet('invoicingScheduleWhenRepeat', {
@@ -4746,7 +4817,8 @@ BB.sheet('invoicingScheduleWhenRepeat', {
   full: true,
   body: [
     {
-      t: "steps",
+      t: "moneySteps",
+      // schedule_flow _Steps (blocks/money.js moneySteps): numbered circles in one row joined by a line, the word under each.
       items: [
         {
           title: "What",
@@ -4941,16 +5013,18 @@ BB.sheet('invoicingScheduleWhenRepeat', {
   ],
   actions: [
     {
+      label: "Back",
+      style: "secondary",
+      open: "close+sheet:invoicingSchedule"
+    },
+    {
       label: "Schedule it",
       style: "primary",
       open: "close+toast:Scheduled every weekday at 8:00 am: Payment reminder to Patel Homes."
-    },
-    {
-      label: "Back",
-      style: "quiet",
-      open: "close+sheet:invoicingSchedule"
     }
-  ]
+  ],
+  // Back (secondary) on the left, Next or Save on the right, one row with a gap between.
+  actionsRow: "spread"
 });
 
 
@@ -4998,7 +5072,7 @@ BB.screen('invoicingDetailInv2', {
       title: 'Bright Bakes Ltd',
       text: 'INVOICE\nINV-0002',
       body: [
-        { t: 'kv', items: [ ['BILL TO', 'Green Leaf Cafe'], ['DUE DATE', '29 Dec 2026'] ] },
+        { t: 'text', muted: true, text: 'BILL TO' }, { t: 'text', text: 'Green Leaf Cafe' }, { t: 'text', muted: true, text: 'DUE DATE' }, { t: 'text', text: '29 Dec 2026' },
         { t: 'rows', items: [ { title: 'Afternoon tea cakes, monthly', sub: '1 × £180.00', value: '£180.00' } ] },
         { t: 'kv', items: [ ['Subtotal', '£180.00'], ['Total', '£180.00'] ] }
       ]
@@ -5065,7 +5139,8 @@ BB.sheet('invoicingScheduleWhatInv2', {
   full: true,
   body: [
     {
-      t: "steps",
+      t: "moneySteps",
+      // schedule_flow _Steps (blocks/money.js moneySteps): numbered circles in one row joined by a line, the word under each.
       items: [
         {
           title: "What",
@@ -5167,7 +5242,9 @@ BB.sheet('invoicingScheduleWhatInv2', {
       style: "primary",
       open: "close+sheet:invoicingScheduleInv2"
     }
-  ]
+  ],
+  // Back (secondary) on the left, Next or Save on the right, one row with a gap between.
+  actionsRow: "spread"
 });
 
 BB.popup('invoicingScheduleInv2InvoiceMenu', {
@@ -5188,7 +5265,8 @@ BB.sheet('invoicingScheduleInv2', {
   full: true,
   body: [
     {
-      t: "steps",
+      t: "moneySteps",
+      // schedule_flow _Steps (blocks/money.js moneySteps): numbered circles in one row joined by a line, the word under each.
       items: [
         {
           title: "What",
@@ -5248,16 +5326,18 @@ BB.sheet('invoicingScheduleInv2', {
   ],
   actions: [
     {
+      label: "Back",
+      style: "secondary",
+      open: "close+sheet:invoicingScheduleWhatInv2"
+    },
+    {
       label: "Next",
       style: "primary",
       open: "close+sheet:invoicingScheduleWhenInv2"
-    },
-    {
-      label: "Back",
-      style: "quiet",
-      open: "close+sheet:invoicingScheduleWhatInv2"
     }
-  ]
+  ],
+  // Back (secondary) on the left, Next or Save on the right, one row with a gap between.
+  actionsRow: "spread"
 });
 
 BB.popup('invoicingScheduleInv2RepeatsDaily', {
@@ -5324,7 +5404,8 @@ BB.sheet('invoicingScheduleWhenInv2', {
   full: true,
   body: [
     {
-      t: "steps",
+      t: "moneySteps",
+      // schedule_flow _Steps (blocks/money.js moneySteps): numbered circles in one row joined by a line, the word under each.
       items: [
         {
           title: "What",
@@ -5403,16 +5484,18 @@ BB.sheet('invoicingScheduleWhenInv2', {
   ],
   actions: [
     {
+      label: "Back",
+      style: "secondary",
+      open: "close+sheet:invoicingScheduleInv2"
+    },
+    {
       label: "Schedule it",
       style: "primary",
       disabled: true
-    },
-    {
-      label: "Back",
-      style: "quiet",
-      open: "close+sheet:invoicingScheduleInv2"
     }
-  ]
+  ],
+  // Back (secondary) on the left, Next or Save on the right, one row with a gap between.
+  actionsRow: "spread"
 });
 
 BB.sheet('invoicingScheduleInv2WhenTomorrow', {
@@ -5420,7 +5503,8 @@ BB.sheet('invoicingScheduleInv2WhenTomorrow', {
   full: true,
   body: [
     {
-      t: "steps",
+      t: "moneySteps",
+      // schedule_flow _Steps (blocks/money.js moneySteps): numbered circles in one row joined by a line, the word under each.
       items: [
         {
           title: "What",
@@ -5500,16 +5584,18 @@ BB.sheet('invoicingScheduleInv2WhenTomorrow', {
   ],
   actions: [
     {
+      label: "Back",
+      style: "secondary",
+      open: "close+sheet:invoicingScheduleInv2"
+    },
+    {
       label: "Schedule it",
       style: "primary",
       open: "close+toast:Scheduled for tomorrow at 9:00 am: Payment reminder to Green Leaf Cafe."
-    },
-    {
-      label: "Back",
-      style: "quiet",
-      open: "close+sheet:invoicingScheduleInv2"
     }
-  ]
+  ],
+  // Back (secondary) on the left, Next or Save on the right, one row with a gap between.
+  actionsRow: "spread"
 });
 
 BB.sheet('invoicingScheduleInv2WhenMonday', {
@@ -5517,7 +5603,8 @@ BB.sheet('invoicingScheduleInv2WhenMonday', {
   full: true,
   body: [
     {
-      t: "steps",
+      t: "moneySteps",
+      // schedule_flow _Steps (blocks/money.js moneySteps): numbered circles in one row joined by a line, the word under each.
       items: [
         {
           title: "What",
@@ -5597,16 +5684,18 @@ BB.sheet('invoicingScheduleInv2WhenMonday', {
   ],
   actions: [
     {
+      label: "Back",
+      style: "secondary",
+      open: "close+sheet:invoicingScheduleInv2"
+    },
+    {
       label: "Schedule it",
       style: "primary",
       open: "close+toast:Scheduled for Monday 28 December at 9:00 am: Payment reminder to Green Leaf Cafe."
-    },
-    {
-      label: "Back",
-      style: "quiet",
-      open: "close+sheet:invoicingScheduleInv2"
     }
-  ]
+  ],
+  // Back (secondary) on the left, Next or Save on the right, one row with a gap between.
+  actionsRow: "spread"
 });
 
 BB.sheet('invoicingScheduleInv2WhenUntilPaid', {
@@ -5614,7 +5703,8 @@ BB.sheet('invoicingScheduleInv2WhenUntilPaid', {
   full: true,
   body: [
     {
-      t: "steps",
+      t: "moneySteps",
+      // schedule_flow _Steps (blocks/money.js moneySteps): numbered circles in one row joined by a line, the word under each.
       items: [
         {
           title: "What",
@@ -5771,16 +5861,18 @@ BB.sheet('invoicingScheduleInv2WhenUntilPaid', {
   ],
   actions: [
     {
+      label: "Back",
+      style: "secondary",
+      open: "close+sheet:invoicingScheduleInv2"
+    },
+    {
       label: "Schedule it",
       style: "primary",
       open: "close+toast:Scheduled every 7 days at 9:00 am: Payment reminder to Green Leaf Cafe."
-    },
-    {
-      label: "Back",
-      style: "quiet",
-      open: "close+sheet:invoicingScheduleInv2"
     }
-  ]
+  ],
+  // Back (secondary) on the left, Next or Save on the right, one row with a gap between.
+  actionsRow: "spread"
 });
 
 BB.sheet('invoicingScheduleInv2WhenRepeat', {
@@ -5788,7 +5880,8 @@ BB.sheet('invoicingScheduleInv2WhenRepeat', {
   full: true,
   body: [
     {
-      t: "steps",
+      t: "moneySteps",
+      // schedule_flow _Steps (blocks/money.js moneySteps): numbered circles in one row joined by a line, the word under each.
       items: [
         {
           title: "What",
@@ -5983,16 +6076,18 @@ BB.sheet('invoicingScheduleInv2WhenRepeat', {
   ],
   actions: [
     {
+      label: "Back",
+      style: "secondary",
+      open: "close+sheet:invoicingScheduleInv2"
+    },
+    {
       label: "Schedule it",
       style: "primary",
       open: "close+toast:Scheduled every weekday at 8:00 am: Payment reminder to Green Leaf Cafe."
-    },
-    {
-      label: "Back",
-      style: "quiet",
-      open: "close+sheet:invoicingScheduleInv2"
     }
-  ]
+  ],
+  // Back (secondary) on the left, Next or Save on the right, one row with a gap between.
+  actionsRow: "spread"
 });
 
 
@@ -6027,7 +6122,7 @@ BB.screen('invoicingDetailInv3', {
       title: 'Bright Bakes Ltd',
       text: 'INVOICE\nINV-0003',
       body: [
-        { t: 'kv', items: [ ['BILL TO', 'Oak & Co'], ['DUE DATE', '30 Nov 2026'] ] },
+        { t: 'text', muted: true, text: 'BILL TO' }, { t: 'text', text: 'Oak & Co' }, { t: 'text', muted: true, text: 'DUE DATE' }, { t: 'text', text: '30 Nov 2026' },
         { t: 'rows', items: [ { title: 'Celebration cake', sub: '1 × £96.00', value: '£96.00' } ] },
         { t: 'kv', items: [ ['Subtotal', '£96.00'], ['Total', '£96.00'] ] }
       ]
@@ -6090,7 +6185,7 @@ BB.screen('invoicingDetailInv4', {
       title: 'Bright Bakes Ltd',
       text: 'INVOICE\nINV-0004',
       body: [
-        { t: 'kv', items: [ ['BILL TO', 'Oak & Co'], ['DUE DATE', '5 Jan 2027'] ] },
+        { t: 'text', muted: true, text: 'BILL TO' }, { t: 'text', text: 'Oak & Co' }, { t: 'text', muted: true, text: 'DUE DATE' }, { t: 'text', text: '5 Jan 2027' },
         { t: 'rows', items: [ { title: 'Afternoon tea cakes, monthly', sub: '1 × £180.00', value: '£180.00' } ] },
         { t: 'kv', items: [ ['Subtotal', '£180.00'], ['Total', '£180.00'] ] }
       ]
@@ -6297,6 +6392,8 @@ BB.sheet('invoicingPlace', {
       body: [
         {
           t: 'fold',
+          // The app's Reverse is a small ghost button at the end of the entry's line, not a disclosure row.
+          look: 'ghost',
           title: 'Reverse',
           body: [
             { t: 'text', muted: true, text: 'Reverse this? It stays in the books, crossed out.' },
@@ -6304,7 +6401,7 @@ BB.sheet('invoicingPlace', {
               t: 'buttons',
               items: [
                 { label: 'Reverse', style: 'danger', open: n === 5 ? 'replace:moneyAddedReversed' : 'replace:moneyReversed' + n },
-                { label: 'Keep it', style: 'quiet', open: 'fold:close' }
+                { label: 'Keep it', style: 'ghost', open: 'fold:close' }
               ]
             }
           ]
@@ -6317,10 +6414,10 @@ BB.sheet('invoicingPlace', {
     var list = [];
     ENTRIES.forEach(function (e, i) {
       list.push(reversed === i + 1
-        ? { t: 'card', title: e.title, text: e.text, value: e.value, badge: { label: 'Reversed', tone: 'neutral' } }
+        ? { t: 'card', title: e.title, text: e.text, value: e.value, badge: { label: 'Reversed', tone: 'neutral' }, dim: true }
         : reversible(e, i + 1));
     });
-    list.push({ t: 'card', title: 'Market stall fee', text: '18 Dec 2026', value: '£35.00', badge: { label: 'Reversed', tone: 'neutral' } });
+    list.push({ t: 'card', title: 'Market stall fee', text: '18 Dec 2026', value: '£35.00', badge: { label: 'Reversed', tone: 'neutral' }, dim: true });
     list.push({ t: 'card', title: 'Reversal: Market stall fee', text: '18 Dec 2026', value: '-£35.00', badge: { label: 'A reversal', tone: 'neutral' } });
     if (reversed && reversed < 5) {
       var r = ENTRIES[reversed - 1];
@@ -6329,7 +6426,7 @@ BB.sheet('invoicingPlace', {
     if (added) {
       var paint = { title: 'Paint', text: '22 Dec 2026 · from your own pocket', value: '£80.00' };
       if (reversed === 5) {
-        list.push({ t: 'card', title: paint.title, text: paint.text, value: paint.value, badge: { label: 'Reversed', tone: 'neutral' } });
+        list.push({ t: 'card', title: paint.title, text: paint.text, value: paint.value, badge: { label: 'Reversed', tone: 'neutral' }, dim: true });
         list.push({ t: 'card', title: 'Reversal: Paint', text: '22 Dec 2026', value: '-£80.00', badge: { label: 'A reversal', tone: 'neutral' } });
       } else list.push(reversible(paint, 5));
     }
@@ -6338,12 +6435,14 @@ BB.sheet('invoicingPlace', {
       large: true,
       body: [
         { t: 'intro', text: 'What came in, what went out, and your funds due. Written from your own invoices.' },
+        // _Tiles: CGlanceRow, three neutral tinted tiles.
         {
           t: 'stats',
+          strip: true,
           items: [
-            { label: 'Came in', value: t[0] },
-            { label: 'Went out', value: t[1] },
-            { label: 'Funds due', value: t[2] }
+            { label: 'Came in', value: t[0], ground: 'neutral' },
+            { label: 'Went out', value: t[1], ground: 'neutral' },
+            { label: 'Funds due', value: t[2], ground: 'neutral' }
           ]
         },
         { t: 'note', tone: 'warning', text: 'At 20% VAT, about £326.67 of your sales so far would be tax. An estimate at the rate you gave me, not a return.' },
@@ -6352,10 +6451,11 @@ BB.sheet('invoicingPlace', {
           title: 'Add something you paid for',
           body: [
             { t: 'field', label: 'What was it for', placeholder: 'Paint' },
-            { t: 'field', label: 'Amount', placeholder: '80', kind: 'money' },
-            { t: 'field', label: 'Currency', value: 'GBP', kind: 'select', open: 'popup:moneyCurrencyMenu' },
+            // Amount and Currency share one row, half each.
+            { t: 'field', label: 'Amount', placeholder: '80', kind: 'money', half: true },
+            { t: 'field', label: 'Currency', value: 'GBP', kind: 'select', half: true, open: 'popup:moneyCurrencyMenu' },
             { t: 'field', label: 'Paid from', value: 'My own pocket', kind: 'select', open: 'popup:moneyPaidFromMenu' },
-            { t: 'button', label: 'Add', icon: 'plus', style: 'primary', open: 'replace:moneyAdded' }
+            { t: 'button', label: 'Add', icon: 'plus', style: 'primary', inline: true, open: 'replace:moneyAdded' }
           ]
         },
         { t: 'section', title: 'Everything, in order' }
@@ -6423,7 +6523,7 @@ BB.screen('invoicingDetailPaid', {
       title: 'Bright Bakes Ltd',
       text: 'INVOICE\nINV-0001',
       body: [
-        { t: 'kv', items: [ ['BILL TO', 'Patel Homes'], ['DUE DATE', '13 Dec 2026'] ] },
+        { t: 'text', muted: true, text: 'BILL TO' }, { t: 'text', text: 'Patel Homes' }, { t: 'text', muted: true, text: 'DUE DATE' }, { t: 'text', text: '13 Dec 2026' },
         { t: 'rows', items: [ { title: 'Afternoon tea cakes', sub: '2 × £210.00', value: '£420.00' } ] },
         { t: 'kv', items: [ ['Subtotal', '£420.00'], ['Total', '£420.00'] ] }
       ]
@@ -6442,7 +6542,7 @@ BB.screen('invoicingDetailInv2Paid', {
       title: 'Bright Bakes Ltd',
       text: 'INVOICE\nINV-0002',
       body: [
-        { t: 'kv', items: [ ['BILL TO', 'Green Leaf Cafe'], ['DUE DATE', '29 Dec 2026'] ] },
+        { t: 'text', muted: true, text: 'BILL TO' }, { t: 'text', text: 'Green Leaf Cafe' }, { t: 'text', muted: true, text: 'DUE DATE' }, { t: 'text', text: '29 Dec 2026' },
         { t: 'rows', items: [ { title: 'Afternoon tea cakes, monthly', sub: '1 × £180.00', value: '£180.00' } ] },
         { t: 'kv', items: [ ['Subtotal', '£180.00'], ['Total', '£180.00'] ] }
       ]
@@ -6456,25 +6556,26 @@ BB.screen('invoicingDetailInv2Paid', {
 /* ---------- Banking ---------- */
 
 var LIST_FOOT = { t: 'note', tone: 'info', icon: 'info', text: 'General information to help you compare. Confirm the details with the bank before you open an account - CAI does not open or connect anything.' };
-var CHOOSE = { label: 'This is my bank', style: 'primary', flip: { label: 'Chosen. Tell CAI when the account is open.', style: 'secondary' } };
+// The phone's bank card: the choose button spans the card (CButton expand: true), so it sits in the body, not the button row.
+var CHOOSE = { t: 'button', label: 'This is my bank', style: 'primary', flip: { label: 'Chosen. Tell CAI when the account is open.', style: 'secondary' } };
 
 var STARLING = { t: 'card', icon: 'landmark', title: 'Starling Bank', badge: { label: 'Business', tone: 'neutral' },
   text: 'A free business account run from your phone, with invoicing and tax pots built in.\nBest for sole traders and small limited companies\nOpens in about a day',
   open: 'screen:bankingBank',
   // Starling is the chosen bank: the app's greyed-out "chosen" button, no tap.
-  buttons: [ { label: 'Chosen. Tell CAI when the account is open.', style: 'secondary', disabled: true } ] };
+  body: [ { t: 'button', label: 'Chosen. Tell CAI when the account is open.', style: 'secondary', disabled: true } ] };
 var TIDE = { t: 'card', icon: 'landmark', title: 'Tide', badge: { label: 'Business', tone: 'neutral' },
   text: 'A business account you open in minutes, with a free plan and paid extras.\nBest for new limited companies\nOpens in a few minutes',
-  open: 'screen:bankingBankTide', buttons: [ CHOOSE ] };
+  open: 'screen:bankingBankTide', body: [ CHOOSE ] };
 var MONZO = { t: 'card', icon: 'landmark', title: 'Monzo Business', badge: { label: 'Business', tone: 'neutral' },
   text: 'A simple business account with instant notifications and tax pots.\nBest for founders who like to bank on their phone\nOpens in a day or two',
-  open: 'screen:bankingBankTide', buttons: [ CHOOSE ] };
+  open: 'screen:bankingBankTide', body: [ CHOOSE ] };
 var BARCLAYS = { t: 'card', icon: 'landmark', title: 'Barclays', badge: { label: 'Business', tone: 'neutral' },
   text: 'A high-street business account with branches and a relationship manager.\nBest for businesses that handle cash\nOpens in 1 to 2 weeks',
-  open: 'screen:bankingBankTide', buttons: [ CHOOSE ] };
+  open: 'screen:bankingBankTide', body: [ CHOOSE ] };
 var HDFC = { t: 'card', icon: 'landmark', title: 'HDFC Bank', badge: { label: 'Business', tone: 'neutral' },
   text: 'A current account for a private limited company, with net banking and UPI.\nBest for companies that bill in rupees\nOpens in 2 to 3 days',
-  open: 'screen:bankingBankHdfc', buttons: [ CHOOSE ] };
+  open: 'screen:bankingBankHdfc', body: [ CHOOSE ] };
 
 BB.screen('banking', {
   title: 'Banking',
@@ -6492,7 +6593,7 @@ BB.screen('banking', {
     { t: 'gap' },
     { t: 'search', placeholder: 'Search banks - name, or what they\'re good for' },
     // Phone: the country is underline tabs (which list), the kind stays chips (narrows it). Both switch the list in place.
-    { t: 'segmented', items: ['United Kingdom 4', 'India 1'], sel: 0, bodies: [
+    { t: 'moneyTabs', items: [ { label: 'United Kingdom', badge: '4' }, { label: 'India', badge: '1' } ], sel: 0, bodies: [
       [ { t: 'chips', items: ['Up to you', 'Business', 'Personal'], sel: 0, bodies: [
         [ STARLING, TIDE, MONZO, BARCLAYS, LIST_FOOT ],
         [ STARLING, TIDE, MONZO, BARCLAYS, LIST_FOOT ],
@@ -6514,9 +6615,10 @@ BB.sheet('bankingPayTo', {
     { t: 'kv', items: [ ['Name on the account', 'Bright Bakes Ltd'], ['Sort code', '60-83-71'], ['Account number', '12344821'] ] },
     { t: 'text', text: 'These go on every invoice you send from now on. An invoice you have already sent keeps the details it was sent with.' },
     { t: 'text', text: 'This is a Starling Bank account.\nBusiness. Opens in about a day. FSCS protected up to £85,000.' },
-    { t: 'buttons', items: [
+    // Change them on the left, the ⋯ menu pushed to the far end (Spacer).
+    { t: 'buttons', spread: true, items: [
       { label: 'Change them', style: 'secondary', open: 'close+sheet:bankingPayToForm' },
-      { label: 'More for these details', icon: 'ellipsis', style: 'quiet', open: 'popup:bankingPayToMoreMenu' }
+      { label: '', icon: 'ellipsis', style: 'ghost', open: 'popup:bankingPayToMoreMenu' }
     ] }
   ]
 });
@@ -6543,11 +6645,9 @@ BB.sheet('bankingPayToForm', {
     { t: 'field', label: 'Name on the account', value: 'Bright Bakes Ltd' },
     { t: 'field', label: 'Sort code', value: '60-83-71', hint: 'Six digits, like 04-00-04' },
     { t: 'field', label: 'Account number', value: '12344821', hint: 'Check every digit against your bank app before you save: one wrong digit sends your money to a stranger.' },
-    { t: 'text', muted: true, text: 'Locked away, and only ever shown on an invoice or quote you send.' }
-  ],
-  actions: [
-    { label: 'Save these details', style: 'primary', open: 'close+sheet:bankingPayTo' },
-    { label: 'Not now', style: 'quiet', open: 'close+sheet:bankingPayTo' }
+    { t: 'text', text: 'Locked away, and only ever shown on an invoice or quote you send.' },
+    // The form's Save and Not now are small inline buttons at its end, not the sheet's pinned actions.
+    { t: 'buttons', items: [ { label: 'Save these details', style: 'primary', size: 'sm', open: 'close+sheet:bankingPayTo' }, { label: 'Not now', style: 'ghost', size: 'sm', open: 'close+sheet:bankingPayTo' } ] }
   ]
 });
 
@@ -6558,11 +6658,9 @@ BB.sheet('bankingPayToFormNew', {
     { t: 'field', label: 'Name on the account' },
     { t: 'field', label: 'Sort code', hint: 'Six digits, like 04-00-04' },
     { t: 'field', label: 'Account number', hint: 'Check every digit against your bank app before you save: one wrong digit sends your money to a stranger.' },
-    { t: 'text', muted: true, text: 'Locked away, and only ever shown on an invoice or quote you send.' }
-  ],
-  actions: [
-    { label: 'Save these details', style: 'primary', open: 'close+sheet:bankingPayTo' },
-    { label: 'Not now', style: 'quiet', open: 'close+sheet:bankingPayToNew' }
+    { t: 'text', text: 'Locked away, and only ever shown on an invoice or quote you send.' },
+    // The form's Save and Not now are small inline buttons at its end, not the sheet's pinned actions.
+    { t: 'buttons', items: [ { label: 'Save these details', style: 'primary', size: 'sm', open: 'close+sheet:bankingPayTo' }, { label: 'Not now', style: 'ghost', size: 'sm', open: 'close+sheet:bankingPayToNew' } ] }
   ]
 });
 
@@ -6572,7 +6670,7 @@ BB.sheet('bankingPayToNew', {
   body: [
     { t: 'text', text: 'Put your account details in once and every invoice tells your customer how to pay you. Without them, an invoice says what is due and nothing else.' },
     { t: 'text', text: 'They are locked away and only ever shown on an invoice or quote you send. CAI never says them out loud. Up to you, and you can add them any time.' },
-    { t: 'button', label: 'Add my details', style: 'secondary', open: 'close+sheet:bankingPayToFormNew' }
+    { t: 'button', label: 'Add my details', style: 'secondary', size: 'sm', inline: true, open: 'close+sheet:bankingPayToFormNew' }
   ]
 });
 
@@ -6610,26 +6708,22 @@ BB.screen('bankingBank', {
   hub: 'Banking',
   large: true,
   body: [
-    { t: 'card', icon: 'landmark', title: 'Starling Bank', badge: { label: 'Business', tone: 'info' },
-      text: 'Business & personal\nA free business account run from your phone, with invoicing and tax pots built in.\nGood for: sole traders and small limited companies' },
-    { t: 'stats', items: [
+    // _Head: the type (info) and who it is for (neutral) as two badges, then the summary and "Good for".
+    { t: 'card', icon: 'landmark', title: 'Starling Bank', badge: { label: 'Business', tone: 'info' }, badges: [ { label: 'Business & personal', tone: 'neutral' } ],
+      text: 'A free business account run from your phone, with invoicing and tax pots built in.\nGood for: sole traders and small limited companies' },
+    { t: 'stats', cols: 2, items: [
       { label: 'Account type', value: 'Business' }, { label: 'How long it takes', value: 'Opens in about a day' },
       { label: 'Who it\'s for', value: 'Business & personal' }, { label: 'Where', value: 'United Kingdom' } ] },
     { t: 'card', icon: 'shield-check', title: 'FSCS protected up to £85,000', text: 'Your money is protected by the Financial Services Compensation Scheme.' },
-    { t: 'section', title: 'How to open it' },
-    { t: 'steps', items: [
+    // _Steps: a card with an icon and heading, numbered brand circles inside (not a section and a list).
+    { t: 'card', icon: 'building-2', title: 'How to open it', body: [ { t: 'steps', items: [
       { title: 'Download the Starling app and choose a business account.' },
       { title: 'Add your company number and the directors\' details.' },
       { title: 'Take a photo of your ID and a short video of yourself.' }
-    ] },
-    { t: 'section', title: 'What to bring' },
-    { t: 'rows', items: [
-      { title: 'Passport or driving licence' },
-      { title: 'Your company number (15234987)' },
-      { title: 'Your home address for the last 3 years' }
-    ] },
-    { t: 'card', icon: 'circle-dollar-sign', title: 'Fees', text: 'No monthly fee. Free UK payments.', rows: [
-      { title: 'Free UK transfers' }, { title: 'Tax pots' }, { title: 'Invoicing' } ] },
+    ] } ] },
+    // What to bring: the same card, bulleted.
+    { t: 'card', icon: 'file-text', title: 'What to bring', text: '•  Passport or driving licence\n•  Your company number (15234987)\n•  Your home address for the last 3 years' },
+    { t: 'card', icon: 'circle-dollar-sign', title: 'Fees', text: 'No monthly fee. Free UK payments.', badges: [ { label: 'Free UK transfers', tone: 'neutral' }, { label: 'Tax pots', tone: 'neutral' }, { label: 'Invoicing', tone: 'neutral' } ] },
     { t: 'card', title: 'Ready to open an account?', text: 'You open it yourself on Starling Bank\'s own website. BossBuddy stays open, so you can come straight back.',
       buttons: [ { label: 'Open an account at Starling Bank', icon: 'external-link', style: 'primary', open: 'toast:Opens Starling Bank in the browser' } ] },
     { t: 'text', muted: true, text: 'Takes you to starlingbank.com' },
@@ -6644,18 +6738,19 @@ BB.screen('bankingBankTide', {
   hub: 'Banking',
   large: true,
   body: [
-    { t: 'card', icon: 'landmark', title: 'Tide', badge: { label: 'Business', tone: 'info' },
-      text: 'Business\nA business account you open in minutes, with a free plan and paid extras.\nGood for: new limited companies' },
-    { t: 'stats', items: [
+    // _Head: the type (info) and who it is for (neutral) as two badges, then the summary and "Good for".
+    { t: 'card', icon: 'landmark', title: 'Tide', badge: { label: 'Business', tone: 'info' }, badges: [ { label: 'Business', tone: 'neutral' } ],
+      text: 'A business account you open in minutes, with a free plan and paid extras.\nGood for: new limited companies' },
+    { t: 'stats', cols: 2, items: [
       { label: 'Account type', value: 'Business' }, { label: 'How long it takes', value: 'Opens in a few minutes' },
       { label: 'Who it\'s for', value: 'Business' }, { label: 'Where', value: 'United Kingdom' } ] },
-    { t: 'section', title: 'How to open it' },
-    { t: 'steps', items: [
+    // _Steps: a card with an icon and heading, numbered brand circles inside (not a section and a list).
+    { t: 'card', icon: 'building-2', title: 'How to open it', body: [ { t: 'steps', items: [
       { title: 'Download the Tide app.' },
       { title: 'Add your company details and verify who you are.' }
-    ] },
-    { t: 'section', title: 'What to bring' },
-    { t: 'rows', items: [ { title: 'Passport or driving licence' }, { title: 'Your company number' } ] },
+    ] } ] },
+    // What to bring: the same card, bulleted.
+    { t: 'card', icon: 'file-text', title: 'What to bring', text: '•  Passport or driving licence\n•  Your company number' },
     { t: 'card', icon: 'circle-dollar-sign', title: 'Fees', text: 'Free plan, or paid plans from £12.49 a month.' },
     { t: 'card', title: 'Ready to open an account?', text: 'You open it yourself on Tide\'s own website. BossBuddy stays open, so you can come straight back.',
       buttons: [ { label: 'Open an account at Tide', icon: 'external-link', style: 'primary', open: 'toast:Opens Tide in the browser' } ] },
@@ -6671,18 +6766,19 @@ BB.screen('bankingBankHdfc', {
   hub: 'Banking',
   large: true,
   body: [
-    { t: 'card', icon: 'landmark', title: 'HDFC Bank', badge: { label: 'Business', tone: 'info' },
-      text: 'Business & personal\nA current account for a private limited company, with net banking and UPI.\nGood for: companies that bill in rupees' },
-    { t: 'stats', items: [
+    // _Head: the type (info) and who it is for (neutral) as two badges, then the summary and "Good for".
+    { t: 'card', icon: 'landmark', title: 'HDFC Bank', badge: { label: 'Business', tone: 'info' }, badges: [ { label: 'Business & personal', tone: 'neutral' } ],
+      text: 'A current account for a private limited company, with net banking and UPI.\nGood for: companies that bill in rupees' },
+    { t: 'stats', cols: 2, items: [
       { label: 'Account type', value: 'Business' }, { label: 'How long it takes', value: 'Opens in 2 to 3 days' },
       { label: 'Who it\'s for', value: 'Business & personal' }, { label: 'Where', value: 'India' } ] },
-    { t: 'section', title: 'How to open it' },
-    { t: 'steps', items: [
+    // _Steps: a card with an icon and heading, numbered brand circles inside (not a section and a list).
+    { t: 'card', icon: 'building-2', title: 'How to open it', body: [ { t: 'steps', items: [
       { title: 'Apply online and book a visit, or walk into a branch.' },
       { title: 'Share your company papers and the directors\' KYC.' }
-    ] },
-    { t: 'section', title: 'What to bring' },
-    { t: 'rows', items: [ { title: 'Certificate of incorporation' }, { title: 'Company PAN' }, { title: 'Directors\' PAN and Aadhaar' } ] },
+    ] } ] },
+    // What to bring: the same card, bulleted.
+    { t: 'card', icon: 'file-text', title: 'What to bring', text: '•  Certificate of incorporation\n•  Company PAN\n•  Directors\' PAN and Aadhaar' },
     { t: 'card', title: 'Ready to open an account?', text: 'You open it yourself on HDFC Bank\'s own website. BossBuddy stays open, so you can come straight back.',
       buttons: [ { label: 'Open an account at HDFC Bank', icon: 'external-link', style: 'primary', open: 'toast:Opens HDFC Bank in the browser' } ] },
     { t: 'text', muted: true, text: 'Takes you to hdfcbank.com' },
@@ -6694,9 +6790,10 @@ BB.screen('bankingBankHdfc', {
 
 /* ---------- Your prices ---------- */
 
+// _PriceCard: two small buttons, Change (secondary) and Archive (ghost).
 var PRICE_BTNS = [
-  { label: 'Change', icon: 'pencil', style: 'secondary', open: 'sheet:pricesChange' },
-  { label: 'Archive', icon: 'archive', style: 'quiet', open: 'sheet:pricesArchive' }
+  { label: 'Change', icon: 'pencil', style: 'secondary', size: 'sm', open: 'sheet:pricesChange' },
+  { label: 'Archive', icon: 'archive', style: 'ghost', size: 'sm', open: 'sheet:pricesArchive' }
 ];
 
 BB.screen('prices', {
@@ -6704,15 +6801,13 @@ BB.screen('prices', {
   hub: 'Sales Hub',
   body: [
     { t: 'text', text: 'What you sell and what it costs. CAI only ever quotes these prices.' },
-    { t: 'button', label: 'Add a price', icon: 'plus', style: 'primary', open: 'sheet:pricesAdd' },
+    { t: 'button', label: 'Add a price', icon: 'plus', style: 'primary', inline: true, open: 'sheet:pricesAdd' },
     { t: 'card', title: 'Afternoon tea cakes', value: '£180.00 a month', text: 'A box of fresh cakes delivered every week\n20% tax', buttons: PRICE_BTNS },
     { t: 'card', title: 'Celebration cake', value: '£65.00 each', text: 'Two tiers, your message on top\n20% tax', buttons: PRICE_BTNS },
     { t: 'card', title: 'Baking class', value: '£40.00 an hour', text: 'No tax', buttons: PRICE_BTNS },
-    { t: 'text', text: '1 archived price, kept for the quotes that used them.' },
-    { t: 'gap' },
-    // What the page shows when nothing is on the list yet (the add button above is then hidden).
-    { t: 'empty', icon: 'tag', title: 'No prices yet', text: 'Add what you sell and what it costs. CAI only ever quotes these prices.',
-      button: { label: 'Add your first price', icon: 'plus', open: 'sheet:pricesAdd' } }
+    { t: 'text', text: '1 archived price, kept for the quotes that used them.' }
+    // With nothing on the list the app shows only CEmptyState ("No prices yet", "Add your first price"),
+    // never beside the cards, so it is not drawn on this filled page.
   ]
 });
 
@@ -6723,9 +6818,11 @@ BB.sheet('pricesAdd', {
     { t: 'field', label: 'What it is (optional)', kind: 'area', placeholder: 'Three ideas, two rounds of changes, every file you need' },
     { t: 'field', label: 'Price (GBP)', kind: 'money', placeholder: '450' },
     { t: 'field', label: 'Tax (%)', placeholder: '0' },
-    { t: 'text', text: 'Charged' },
+    { t: 'text', muted: true, text: 'Charged' },
     { t: 'chips', items: ['each', 'an hour', 'a day', 'a month', 'a year', 'a project'], sel: 0 }
   ],
+  // _PriceForm: Cancel and Add side by side, each half the width.
+  actionsRow: 'split',
   actions: [
     { label: 'Cancel', style: 'secondary', open: 'close' },
     { label: 'Add it', style: 'primary', open: 'close+toast:Wedding cake is on your list.' }
@@ -6739,9 +6836,11 @@ BB.sheet('pricesChange', {
     { t: 'field', label: 'What it is (optional)', kind: 'area', value: 'A box of fresh cakes delivered every week' },
     { t: 'field', label: 'Price (GBP)', kind: 'money', value: '180.00' },
     { t: 'field', label: 'Tax (%)', value: '20' },
-    { t: 'text', text: 'Charged' },
+    { t: 'text', muted: true, text: 'Charged' },
     { t: 'chips', items: ['each', 'an hour', 'a day', 'a month', 'a year', 'a project'], sel: 3 }
   ],
+  // _PriceForm: Cancel and Add side by side, each half the width.
+  actionsRow: 'split',
   actions: [
     { label: 'Cancel', style: 'secondary', open: 'close' },
     { label: 'Save the change', style: 'primary', open: 'close+toast:Afternoon tea cakes is updated.' }
@@ -6764,16 +6863,18 @@ var DISCLAIMER = { t: 'note', tone: 'info', icon: 'info', text: 'These are templ
 
 function contractRows(useId) {
   var r = {
-    services: { icon: 'file-signature', title: 'Services agreement', sub: 'Services · For work you do for a customer: what you deliver, when, and what they pay. · Checked 1 Dec 2026', chevron: true, open: 'screen:' + useId },
-    catering: { icon: 'file-signature', title: 'Catering supply agreement', sub: 'Services · Regular deliveries to a business customer, with prices and notice. · Checked 1 Dec 2026', chevron: true, open: 'screen:' + useId },
-    mutual: { icon: 'lock', title: 'Mutual non-disclosure agreement', sub: 'Confidentiality · Both sides keep each other\'s business secrets private. · Checked 1 Dec 2026', chevron: true, open: 'screen:' + useId },
-    oneWay: { icon: 'lock', title: 'One-way non-disclosure agreement', sub: 'Confidentiality · The other side keeps your business secrets private. · Checked 1 Dec 2026', chevron: true, open: 'screen:' + useId }
+    services: { icon: 'file-signature', title: 'Services agreement', sub: 'Services\nFor work you do for a customer: what you deliver, when, and what they pay.\nChecked 1 Dec 2026', chevron: true, open: 'screen:' + useId },
+    catering: { icon: 'file-signature', title: 'Catering supply agreement', sub: 'Services\nRegular deliveries to a business customer, with prices and notice.\nChecked 1 Dec 2026', chevron: true, open: 'screen:' + useId },
+    mutual: { icon: 'lock', title: 'Mutual non-disclosure agreement', sub: 'Confidentiality\nBoth sides keep each other\'s business secrets private.\nChecked 1 Dec 2026', chevron: true, open: 'screen:' + useId },
+    oneWay: { icon: 'lock', title: 'One-way non-disclosure agreement', sub: 'Confidentiality\nThe other side keeps your business secrets private.\nChecked 1 Dec 2026', chevron: true, open: 'screen:' + useId }
   };
+  // _ContractCard: one bordered card per contract (cardGap between), never one grouped list.
+  function one(x) { return { t: 'rows', items: [ x ] }; }
   // The kind tabs narrow the list in place.
   return { t: 'chips', items: ['All', 'Services', 'Confidentiality'], sel: 0, bodies: [
-    [ { t: 'rows', items: [ r.services, r.catering, r.mutual, r.oneWay ] } ],
-    [ { t: 'rows', items: [ r.services, r.catering ] } ],
-    [ { t: 'rows', items: [ r.mutual, r.oneWay ] } ]
+    [ one(r.services), one(r.catering), one(r.mutual), one(r.oneWay) ],
+    [ one(r.services), one(r.catering) ],
+    [ one(r.mutual), one(r.oneWay) ]
   ] };
 }
 
@@ -6826,7 +6927,10 @@ BB.screen('contractsForCustomer', {
   ].concat(SIGN_SLIM)
 });
 
-var STEPS = { t: 'text', muted: true, text: '1. Who is it for?    2. The details    3. Read it through' };
+/* The step words in a row: the current one in the label style (black), the others muted (use_template_screen _Form). */
+function STEPS_AT(at) {
+  return { t: 'moneySteps', words: ['1. Who is it for?', '2. The details', '3. Read it through'], at: at };
+}
 
 /* Step 1. The steps change in place on one page: each step swaps the page (replace), so Back leaves the contract. */
 BB.screen('contractsUse', {
@@ -6834,13 +6938,15 @@ BB.screen('contractsUse', {
   large: true,
   body: [
     { t: 'intro', text: 'For work you do for a customer: what you deliver, when, and what they pay.' },
-    STEPS,
-    { t: 'section', title: 'Who is it for?' },
-    { t: 'text', text: 'Choose the customer and I\'ll fill in their name and address. Not in your list yet? Leave it and type their details next.' },
-    { t: 'field', label: 'The customer', kind: 'select', value: 'Patel Homes', open: 'popup:contractsPickCustomerMenu' },
-    { t: 'button', label: 'Add a new customer', icon: 'user-plus', style: 'secondary', open: 'sheet:contractsAddCustomer' },
-    { t: 'button', label: 'Next: the details', style: 'primary', open: 'replace:contractsUseDetails' },
-    { t: 'button', label: 'Skip this step', style: 'secondary', open: 'replace:contractsUseDetails' }
+    STEPS_AT(0),
+    // _Who: the step sits in one card - its heading, the line, the picker, then Next and Skip full width.
+    { t: 'card', title: 'Who is it for?', body: [
+      { t: 'text', text: 'Choose the customer and I\'ll fill in their name and address. Not in your list yet? Leave it and type their details next.' },
+      { t: 'field', label: 'The customer', kind: 'select', value: 'Patel Homes', open: 'popup:contractsPickCustomerMenu' },
+      { t: 'button', label: 'Add a new customer', icon: 'user-plus', style: 'secondary', inline: true, open: 'sheet:contractsAddCustomer' },
+      { t: 'button', label: 'Next: the details', style: 'primary', expand: true, open: 'replace:contractsUseDetails' },
+      { t: 'button', label: 'Skip this step', style: 'secondary', expand: true, open: 'replace:contractsUseDetails' }
+    ] }
   ].concat(SIGN_FULL)
 });
 
@@ -6882,24 +6988,26 @@ BB.screen('contractsUseDetails', {
   large: true,
   body: [
     { t: 'intro', text: 'For work you do for a customer: what you deliver, when, and what they pay.' },
-    STEPS,
-    { t: 'section', title: 'The details' },
-    { t: 'text', text: 'I\'ve filled in what I already know. Fields marked * are needed.' },
-    { t: 'field', label: 'Customer name *', value: 'Patel Homes' },
-    { t: 'field', label: 'Customer address *', kind: 'area', value: '14 Elm Road, London' },
-    { t: 'field', label: 'What you will do *', kind: 'area', value: 'Weekly afternoon tea cakes for the show homes' },
-    { t: 'field', label: 'Price *', kind: 'money', value: '180' },
-    { t: 'field', label: 'Start date *', kind: 'date', value: 'January 1, 2027', placeholder: 'Pick a day' },
-    { t: 'field', label: 'Payment terms', kind: 'select', value: '14 days', placeholder: 'Choose one', open: 'popup:contractsPickTermsMenu' },
-    { t: 'text', muted: true, text: 'Clauses you can leave out' },
-    { t: 'text', text: 'Each one is on to start with. Switch one off to leave it out of the contract.' },
-    { t: 'rows', items: [
-      { title: 'Late payment interest', sub: 'It says: “Unpaid invoices carry interest at 8% above the Bank of England base rate.”', toggle: true, on: true },
-      { title: 'Ending early', sub: 'It says: “Either side can end this agreement with 30 days\' notice in writing.”', toggle: true, on: true }
-    ] },
-    { t: 'buttons', items: [
-      { label: 'Back', style: 'secondary', open: 'replace:contractsUse' },
-      { label: 'Next: read it through', style: 'primary', open: 'replace:contractsUseRead' }
+    STEPS_AT(1),
+    // _Details: the step sits in one card; Back and Next at its two ends.
+    { t: 'card', title: 'The details', body: [
+      { t: 'text', text: 'I\'ve filled in what I already know. Fields marked * are needed.' },
+      { t: 'field', label: 'Customer name *', value: 'Patel Homes' },
+      { t: 'field', label: 'Customer address *', kind: 'area', value: '14 Elm Road, London' },
+      { t: 'field', label: 'What you will do *', kind: 'area', value: 'Weekly afternoon tea cakes for the show homes' },
+      { t: 'field', label: 'Price *', kind: 'money', value: '180' },
+      { t: 'field', label: 'Start date *', kind: 'date', value: 'January 1, 2027', placeholder: 'Pick a day' },
+      { t: 'field', label: 'Payment terms', kind: 'select', value: '14 days', placeholder: 'Choose one', open: 'popup:contractsPickTermsMenu' },
+      { t: 'text', muted: true, text: 'Clauses you can leave out' },
+      { t: 'text', text: 'Each one is on to start with. Switch one off to leave it out of the contract.' },
+      { t: 'rows', items: [
+        { title: 'Late payment interest', sub: 'It says: “Unpaid invoices carry interest at 8% above the Bank of England base rate.”', toggle: true, on: true },
+        { title: 'Ending early', sub: 'It says: “Either side can end this agreement with 30 days\' notice in writing.”', toggle: true, on: true }
+      ] },
+      { t: 'buttons', spread: true, items: [
+        { label: 'Back', style: 'secondary', open: 'replace:contractsUse' },
+        { label: 'Next: read it through', style: 'primary', open: 'replace:contractsUseRead' }
+      ] }
     ] }
   ].concat(SIGN_FULL)
 });
@@ -6931,11 +7039,12 @@ function readBody(edited, editing) {
   var here = edited ? 'contractsUseReadEdited' : 'contractsUseRead';
   var body = [
     { t: 'intro', text: 'For work you do for a customer: what you deliver, when, and what they pay.' },
-    STEPS,
+    STEPS_AT(2),
     { t: 'section', title: 'Read it through' }
   ];
   if (edited) body.push({ t: 'note', tone: 'warning', icon: 'info', text: 'You\'ve changed the template\'s wording. Worth a solicitor\'s eye before it\'s signed.' });
-  body.push({ t: 'text', text: 'Services agreement' });
+  // _Read: the paragraphs sit on one bordered paper (blocks/money.js docBox); the disclaimer stays outside it.
+  var paper = [];
   PARAS.forEach(function (words, i) {
     var mine = edited && i === 2;
     if (mine) words = MY_WORDS;
@@ -6945,16 +7054,18 @@ function readBody(edited, editing) {
         { label: 'Cancel', style: 'secondary', open: 'replace:' + here }
       ];
       if (mine) btns.push({ label: 'Use the template\'s words', style: 'quiet', open: 'replace:contractsUseRead' });
-      body.push({ t: 'field', label: 'This paragraph, in your own words', kind: 'area', value: words });
-      body.push({ t: 'buttons', items: btns });
+      paper.push({ t: 'field', label: 'This paragraph, in your own words', kind: 'area', value: words });
+      paper.push({ t: 'buttons', items: btns });
     } else {
-      body.push({ t: 'text', text: words });
-      body.push({ t: 'button', label: 'Edit this paragraph', icon: 'pencil', style: 'quiet',
+      paper.push({ t: 'text', text: words });
+      // CButton ghost, size sm.
+      paper.push({ t: 'button', label: 'Edit this paragraph', icon: 'pencil', style: 'ghost', size: 'sm',
         open: 'replace:' + (edited ? (i === 2 ? 'contractsUseReadEditedEdit' : 'contractsUseReadEdit' + (i + 1)) : 'contractsUseReadEdit' + (i + 1)) });
     }
   });
+  body.push({ t: 'docBox', title: 'Services agreement', body: paper });
   body.push(DISCLAIMER);
-  body.push({ t: 'buttons', items: [
+  body.push({ t: 'buttons', spread: true, items: [
     { label: 'Back', style: 'secondary', open: 'replace:contractsUseDetails' },
     { label: 'Save to Documents', icon: 'check', style: 'primary', open: 'replace:contractsSaved' }
   ] });
@@ -7002,26 +7113,34 @@ BB.screen('accountingXero', {
   actions: [ { icon: 'ellipsis', label: 'Xero', open: 'popup:accountingXeroMenuPopup' } ],
   body: [
     { t: 'intro', text: 'Invoices you send here appear in your Xero, and payments recorded in Xero mark them paid here.' },
+    // _PhoneHeader: Xero logo, the company, "Connected to Xero", the freshness line, and a round refresh button at the end.
     { t: 'rows', items: [
-      { icon: 'book-open', title: 'Bright Bakes Ltd', sub: 'Connected to Xero · Last updated 3 min ago', value: '', flip: { sub: 'Connected to Xero · Refreshing from Xero…' } }
+      { icon: 'book-open', logo: 'xero', title: 'Bright Bakes Ltd', sub: 'Connected to Xero\nLast updated 3 min ago', value: '', flip: { sub: 'Connected to Xero\nRefreshing from Xero…' },
+        tool: { icon: 'refresh-cw', label: 'Refresh', open: 'toast:Refreshing from Xero…' } }
     ] },
-    { t: 'card', icon: 'landmark', tone: 'brand', title: 'CASH IN BANK', value: '£8,240.00', text: '2 accounts', open: 'screen:accountingXeroBank' },
-    { t: 'tiles', cols: 3, items: [
-      { title: 'Owed to you', text: '£1,260.00 · 1 overdue', open: 'screen:accountingXeroInvoices' },
-      { title: 'Bills to pay', text: '£460.00 · 1 due this week', open: 'screen:accountingXeroBills' },
-      { title: 'Profit this month', text: '£1,140.00 · Month to date', open: 'screen:accountingXeroReports' }
+    // _PhoneTiles: the brand-solid cash hero, then three small tiles (Owed to you on an amber ground while anything is overdue).
+    { t: 'card', hero: true, title: 'CASH IN BANK', value: '£8,240.00', text: '2 accounts', open: 'screen:accountingXeroBank' },
+    { t: 'stats', cols: 3, items: [
+      { label: 'Owed to you', value: '£1,260.00', sub: '1 overdue', ground: 'warning', open: 'screen:accountingXeroInvoices' },
+      { label: 'Bills to pay', value: '£460.00', sub: '1 due this week', open: 'screen:accountingXeroBills' },
+      { label: 'Profit this month', value: '£1,140.00', sub: 'Month to date', open: 'screen:accountingXeroReports' }
     ] },
+    // _GoTo: one card, each door's icon on its own tint (brand, success, warning, info, danger).
     { t: 'rows', items: [
-      { icon: 'file-text', title: 'Invoices', badge: { label: '1 overdue', tone: 'warning' }, chevron: true, open: 'screen:accountingXeroInvoices' },
-      { icon: 'receipt', title: 'Bills', value: '1 due this week', chevron: true, open: 'screen:accountingXeroBills' },
-      { icon: 'landmark', title: 'Bank', value: '2 accounts', chevron: true, open: 'screen:accountingXeroBank' },
-      { icon: 'contact', title: 'Contacts', chevron: true, open: 'screen:accountingXeroContacts' },
-      { icon: 'chart-bar', title: 'Reports', chevron: true, open: 'screen:accountingXeroReports' }
+      { icon: 'file-text', tone: 'brand', title: 'Invoices', badge: { label: '1 overdue', tone: 'warning' }, chevron: true, open: 'screen:accountingXeroInvoices' },
+      { icon: 'receipt', tone: 'success', title: 'Bills', value: '1 due this week', chevron: true, open: 'screen:accountingXeroBills' },
+      { icon: 'landmark', tone: 'warning', title: 'Bank', value: '2 accounts', chevron: true, open: 'screen:accountingXeroBank' },
+      { icon: 'contact', tone: 'info', title: 'Contacts', chevron: true, open: 'screen:accountingXeroContacts' },
+      { icon: 'chart-bar', tone: 'danger', title: 'Reports', chevron: true, open: 'screen:accountingXeroReports' }
     ] },
     { t: 'section', title: 'Bank accounts' },
+    // _PhoneBankAccounts: name, the movement line and the balance on the row; the reconcile chip and a small
+    // "Reconcile" button sit on a second line under it (foot), indented to the words. The row itself is not a tap.
     { t: 'rows', items: [
-      { icon: 'landmark', title: 'Business Current Account', sub: 'In £3,960.00 · Out £2,410.50 this month', value: '£7,450.00', badge: { label: '3 not reconciled · £214.50', tone: 'warning' }, open: 'toast:Opens Xero in the browser' },
-      { icon: 'landmark', title: 'Business Savings', sub: 'No money in or out this month', value: '£790.00', badge: { label: 'All reconciled', tone: 'success' }, open: 'toast:Opens Xero in the browser' }
+      { icon: 'landmark', tone: 'brand', title: 'Business Current Account', sub: 'In £3,960.00 · Out £2,410.50 this month', value: '£7,450.00', chevron: false,
+        foot: { badge: { label: '3 not reconciled · £214.50', tone: 'warning' }, button: { label: 'Reconcile', icon: 'arrow-up-right', style: 'secondary', size: 'sm', open: 'toast:Opens Xero in the browser' } } },
+      { icon: 'landmark', tone: 'success', title: 'Business Savings', sub: 'No money in or out this month', value: '£790.00', chevron: false,
+        foot: { badge: { label: 'All reconciled', tone: 'success', icon: 'check' } } }
     ] },
     { t: 'text', muted: true, text: 'Matching bank lines happens in Xero, so this button opens the right Xero screen.' },
     { t: 'segmented', items: ['Money in and out', 'Profit or loss'], sel: 0, bodies: [
@@ -7033,12 +7152,13 @@ BB.screen('accountingXero', {
         { t: 'chart', kind: 'bars', labels: ['Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec'], values: [1820, 2240, 2610, 2950, 3380, 3960], caption: 'Income and expenses, by month · Income · Expenses' }
       ]
     ] },
-    { t: 'stats', items: [
+    // Profit or loss: three figures side by side in one card, hairlines between.
+    { t: 'stats', cols: 3, joined: true, items: [
       { label: 'This month', value: '£1,140.00' },
       { label: 'Last month', value: '£1,385.00' },
       { label: 'This year', value: '£11,920.00' }
     ] },
-    { t: 'section', title: 'Open in Xero' },
+    { t: 'text', muted: true, text: 'OPEN IN XERO' },
     { t: 'tiles', cols: 3, items: [
       { icon: 'check-check', title: 'Reconcile', open: 'toast:Opens Xero in the browser' },
       { icon: 'percent', title: 'VAT returns', open: 'toast:Opens Xero in the browser' },
@@ -7075,65 +7195,59 @@ BB.screen('accountingXeroInvoices', {
     { t: 'text', text: 'Every invoice in your Xero. Make a new one here, or open one to approve it, email it or record a payment.' },
     { t: 'text', text: 'Invoicing your customers from BossBuddy? Use Invoicing, and it goes to Xero by itself.' },
     { t: 'section', title: 'Invoices owed to you' },
-    { t: 'stats', items: [
+    // _PhoneLedger: one card, the tallies side by side with hairlines between; Overdue on a red ground while any are late.
+    { t: 'stats', cols: 3, joined: true, items: [
       { label: 'Draft', value: '1', sub: '£240.00' },
       { label: 'Awaiting payment', value: '2', sub: '£840.00' },
-      { label: 'Overdue', value: '1', sub: '£420.00', tone: 'danger' }
+      { label: 'Overdue', value: '1', sub: '£420.00', tone: 'danger', ground: 'danger' }
     ] },
-    { t: 'text', muted: true, text: 'How late the money is' },
-    { t: 'kv', items: [ ['Current', '£840.00'], ['1-30 days', '£420.00'], ['31-60 days', '£0.00'], ['61-90 days', '£0.00'], ['Over 90 days', '£0.00'] ] },
-    { t: 'rows', title: 'Most overdue customers', items: [
+    { t: 'text', muted: true, text: 'HOW LATE THE MONEY IS' },
+    { t: 'kv', aged: true, items: [ ['Current', '£840.00'], ['1-30 days', '£420.00'], ['31-60 days', '£0.00'], ['61-90 days', '£0.00'], ['Over 90 days', '£0.00'] ] },
+    { t: 'rows', title: 'MOST OVERDUE CUSTOMERS', items: [
       { avatar: 'PH', title: 'Patel Homes', sub: '9 days late', value: '£420.00' }
     ] },
     { t: 'chips', items: ['All 5', 'Draft 1', 'Awaiting approval 0', 'Awaiting payment 2', 'Overdue 1', 'Paid 1', 'Voided 0'], sel: 0, bodies: [
       [ // All
-        { t: 'search', placeholder: 'Search number, reference or name' },
-        { t: 'button', label: 'Dates', style: 'quiet', icon: 'calendar-days', open: 'sheet:accountingXeroDates' },
-        { t: 'card', icon: 'receipt', title: 'INV-0001', text: 'Patel Homes\n13 Nov 2026 · due 13 Dec 2026 · 9 days overdue', badge: { label: 'Overdue', tone: 'danger' },
-          rows: [ { title: 'Total', value: '£420.00' }, { title: 'Still due', value: '£420.00' } ], open: 'sheet:accountingXeroInvoice' },
-        { t: 'card', icon: 'receipt', title: 'INV-0005', text: 'Patel Homes\n20 Dec 2026 · due 19 Jan 2027', badge: { label: 'Draft', tone: 'neutral' },
-          rows: [ { title: 'Total', value: '£240.00' }, { title: 'Still due', value: '£240.00' } ], open: 'sheet:accountingXeroDraftInvoice' },
-        { t: 'card', icon: 'receipt', title: 'INV-0003', text: 'Oak & Co\n10 Dec 2026 · due 9 Jan 2027', badge: { label: 'Awaiting payment', tone: 'info' },
-          rows: [ { title: 'Total', value: '£660.00' }, { title: 'Still due', value: '£660.00' } ], open: 'sheet:accountingXeroInvoice' },
-        { t: 'card', icon: 'receipt', title: 'INV-0002', text: 'Green Leaf Cafe\n1 Dec 2026 · due 31 Dec 2026', badge: { label: 'Awaiting payment', tone: 'info' },
-          rows: [ { title: 'Total', value: '£180.00' }, { title: 'Still due', value: '£180.00' } ], open: 'sheet:accountingXeroInvoice' },
-        { t: 'card', icon: 'receipt', title: 'INV-0004', text: 'Green Leaf Cafe\n1 Nov 2026 · due 1 Dec 2026', badge: { label: 'Paid', tone: 'success' },
-          rows: [ { title: 'Total', value: '£180.00' }, { title: 'Still due', value: '£0.00' } ], open: 'sheet:accountingXeroInvoice' }
+        { t: 'search', placeholder: 'Search number, reference or name', tools: [ { icon: 'calendar-days', label: 'Dates', open: 'sheet:accountingXeroDates' } ] },
+        { t: 'card', icon: 'receipt', tone: 'neutral', title: 'INV-0001', text: 'Patel Homes\n13 Nov 2026 · due 13 Dec 2026 · 9 days overdue', badge: { label: 'Overdue', tone: 'danger' },
+          body: [ { t: 'stats', plain: true, items: [ { label: 'Total', value: '£420.00' }, { label: 'Still due', value: '£420.00' } ] } ], open: 'sheet:accountingXeroInvoice' },
+        { t: 'card', icon: 'receipt', tone: 'neutral', title: 'INV-0005', text: 'Patel Homes\n20 Dec 2026 · due 19 Jan 2027', badge: { label: 'Draft', tone: 'neutral' },
+          body: [ { t: 'stats', plain: true, items: [ { label: 'Total', value: '£240.00' }, { label: 'Still due', value: '£240.00' } ] } ], open: 'sheet:accountingXeroDraftInvoice' },
+        { t: 'card', icon: 'receipt', tone: 'neutral', title: 'INV-0003', text: 'Oak & Co\n10 Dec 2026 · due 9 Jan 2027', badge: { label: 'Awaiting payment', tone: 'info' },
+          body: [ { t: 'stats', plain: true, items: [ { label: 'Total', value: '£660.00' }, { label: 'Still due', value: '£660.00' } ] } ], open: 'sheet:accountingXeroInvoice' },
+        { t: 'card', icon: 'receipt', tone: 'neutral', title: 'INV-0002', text: 'Green Leaf Cafe\n1 Dec 2026 · due 31 Dec 2026', badge: { label: 'Awaiting payment', tone: 'info' },
+          body: [ { t: 'stats', plain: true, items: [ { label: 'Total', value: '£180.00' }, { label: 'Still due', value: '£180.00' } ] } ], open: 'sheet:accountingXeroInvoice' },
+        { t: 'card', icon: 'receipt', tone: 'neutral', title: 'INV-0004', text: 'Green Leaf Cafe\n1 Nov 2026 · due 1 Dec 2026', badge: { label: 'Paid', tone: 'success' },
+          body: [ { t: 'stats', plain: true, items: [ { label: 'Total', value: '£180.00' }, { label: 'Still due', value: '£0.00' } ] } ], open: 'sheet:accountingXeroInvoice' }
       ],
       [ // Draft
-        { t: 'search', placeholder: 'Search number, reference or name' },
-        { t: 'button', label: 'Dates', style: 'quiet', icon: 'calendar-days', open: 'sheet:accountingXeroDates' },
-        { t: 'card', icon: 'receipt', title: 'INV-0005', text: 'Patel Homes\n20 Dec 2026 · due 19 Jan 2027', badge: { label: 'Draft', tone: 'neutral' },
-          rows: [ { title: 'Total', value: '£240.00' }, { title: 'Still due', value: '£240.00' } ], open: 'sheet:accountingXeroDraftInvoice' }
+        { t: 'search', placeholder: 'Search number, reference or name', tools: [ { icon: 'calendar-days', label: 'Dates', open: 'sheet:accountingXeroDates' } ] },
+        { t: 'card', icon: 'receipt', tone: 'neutral', title: 'INV-0005', text: 'Patel Homes\n20 Dec 2026 · due 19 Jan 2027', badge: { label: 'Draft', tone: 'neutral' },
+          body: [ { t: 'stats', plain: true, items: [ { label: 'Total', value: '£240.00' }, { label: 'Still due', value: '£240.00' } ] } ], open: 'sheet:accountingXeroDraftInvoice' }
       ],
       [ // Awaiting approval
-        { t: 'search', placeholder: 'Search number, reference or name' },
-        { t: 'button', label: 'Dates', style: 'quiet', icon: 'calendar-days', open: 'sheet:accountingXeroDates' },
+        { t: 'search', placeholder: 'Search number, reference or name', tools: [ { icon: 'calendar-days', label: 'Dates', open: 'sheet:accountingXeroDates' } ] },
         { t: 'text', text: 'No awaiting approval invoices.' }
       ],
       [ // Awaiting payment
-        { t: 'search', placeholder: 'Search number, reference or name' },
-        { t: 'button', label: 'Dates', style: 'quiet', icon: 'calendar-days', open: 'sheet:accountingXeroDates' },
-        { t: 'card', icon: 'receipt', title: 'INV-0003', text: 'Oak & Co\n10 Dec 2026 · due 9 Jan 2027', badge: { label: 'Awaiting payment', tone: 'info' },
-          rows: [ { title: 'Total', value: '£660.00' }, { title: 'Still due', value: '£660.00' } ], open: 'sheet:accountingXeroInvoice' },
-        { t: 'card', icon: 'receipt', title: 'INV-0002', text: 'Green Leaf Cafe\n1 Dec 2026 · due 31 Dec 2026', badge: { label: 'Awaiting payment', tone: 'info' },
-          rows: [ { title: 'Total', value: '£180.00' }, { title: 'Still due', value: '£180.00' } ], open: 'sheet:accountingXeroInvoice' }
+        { t: 'search', placeholder: 'Search number, reference or name', tools: [ { icon: 'calendar-days', label: 'Dates', open: 'sheet:accountingXeroDates' } ] },
+        { t: 'card', icon: 'receipt', tone: 'neutral', title: 'INV-0003', text: 'Oak & Co\n10 Dec 2026 · due 9 Jan 2027', badge: { label: 'Awaiting payment', tone: 'info' },
+          body: [ { t: 'stats', plain: true, items: [ { label: 'Total', value: '£660.00' }, { label: 'Still due', value: '£660.00' } ] } ], open: 'sheet:accountingXeroInvoice' },
+        { t: 'card', icon: 'receipt', tone: 'neutral', title: 'INV-0002', text: 'Green Leaf Cafe\n1 Dec 2026 · due 31 Dec 2026', badge: { label: 'Awaiting payment', tone: 'info' },
+          body: [ { t: 'stats', plain: true, items: [ { label: 'Total', value: '£180.00' }, { label: 'Still due', value: '£180.00' } ] } ], open: 'sheet:accountingXeroInvoice' }
       ],
       [ // Overdue
-        { t: 'search', placeholder: 'Search number, reference or name' },
-        { t: 'button', label: 'Dates', style: 'quiet', icon: 'calendar-days', open: 'sheet:accountingXeroDates' },
-        { t: 'card', icon: 'receipt', title: 'INV-0001', text: 'Patel Homes\n13 Nov 2026 · due 13 Dec 2026 · 9 days overdue', badge: { label: 'Overdue', tone: 'danger' },
-          rows: [ { title: 'Total', value: '£420.00' }, { title: 'Still due', value: '£420.00' } ], open: 'sheet:accountingXeroInvoice' }
+        { t: 'search', placeholder: 'Search number, reference or name', tools: [ { icon: 'calendar-days', label: 'Dates', open: 'sheet:accountingXeroDates' } ] },
+        { t: 'card', icon: 'receipt', tone: 'neutral', title: 'INV-0001', text: 'Patel Homes\n13 Nov 2026 · due 13 Dec 2026 · 9 days overdue', badge: { label: 'Overdue', tone: 'danger' },
+          body: [ { t: 'stats', plain: true, items: [ { label: 'Total', value: '£420.00' }, { label: 'Still due', value: '£420.00' } ] } ], open: 'sheet:accountingXeroInvoice' }
       ],
       [ // Paid
-        { t: 'search', placeholder: 'Search number, reference or name' },
-        { t: 'button', label: 'Dates', style: 'quiet', icon: 'calendar-days', open: 'sheet:accountingXeroDates' },
-        { t: 'card', icon: 'receipt', title: 'INV-0004', text: 'Green Leaf Cafe\n1 Nov 2026 · due 1 Dec 2026', badge: { label: 'Paid', tone: 'success' },
-          rows: [ { title: 'Total', value: '£180.00' }, { title: 'Still due', value: '£0.00' } ], open: 'sheet:accountingXeroInvoice' }
+        { t: 'search', placeholder: 'Search number, reference or name', tools: [ { icon: 'calendar-days', label: 'Dates', open: 'sheet:accountingXeroDates' } ] },
+        { t: 'card', icon: 'receipt', tone: 'neutral', title: 'INV-0004', text: 'Green Leaf Cafe\n1 Nov 2026 · due 1 Dec 2026', badge: { label: 'Paid', tone: 'success' },
+          body: [ { t: 'stats', plain: true, items: [ { label: 'Total', value: '£180.00' }, { label: 'Still due', value: '£0.00' } ] } ], open: 'sheet:accountingXeroInvoice' }
       ],
       [ // Voided
-        { t: 'search', placeholder: 'Search number, reference or name' },
-        { t: 'button', label: 'Dates', style: 'quiet', icon: 'calendar-days', open: 'sheet:accountingXeroDates' },
+        { t: 'search', placeholder: 'Search number, reference or name', tools: [ { icon: 'calendar-days', label: 'Dates', open: 'sheet:accountingXeroDates' } ] },
         { t: 'text', text: 'No voided invoices.' }
       ]
     ] }
@@ -7146,63 +7260,55 @@ BB.screen('accountingXeroBills', {
   body: [
     { t: 'text', text: 'Every bill in your Xero. Add a new one here, or open one to approve it or record a payment.' },
     { t: 'section', title: 'Bills to pay' },
-    { t: 'stats', items: [
+    { t: 'stats', cols: 4, joined: true, items: [
       { label: 'Draft', value: '0', sub: '£0.00' },
       { label: 'Awaiting payment', value: '2', sub: '£460.00' },
       { label: 'Due this week', value: '1', sub: '£310.00', tone: 'warning' },
       { label: 'Overdue', value: '0', sub: '£0.00' }
     ] },
-    { t: 'text', muted: true, text: 'How late the money is' },
-    { t: 'kv', items: [ ['Current', '£460.00'], ['1-30 days', '£0.00'], ['31-60 days', '£0.00'], ['61-90 days', '£0.00'], ['Over 90 days', '£0.00'] ] },
+    { t: 'text', muted: true, text: 'HOW LATE THE MONEY IS' },
+    { t: 'kv', aged: true, items: [ ['Current', '£460.00'], ['1-30 days', '£0.00'], ['31-60 days', '£0.00'], ['61-90 days', '£0.00'], ['Over 90 days', '£0.00'] ] },
     { t: 'chips', items: ['All 3', 'Draft 0', 'Awaiting approval 1', 'Awaiting payment 1', 'Overdue 0', 'Paid 1', 'Voided 0', 'Due this week'], sel: 0, bodies: [
       [ // All
-        { t: 'search', placeholder: 'Search number, reference or name' },
-        { t: 'button', label: 'Dates', style: 'quiet', icon: 'calendar-days', open: 'sheet:accountingXeroDates' },
-        { t: 'card', icon: 'receipt', title: 'FD-2291', text: 'Flour Direct Ltd\n10 Dec 2026 · due 24 Dec 2026', badge: { label: 'Awaiting payment', tone: 'info' },
-          rows: [ { title: 'Total', value: '£310.00' }, { title: 'Still due', value: '£310.00' } ], open: 'sheet:accountingXeroBill' },
-        { t: 'card', icon: 'receipt', title: 'No number', text: 'Oven Care Services\n18 Dec 2026 · due 17 Jan 2027', badge: { label: 'Awaiting approval', tone: 'info' },
-          rows: [ { title: 'Total', value: '£150.00' }, { title: 'Still due', value: '£150.00' } ], open: 'sheet:accountingXeroBillToApprove' },
-        { t: 'card', icon: 'receipt', title: 'BT-88120', text: 'BT Business\n1 Dec 2026 · due 15 Dec 2026', badge: { label: 'Paid', tone: 'success' },
-          rows: [ { title: 'Total', value: '£45.00' }, { title: 'Still due', value: '£0.00' } ], open: 'sheet:accountingXeroBill' }
+        { t: 'search', placeholder: 'Search number, reference or name', tools: [ { icon: 'calendar-days', label: 'Dates', open: 'sheet:accountingXeroDates' } ] },
+        { t: 'card', icon: 'receipt', tone: 'neutral', title: 'FD-2291', text: 'Flour Direct Ltd\n10 Dec 2026 · due 24 Dec 2026', badge: { label: 'Awaiting payment', tone: 'info' },
+          body: [ { t: 'stats', plain: true, items: [ { label: 'Total', value: '£310.00' }, { label: 'Still due', value: '£310.00' } ] } ], open: 'sheet:accountingXeroBill' },
+        { t: 'card', icon: 'receipt', tone: 'neutral', title: 'No number', text: 'Oven Care Services\n18 Dec 2026 · due 17 Jan 2027', badge: { label: 'Awaiting approval', tone: 'info' },
+          body: [ { t: 'stats', plain: true, items: [ { label: 'Total', value: '£150.00' }, { label: 'Still due', value: '£150.00' } ] } ], open: 'sheet:accountingXeroBillToApprove' },
+        { t: 'card', icon: 'receipt', tone: 'neutral', title: 'BT-88120', text: 'BT Business\n1 Dec 2026 · due 15 Dec 2026', badge: { label: 'Paid', tone: 'success' },
+          body: [ { t: 'stats', plain: true, items: [ { label: 'Total', value: '£45.00' }, { label: 'Still due', value: '£0.00' } ] } ], open: 'sheet:accountingXeroBill' }
       ],
       [ // Draft
-        { t: 'search', placeholder: 'Search number, reference or name' },
-        { t: 'button', label: 'Dates', style: 'quiet', icon: 'calendar-days', open: 'sheet:accountingXeroDates' },
+        { t: 'search', placeholder: 'Search number, reference or name', tools: [ { icon: 'calendar-days', label: 'Dates', open: 'sheet:accountingXeroDates' } ] },
         { t: 'text', text: 'No draft bills.' }
       ],
       [ // Awaiting approval
-        { t: 'search', placeholder: 'Search number, reference or name' },
-        { t: 'button', label: 'Dates', style: 'quiet', icon: 'calendar-days', open: 'sheet:accountingXeroDates' },
-        { t: 'card', icon: 'receipt', title: 'No number', text: 'Oven Care Services\n18 Dec 2026 · due 17 Jan 2027', badge: { label: 'Awaiting approval', tone: 'info' },
-          rows: [ { title: 'Total', value: '£150.00' }, { title: 'Still due', value: '£150.00' } ], open: 'sheet:accountingXeroBillToApprove' }
+        { t: 'search', placeholder: 'Search number, reference or name', tools: [ { icon: 'calendar-days', label: 'Dates', open: 'sheet:accountingXeroDates' } ] },
+        { t: 'card', icon: 'receipt', tone: 'neutral', title: 'No number', text: 'Oven Care Services\n18 Dec 2026 · due 17 Jan 2027', badge: { label: 'Awaiting approval', tone: 'info' },
+          body: [ { t: 'stats', plain: true, items: [ { label: 'Total', value: '£150.00' }, { label: 'Still due', value: '£150.00' } ] } ], open: 'sheet:accountingXeroBillToApprove' }
       ],
       [ // Awaiting payment
-        { t: 'search', placeholder: 'Search number, reference or name' },
-        { t: 'button', label: 'Dates', style: 'quiet', icon: 'calendar-days', open: 'sheet:accountingXeroDates' },
-        { t: 'card', icon: 'receipt', title: 'FD-2291', text: 'Flour Direct Ltd\n10 Dec 2026 · due 24 Dec 2026', badge: { label: 'Awaiting payment', tone: 'info' },
-          rows: [ { title: 'Total', value: '£310.00' }, { title: 'Still due', value: '£310.00' } ], open: 'sheet:accountingXeroBill' }
+        { t: 'search', placeholder: 'Search number, reference or name', tools: [ { icon: 'calendar-days', label: 'Dates', open: 'sheet:accountingXeroDates' } ] },
+        { t: 'card', icon: 'receipt', tone: 'neutral', title: 'FD-2291', text: 'Flour Direct Ltd\n10 Dec 2026 · due 24 Dec 2026', badge: { label: 'Awaiting payment', tone: 'info' },
+          body: [ { t: 'stats', plain: true, items: [ { label: 'Total', value: '£310.00' }, { label: 'Still due', value: '£310.00' } ] } ], open: 'sheet:accountingXeroBill' }
       ],
       [ // Overdue
-        { t: 'search', placeholder: 'Search number, reference or name' },
-        { t: 'button', label: 'Dates', style: 'quiet', icon: 'calendar-days', open: 'sheet:accountingXeroDates' },
+        { t: 'search', placeholder: 'Search number, reference or name', tools: [ { icon: 'calendar-days', label: 'Dates', open: 'sheet:accountingXeroDates' } ] },
         { t: 'text', text: 'No overdue bills.' }
       ],
       [ // Paid
-        { t: 'search', placeholder: 'Search number, reference or name' },
-        { t: 'button', label: 'Dates', style: 'quiet', icon: 'calendar-days', open: 'sheet:accountingXeroDates' },
-        { t: 'card', icon: 'receipt', title: 'BT-88120', text: 'BT Business\n1 Dec 2026 · due 15 Dec 2026', badge: { label: 'Paid', tone: 'success' },
-          rows: [ { title: 'Total', value: '£45.00' }, { title: 'Still due', value: '£0.00' } ], open: 'sheet:accountingXeroBill' }
+        { t: 'search', placeholder: 'Search number, reference or name', tools: [ { icon: 'calendar-days', label: 'Dates', open: 'sheet:accountingXeroDates' } ] },
+        { t: 'card', icon: 'receipt', tone: 'neutral', title: 'BT-88120', text: 'BT Business\n1 Dec 2026 · due 15 Dec 2026', badge: { label: 'Paid', tone: 'success' },
+          body: [ { t: 'stats', plain: true, items: [ { label: 'Total', value: '£45.00' }, { label: 'Still due', value: '£0.00' } ] } ], open: 'sheet:accountingXeroBill' }
       ],
       [ // Voided
-        { t: 'search', placeholder: 'Search number, reference or name' },
-        { t: 'button', label: 'Dates', style: 'quiet', icon: 'calendar-days', open: 'sheet:accountingXeroDates' },
+        { t: 'search', placeholder: 'Search number, reference or name', tools: [ { icon: 'calendar-days', label: 'Dates', open: 'sheet:accountingXeroDates' } ] },
         { t: 'text', text: 'No voided bills.' }
       ],
       [ // Due this week
-        { t: 'search', placeholder: 'Search number, reference or name' },
-        { t: 'button', label: 'Dates', style: 'quiet', icon: 'calendar-days', open: 'sheet:accountingXeroDates' },
-        { t: 'card', icon: 'receipt', title: 'FD-2291', text: 'Flour Direct Ltd\n10 Dec 2026 · due 24 Dec 2026', badge: { label: 'Awaiting payment', tone: 'info' },
-          rows: [ { title: 'Total', value: '£310.00' }, { title: 'Still due', value: '£310.00' } ], open: 'sheet:accountingXeroBill' }
+        { t: 'search', placeholder: 'Search number, reference or name', tools: [ { icon: 'calendar-days', label: 'Dates', open: 'sheet:accountingXeroDates' } ] },
+        { t: 'card', icon: 'receipt', tone: 'neutral', title: 'FD-2291', text: 'Flour Direct Ltd\n10 Dec 2026 · due 24 Dec 2026', badge: { label: 'Awaiting payment', tone: 'info' },
+          body: [ { t: 'stats', plain: true, items: [ { label: 'Total', value: '£310.00' }, { label: 'Still due', value: '£310.00' } ] } ], open: 'sheet:accountingXeroBill' }
       ]
     ] }
   ]
@@ -7221,27 +7327,27 @@ BB.sheet('accountingXeroInvoice', {
   title: 'INV-0001 · Patel Homes',
   full: true,
   body: [
-    { t: 'text', text: 'Overdue · Dated 13 Nov 2026, due 13 Dec 2026 · 9 days overdue' },
+    { t: 'text', badge: { label: 'Overdue', tone: 'danger' }, text: 'Dated 13 Nov 2026, due 13 Dec 2026 · 9 days overdue' },
     { t: 'buttons', items: [
       { label: 'Email to customer', style: 'primary', open: 'screen:accountingXeroEmail' },
       { label: 'More actions', style: 'quiet', icon: 'ellipsis', open: 'popup:accountingXeroInvoiceActions' }
     ] },
-    { t: 'stats', items: [
+    { t: 'stats', cols: 3, sunken: true, items: [
       { label: 'Total', value: '£420.00' },
       { label: 'Paid', value: '£0.00' },
       { label: 'Still due', value: '£420.00' }
     ] },
-    { t: 'section', title: 'What it is for' },
-    { t: 'rows', items: [ { icon: 'receipt', title: 'Afternoon tea cakes, monthly', sub: '2 at £175.00', value: '£350.00' } ] },
-    { t: 'kv', items: [ ['Subtotal', '£350.00'], ['VAT', '£70.00'], ['Total', '£420.00'] ] },
-    { t: 'section', title: 'Payments' },
+    { t: 'section', icon: 'receipt', title: 'What it is for' },
+    { t: 'rows', items: [ { title: 'Afternoon tea cakes, monthly', sub: '2 at £175.00', value: '£350.00' } ] },
+    { t: 'kv', plain: true, items: [ ['Subtotal', '£350.00'], ['VAT', '£70.00'], ['Total', '£420.00'] ] },
+    { t: 'section', icon: 'banknote', title: 'Payments' },
     { t: 'text', text: 'No payments yet.' },
-    { t: 'section', title: 'History' },
+    { t: 'section', icon: 'history', title: 'History' },
     { t: 'rows', items: [
-      { icon: 'history', title: 'Sent to Patel Homes', sub: '13 Nov 2026, 10:12 · Rajesh Kumar' },
-      { icon: 'history', title: 'Approved', sub: '13 Nov 2026, 10:10 · Rajesh Kumar' }
+      { title: 'Sent to Patel Homes', sub: '13 Nov 2026, 10:12 · Rajesh Kumar' },
+      { title: 'Approved', sub: '13 Nov 2026, 10:10 · Rajesh Kumar' }
     ] },
-    { t: 'section', title: 'Attachments' },
+    { t: 'section', icon: 'paperclip', title: 'Attachments' },
     { t: 'text', text: 'Nothing attached.' }
   ]
 });
@@ -7279,24 +7385,24 @@ BB.sheet('accountingXeroDraftInvoice', {
   title: 'INV-0005 · Patel Homes',
   full: true,
   body: [
-    { t: 'text', text: 'Draft · Dated 20 Dec 2026, due 19 Jan 2027' },
+    { t: 'text', badge: { label: 'Draft', tone: 'neutral' }, text: 'Dated 20 Dec 2026, due 19 Jan 2027' },
     { t: 'buttons', items: [
       { label: 'Approve', style: 'primary', open: 'screen:accountingXeroApprove' },
       { label: 'More actions', style: 'quiet', icon: 'ellipsis', open: 'popup:accountingXeroDraftActions' }
     ] },
-    { t: 'stats', items: [
+    { t: 'stats', cols: 3, sunken: true, items: [
       { label: 'Total', value: '£240.00' },
       { label: 'Paid', value: '£0.00' },
       { label: 'Still due', value: '£240.00' }
     ] },
-    { t: 'section', title: 'What it is for' },
-    { t: 'rows', items: [ { icon: 'receipt', title: 'Birthday cake, 3 tier', sub: '1 at £200.00', value: '£200.00' } ] },
-    { t: 'kv', items: [ ['Subtotal', '£200.00'], ['VAT', '£40.00'], ['Total', '£240.00'] ] },
-    { t: 'section', title: 'Payments' },
+    { t: 'section', icon: 'receipt', title: 'What it is for' },
+    { t: 'rows', items: [ { title: 'Birthday cake, 3 tier', sub: '1 at £200.00', value: '£200.00' } ] },
+    { t: 'kv', plain: true, items: [ ['Subtotal', '£200.00'], ['VAT', '£40.00'], ['Total', '£240.00'] ] },
+    { t: 'section', icon: 'banknote', title: 'Payments' },
     { t: 'text', text: 'No payments yet.' },
-    { t: 'section', title: 'History' },
+    { t: 'section', icon: 'history', title: 'History' },
     { t: 'text', text: 'Nothing noted yet.' },
-    { t: 'section', title: 'Attachments' },
+    { t: 'section', icon: 'paperclip', title: 'Attachments' },
     { t: 'text', text: 'Nothing attached.' }
   ]
 });
@@ -7327,25 +7433,25 @@ BB.sheet('accountingXeroBill', {
   title: 'FD-2291 · Flour Direct Ltd',
   full: true,
   body: [
-    { t: 'text', text: 'Awaiting payment · Dated 10 Dec 2026, due 24 Dec 2026' },
+    { t: 'text', badge: { label: 'Awaiting payment', tone: 'info' }, text: 'Dated 10 Dec 2026, due 24 Dec 2026' },
     { t: 'buttons', items: [
       { label: 'Record payment', style: 'primary', open: 'screen:accountingXeroRecordBillPayment' },
       { label: 'More actions', style: 'quiet', icon: 'ellipsis', open: 'popup:accountingXeroBillActions' }
     ] },
-    { t: 'stats', items: [
+    { t: 'stats', cols: 3, sunken: true, items: [
       { label: 'Total', value: '£310.00' },
       { label: 'Paid', value: '£0.00' },
       { label: 'Still due', value: '£310.00' }
     ] },
-    { t: 'section', title: 'What it is for' },
-    { t: 'rows', items: [ { icon: 'receipt', title: 'Plain flour, 25 kg sacks', sub: '10 at £25.83', value: '£258.33' } ] },
-    { t: 'kv', items: [ ['Subtotal', '£258.33'], ['VAT', '£51.67'], ['Total', '£310.00'] ] },
-    { t: 'section', title: 'Payments' },
+    { t: 'section', icon: 'receipt', title: 'What it is for' },
+    { t: 'rows', items: [ { title: 'Plain flour, 25 kg sacks', sub: '10 at £25.83', value: '£258.33' } ] },
+    { t: 'kv', plain: true, items: [ ['Subtotal', '£258.33'], ['VAT', '£51.67'], ['Total', '£310.00'] ] },
+    { t: 'section', icon: 'banknote', title: 'Payments' },
     { t: 'text', text: 'No payments yet.' },
-    { t: 'section', title: 'History' },
+    { t: 'section', icon: 'history', title: 'History' },
     { t: 'text', text: 'Nothing noted yet.' },
-    { t: 'section', title: 'Attachments' },
-    { t: 'rows', items: [ { icon: 'paperclip', title: 'flour-direct-invoice.pdf' } ] }
+    { t: 'section', icon: 'paperclip', title: 'Attachments' },
+    { t: 'rows', items: [ { title: 'flour-direct-invoice.pdf' } ] }
   ]
 });
 
@@ -7373,24 +7479,24 @@ BB.sheet('accountingXeroBillToApprove', {
   title: 'Oven Care Services',
   full: true,
   body: [
-    { t: 'text', text: 'Awaiting approval · Dated 18 Dec 2026, due 17 Jan 2027' },
+    { t: 'text', badge: { label: 'Awaiting approval', tone: 'info' }, text: 'Dated 18 Dec 2026, due 17 Jan 2027' },
     { t: 'buttons', items: [
       { label: 'Approve', style: 'primary', open: 'screen:accountingXeroApproveBill' },
       { label: 'More actions', style: 'quiet', icon: 'ellipsis', open: 'popup:accountingXeroBillToApproveActions' }
     ] },
-    { t: 'stats', items: [
+    { t: 'stats', cols: 3, sunken: true, items: [
       { label: 'Total', value: '£150.00' },
       { label: 'Paid', value: '£0.00' },
       { label: 'Still due', value: '£150.00' }
     ] },
-    { t: 'section', title: 'What it is for' },
-    { t: 'rows', items: [ { icon: 'receipt', title: 'Oven service, December', sub: '1 at £125.00', value: '£125.00' } ] },
-    { t: 'kv', items: [ ['Subtotal', '£125.00'], ['VAT', '£25.00'], ['Total', '£150.00'] ] },
-    { t: 'section', title: 'Payments' },
+    { t: 'section', icon: 'receipt', title: 'What it is for' },
+    { t: 'rows', items: [ { title: 'Oven service, December', sub: '1 at £125.00', value: '£125.00' } ] },
+    { t: 'kv', plain: true, items: [ ['Subtotal', '£125.00'], ['VAT', '£25.00'], ['Total', '£150.00'] ] },
+    { t: 'section', icon: 'banknote', title: 'Payments' },
     { t: 'text', text: 'No payments yet.' },
-    { t: 'section', title: 'History' },
+    { t: 'section', icon: 'history', title: 'History' },
     { t: 'text', text: 'Nothing noted yet.' },
-    { t: 'section', title: 'Attachments' },
+    { t: 'section', icon: 'paperclip', title: 'Attachments' },
     { t: 'text', text: 'Nothing attached.' }
   ]
 });
@@ -7406,51 +7512,47 @@ BB.popup('accountingXeroBillToApproveActions', { items: [
 
 BB.screen('accountingXeroApprove', {
   title: 'Approve',
+  large: true,
   body: [
-    { t: 'note', tone: 'info', text: 'Approve INV-0005? It becomes final in your Xero, waiting for payment.' },
-    { t: 'text', text: '£240.00 for Patel Homes. Xero gives it a number if it has none yet.' }
-  ],
-  footer: [
-    { label: 'Not yet', style: 'quiet', open: 'back' },
-    { label: 'Approve it', style: 'primary', open: 'replace:accountingXeroApproveDone' }
+    { t: 'text', ask: true, text: 'Approve INV-0005? It becomes final in your Xero, waiting for payment.' },
+    { t: 'text', text: '£240.00 for Patel Homes. Xero gives it a number if it has none yet.' },
+    // XeroButtons: inline at the end of the form, right-aligned (not a pinned footer).
+    { t: 'buttons', align: 'end', items: [ { label: 'Not yet', style: 'ghost', open: 'back' }, { label: 'Approve it', style: 'primary', open: 'replace:accountingXeroApproveDone' } ] }
   ]
 });
 
 BB.screen('accountingXeroApproveBill', {
   title: 'Approve',
+  large: true,
   body: [
-    { t: 'note', tone: 'info', text: 'Approve this bill? It becomes final in your Xero, ready to pay.' },
-    { t: 'text', text: '£150.00 for Oven Care Services. Xero gives it a number if it has none yet.' }
-  ],
-  footer: [
-    { label: 'Not yet', style: 'quiet', open: 'back' },
-    { label: 'Approve it', style: 'primary', open: 'replace:accountingXeroApproveBillDone' }
+    { t: 'text', ask: true, text: 'Approve this bill? It becomes final in your Xero, ready to pay.' },
+    { t: 'text', text: '£150.00 for Oven Care Services. Xero gives it a number if it has none yet.' },
+    // XeroButtons: inline at the end of the form, right-aligned (not a pinned footer).
+    { t: 'buttons', align: 'end', items: [ { label: 'Not yet', style: 'ghost', open: 'back' }, { label: 'Approve it', style: 'primary', open: 'replace:accountingXeroApproveBillDone' } ] }
   ]
 });
 
 BB.screen('accountingXeroEmail', {
   title: 'Email to customer',
+  large: true,
   body: [
-    { t: 'note', tone: 'info', text: 'Email INV-0001 to accounts@patelhomes.co.uk from your Xero?' }
-  ],
-  footer: [
-    { label: 'Cancel', style: 'quiet', open: 'back' },
-    { label: 'Send it', style: 'primary', open: 'replace:accountingXeroEmailDone' }
+    { t: 'text', ask: true, text: 'Email INV-0001 to accounts@patelhomes.co.uk from your Xero?' },
+    // XeroButtons: inline at the end of the form, right-aligned (not a pinned footer).
+    { t: 'buttons', align: 'end', items: [ { label: 'Cancel', style: 'ghost', open: 'back' }, { label: 'Send it', style: 'primary', open: 'replace:accountingXeroEmailDone' } ] }
   ]
 });
 
 BB.screen('accountingXeroRecordPayment', {
   title: 'Record payment',
+  large: true,
   body: [
     { t: 'text', text: '£420.00 is still due on INV-0001.' },
     { t: 'field', label: 'Amount paid', kind: 'money', value: '420.00' },
     { t: 'field', label: 'Date paid', kind: 'date', value: '22 Dec 2026' },
     { t: 'field', label: 'Paid into', kind: 'select', value: 'Business Current Account', placeholder: 'Choose a bank account', open: 'popup:accountingXeroPickBank' },
-    { t: 'field', label: 'Reference (if you have one)', placeholder: 'Like the bank\'s reference' }
-  ],
-  footer: [
-    { label: 'Cancel', style: 'quiet', open: 'back' },
-    { label: 'Check the payment', style: 'primary', open: 'replace:accountingXeroRecordPaymentCheck' }
+    { t: 'field', label: 'Reference (if you have one)', placeholder: 'Like the bank\'s reference' },
+    // XeroButtons: inline at the end of the form, right-aligned (not a pinned footer).
+    { t: 'buttons', align: 'end', items: [ { label: 'Cancel', style: 'ghost', open: 'back' }, { label: 'Check the payment', style: 'primary', open: 'replace:accountingXeroRecordPaymentCheck' } ] }
   ]
 });
 
@@ -7463,114 +7565,106 @@ BB.popup('accountingXeroPickBank', { items: [
 
 BB.screen('accountingXeroRecordPaymentCheck', {
   title: 'Record payment',
+  large: true,
   body: [
-    { t: 'note', tone: 'info', text: 'Record £420.00 paid into Business Current Account on 22 Dec 2026 against INV-0001? This notes it in Xero; it does not move any money.' }
-  ],
-  footer: [
-    { label: 'Back', style: 'quiet', open: 'replace:accountingXeroRecordPayment' },
-    { label: 'Record payment', style: 'primary', open: 'replace:accountingXeroRecordPaymentDone' }
+    { t: 'text', ask: true, text: 'Record £420.00 paid into Business Current Account on 22 Dec 2026 against INV-0001? This notes it in Xero; it does not move any money.' },
+    // XeroButtons: inline at the end of the form, right-aligned (not a pinned footer).
+    { t: 'buttons', align: 'end', items: [ { label: 'Back', style: 'ghost', open: 'replace:accountingXeroRecordPayment' }, { label: 'Record payment', style: 'primary', open: 'replace:accountingXeroRecordPaymentDone' } ] }
   ]
 });
 
 BB.screen('accountingXeroRecordBillPayment', {
   title: 'Record payment',
+  large: true,
   body: [
     { t: 'text', text: '£310.00 is still due on FD-2291.' },
     { t: 'field', label: 'Amount paid', kind: 'money', value: '310.00' },
     { t: 'field', label: 'Date paid', kind: 'date', value: '22 Dec 2026' },
     { t: 'field', label: 'Paid from', kind: 'select', value: 'Business Current Account', placeholder: 'Choose a bank account', open: 'popup:accountingXeroPickBank' },
-    { t: 'field', label: 'Reference (if you have one)', placeholder: 'Like the bank\'s reference' }
-  ],
-  footer: [
-    { label: 'Cancel', style: 'quiet', open: 'back' },
-    { label: 'Check the payment', style: 'primary', open: 'replace:accountingXeroRecordBillPaymentCheck' }
+    { t: 'field', label: 'Reference (if you have one)', placeholder: 'Like the bank\'s reference' },
+    // XeroButtons: inline at the end of the form, right-aligned (not a pinned footer).
+    { t: 'buttons', align: 'end', items: [ { label: 'Cancel', style: 'ghost', open: 'back' }, { label: 'Check the payment', style: 'primary', open: 'replace:accountingXeroRecordBillPaymentCheck' } ] }
   ]
 });
 
 BB.screen('accountingXeroRecordBillPaymentCheck', {
   title: 'Record payment',
+  large: true,
   body: [
-    { t: 'note', tone: 'info', text: 'Record £310.00 paid from Business Current Account on 22 Dec 2026 against FD-2291? This notes it in Xero; it does not move any money.' }
-  ],
-  footer: [
-    { label: 'Back', style: 'quiet', open: 'replace:accountingXeroRecordBillPayment' },
-    { label: 'Record payment', style: 'primary', open: 'replace:accountingXeroRecordBillPaymentDone' }
+    { t: 'text', ask: true, text: 'Record £310.00 paid from Business Current Account on 22 Dec 2026 against FD-2291? This notes it in Xero; it does not move any money.' },
+    // XeroButtons: inline at the end of the form, right-aligned (not a pinned footer).
+    { t: 'buttons', align: 'end', items: [ { label: 'Back', style: 'ghost', open: 'replace:accountingXeroRecordBillPayment' }, { label: 'Record payment', style: 'primary', open: 'replace:accountingXeroRecordBillPaymentDone' } ] }
   ]
 });
 
 BB.screen('accountingXeroVoid', {
   title: 'Void',
+  large: true,
   body: [
-    { t: 'note', tone: 'warning', text: 'Void INV-0001? It stays in Xero, marked void, so your numbering has no gaps.' },
-    { t: 'field', label: 'Why', kind: 'area', hint: 'A few words is plenty. It\'s added to its history in Xero.' }
-  ],
-  footer: [
-    { label: 'Keep it', style: 'quiet', open: 'back' },
-    { label: 'Void it', style: 'danger', open: 'replace:accountingXeroVoidDone' }
+    { t: 'text', ask: true, text: 'Void INV-0001? It stays in Xero, marked void, so your numbering has no gaps.' },
+    { t: 'field', label: 'Why', kind: 'area', hint: 'A few words is plenty. It\'s added to its history in Xero.' },
+    // XeroButtons: inline at the end of the form, right-aligned (not a pinned footer).
+    { t: 'buttons', align: 'end', items: [ { label: 'Keep it', style: 'ghost', open: 'back' }, { label: 'Void it', style: 'danger', open: 'replace:accountingXeroVoidDone' } ] }
   ]
 });
 
 BB.screen('accountingXeroVoidBill', {
   title: 'Void',
+  large: true,
   body: [
-    { t: 'note', tone: 'warning', text: 'Void FD-2291? It stays in Xero, marked void, so your numbering has no gaps.' },
-    { t: 'field', label: 'Why', kind: 'area', hint: 'A few words is plenty. It\'s added to its history in Xero.' }
-  ],
-  footer: [
-    { label: 'Keep it', style: 'quiet', open: 'back' },
-    { label: 'Void it', style: 'danger', open: 'replace:accountingXeroVoidBillDone' }
+    { t: 'text', ask: true, text: 'Void FD-2291? It stays in Xero, marked void, so your numbering has no gaps.' },
+    { t: 'field', label: 'Why', kind: 'area', hint: 'A few words is plenty. It\'s added to its history in Xero.' },
+    // XeroButtons: inline at the end of the form, right-aligned (not a pinned footer).
+    { t: 'buttons', align: 'end', items: [ { label: 'Keep it', style: 'ghost', open: 'back' }, { label: 'Void it', style: 'danger', open: 'replace:accountingXeroVoidBillDone' } ] }
   ]
 });
 
 BB.screen('accountingXeroDeleteDraft', {
   title: 'Delete draft',
+  large: true,
   body: [
-    { t: 'note', tone: 'warning', text: 'Delete draft INV-0005 from your Xero?' },
-    { t: 'field', label: 'Why', kind: 'area', hint: 'A few words is plenty. It\'s added to its history in Xero before it goes.' }
-  ],
-  footer: [
-    { label: 'Keep it', style: 'quiet', open: 'back' },
-    { label: 'Delete it', style: 'danger', open: 'replace:accountingXeroDeleteDraftDone' }
+    { t: 'text', ask: true, text: 'Delete draft INV-0005 from your Xero?' },
+    { t: 'field', label: 'Why', kind: 'area', hint: 'A few words is plenty. It\'s added to its history in Xero before it goes.' },
+    // XeroButtons: inline at the end of the form, right-aligned (not a pinned footer).
+    { t: 'buttons', align: 'end', items: [ { label: 'Keep it', style: 'ghost', open: 'back' }, { label: 'Delete it', style: 'danger', open: 'replace:accountingXeroDeleteDraftDone' } ] }
   ]
 });
 
 // The bill awaiting approval has no number, so the app asks about "this draft".
 BB.screen('accountingXeroDeleteBill', {
   title: 'Delete draft',
+  large: true,
   body: [
-    { t: 'note', tone: 'warning', text: 'Delete this draft from your Xero?' },
-    { t: 'field', label: 'Why', kind: 'area', hint: 'A few words is plenty. It\'s added to its history in Xero before it goes.' }
-  ],
-  footer: [
-    { label: 'Keep it', style: 'quiet', open: 'back' },
-    { label: 'Delete it', style: 'danger', open: 'replace:accountingXeroDeleteBillDone' }
+    { t: 'text', ask: true, text: 'Delete this draft from your Xero?' },
+    { t: 'field', label: 'Why', kind: 'area', hint: 'A few words is plenty. It\'s added to its history in Xero before it goes.' },
+    // XeroButtons: inline at the end of the form, right-aligned (not a pinned footer).
+    { t: 'buttons', align: 'end', items: [ { label: 'Keep it', style: 'ghost', open: 'back' }, { label: 'Delete it', style: 'danger', open: 'replace:accountingXeroDeleteBillDone' } ] }
   ]
 });
 
 BB.screen('accountingXeroNote', {
   title: 'Add note',
+  large: true,
   body: [
-    { t: 'field', label: 'Note', kind: 'area', hint: 'It goes on the history of INV-0001 in Xero, word for word, where anyone in your Xero can read it.' }
-  ],
-  footer: [
-    { label: 'Cancel', style: 'quiet', open: 'back' },
-    { label: 'Add note', style: 'primary', open: 'replace:accountingXeroNoteDone' }
+    { t: 'field', label: 'Note', kind: 'area', hint: 'It goes on the history of INV-0001 in Xero, word for word, where anyone in your Xero can read it.' },
+    // XeroButtons: inline at the end of the form, right-aligned (not a pinned footer).
+    { t: 'buttons', align: 'end', items: [ { label: 'Cancel', style: 'ghost', open: 'back' }, { label: 'Add note', style: 'primary', open: 'replace:accountingXeroNoteDone' } ] }
   ]
 });
 
 BB.screen('accountingXeroNoteBill', {
   title: 'Add note',
+  large: true,
   body: [
-    { t: 'field', label: 'Note', kind: 'area', hint: 'It goes on the history of FD-2291 in Xero, word for word, where anyone in your Xero can read it.' }
-  ],
-  footer: [
-    { label: 'Cancel', style: 'quiet', open: 'back' },
-    { label: 'Add note', style: 'primary', open: 'replace:accountingXeroNoteBillDone' }
+    { t: 'field', label: 'Note', kind: 'area', hint: 'It goes on the history of FD-2291 in Xero, word for word, where anyone in your Xero can read it.' },
+    // XeroButtons: inline at the end of the form, right-aligned (not a pinned footer).
+    { t: 'buttons', align: 'end', items: [ { label: 'Cancel', style: 'ghost', open: 'back' }, { label: 'Add note', style: 'primary', open: 'replace:accountingXeroNoteBillDone' } ] }
   ]
 });
 
 BB.screen('accountingXeroCreditNote', {
   title: 'Credit note',
+  large: true,
   body: [
     { t: 'text', text: 'Untick what you aren\'t crediting, or lower a quantity or a price. VAT is worked out as on INV-0001.' },
     { t: 'checks', items: [ { title: 'Afternoon tea cakes, monthly', on: true } ] },
@@ -7578,51 +7672,46 @@ BB.screen('accountingXeroCreditNote', {
     { t: 'field', label: 'Price each', kind: 'money', value: '175.00' },
     { t: 'text', text: 'Before VAT £175.00' },
     { t: 'kv', items: [ ['Total including VAT', '£210.00'] ] },
-    { t: 'field', label: 'Why', kind: 'area', hint: 'A few words, like "Two hours not worked". Xero keeps it as the credit note\'s reference.' }
-  ],
-  footer: [
-    { label: 'Cancel', style: 'quiet', open: 'back' },
-    { label: 'Check the credit note', style: 'primary', open: 'replace:accountingXeroCreditNoteCheck' }
+    { t: 'field', label: 'Why', kind: 'area', hint: 'A few words, like "Two hours not worked". Xero keeps it as the credit note\'s reference.' },
+    // XeroButtons: inline at the end of the form, right-aligned (not a pinned footer).
+    { t: 'buttons', align: 'end', items: [ { label: 'Cancel', style: 'ghost', open: 'back' }, { label: 'Check the credit note', style: 'primary', open: 'replace:accountingXeroCreditNoteCheck' } ] }
   ]
 });
 
 BB.screen('accountingXeroCreditNoteCheck', {
   title: 'Credit note',
+  large: true,
   body: [
-    { t: 'note', tone: 'info', text: 'Raise a credit note of £210.00 including VAT against INV-0001 in your Xero?' },
+    { t: 'text', ask: true, text: 'Raise a credit note of £210.00 including VAT against INV-0001 in your Xero?' },
     { t: 'rows', items: [ { title: 'Afternoon tea cakes, monthly', sub: '1 at £175.00', value: '£175.00' } ] },
-    { t: 'text', text: 'Reason, kept as its reference in Xero: One month of cakes not delivered' }
-  ],
-  footer: [
-    { label: 'Back', style: 'quiet', open: 'replace:accountingXeroCreditNote' },
-    { label: 'Raise credit note', style: 'primary', open: 'replace:accountingXeroCreditNoteDone' }
+    { t: 'text', text: 'Reason, kept as its reference in Xero: One month of cakes not delivered' },
+    // XeroButtons: inline at the end of the form, right-aligned (not a pinned footer).
+    { t: 'buttons', align: 'end', items: [ { label: 'Back', style: 'ghost', open: 'replace:accountingXeroCreditNote' }, { label: 'Raise credit note', style: 'primary', open: 'replace:accountingXeroCreditNoteDone' } ] }
   ]
 });
 
 BB.screen('accountingXeroAttach', {
   title: 'Attach file',
+  large: true,
   body: [
     { t: 'text', muted: true, text: 'File' },
     { t: 'button', label: 'delivery-note-dec.pdf', style: 'secondary', icon: 'paperclip', open: 'toast:Choose a file' },
     { t: 'text', muted: true, text: 'A PDF, a PNG or a JPG, up to 10 MB.' },
-    { t: 'note', tone: 'info', text: 'Attach delivery-note-dec.pdf (84 KB) to INV-0001 in your Xero?' }
-  ],
-  footer: [
-    { label: 'Cancel', style: 'quiet', open: 'back' },
-    { label: 'Attach it', style: 'primary', open: 'replace:accountingXeroAttachDone' }
+    { t: 'text', ask: true, text: 'Attach delivery-note-dec.pdf (84 KB) to INV-0001 in your Xero?' },
+    // XeroButtons: inline at the end of the form, right-aligned (not a pinned footer).
+    { t: 'buttons', align: 'end', items: [ { label: 'Cancel', style: 'ghost', open: 'back' }, { label: 'Attach it', style: 'primary', open: 'replace:accountingXeroAttachDone' } ] }
   ]
 });
 
 BB.screen('accountingXeroAttachBill', {
   title: 'Attach file',
+  large: true,
   body: [
     { t: 'text', muted: true, text: 'File' },
     { t: 'button', label: 'Choose a file', style: 'secondary', icon: 'paperclip', open: 'toast:Choose a file' },
-    { t: 'text', muted: true, text: 'A PDF, a PNG or a JPG, up to 10 MB.' }
-  ],
-  footer: [
-    { label: 'Cancel', style: 'quiet', open: 'back' },
-    { label: 'Attach it', style: 'primary', open: 'toast:Choose a file to attach.' }
+    { t: 'text', muted: true, text: 'A PDF, a PNG or a JPG, up to 10 MB.' },
+    // XeroButtons: inline at the end of the form, right-aligned (not a pinned footer).
+    { t: 'buttons', align: 'end', items: [ { label: 'Cancel', style: 'ghost', open: 'back' }, { label: 'Attach it', style: 'primary', open: 'toast:Choose a file to attach.' } ] }
   ]
 });
 
@@ -7630,8 +7719,9 @@ BB.screen('accountingXeroAttachBill', {
 
 BB.screen('accountingXeroNewInvoice', {
   title: 'New invoice in Xero',
+  large: true,
   body: [
-    { t: 'steps', items: [
+    { t: 'steps', inline: true, items: [
       { title: 'Who and when', sub: 'Step 1 of 3' },
       { title: 'What it\'s for' },
       { title: 'Check and save' }
@@ -7648,15 +7738,17 @@ BB.screen('accountingXeroNewInvoice', {
     { t: 'field', label: 'Date', kind: 'date', value: '22 Dec 2026' },
     { t: 'field', label: 'Due date', kind: 'date', value: '21 Jan 2027' },
     { t: 'field', label: 'Reference (if you have one)', placeholder: 'Like a purchase order number' },
-    { t: 'text', muted: true, text: 'It\'s due 30 days after the date unless you change it. Xero gives the invoice its number.' }
-  ],
-  footer: [ { label: 'Next: what it\'s for', style: 'primary', open: 'toast:Choose who it is for.' } ]
+    { t: 'text', muted: true, text: 'It\'s due 30 days after the date unless you change it. Xero gives the invoice its number.' },
+    // XeroButtons: inline at the end of the form, right-aligned (not a pinned footer).
+    { t: 'buttons', align: 'end', items: [ { label: 'Next: what it\'s for', style: 'primary', open: 'toast:Choose who it is for.' } ] }
+  ]
 });
 
 BB.screen('accountingXeroNewInvoiceWhat', {
   title: 'New invoice in Xero',
+  large: true,
   body: [
-    { t: 'steps', items: [
+    { t: 'steps', inline: true, items: [
       { title: 'Who and when', done: true },
       { title: 'What it\'s for', sub: 'Step 2 of 3' },
       { title: 'Check and save' }
@@ -7680,11 +7772,9 @@ BB.screen('accountingXeroNewInvoiceWhat', {
       { t: 'field', label: 'VAT rate', kind: 'select', placeholder: 'Choose', open: 'popup:accountingXeroPickSalesVat' },
       { t: 'text', text: 'Amount before VAT -' }
     ] },
-    { t: 'kv', items: [ ['Subtotal', '£180.00'], ['VAT', '£36.00'], ['Total', '£216.00'] ] }
-  ],
-  footer: [
-    { label: 'Back', style: 'quiet', open: 'replace:accountingXeroNewInvoiceChosenGreenLeaf' },
-    { label: 'Check the invoice', style: 'primary', open: 'replace:accountingXeroNewInvoiceCheck' }
+    { t: 'kv', items: [ ['Subtotal', '£180.00'], ['VAT', '£36.00'], ['Total', '£216.00'] ] },
+    // XeroButtons: inline at the end of the form, right-aligned (not a pinned footer).
+    { t: 'buttons', align: 'end', items: [ { label: 'Back', style: 'ghost', open: 'replace:accountingXeroNewInvoiceChosenGreenLeaf' }, { label: 'Check the invoice', style: 'primary', open: 'replace:accountingXeroNewInvoiceCheck' } ] }
   ]
 });
 
@@ -7724,30 +7814,29 @@ BB.popup('accountingXeroPickPurchaseVat', { items: [
 
 BB.screen('accountingXeroNewInvoiceCheck', {
   title: 'New invoice in Xero',
+  large: true,
   body: [
-    { t: 'steps', items: [
+    { t: 'steps', inline: true, items: [
       { title: 'Who and when', done: true },
       { title: 'What it\'s for', done: true },
       { title: 'Check and save', sub: 'Step 3 of 3' }
     ] },
     { t: 'section', title: 'Check the invoice' },
-    { t: 'note', tone: 'info', text: 'This creates an invoice for Green Leaf Cafe, £216.00 including VAT, due 21 Jan 2027, in your Xero.' },
+    { t: 'text', ask: true, text: 'This creates an invoice for Green Leaf Cafe, £216.00 including VAT, due 21 Jan 2027, in your Xero.' },
     { t: 'kv', items: [ ['Customer', 'Green Leaf Cafe'], ['Date', '22 Dec 2026'], ['Due', '21 Jan 2027'] ] },
     { t: 'rows', items: [ { title: 'Afternoon tea cakes, monthly', sub: '1 at £180.00 · 200 Sales · 20% (Output) VAT on Income', value: '£180.00' } ] },
     { t: 'kv', items: [ ['Subtotal', '£180.00'], ['VAT', '£36.00'], ['Total', '£216.00'] ] },
-    { t: 'text', muted: true, text: 'Save as draft keeps it in Xero for you to finish later. Save and approve makes it final, waiting for payment.' }
-  ],
-  footer: [
-    { label: 'Back', style: 'quiet', open: 'replace:accountingXeroNewInvoiceWhat' },
-    { label: 'Save as draft', style: 'secondary', open: 'replace:accountingXeroNewInvoiceDone' },
-    { label: 'Save and approve', style: 'primary', open: 'replace:accountingXeroNewInvoiceDone' }
+    { t: 'text', muted: true, text: 'Save as draft keeps it in Xero for you to finish later. Save and approve makes it final, waiting for payment.' },
+    // XeroButtons: inline at the end of the form, right-aligned (not a pinned footer).
+    { t: 'buttons', align: 'end', items: [ { label: 'Back', style: 'ghost', open: 'replace:accountingXeroNewInvoiceWhat' }, { label: 'Save as draft', style: 'secondary', open: 'replace:accountingXeroNewInvoiceDone' }, { label: 'Save and approve', style: 'primary', open: 'replace:accountingXeroNewInvoiceDone' } ] }
   ]
 });
 
 BB.screen('accountingXeroNewBill', {
   title: 'New bill in Xero',
+  large: true,
   body: [
-    { t: 'steps', items: [
+    { t: 'steps', inline: true, items: [
       { title: 'Who and when', sub: 'Step 1 of 3' },
       { title: 'What it\'s for' },
       { title: 'Check and save' }
@@ -7764,15 +7853,17 @@ BB.screen('accountingXeroNewBill', {
     { t: 'field', label: 'Date', kind: 'date', value: '22 Dec 2026' },
     { t: 'field', label: 'Due date', kind: 'date', value: '21 Jan 2027' },
     { t: 'field', label: 'Reference (if you have one)', placeholder: 'Like their invoice number' },
-    { t: 'text', muted: true, text: 'It\'s due 30 days after the date unless you change it. Xero gives the bill its number.' }
-  ],
-  footer: [ { label: 'Next: what it\'s for', style: 'primary', open: 'toast:Choose who it is for.' } ]
+    { t: 'text', muted: true, text: 'It\'s due 30 days after the date unless you change it. Xero gives the bill its number.' },
+    // XeroButtons: inline at the end of the form, right-aligned (not a pinned footer).
+    { t: 'buttons', align: 'end', items: [ { label: 'Next: what it\'s for', style: 'primary', open: 'toast:Choose who it is for.' } ] }
+  ]
 });
 
 BB.screen('accountingXeroNewBillWhat', {
   title: 'New bill in Xero',
+  large: true,
   body: [
-    { t: 'steps', items: [
+    { t: 'steps', inline: true, items: [
       { title: 'Who and when', done: true },
       { title: 'What it\'s for', sub: 'Step 2 of 3' },
       { title: 'Check and save' }
@@ -7796,33 +7887,29 @@ BB.screen('accountingXeroNewBillWhat', {
       { t: 'field', label: 'VAT rate', kind: 'select', placeholder: 'Choose', open: 'popup:accountingXeroPickPurchaseVat' },
       { t: 'text', text: 'Amount before VAT -' }
     ] },
-    { t: 'kv', items: [ ['Subtotal', '£250.00'], ['VAT', '£50.00'], ['Total', '£300.00'] ] }
-  ],
-  footer: [
-    { label: 'Back', style: 'quiet', open: 'replace:accountingXeroNewBillChosenFlourDirect' },
-    { label: 'Check the bill', style: 'primary', open: 'replace:accountingXeroNewBillCheck' }
+    { t: 'kv', items: [ ['Subtotal', '£250.00'], ['VAT', '£50.00'], ['Total', '£300.00'] ] },
+    // XeroButtons: inline at the end of the form, right-aligned (not a pinned footer).
+    { t: 'buttons', align: 'end', items: [ { label: 'Back', style: 'ghost', open: 'replace:accountingXeroNewBillChosenFlourDirect' }, { label: 'Check the bill', style: 'primary', open: 'replace:accountingXeroNewBillCheck' } ] }
   ]
 });
 
 BB.screen('accountingXeroNewBillCheck', {
   title: 'New bill in Xero',
+  large: true,
   body: [
-    { t: 'steps', items: [
+    { t: 'steps', inline: true, items: [
       { title: 'Who and when', done: true },
       { title: 'What it\'s for', done: true },
       { title: 'Check and save', sub: 'Step 3 of 3' }
     ] },
     { t: 'section', title: 'Check the bill' },
-    { t: 'note', tone: 'info', text: 'This creates a bill from Flour Direct Ltd, £300.00 including VAT, due 21 Jan 2027, in your Xero.' },
+    { t: 'text', ask: true, text: 'This creates a bill from Flour Direct Ltd, £300.00 including VAT, due 21 Jan 2027, in your Xero.' },
     { t: 'kv', items: [ ['Supplier', 'Flour Direct Ltd'], ['Date', '22 Dec 2026'], ['Due', '21 Jan 2027'] ] },
     { t: 'rows', items: [ { title: 'Plain flour, 25 kg sacks', sub: '10 at £25.00 · 310 Cost of Goods Sold · 20% (VAT on Expenses)', value: '£250.00' } ] },
     { t: 'kv', items: [ ['Subtotal', '£250.00'], ['VAT', '£50.00'], ['Total', '£300.00'] ] },
-    { t: 'text', muted: true, text: 'Save as draft keeps it in Xero for you to finish later. Save and approve makes it final, ready to pay.' }
-  ],
-  footer: [
-    { label: 'Back', style: 'quiet', open: 'replace:accountingXeroNewBillWhat' },
-    { label: 'Save as draft', style: 'secondary', open: 'replace:accountingXeroNewBillDone' },
-    { label: 'Save and approve', style: 'primary', open: 'replace:accountingXeroNewBillDone' }
+    { t: 'text', muted: true, text: 'Save as draft keeps it in Xero for you to finish later. Save and approve makes it final, ready to pay.' },
+    // XeroButtons: inline at the end of the form, right-aligned (not a pinned footer).
+    { t: 'buttons', align: 'end', items: [ { label: 'Back', style: 'ghost', open: 'replace:accountingXeroNewBillWhat' }, { label: 'Save as draft', style: 'secondary', open: 'replace:accountingXeroNewBillDone' }, { label: 'Save and approve', style: 'primary', open: 'replace:accountingXeroNewBillDone' } ] }
   ]
 });
 
@@ -7833,35 +7920,36 @@ BB.screen('accountingXeroBank', {
   title: 'Bank',
   body: [
     { t: 'section', title: 'Bank accounts' },
-    { t: 'chips', items: ['Business Current Account', 'Business Savings'], sel: 0, bodies: [
+    // _PhoneAccountStrip: account cards side by side (72% wide, scrolling sideways), the chosen one marked; tapping one
+    // switches the transactions below in place. Then "Reconcile in Xero" as a link button.
+    { t: 'accountCards', items: [
+      { label: 'Business Current Account', value: '£7,450.00', sub: '3 not reconciled', subTone: 'warning' },
+      { label: 'Business Savings', value: '£790.00', sub: 'All reconciled', subTone: 'success' }
+    ], sel: 0, bodies: [
       [
-        { t: 'card', icon: 'landmark', title: 'Business Current Account', value: '£7,450.00', text: '3 not reconciled' },
-        { t: 'button', label: 'Reconcile in Xero', style: 'secondary', icon: 'arrow-up-right', open: 'toast:Opens Xero in the browser' },
+        { t: 'button', label: 'Reconcile in Xero', style: 'link', icon: 'arrow-up-right', open: 'toast:Opens Xero in the browser' },
         { t: 'section', title: 'Transactions · Business Current Account' },
         { t: 'buttons', items: [
-          { label: 'Money out', style: 'primary', icon: 'arrow-up-right', open: 'screen:accountingXeroMoneyOut' },
-          { label: 'More actions', style: 'quiet', icon: 'ellipsis', open: 'popup:accountingXeroBankMoneyIn' }
+          { label: 'Money out', style: 'primary', size: 'sm', icon: 'arrow-up-right', open: 'screen:accountingXeroMoneyOut' },
+          { label: '', style: 'ghost', icon: 'ellipsis', open: 'popup:accountingXeroBankMoneyIn' }
         ] },
-        { t: 'search', placeholder: 'Search name or reference' },
-        { t: 'button', label: 'Filters', style: 'quiet', icon: 'sliders-horizontal', open: 'sheet:accountingXeroBankFilters' },
+        { t: 'search', placeholder: 'Search name or reference', tools: [ { icon: 'sliders-horizontal', label: 'Filters', open: 'sheet:accountingXeroBankFilters' } ] },
         { t: 'rows', items: [
-          { icon: 'arrow-down-left', title: 'Green Leaf Cafe', sub: '19 Dec 2026 · INV-0004', value: '£180.00', badge: { label: 'Not reconciled', tone: 'warning' }, open: 'toast:Opens Xero in the browser' },
-          { icon: 'arrow-up-right', title: 'Flour Direct Ltd', sub: '17 Dec 2026 · FD-2270', value: '-£214.50', badge: { label: 'Not reconciled', tone: 'warning' }, open: 'toast:Opens Xero in the browser' },
-          { icon: 'arrow-down-left', title: 'Oak & Co', sub: '12 Dec 2026', value: '£540.00', badge: { label: 'Reconciled', tone: 'success' }, open: 'toast:Opens Xero in the browser' },
-          { icon: 'arrow-up-right', title: 'BT Business', sub: '10 Dec 2026 · BT-88120', value: '-£45.00', badge: { label: 'Reconciled', tone: 'success' }, open: 'toast:Opens Xero in the browser' },
-          { icon: 'arrow-up-right', title: 'Transfer', sub: '5 Dec 2026', value: '-£500.00', badge: { label: 'Reconciled', tone: 'success' }, open: 'toast:Opens Xero in the browser' }
+          { icon: 'arrow-down-left', tone: 'success', round: true, title: 'Green Leaf Cafe', sub: '19 Dec 2026 · INV-0004', value: '£180.00', valueSub: 'Not reconciled', valueSubTone: 'warning', open: 'toast:Opens Xero in the browser' },
+          { icon: 'arrow-up-right', tone: 'danger', round: true, title: 'Flour Direct Ltd', sub: '17 Dec 2026 · FD-2270', value: '-£214.50', valueTone: 'danger', valueSub: 'Not reconciled', valueSubTone: 'warning', open: 'toast:Opens Xero in the browser' },
+          { icon: 'arrow-down-left', tone: 'success', round: true, title: 'Oak & Co', sub: '12 Dec 2026', value: '£540.00', valueSub: 'Reconciled', open: 'toast:Opens Xero in the browser' },
+          { icon: 'arrow-up-right', tone: 'danger', round: true, title: 'BT Business', sub: '10 Dec 2026 · BT-88120', value: '-£45.00', valueTone: 'danger', valueSub: 'Reconciled', open: 'toast:Opens Xero in the browser' },
+          { icon: 'arrow-up-right', tone: 'danger', round: true, title: 'Transfer', sub: '5 Dec 2026', value: '-£500.00', valueTone: 'danger', valueSub: 'Reconciled', open: 'toast:Opens Xero in the browser' }
         ] }
       ],
       [
-        { t: 'card', icon: 'landmark', title: 'Business Savings', value: '£790.00', text: 'All reconciled' },
-        { t: 'button', label: 'Reconcile in Xero', style: 'secondary', icon: 'arrow-up-right', open: 'toast:Opens Xero in the browser' },
+        { t: 'button', label: 'Reconcile in Xero', style: 'link', icon: 'arrow-up-right', open: 'toast:Opens Xero in the browser' },
         { t: 'section', title: 'Transactions · Business Savings' },
         { t: 'buttons', items: [
-          { label: 'Money out', style: 'primary', icon: 'arrow-up-right', open: 'screen:accountingXeroMoneyOut' },
-          { label: 'More actions', style: 'quiet', icon: 'ellipsis', open: 'popup:accountingXeroBankMoneyIn' }
+          { label: 'Money out', style: 'primary', size: 'sm', icon: 'arrow-up-right', open: 'screen:accountingXeroMoneyOut' },
+          { label: '', style: 'ghost', icon: 'ellipsis', open: 'popup:accountingXeroBankMoneyIn' }
         ] },
-        { t: 'search', placeholder: 'Search name or reference' },
-        { t: 'button', label: 'Filters', style: 'quiet', icon: 'sliders-horizontal', open: 'sheet:accountingXeroBankFilters' },
+        { t: 'search', placeholder: 'Search name or reference', tools: [ { icon: 'sliders-horizontal', label: 'Filters', open: 'sheet:accountingXeroBankFilters' } ] },
         { t: 'text', text: 'No money in or out on this account for these dates.' }
       ]
     ] }
@@ -7906,6 +7994,7 @@ BB.popup('accountingXeroPickReconciled', { items: [
 
 BB.screen('accountingXeroMoneyOut', {
   title: 'Money out, recorded in Xero',
+  large: true,
   body: [
     { t: 'text', text: 'This notes it in your Xero books. Matching it to your bank line still happens in Xero.' },
     { t: 'section', title: 'On Business Current Account' },
@@ -7924,29 +8013,30 @@ BB.screen('accountingXeroMoneyOut', {
       { t: 'field', label: 'Account', kind: 'select', placeholder: 'Choose', open: 'popup:accountingXeroPickExpenseAccount' },
       { t: 'field', label: 'VAT rate', kind: 'select', placeholder: 'Choose', open: 'popup:accountingXeroPickPurchaseVat' }
     ] },
-    { t: 'kv', items: [ ['Subtotal', '£40.00'], ['VAT', '£8.00'], ['Total', '£48.00'] ] }
-  ],
-  footer: [ { label: 'Check it', style: 'primary', open: 'replace:accountingXeroMoneyOutCheck' } ]
+    { t: 'kv', items: [ ['Subtotal', '£40.00'], ['VAT', '£8.00'], ['Total', '£48.00'] ] },
+    // XeroButtons: inline at the end of the form, right-aligned (not a pinned footer).
+    { t: 'buttons', align: 'end', items: [ { label: 'Check it', style: 'primary', open: 'replace:accountingXeroMoneyOutCheck' } ] }
+  ]
 });
 
 BB.screen('accountingXeroMoneyOutCheck', {
   title: 'Money out, recorded in Xero',
+  large: true,
   body: [
     { t: 'text', text: 'This notes it in your Xero books. Matching it to your bank line still happens in Xero.' },
     { t: 'section', title: 'Check it' },
-    { t: 'note', tone: 'info', text: 'Record £48.00 out to Flour Direct Ltd on Business Current Account, 22 Dec 2026?' },
+    { t: 'text', ask: true, text: 'Record £48.00 out to Flour Direct Ltd on Business Current Account, 22 Dec 2026?' },
     { t: 'kv', items: [ ['Bank account', 'Business Current Account'], ['To', 'Flour Direct Ltd'], ['Date', '22 Dec 2026'] ] },
     { t: 'rows', items: [ { title: 'Caster sugar', sub: '310 Cost of Goods Sold · 20% (VAT on Expenses)', value: '£40.00' } ] },
-    { t: 'kv', items: [ ['Subtotal', '£40.00'], ['VAT', '£8.00'], ['Total', '£48.00'] ] }
-  ],
-  footer: [
-    { label: 'Back', style: 'quiet', open: 'replace:accountingXeroMoneyOut' },
-    { label: 'Record it', style: 'primary', open: 'replace:accountingXeroMoneyOutDone' }
+    { t: 'kv', items: [ ['Subtotal', '£40.00'], ['VAT', '£8.00'], ['Total', '£48.00'] ] },
+    // XeroButtons: inline at the end of the form, right-aligned (not a pinned footer).
+    { t: 'buttons', align: 'end', items: [ { label: 'Back', style: 'ghost', open: 'replace:accountingXeroMoneyOut' }, { label: 'Record it', style: 'primary', open: 'replace:accountingXeroMoneyOutDone' } ] }
   ]
 });
 
 BB.screen('accountingXeroMoneyIn', {
   title: 'Money in, recorded in Xero',
+  large: true,
   body: [
     { t: 'text', text: 'This notes it in your Xero books. Matching it to your bank line still happens in Xero.' },
     { t: 'section', title: 'On Business Current Account' },
@@ -7965,24 +8055,24 @@ BB.screen('accountingXeroMoneyIn', {
       { t: 'field', label: 'Account', kind: 'select', placeholder: 'Choose', open: 'popup:accountingXeroPickIncomeAccount' },
       { t: 'field', label: 'VAT rate', kind: 'select', placeholder: 'Choose', open: 'popup:accountingXeroPickSalesVat' }
     ] },
-    { t: 'kv', items: [ ['Subtotal', '£100.00'], ['VAT', '£20.00'], ['Total', '£120.00'] ] }
-  ],
-  footer: [ { label: 'Check it', style: 'primary', open: 'replace:accountingXeroMoneyInCheck' } ]
+    { t: 'kv', items: [ ['Subtotal', '£100.00'], ['VAT', '£20.00'], ['Total', '£120.00'] ] },
+    // XeroButtons: inline at the end of the form, right-aligned (not a pinned footer).
+    { t: 'buttons', align: 'end', items: [ { label: 'Check it', style: 'primary', open: 'replace:accountingXeroMoneyInCheck' } ] }
+  ]
 });
 
 BB.screen('accountingXeroMoneyInCheck', {
   title: 'Money in, recorded in Xero',
+  large: true,
   body: [
     { t: 'text', text: 'This notes it in your Xero books. Matching it to your bank line still happens in Xero.' },
     { t: 'section', title: 'Check it' },
-    { t: 'note', tone: 'info', text: 'Record £120.00 in from Oak & Co on Business Current Account, 22 Dec 2026?' },
+    { t: 'text', ask: true, text: 'Record £120.00 in from Oak & Co on Business Current Account, 22 Dec 2026?' },
     { t: 'kv', items: [ ['Bank account', 'Business Current Account'], ['From', 'Oak & Co'], ['Date', '22 Dec 2026'] ] },
     { t: 'rows', items: [ { title: 'Payment for the stall', sub: '200 Sales · 20% (Output) VAT on Income', value: '£100.00' } ] },
-    { t: 'kv', items: [ ['Subtotal', '£100.00'], ['VAT', '£20.00'], ['Total', '£120.00'] ] }
-  ],
-  footer: [
-    { label: 'Back', style: 'quiet', open: 'replace:accountingXeroMoneyIn' },
-    { label: 'Record it', style: 'primary', open: 'replace:accountingXeroMoneyInDone' }
+    { t: 'kv', items: [ ['Subtotal', '£100.00'], ['VAT', '£20.00'], ['Total', '£120.00'] ] },
+    // XeroButtons: inline at the end of the form, right-aligned (not a pinned footer).
+    { t: 'buttons', align: 'end', items: [ { label: 'Back', style: 'ghost', open: 'replace:accountingXeroMoneyIn' }, { label: 'Record it', style: 'primary', open: 'replace:accountingXeroMoneyInDone' } ] }
   ]
 });
 
@@ -7993,32 +8083,33 @@ BB.screen('accountingXeroContacts', {
   actions: [ { icon: 'plus', label: 'Add contact', open: 'screen:accountingXeroAddContact' } ],
   body: [
     { t: 'text', text: 'Everyone in your Xero you sell to or buy from. Add someone new, or open a contact to change their details.' },
-    { t: 'segmented', items: ['Customers', 'Suppliers', 'All'], sel: 0, bodies: [
+    // Phone: CPillTabs (pills), not a segmented control.
+    { t: 'chips', items: ['Customers', 'Suppliers', 'All'], sel: 0, bodies: [
       [
         { t: 'search', placeholder: 'Search name or email' },
         { t: 'rows', items: [
-          { avatar: 'PH', title: 'Patel Homes', sub: 'accounts@patelhomes.co.uk', value: 'Owed to you £420.00', badge: { label: 'Overdue £420.00', tone: 'danger' }, chevron: true, open: 'sheet:accountingXeroContact' },
-          { avatar: 'GL', title: 'Green Leaf Cafe', sub: 'hello@greenleafcafe.co.uk', value: 'Owed to you £180.00', chevron: true, open: 'sheet:accountingXeroContactLinked' },
-          { avatar: 'OC', title: 'Oak & Co', sub: 'finance@oakandco.co.uk', value: 'Owed to you £660.00', chevron: true, open: 'sheet:accountingXeroContact' }
+          { avatar: 'PH', avatarTone: 'brand', title: 'Patel Homes', sub: 'accounts@patelhomes.co.uk', valueLabel: 'Owed to you', value: '£420.00', stack: true, badge: { label: 'Overdue £420.00', tone: 'danger' }, chevron: true, open: 'sheet:accountingXeroContact' },
+          { avatar: 'GL', avatarTone: 'success', title: 'Green Leaf Cafe', sub: 'hello@greenleafcafe.co.uk', valueLabel: 'Owed to you', value: '£180.00', stack: true, chevron: true, open: 'sheet:accountingXeroContactLinked' },
+          { avatar: 'OC', avatarTone: 'warning', title: 'Oak & Co', sub: 'finance@oakandco.co.uk', valueLabel: 'Owed to you', value: '£660.00', stack: true, chevron: true, open: 'sheet:accountingXeroContact' }
         ] }
       ],
       [
         { t: 'search', placeholder: 'Search name or email' },
         { t: 'rows', items: [
-          { avatar: 'FD', title: 'Flour Direct Ltd', sub: 'orders@flourdirect.co.uk · You owe £310.00', chevron: true, open: 'sheet:accountingXeroContact' },
-          { avatar: 'OS', title: 'Oven Care Services', sub: 'You owe £150.00', chevron: true, open: 'sheet:accountingXeroContact' },
-          { avatar: 'BT', title: 'BT Business', chevron: true, open: 'sheet:accountingXeroContact' }
+          { avatar: 'FD', avatarTone: 'brand', title: 'Flour Direct Ltd', sub: 'orders@flourdirect.co.uk\nYou owe £310.00', chevron: true, open: 'sheet:accountingXeroContact' },
+          { avatar: 'OS', avatarTone: 'success', title: 'Oven Care Services', sub: 'You owe £150.00', chevron: true, open: 'sheet:accountingXeroContact' },
+          { avatar: 'BT', avatarTone: 'warning', title: 'BT Business', chevron: true, open: 'sheet:accountingXeroContact' }
         ] }
       ],
       [
         { t: 'search', placeholder: 'Search name or email' },
         { t: 'rows', items: [
-          { avatar: 'PH', title: 'Patel Homes', sub: 'accounts@patelhomes.co.uk', value: 'Owed to you £420.00', badge: { label: 'Overdue £420.00', tone: 'danger' }, chevron: true, open: 'sheet:accountingXeroContact' },
-          { avatar: 'GL', title: 'Green Leaf Cafe', sub: 'hello@greenleafcafe.co.uk', value: 'Owed to you £180.00', chevron: true, open: 'sheet:accountingXeroContactLinked' },
-          { avatar: 'OC', title: 'Oak & Co', sub: 'finance@oakandco.co.uk', value: 'Owed to you £660.00', chevron: true, open: 'sheet:accountingXeroContact' },
-          { avatar: 'FD', title: 'Flour Direct Ltd', sub: 'orders@flourdirect.co.uk · You owe £310.00', chevron: true, open: 'sheet:accountingXeroContact' },
-          { avatar: 'OS', title: 'Oven Care Services', sub: 'You owe £150.00', chevron: true, open: 'sheet:accountingXeroContact' },
-          { avatar: 'BT', title: 'BT Business', chevron: true, open: 'sheet:accountingXeroContact' }
+          { avatar: 'PH', avatarTone: 'brand', title: 'Patel Homes', sub: 'accounts@patelhomes.co.uk', valueLabel: 'Owed to you', value: '£420.00', stack: true, badge: { label: 'Overdue £420.00', tone: 'danger' }, chevron: true, open: 'sheet:accountingXeroContact' },
+          { avatar: 'GL', avatarTone: 'success', title: 'Green Leaf Cafe', sub: 'hello@greenleafcafe.co.uk', valueLabel: 'Owed to you', value: '£180.00', stack: true, chevron: true, open: 'sheet:accountingXeroContactLinked' },
+          { avatar: 'OC', avatarTone: 'warning', title: 'Oak & Co', sub: 'finance@oakandco.co.uk', valueLabel: 'Owed to you', value: '£660.00', stack: true, chevron: true, open: 'sheet:accountingXeroContact' },
+          { avatar: 'FD', avatarTone: 'info', title: 'Flour Direct Ltd', sub: 'orders@flourdirect.co.uk\nYou owe £310.00', chevron: true, open: 'sheet:accountingXeroContact' },
+          { avatar: 'OS', avatarTone: 'danger', title: 'Oven Care Services', sub: 'You owe £150.00', chevron: true, open: 'sheet:accountingXeroContact' },
+          { avatar: 'BT', avatarTone: 'brand', title: 'BT Business', chevron: true, open: 'sheet:accountingXeroContact' }
         ] }
       ]
     ] }
@@ -8029,15 +8120,13 @@ BB.sheet('accountingXeroContact', {
   title: 'Patel Homes',
   full: true,
   body: [
-    { t: 'button', label: 'Edit', style: 'secondary', icon: 'pencil', open: 'screen:accountingXeroEditContact' },
-    { t: 'kv', items: [
-      ['Type', 'Customer'],
-      ['Email', 'accounts@patelhomes.co.uk'],
-      ['Phone', '020 7946 0321'],
-      ['Address', '14 Mill Lane, London, N1 7AB, United Kingdom'],
-      ['VAT number', 'GB 123 4567 89']
-    ] },
-    { t: 'stats', items: [
+    { t: 'button', label: 'Edit', style: 'secondary', inline: true, icon: 'pencil', open: 'screen:accountingXeroEditContact' },
+    { t: 'text', muted: true, text: 'Type' }, { t: 'text', text: 'Customer' },
+    { t: 'text', muted: true, text: 'Email' }, { t: 'text', text: 'accounts@patelhomes.co.uk' },
+    { t: 'text', muted: true, text: 'Phone' }, { t: 'text', text: '020 7946 0321' },
+    { t: 'text', muted: true, text: 'Address' }, { t: 'text', text: '14 Mill Lane, London, N1 7AB, United Kingdom' },
+    { t: 'text', muted: true, text: 'VAT number' }, { t: 'text', text: 'GB 123 4567 89' },
+    { t: 'stats', cols: 3, items: [
       { label: 'Owed to you', value: '£420.00' },
       { label: 'You owe', value: '£0.00' },
       { label: 'Overdue', value: '£420.00', tone: 'danger' }
@@ -8046,7 +8135,7 @@ BB.sheet('accountingXeroContact', {
     { t: 'rows', items: [
       { title: 'INV-0001', sub: '9 days overdue', badge: { label: 'Overdue', tone: 'danger' }, value: '£420.00', open: 'toast:Opens Xero in the browser' }
     ] },
-    { t: 'button', label: 'Open in Xero', style: 'primary', icon: 'arrow-up-right', open: 'toast:Opens Xero in the browser' }
+    { t: 'button', label: 'Open in Xero', style: 'primary', inline: true, icon: 'arrow-up-right', open: 'toast:Opens Xero in the browser' }
   ]
 });
 
@@ -8054,12 +8143,10 @@ BB.sheet('accountingXeroContactLinked', {
   title: 'Green Leaf Cafe',
   full: true,
   body: [
-    { t: 'note', tone: 'info', text: 'This is Green Leaf Cafe in your Customers. Change them there.' },
-    { t: 'kv', items: [
-      ['Type', 'Customer'],
-      ['Email', 'hello@greenleafcafe.co.uk']
-    ] },
-    { t: 'stats', items: [
+    { t: 'card', soft: true, text: 'This is Green Leaf Cafe in your Customers. Change them there.' },
+    { t: 'text', muted: true, text: 'Type' }, { t: 'text', text: 'Customer' },
+    { t: 'text', muted: true, text: 'Email' }, { t: 'text', text: 'hello@greenleafcafe.co.uk' },
+    { t: 'stats', cols: 3, items: [
       { label: 'Owed to you', value: '£180.00' },
       { label: 'You owe', value: '£0.00' },
       { label: 'Overdue', value: '£0.00' }
@@ -8068,12 +8155,13 @@ BB.sheet('accountingXeroContactLinked', {
     { t: 'rows', items: [
       { title: 'INV-0002', sub: 'due 31 Dec 2026', badge: { label: 'Awaiting payment', tone: 'info' }, value: '£180.00', open: 'toast:Opens Xero in the browser' }
     ] },
-    { t: 'button', label: 'Open in Xero', style: 'primary', icon: 'arrow-up-right', open: 'toast:Opens Xero in the browser' }
+    { t: 'button', label: 'Open in Xero', style: 'primary', inline: true, icon: 'arrow-up-right', open: 'toast:Opens Xero in the browser' }
   ]
 });
 
 BB.screen('accountingXeroAddContact', {
   title: 'Add a contact to Xero',
+  large: true,
   body: [
     { t: 'field', label: 'Name', value: 'Sunrise Weddings' },
     { t: 'field', label: 'Customer or supplier', kind: 'select', value: 'Customer', open: 'popup:accountingXeroPickContactKind' },
@@ -8086,11 +8174,9 @@ BB.screen('accountingXeroAddContact', {
     { t: 'field', label: 'Address line 2' },
     { t: 'field', label: 'City', value: 'London' },
     { t: 'field', label: 'Postcode' },
-    { t: 'field', label: 'Country', value: 'United Kingdom' }
-  ],
-  footer: [
-    { label: 'Cancel', style: 'secondary', open: 'back' },
-    { label: 'Check the details', style: 'primary', open: 'replace:accountingXeroAddContactCheck' }
+    { t: 'field', label: 'Country', value: 'United Kingdom' },
+    // XeroButtons: inline at the end of the form, right-aligned (not a pinned footer).
+    { t: 'buttons', align: 'end', items: [ { label: 'Cancel', style: 'secondary', open: 'back' }, { label: 'Check the details', style: 'primary', open: 'replace:accountingXeroAddContactCheck' } ] }
   ]
 });
 
@@ -8101,25 +8187,25 @@ BB.popup('accountingXeroPickContactKind', { items: [
 
 BB.screen('accountingXeroAddContactCheck', {
   title: 'Add a contact to Xero',
+  large: true,
   body: [
-    { t: 'note', tone: 'info', text: 'This is what I\'ll add to your Xero. Nothing goes until you tap Add to Xero.' },
+    { t: 'text', ask: true, text: 'This is what I\'ll add to your Xero. Nothing goes until you tap Add to Xero.' },
     { t: 'rows', items: [
       { title: 'Name', sub: 'New', value: 'Sunrise Weddings' },
       { title: 'Type', sub: 'New', value: 'Customer' },
       { title: 'Email', sub: 'New', value: 'bookings@sunriseweddings.co.uk' },
       { title: 'Address', sub: 'New', value: 'London, United Kingdom' }
     ] },
-    { t: 'text', muted: true, text: 'Xero shows them as a customer once you raise the first invoice for them.' }
-  ],
-  footer: [
-    { label: 'Change the details', style: 'secondary', open: 'replace:accountingXeroAddContact' },
-    { label: 'Add to Xero', style: 'primary', open: 'replace:accountingXeroAddContactDone' }
+    { t: 'text', muted: true, text: 'Xero shows them as a customer once you raise the first invoice for them.' },
+    // XeroButtons: inline at the end of the form, right-aligned (not a pinned footer).
+    { t: 'buttons', align: 'end', items: [ { label: 'Change the details', style: 'secondary', open: 'replace:accountingXeroAddContact' }, { label: 'Add to Xero', style: 'primary', open: 'replace:accountingXeroAddContactDone' } ] }
   ]
 });
 
 // Editing has no "Customer or supplier" box: that is only asked when adding.
 BB.screen('accountingXeroEditContact', {
   title: 'Edit Patel Homes',
+  large: true,
   body: [
     { t: 'field', label: 'Name', value: 'Patel Homes' },
     { t: 'field', label: 'Email', kind: 'email', value: 'finance@patelhomes.co.uk' },
@@ -8130,25 +8216,22 @@ BB.screen('accountingXeroEditContact', {
     { t: 'field', label: 'Address line 2' },
     { t: 'field', label: 'City', value: 'London' },
     { t: 'field', label: 'Postcode', value: 'N1 7AB' },
-    { t: 'field', label: 'Country', value: 'United Kingdom' }
-  ],
-  footer: [
-    { label: 'Cancel', style: 'secondary', open: 'back' },
-    { label: 'Check the details', style: 'primary', open: 'replace:accountingXeroEditContactCheck' }
+    { t: 'field', label: 'Country', value: 'United Kingdom' },
+    // XeroButtons: inline at the end of the form, right-aligned (not a pinned footer).
+    { t: 'buttons', align: 'end', items: [ { label: 'Cancel', style: 'secondary', open: 'back' }, { label: 'Check the details', style: 'primary', open: 'replace:accountingXeroEditContactCheck' } ] }
   ]
 });
 
 BB.screen('accountingXeroEditContactCheck', {
   title: 'Edit Patel Homes',
+  large: true,
   body: [
-    { t: 'note', tone: 'info', text: 'This is what I\'ll change in your Xero. Nothing changes until you tap Save changes.' },
+    { t: 'text', ask: true, text: 'This is what I\'ll change in your Xero. Nothing changes until you tap Save changes.' },
     { t: 'rows', items: [
       { title: 'Email', sub: 'Was accounts@patelhomes.co.uk', value: 'finance@patelhomes.co.uk' }
-    ] }
-  ],
-  footer: [
-    { label: 'Change the details', style: 'secondary', open: 'replace:accountingXeroEditContact' },
-    { label: 'Save changes', style: 'primary', open: 'replace:accountingXeroEditContactDone' }
+    ] },
+    // XeroButtons: inline at the end of the form, right-aligned (not a pinned footer).
+    { t: 'buttons', align: 'end', items: [ { label: 'Change the details', style: 'secondary', open: 'replace:accountingXeroEditContact' }, { label: 'Save changes', style: 'primary', open: 'replace:accountingXeroEditContactDone' } ] }
   ]
 });
 
@@ -8169,9 +8252,10 @@ BB.screen('accountingXeroReports', {
           [ { t: 'field', label: 'From', kind: 'date', value: '1 Dec 2026' }, { t: 'field', label: 'To', kind: 'date', value: '31 Dec 2026' } ]
         ] },
         { t: 'field', label: 'Compare with', kind: 'select', value: 'No comparison', open: 'popup:accountingXeroPickCompare' },
-        { t: 'buttons', items: [
+        // _Controls on a phone: Update and the download glyph (a pop-up menu) side by side, not full-width buttons.
+        { t: 'buttons', align: 'end', items: [
           { label: 'Update', style: 'primary', open: 'toast:Reading your Xero' },
-          { label: 'Download PDF', style: 'quiet', icon: 'download', open: 'popup:accountingXeroReportDownloadPopup' }
+          { label: '', style: 'ghost', icon: 'download', open: 'popup:accountingXeroReportDownloadPopup' }
         ] },
         { t: 'card', title: 'Profit and loss', rows: [
           { title: 'Sales', value: '£3,960.00' },
@@ -8189,9 +8273,10 @@ BB.screen('accountingXeroReports', {
       [ // Balance sheet: one day
         { t: 'text', muted: true, text: 'VAT returns and payroll stay in Xero.' },
         { t: 'field', label: 'As at', kind: 'date', value: '22 Dec 2026' },
-        { t: 'buttons', items: [
+        // _Controls on a phone: Update and the download glyph (a pop-up menu) side by side, not full-width buttons.
+        { t: 'buttons', align: 'end', items: [
           { label: 'Update', style: 'primary', open: 'toast:Reading your Xero' },
-          { label: 'Download PDF', style: 'quiet', icon: 'download', open: 'popup:accountingXeroReportDownloadPopup' }
+          { label: '', style: 'ghost', icon: 'download', open: 'popup:accountingXeroReportDownloadPopup' }
         ] },
         { t: 'card', title: 'Balance sheet', rows: [
           { title: 'Business Current Account', value: '£7,450.00' },
@@ -8208,9 +8293,10 @@ BB.screen('accountingXeroReports', {
       [ // Who owes you
         { t: 'text', muted: true, text: 'VAT returns and payroll stay in Xero.' },
         { t: 'field', label: 'As at', kind: 'date', value: '22 Dec 2026' },
-        { t: 'buttons', items: [
+        // _Controls on a phone: Update and the download glyph (a pop-up menu) side by side, not full-width buttons.
+        { t: 'buttons', align: 'end', items: [
           { label: 'Update', style: 'primary', open: 'toast:Reading your Xero' },
-          { label: 'Download PDF', style: 'quiet', icon: 'download', open: 'popup:accountingXeroReportDownloadPopup' }
+          { label: '', style: 'ghost', icon: 'download', open: 'popup:accountingXeroReportDownloadPopup' }
         ] },
         { t: 'card', title: 'Who owes you', rows: [
           { title: 'Oak & Co', value: '£660.00' },
@@ -8223,9 +8309,10 @@ BB.screen('accountingXeroReports', {
       [ // What you owe
         { t: 'text', muted: true, text: 'VAT returns and payroll stay in Xero.' },
         { t: 'field', label: 'As at', kind: 'date', value: '22 Dec 2026' },
-        { t: 'buttons', items: [
+        // _Controls on a phone: Update and the download glyph (a pop-up menu) side by side, not full-width buttons.
+        { t: 'buttons', align: 'end', items: [
           { label: 'Update', style: 'primary', open: 'toast:Reading your Xero' },
-          { label: 'Download PDF', style: 'quiet', icon: 'download', open: 'popup:accountingXeroReportDownloadPopup' }
+          { label: '', style: 'ghost', icon: 'download', open: 'popup:accountingXeroReportDownloadPopup' }
         ] },
         { t: 'card', title: 'What you owe', rows: [
           { title: 'Flour Direct Ltd', value: '£310.00' },
@@ -8281,41 +8368,41 @@ BB.screen('accountingXeroSettings', {
       ] },
       { t: 'button', label: 'Use this organisation', style: 'primary', open: 'sheet:accountingXeroSwitchOrg' }
     ] },
-    { t: 'section', title: 'Accounts and tax' },
-    { t: 'text', text: 'Where your invoices land in Xero, and how your VAT matches Xero’s.' },
-    { t: 'button', label: 'Reload from Xero', style: 'secondary', icon: 'refresh-cw', open: 'toast:Reading your Xero' },
-    { t: 'field', label: 'Sales account in Xero', kind: 'select', value: '200 Sales', open: 'popup:accountingXeroPickIncomeAccount' },
-    { t: 'field', label: 'Invoice theme', kind: 'select', value: 'Xero’s default', open: 'popup:accountingXeroPickTheme' },
-    { t: 'field', label: 'Put this in front of your invoice numbers (optional)', placeholder: 'For example CB-', value: 'CB-', hint: 'Use one if Xero already has invoice numbers like INV-0001.' },
-    { t: 'text', muted: true, text: 'VAT in Xero' },
-    { t: 'field', label: 'Standard rate, 20%', kind: 'select', value: '20% (VAT on Income) (OUTPUT2)', open: 'popup:accountingXeroPickTaxRate' },
-    { t: 'field', label: 'Reduced rate, 5%', kind: 'select', value: '5% (VAT on Income) (RROUTPUT)', open: 'popup:accountingXeroPickTaxRate' },
-    { t: 'field', label: 'Zero rate, 0%', kind: 'select', value: 'Zero Rated Income (ZERORATEDOUTPUT)', open: 'popup:accountingXeroPickTaxRate' },
-    { t: 'field', label: 'Exempt', kind: 'select', value: 'Exempt Income (EXEMPTOUTPUT)', open: 'popup:accountingXeroPickTaxRate' },
-    { t: 'field', label: 'Outside the scope of VAT', kind: 'select', placeholder: 'Choose a tax rate', open: 'popup:accountingXeroPickTaxRate' },
-    { t: 'button', label: 'Save changes', style: 'primary', open: 'replace:accountingXeroSettingsSaved' },
-    { t: 'text', muted: true, text: 'Last checked against Xero at 09:40.' },
+    { t: 'card', title: 'Accounts and tax', text: 'Where your invoices land in Xero, and how your VAT matches Xero’s.', body: [
+      { t: 'button', label: 'Reload from Xero', style: 'secondary', icon: 'refresh-cw', open: 'toast:Reading your Xero' },
+      { t: 'field', label: 'Sales account in Xero', kind: 'select', value: '200 Sales', open: 'popup:accountingXeroPickIncomeAccount' },
+      { t: 'field', label: 'Invoice theme', kind: 'select', value: 'Xero’s default', open: 'popup:accountingXeroPickTheme' },
+      { t: 'field', label: 'Put this in front of your invoice numbers (optional)', placeholder: 'For example CB-', value: 'CB-', hint: 'Use one if Xero already has invoice numbers like INV-0001.' },
+      { t: 'text', muted: true, text: 'VAT in Xero' },
+      { t: 'field', label: 'Standard rate, 20%', kind: 'select', value: '20% (VAT on Income) (OUTPUT2)', open: 'popup:accountingXeroPickTaxRate' },
+      { t: 'field', label: 'Reduced rate, 5%', kind: 'select', value: '5% (VAT on Income) (RROUTPUT)', open: 'popup:accountingXeroPickTaxRate' },
+      { t: 'field', label: 'Zero rate, 0%', kind: 'select', value: 'Zero Rated Income (ZERORATEDOUTPUT)', open: 'popup:accountingXeroPickTaxRate' },
+      { t: 'field', label: 'Exempt', kind: 'select', value: 'Exempt Income (EXEMPTOUTPUT)', open: 'popup:accountingXeroPickTaxRate' },
+      { t: 'field', label: 'Outside the scope of VAT', kind: 'select', placeholder: 'Choose a tax rate', open: 'popup:accountingXeroPickTaxRate' },
+      { t: 'button', label: 'Save changes', style: 'primary', open: 'replace:accountingXeroSettingsSaved' },
+      { t: 'text', muted: true, text: 'Last checked against Xero at 09:40.' }
+    ] },
     { t: 'rows', items: [
       { icon: 'send', title: 'Send invoices to Xero', sub: 'On. Each invoice you send now goes to Xero as well, and a payment recorded there marks it paid here.', toggle: true, on: true, open: 'sheet:accountingXeroSendingOff' }
     ] },
-    { t: 'section', title: 'Sync health' },
-    { t: 'text', text: 'Invoices in Xero, and anything that needs you.' },
-    { t: 'stats', items: [
+    { t: 'card', title: 'Sync health', text: 'Invoices in Xero, and anything that needs you.', body: [
+      { t: 'stats', items: [
       { label: 'In Xero', value: '5' },
       { label: 'On the way', value: '0' },
       { label: 'Failed', value: '1', tone: 'danger' },
       { label: 'Mismatch', value: '0' }
     ] },
-    { t: 'card', title: 'Invoice INV-0006', badge: { label: 'Refused', tone: 'danger' },
+      { t: 'card', title: 'Invoice INV-0006', badge: { label: 'Refused', tone: 'danger' },
       text: 'Sending it to Xero\nThe contact Sunrise Weddings is archived in Xero.\nTried 3 times, last at 21 Dec 2026, 18:05',
-      buttons: [ { label: 'Try again', style: 'secondary', open: 'toast:Trying again now.' } ] },
-    { t: 'section', title: 'Xero activity' },
-    { t: 'text', text: 'Everything done to your Xero from BossBuddy.' },
-    { t: 'rows', items: [
+      buttons: [ { label: 'Try again', style: 'secondary', open: 'toast:Trying again now.' } ] }
+    ] },
+    { t: 'card', title: 'Xero activity', text: 'Everything done to your Xero from BossBuddy.', body: [
+      { t: 'rows', items: [
       { icon: 'history', title: 'Sent invoice INV-0005 to Xero', sub: '20 December 2026, 14:05 · Rajesh Kumar' },
       { icon: 'history', title: 'Saved accounts and tax', sub: '18 December 2026, 11:20 · Rajesh Kumar' },
       { icon: 'history', title: 'Turned on sending to Xero', sub: '18 December 2026, 11:21 · Rajesh Kumar' },
       { icon: 'history', title: 'Connected Bright Bakes Ltd', sub: '18 December 2026, 11:02 · Rajesh Kumar' }
+    ] }
     ] }
   ]
 });
@@ -8428,42 +8515,42 @@ BB.screen('accountingXeroSettingsSaved', {
       ] },
       { t: 'button', label: 'Use this organisation', style: 'primary', open: 'sheet:accountingXeroSwitchOrg' }
     ] },
-    { t: 'section', title: 'Accounts and tax' },
-    { t: 'text', text: 'Where your invoices land in Xero, and how your VAT matches Xero’s.' },
-    { t: 'button', label: 'Reload from Xero', style: 'secondary', icon: 'refresh-cw', open: 'toast:Reading your Xero' },
-    { t: 'field', label: 'Sales account in Xero', kind: 'select', value: '200 Sales', open: 'popup:accountingXeroPickIncomeAccount' },
-    { t: 'field', label: 'Invoice theme', kind: 'select', value: 'Xero’s default', open: 'popup:accountingXeroPickTheme' },
-    { t: 'field', label: 'Put this in front of your invoice numbers (optional)', placeholder: 'For example CB-', value: 'CB-', hint: 'Use one if Xero already has invoice numbers like INV-0001.' },
-    { t: 'text', muted: true, text: 'VAT in Xero' },
-    { t: 'field', label: 'Standard rate, 20%', kind: 'select', value: '20% (VAT on Income) (OUTPUT2)', open: 'popup:accountingXeroPickTaxRate' },
-    { t: 'field', label: 'Reduced rate, 5%', kind: 'select', value: '5% (VAT on Income) (RROUTPUT)', open: 'popup:accountingXeroPickTaxRate' },
-    { t: 'field', label: 'Zero rate, 0%', kind: 'select', value: 'Zero Rated Income (ZERORATEDOUTPUT)', open: 'popup:accountingXeroPickTaxRate' },
-    { t: 'field', label: 'Exempt', kind: 'select', value: 'Exempt Income (EXEMPTOUTPUT)', open: 'popup:accountingXeroPickTaxRate' },
-    { t: 'field', label: 'Outside the scope of VAT', kind: 'select', placeholder: 'Choose a tax rate', open: 'popup:accountingXeroPickTaxRate' },
-    { t: 'button', label: 'Save changes', style: 'primary', open: 'replace:accountingXeroSettingsSaved' },
-    { t: 'text', muted: true, text: 'Last checked against Xero at 09:40.' },
-    { t: 'text', text: 'Saved. Invoices go to Xero this way from now on.' },
+    { t: 'card', title: 'Accounts and tax', text: 'Where your invoices land in Xero, and how your VAT matches Xero’s.', body: [
+      { t: 'button', label: 'Reload from Xero', style: 'secondary', icon: 'refresh-cw', open: 'toast:Reading your Xero' },
+      { t: 'field', label: 'Sales account in Xero', kind: 'select', value: '200 Sales', open: 'popup:accountingXeroPickIncomeAccount' },
+      { t: 'field', label: 'Invoice theme', kind: 'select', value: 'Xero’s default', open: 'popup:accountingXeroPickTheme' },
+      { t: 'field', label: 'Put this in front of your invoice numbers (optional)', placeholder: 'For example CB-', value: 'CB-', hint: 'Use one if Xero already has invoice numbers like INV-0001.' },
+      { t: 'text', muted: true, text: 'VAT in Xero' },
+      { t: 'field', label: 'Standard rate, 20%', kind: 'select', value: '20% (VAT on Income) (OUTPUT2)', open: 'popup:accountingXeroPickTaxRate' },
+      { t: 'field', label: 'Reduced rate, 5%', kind: 'select', value: '5% (VAT on Income) (RROUTPUT)', open: 'popup:accountingXeroPickTaxRate' },
+      { t: 'field', label: 'Zero rate, 0%', kind: 'select', value: 'Zero Rated Income (ZERORATEDOUTPUT)', open: 'popup:accountingXeroPickTaxRate' },
+      { t: 'field', label: 'Exempt', kind: 'select', value: 'Exempt Income (EXEMPTOUTPUT)', open: 'popup:accountingXeroPickTaxRate' },
+      { t: 'field', label: 'Outside the scope of VAT', kind: 'select', placeholder: 'Choose a tax rate', open: 'popup:accountingXeroPickTaxRate' },
+      { t: 'button', label: 'Save changes', style: 'primary', open: 'replace:accountingXeroSettingsSaved' },
+      { t: 'text', muted: true, text: 'Last checked against Xero at 09:40.' },
+      { t: 'text', text: 'Saved. Invoices go to Xero this way from now on.' }
+    ] },
     { t: 'rows', items: [
       { icon: 'send', title: 'Send invoices to Xero', sub: 'On. Each invoice you send now goes to Xero as well, and a payment recorded there marks it paid here.', toggle: true, on: true, open: 'sheet:accountingXeroSendingOff' }
     ] },
-    { t: 'section', title: 'Sync health' },
-    { t: 'text', text: 'Invoices in Xero, and anything that needs you.' },
-    { t: 'stats', items: [
+    { t: 'card', title: 'Sync health', text: 'Invoices in Xero, and anything that needs you.', body: [
+      { t: 'stats', items: [
       { label: 'In Xero', value: '5' },
       { label: 'On the way', value: '0' },
       { label: 'Failed', value: '1', tone: 'danger' },
       { label: 'Mismatch', value: '0' }
     ] },
-    { t: 'card', title: 'Invoice INV-0006', badge: { label: 'Refused', tone: 'danger' },
+      { t: 'card', title: 'Invoice INV-0006', badge: { label: 'Refused', tone: 'danger' },
       text: 'Sending it to Xero\nThe contact Sunrise Weddings is archived in Xero.\nTried 3 times, last at 21 Dec 2026, 18:05',
-      buttons: [ { label: 'Try again', style: 'secondary', open: 'toast:Trying again now.' } ] },
-    { t: 'section', title: 'Xero activity' },
-    { t: 'text', text: 'Everything done to your Xero from BossBuddy.' },
-    { t: 'rows', items: [
+      buttons: [ { label: 'Try again', style: 'secondary', open: 'toast:Trying again now.' } ] }
+    ] },
+    { t: 'card', title: 'Xero activity', text: 'Everything done to your Xero from BossBuddy.', body: [
+      { t: 'rows', items: [
       { icon: 'history', title: 'Sent invoice INV-0005 to Xero', sub: '20 December 2026, 14:05 · Rajesh Kumar' },
       { icon: 'history', title: 'Saved accounts and tax', sub: '18 December 2026, 11:20 · Rajesh Kumar' },
       { icon: 'history', title: 'Turned on sending to Xero', sub: '18 December 2026, 11:21 · Rajesh Kumar' },
       { icon: 'history', title: 'Connected Bright Bakes Ltd', sub: '18 December 2026, 11:02 · Rajesh Kumar' }
+    ] }
     ] }
   ]
 });
@@ -8472,8 +8559,9 @@ BB.screen('accountingXeroSettingsSaved', {
 
 BB.screen('accountingXeroNewInvoiceChosenPatelHomes', {
   title: 'New invoice in Xero',
+  large: true,
   body: [
-    { t: 'steps', items: [
+    { t: 'steps', inline: true, items: [
       { title: 'Who and when', sub: 'Step 1 of 3' },
       { title: 'What it\'s for' },
       { title: 'Check and save' }
@@ -8484,15 +8572,17 @@ BB.screen('accountingXeroNewInvoiceChosenPatelHomes', {
     { t: 'field', label: 'Date', kind: 'date', value: '22 Dec 2026' },
     { t: 'field', label: 'Due date', kind: 'date', value: '21 Jan 2027' },
     { t: 'field', label: 'Reference (if you have one)', placeholder: 'Like a purchase order number' },
-    { t: 'text', muted: true, text: 'It\'s due 30 days after the date unless you change it. Xero gives the invoice its number.' }
-  ],
-  footer: [ { label: 'Next: what it\'s for', style: 'primary', open: 'replace:accountingXeroNewInvoiceWhat' } ]
+    { t: 'text', muted: true, text: 'It\'s due 30 days after the date unless you change it. Xero gives the invoice its number.' },
+    // XeroButtons: inline at the end of the form, right-aligned (not a pinned footer).
+    { t: 'buttons', align: 'end', items: [ { label: 'Next: what it\'s for', style: 'primary', open: 'replace:accountingXeroNewInvoiceWhat' } ] }
+  ]
 });
 
 BB.screen('accountingXeroNewInvoiceChosenGreenLeaf', {
   title: 'New invoice in Xero',
+  large: true,
   body: [
-    { t: 'steps', items: [
+    { t: 'steps', inline: true, items: [
       { title: 'Who and when', sub: 'Step 1 of 3' },
       { title: 'What it\'s for' },
       { title: 'Check and save' }
@@ -8503,15 +8593,17 @@ BB.screen('accountingXeroNewInvoiceChosenGreenLeaf', {
     { t: 'field', label: 'Date', kind: 'date', value: '22 Dec 2026' },
     { t: 'field', label: 'Due date', kind: 'date', value: '21 Jan 2027' },
     { t: 'field', label: 'Reference (if you have one)', placeholder: 'Like a purchase order number' },
-    { t: 'text', muted: true, text: 'It\'s due 30 days after the date unless you change it. Xero gives the invoice its number.' }
-  ],
-  footer: [ { label: 'Next: what it\'s for', style: 'primary', open: 'replace:accountingXeroNewInvoiceWhat' } ]
+    { t: 'text', muted: true, text: 'It\'s due 30 days after the date unless you change it. Xero gives the invoice its number.' },
+    // XeroButtons: inline at the end of the form, right-aligned (not a pinned footer).
+    { t: 'buttons', align: 'end', items: [ { label: 'Next: what it\'s for', style: 'primary', open: 'replace:accountingXeroNewInvoiceWhat' } ] }
+  ]
 });
 
 BB.screen('accountingXeroNewInvoiceChosenOakCo', {
   title: 'New invoice in Xero',
+  large: true,
   body: [
-    { t: 'steps', items: [
+    { t: 'steps', inline: true, items: [
       { title: 'Who and when', sub: 'Step 1 of 3' },
       { title: 'What it\'s for' },
       { title: 'Check and save' }
@@ -8522,15 +8614,17 @@ BB.screen('accountingXeroNewInvoiceChosenOakCo', {
     { t: 'field', label: 'Date', kind: 'date', value: '22 Dec 2026' },
     { t: 'field', label: 'Due date', kind: 'date', value: '21 Jan 2027' },
     { t: 'field', label: 'Reference (if you have one)', placeholder: 'Like a purchase order number' },
-    { t: 'text', muted: true, text: 'It\'s due 30 days after the date unless you change it. Xero gives the invoice its number.' }
-  ],
-  footer: [ { label: 'Next: what it\'s for', style: 'primary', open: 'replace:accountingXeroNewInvoiceWhat' } ]
+    { t: 'text', muted: true, text: 'It\'s due 30 days after the date unless you change it. Xero gives the invoice its number.' },
+    // XeroButtons: inline at the end of the form, right-aligned (not a pinned footer).
+    { t: 'buttons', align: 'end', items: [ { label: 'Next: what it\'s for', style: 'primary', open: 'replace:accountingXeroNewInvoiceWhat' } ] }
+  ]
 });
 
 BB.screen('accountingXeroNewBillChosenFlourDirect', {
   title: 'New bill in Xero',
+  large: true,
   body: [
-    { t: 'steps', items: [
+    { t: 'steps', inline: true, items: [
       { title: 'Who and when', sub: 'Step 1 of 3' },
       { title: 'What it\'s for' },
       { title: 'Check and save' }
@@ -8541,15 +8635,17 @@ BB.screen('accountingXeroNewBillChosenFlourDirect', {
     { t: 'field', label: 'Date', kind: 'date', value: '22 Dec 2026' },
     { t: 'field', label: 'Due date', kind: 'date', value: '21 Jan 2027' },
     { t: 'field', label: 'Reference (if you have one)', placeholder: 'Like their invoice number' },
-    { t: 'text', muted: true, text: 'It\'s due 30 days after the date unless you change it. Xero gives the bill its number.' }
-  ],
-  footer: [ { label: 'Next: what it\'s for', style: 'primary', open: 'replace:accountingXeroNewBillWhat' } ]
+    { t: 'text', muted: true, text: 'It\'s due 30 days after the date unless you change it. Xero gives the bill its number.' },
+    // XeroButtons: inline at the end of the form, right-aligned (not a pinned footer).
+    { t: 'buttons', align: 'end', items: [ { label: 'Next: what it\'s for', style: 'primary', open: 'replace:accountingXeroNewBillWhat' } ] }
+  ]
 });
 
 BB.screen('accountingXeroNewBillChosenOvenCare', {
   title: 'New bill in Xero',
+  large: true,
   body: [
-    { t: 'steps', items: [
+    { t: 'steps', inline: true, items: [
       { title: 'Who and when', sub: 'Step 1 of 3' },
       { title: 'What it\'s for' },
       { title: 'Check and save' }
@@ -8560,15 +8656,17 @@ BB.screen('accountingXeroNewBillChosenOvenCare', {
     { t: 'field', label: 'Date', kind: 'date', value: '22 Dec 2026' },
     { t: 'field', label: 'Due date', kind: 'date', value: '21 Jan 2027' },
     { t: 'field', label: 'Reference (if you have one)', placeholder: 'Like their invoice number' },
-    { t: 'text', muted: true, text: 'It\'s due 30 days after the date unless you change it. Xero gives the bill its number.' }
-  ],
-  footer: [ { label: 'Next: what it\'s for', style: 'primary', open: 'replace:accountingXeroNewBillWhat' } ]
+    { t: 'text', muted: true, text: 'It\'s due 30 days after the date unless you change it. Xero gives the bill its number.' },
+    // XeroButtons: inline at the end of the form, right-aligned (not a pinned footer).
+    { t: 'buttons', align: 'end', items: [ { label: 'Next: what it\'s for', style: 'primary', open: 'replace:accountingXeroNewBillWhat' } ] }
+  ]
 });
 
 BB.screen('accountingXeroNewBillChosenBtBusiness', {
   title: 'New bill in Xero',
+  large: true,
   body: [
-    { t: 'steps', items: [
+    { t: 'steps', inline: true, items: [
       { title: 'Who and when', sub: 'Step 1 of 3' },
       { title: 'What it\'s for' },
       { title: 'Check and save' }
@@ -8579,9 +8677,10 @@ BB.screen('accountingXeroNewBillChosenBtBusiness', {
     { t: 'field', label: 'Date', kind: 'date', value: '22 Dec 2026' },
     { t: 'field', label: 'Due date', kind: 'date', value: '21 Jan 2027' },
     { t: 'field', label: 'Reference (if you have one)', placeholder: 'Like their invoice number' },
-    { t: 'text', muted: true, text: 'It\'s due 30 days after the date unless you change it. Xero gives the bill its number.' }
-  ],
-  footer: [ { label: 'Next: what it\'s for', style: 'primary', open: 'replace:accountingXeroNewBillWhat' } ]
+    { t: 'text', muted: true, text: 'It\'s due 30 days after the date unless you change it. Xero gives the bill its number.' },
+    // XeroButtons: inline at the end of the form, right-aligned (not a pinned footer).
+    { t: 'buttons', align: 'end', items: [ { label: 'Next: what it\'s for', style: 'primary', open: 'replace:accountingXeroNewBillWhat' } ] }
+  ]
 });
 
 /* ---- Done states: the form page turns into this in place (replace:), and Done closes it ---- */
@@ -8591,7 +8690,8 @@ BB.screen('accountingXeroNewBillChosenBtBusiness', {
     var items = [];
     if (!noXero) items.push({ label: 'Open in Xero', style: 'secondary', icon: 'arrow-up-right', open: browser });
     items.push({ label: 'Done', style: 'primary', open: 'back' });
-    BB.screen(id, { title: title, body: [ { t: 'note', tone: 'success', icon: 'circle-check', text: note }, { t: 'buttons', items: items } ].concat(extra || []) });
+    // XeroWriteDone: a green circle-check beside plain words (no tinted box), then the buttons right-aligned.
+    BB.screen(id, { title: title, large: true, body: [ { t: 'text', icon: 'circle-check', tone: 'success', text: note }, { t: 'buttons', align: 'end', items: items } ].concat(extra || []) });
   }
   done('accountingXeroApproveDone', 'Approve', 'INV-0005 is approved in your Xero and waiting for payment.');
   done('accountingXeroApproveBillDone', 'Approve', 'The bill from Oven Care Services is approved in your Xero and ready to pay.');
@@ -8607,17 +8707,17 @@ BB.screen('accountingXeroNewBillChosenBtBusiness', {
   done('accountingXeroCreditNoteDone', 'Credit note', 'A credit note of £210.00 is raised against INV-0001 in your Xero.');
   done('accountingXeroAttachDone', 'Attach file', 'delivery-note-dec.pdf is attached to INV-0001 in your Xero.');
   done('accountingXeroNewInvoiceDone', 'New invoice in Xero', 'The invoice for Green Leaf Cafe is in your Xero.',
-    [ { t: 'buttons', items: [ { label: 'Open it', style: 'secondary', open: 'back+sheet:accountingXeroInvoice' } ] } ]);
+    [ { t: 'buttons', align: 'end', items: [ { label: 'Open it', style: 'secondary', open: 'back+sheet:accountingXeroInvoice' } ] } ]);
   done('accountingXeroNewBillDone', 'New bill in Xero', 'The bill from Flour Direct Ltd is in your Xero.',
-    [ { t: 'buttons', items: [ { label: 'Open it', style: 'secondary', open: 'back+sheet:accountingXeroBill' } ] } ]);
+    [ { t: 'buttons', align: 'end', items: [ { label: 'Open it', style: 'secondary', open: 'back+sheet:accountingXeroBill' } ] } ]);
   done('accountingXeroAddContactDone', 'Add a contact to Xero', 'I\'ve added Sunrise Weddings to your Xero.');
   done('accountingXeroEditContactDone', 'Edit Patel Homes', 'I\'ve updated Patel Homes in your Xero.');
   // Money in / out: a heading, the server's line, Open in Xero, Reconcile in Xero, Done.
   ['Out', 'In'].forEach(function (d) {
-    BB.screen('accountingXeroMoney' + d + 'Done', { title: d === 'Out' ? 'Money out, recorded in Xero' : 'Money in, recorded in Xero', body: [
+    BB.screen('accountingXeroMoney' + d + 'Done', { title: d === 'Out' ? 'Money out, recorded in Xero' : 'Money in, recorded in Xero', large: true, body: [
       { t: 'section', title: 'I\'ve recorded it in your Xero.' },
       { t: 'text', text: d === 'Out' ? '£48.00 out to Flour Direct Ltd is in your Xero books.' : '£120.00 in from Oak & Co is in your Xero books.' },
-      { t: 'buttons', items: [
+      { t: 'buttons', align: 'end', items: [
         { label: 'Open in Xero', style: 'secondary', icon: 'arrow-up-right', open: browser },
         { label: 'Reconcile in Xero', style: 'secondary', icon: 'arrow-up-right', open: browser },
         { label: 'Done', style: 'primary', open: 'back' }
@@ -8627,48 +8727,52 @@ BB.screen('accountingXeroNewBillChosenBtBusiness', {
 })();
 /* ---- zoho.js ---- */
 (function () {
-  var head = { t: 'card', icon: 'book-open', title: 'Bright Bakes Ltd', badge: { label: 'Connected to Zoho Books · books.zoho.in', tone: 'success' } };
+  // The organisation over the tabs: its name as a heading with the green "Connected to Zoho Books · host" chip beside it.
+  var head = { t: 'orgHead', title: 'Bright Bakes Ltd', badge: { label: 'Connected to Zoho Books · books.zoho.in', tone: 'success' } };
 
-  /* Invoices tab: the status pills switch the list in place. */
-  var inv1 = { icon: 'file-text', title: 'INV-0001', sub: 'Patel Homes · Still due ₹420.00 · 9 days overdue', badge: { label: 'Overdue', tone: 'danger' }, chevron: true, open: 'screen:accountingZohoBooksInvoice' };
-  var inv2 = { icon: 'file-text', title: 'INV-0002', sub: 'Green Leaf Cafe · Still due ₹1,200.00 · due 30 Dec 2026', badge: { label: 'Awaiting payment', tone: 'info' }, chevron: true, open: 'screen:accountingZohoBooksInvoice' };
-  var inv3 = { icon: 'file-text', title: 'INV-0003', sub: 'Oak & Co · Still due ₹750.00 · due 5 Jan 2027', badge: { label: 'Draft' }, chevron: true, open: 'screen:accountingZohoBooksInvoiceDraft' };
-  var inv0 = { icon: 'file-text', title: 'INV-0000', sub: 'Green Leaf Cafe · Still due ₹0.00 · due 30 Nov 2026', badge: { label: 'Paid', tone: 'success' }, chevron: true, open: 'screen:accountingZohoBooksInvoice' };
+  /* Invoices tab: the status pills switch the list in place.
+     Phone rows are _PhoneCard: one tap card each (no chevron), the badge at the end, "N days overdue" in red. */
+  var inv1 = { icon: 'file-text', title: 'INV-0001', sub: 'Patel Homes · Still due ₹420.00', subTail: { text: ' · 9 days overdue', tone: 'danger' }, badge: { label: 'Overdue', tone: 'danger' }, open: 'screen:accountingZohoBooksInvoice' };
+  var inv2 = { icon: 'file-text', title: 'INV-0002', sub: 'Green Leaf Cafe · Still due ₹1,200.00 · due 30 Dec 2026', badge: { label: 'Awaiting payment', tone: 'info' }, open: 'screen:accountingZohoBooksInvoice' };
+  var inv3 = { icon: 'file-text', title: 'INV-0003', sub: 'Oak & Co · Still due ₹750.00 · due 5 Jan 2027', badge: { label: 'Draft' }, open: 'screen:accountingZohoBooksInvoiceDraft' };
+  var inv0 = { icon: 'file-text', title: 'INV-0000', sub: 'Green Leaf Cafe · Still due ₹0.00 · due 30 Nov 2026', badge: { label: 'Paid', tone: 'success' }, open: 'screen:accountingZohoBooksInvoice' };
   var page1 = { t: 'text', muted: true, text: 'Page 1' };
   var pager = { t: 'buttons', items: [ { label: 'Previous', style: 'secondary', disabled: true }, { label: 'Next', style: 'secondary', disabled: true } ] };
 
   /* Bills tab. */
-  var bill1 = { icon: 'file-text', title: 'MFM-2291', sub: 'Mumbai Flour Mills · Still due ₹6,400.00 · 5 days overdue', badge: { label: 'Overdue', tone: 'danger' }, chevron: true, open: 'screen:accountingZohoBooksBill' };
-  var bill2 = { icon: 'file-text', title: 'PK-118', sub: 'Pack & Ship Co · Still due ₹12,000.00 · due 24 Dec 2026', badge: { label: 'Awaiting payment', tone: 'info' }, chevron: true, open: 'screen:accountingZohoBooksBill' };
-  var bill3 = { icon: 'file-text', title: 'DD-0412', sub: 'Dairy Direct · Still due ₹10,000.00 · due 26 Dec 2026', badge: { label: 'Awaiting payment', tone: 'info' }, chevron: true, open: 'screen:accountingZohoBooksBill' };
-  var bill4 = { icon: 'file-text', title: 'MFM-2240', sub: 'Mumbai Flour Mills · Still due ₹0.00 · due 30 Nov 2026', badge: { label: 'Paid', tone: 'success' }, chevron: true, open: 'screen:accountingZohoBooksBill' };
-  var bill5 = { icon: 'file-text', title: 'DD-0398', sub: 'Dairy Direct · Still due ₹0.00 · due 12 Dec 2026', badge: { label: 'Paid', tone: 'success' }, chevron: true, open: 'screen:accountingZohoBooksBill' };
+  var bill1 = { icon: 'file-text', title: 'MFM-2291', sub: 'Mumbai Flour Mills · Still due ₹6,400.00', subTail: { text: ' · 5 days overdue', tone: 'danger' }, badge: { label: 'Overdue', tone: 'danger' }, open: 'screen:accountingZohoBooksBill' };
+  var bill2 = { icon: 'file-text', title: 'PK-118', sub: 'Pack & Ship Co · Still due ₹12,000.00 · due 24 Dec 2026', badge: { label: 'Awaiting payment', tone: 'info' }, open: 'screen:accountingZohoBooksBill' };
+  var bill3 = { icon: 'file-text', title: 'DD-0412', sub: 'Dairy Direct · Still due ₹10,000.00 · due 26 Dec 2026', badge: { label: 'Awaiting payment', tone: 'info' }, open: 'screen:accountingZohoBooksBill' };
+  var bill4 = { icon: 'file-text', title: 'MFM-2240', sub: 'Mumbai Flour Mills · Still due ₹0.00 · due 30 Nov 2026', badge: { label: 'Paid', tone: 'success' }, open: 'screen:accountingZohoBooksBill' };
+  var bill5 = { icon: 'file-text', title: 'DD-0398', sub: 'Dairy Direct · Still due ₹0.00 · due 12 Dec 2026', badge: { label: 'Paid', tone: 'success' }, open: 'screen:accountingZohoBooksBill' };
 
-  /* Contacts tab. */
-  var cPatel = { t: 'card', title: 'Patel Homes', text: 'accounts@patelhomes.in\nGSTIN 27AAKCP4821L1Z5', rows: [ { title: 'They owe', value: '₹420.00' }, { title: 'You owe', value: '₹0.00' } ], open: 'screen:accountingZohoBooksContact' };
-  var cGreen = { t: 'card', title: 'Green Leaf Cafe', text: 'hello@greenleafcafe.in\nGSTIN Open to see', rows: [ { title: 'They owe', value: '₹1,200.00' }, { title: 'You owe', value: '₹0.00' } ], open: 'screen:accountingZohoBooksContact' };
-  var cOak = { t: 'card', title: 'Oak & Co', text: 'GSTIN None', rows: [ { title: 'They owe', value: '₹0.00' }, { title: 'You owe', value: '₹0.00' } ], open: 'screen:accountingZohoBooksContact' };
-  var cFlour = { t: 'card', title: 'Mumbai Flour Mills', text: 'billing@mumbaiflour.in\nGSTIN 27AABCM7712K1Z3', rows: [ { title: 'They owe', value: '₹0.00' }, { title: 'You owe', value: '₹6,400.00' } ], open: 'screen:accountingZohoBooksContactSupplier' };
-  var cPack = { t: 'card', title: 'Pack & Ship Co', text: 'accounts@packship.in\nGSTIN Open to see', rows: [ { title: 'They owe', value: '₹0.00' }, { title: 'You owe', value: '₹12,000.00' } ], open: 'screen:accountingZohoBooksContactSupplier' };
-  var cDairy = { t: 'card', title: 'Dairy Direct', text: 'GSTIN Open to see', rows: [ { title: 'They owe', value: '₹0.00' }, { title: 'You owe', value: '₹10,000.00' } ], open: 'screen:accountingZohoBooksContactSupplier' };
+  /* Contacts tab. _ContactCard: name, email, GSTIN, then They owe / You owe side by side. */
+  var cPatel = { t: 'card', title: 'Patel Homes', text: 'accounts@patelhomes.in\nGSTIN 27AAKCP4821L1Z5', body: [ { t: 'stats', plain: true, items: [ { label: 'They owe', value: '₹420.00' }, { label: 'You owe', value: '₹0.00' } ] } ], open: 'screen:accountingZohoBooksContact' };
+  var cGreen = { t: 'card', title: 'Green Leaf Cafe', text: 'hello@greenleafcafe.in\nGSTIN Open to see', body: [ { t: 'stats', plain: true, items: [ { label: 'They owe', value: '₹1,200.00' }, { label: 'You owe', value: '₹0.00' } ] } ], open: 'screen:accountingZohoBooksContact' };
+  var cOak = { t: 'card', title: 'Oak & Co', text: 'GSTIN None', body: [ { t: 'stats', plain: true, items: [ { label: 'They owe', value: '₹0.00' }, { label: 'You owe', value: '₹0.00' } ] } ], open: 'screen:accountingZohoBooksContact' };
+  var cFlour = { t: 'card', title: 'Mumbai Flour Mills', text: 'billing@mumbaiflour.in\nGSTIN 27AABCM7712K1Z3', body: [ { t: 'stats', plain: true, items: [ { label: 'They owe', value: '₹0.00' }, { label: 'You owe', value: '₹6,400.00' } ] } ], open: 'screen:accountingZohoBooksContactSupplier' };
+  var cPack = { t: 'card', title: 'Pack & Ship Co', text: 'accounts@packship.in\nGSTIN Open to see', body: [ { t: 'stats', plain: true, items: [ { label: 'They owe', value: '₹0.00' }, { label: 'You owe', value: '₹12,000.00' } ] } ], open: 'screen:accountingZohoBooksContactSupplier' };
+  var cDairy = { t: 'card', title: 'Dairy Direct', text: 'GSTIN Open to see', body: [ { t: 'stats', plain: true, items: [ { label: 'They owe', value: '₹0.00' }, { label: 'You owe', value: '₹10,000.00' } ] } ], open: 'screen:accountingZohoBooksContactSupplier' };
 
   /* Bank accounts tab: tapping an account card switches the lines below it. */
-  var lineIn1 = { title: 'NEFT PATEL HOMES', sub: '21 Dec 2026 · Money in ₹420.00\nMatch or categorise', badge: { label: 'To match', tone: 'warning' }, chevron: true, open: 'screen:accountingZohoBooksBankLine' };
-  var lineIn2 = { title: 'UPI GREEN LEAF CAFE', sub: '20 Dec 2026 · Money in ₹1,200.00\nMatch or categorise', badge: { label: 'To match', tone: 'warning' }, chevron: true, open: 'screen:accountingZohoBooksBankLine' };
-  var lineOut1 = { title: 'NEFT MUMBAI FLOUR MILLS', sub: '19 Dec 2026 · Money out ₹6,400.00\nMatch or categorise', badge: { label: 'To match', tone: 'warning' }, chevron: true, open: 'screen:accountingZohoBooksBankLineOut' };
+  var lineIn1 = { title: 'NEFT PATEL HOMES', sub: '21 Dec 2026 · Money in ₹420.00\nMatch or categorise', badge: { label: 'To match', tone: 'warning' }, open: 'screen:accountingZohoBooksBankLine' };
+  var lineIn2 = { title: 'UPI GREEN LEAF CAFE', sub: '20 Dec 2026 · Money in ₹1,200.00\nMatch or categorise', badge: { label: 'To match', tone: 'warning' }, open: 'screen:accountingZohoBooksBankLine' };
+  var lineOut1 = { title: 'NEFT MUMBAI FLOUR MILLS', sub: '19 Dec 2026 · Money out ₹6,400.00\nMatch or categorise', badge: { label: 'To match', tone: 'warning' }, open: 'screen:accountingZohoBooksBankLineOut' };
   var lineDone1 = { title: 'NEFT DAIRY DIRECT', sub: 'Recorded against DD-0398\n12 Dec 2026 · Money out ₹8,600.00', badge: { label: 'Matched', tone: 'success' } };
   var lineDone2 = { title: 'UPI GREEN LEAF CAFE', sub: 'Recorded against INV-0000\n2 Dec 2026 · Money in ₹900.00', badge: { label: 'Matched', tone: 'success' } };
 
   /* Reports tab: one body per report. */
+  /* _ReportCard: everything for one report sits in one card - heading and period at the top with the two
+     downloads beside them (they wrap under on a phone), then the controls, the figures and the "From Zoho" line. */
   function report(name, file, period, controls, figures, extra) {
     return [
-      { t: 'section', title: name },
-      period ? { t: 'text', muted: true, text: period } : { t: 'gap' },
-      { t: 'buttons', items: [
-        { label: 'Download CSV', style: 'secondary', icon: 'download', open: 'toast:' + file + '.csv downloaded' },
-        { label: 'Download PDF', style: 'secondary', icon: 'download', open: 'toast:' + file + '.pdf downloaded' }
-      ] }
-    ].concat(controls, [ { t: 'kv', items: figures } ], extra || [], [ { t: 'text', muted: true, text: 'From Zoho Books at 10:42 on 22 Dec 2026' } ]);
+      { t: 'card', title: name, text: period || '', body: [
+        { t: 'buttons', items: [
+          { label: 'Download CSV', style: 'secondary', size: 'sm', icon: 'download', open: 'toast:' + file + '.csv downloaded' },
+          { label: 'Download PDF', style: 'secondary', size: 'sm', icon: 'download', open: 'toast:' + file + '.pdf downloaded' }
+        ] }
+      ].concat(controls, [ { t: 'kv', items: figures } ], extra || [], [ { t: 'text', muted: true, text: 'From Zoho Books at 10:42 on 22 Dec 2026' } ]) }
+    ];
   }
   var ranged = [
     { t: 'field', label: 'Period', kind: 'select', value: 'This month', open: 'popup:accountingZohoBooksPopReportPeriod' },
@@ -8685,7 +8789,8 @@ BB.screen('accountingXeroNewBillChosenBtBusiness', {
   var tabs = [
     { label: 'Overview', body: [
       head,
-      { t: 'note', icon: 'clock', tone: 'info', text: 'Last updated 4 min ago', action: { label: 'Refresh', open: 'toast:Refreshing from Zoho Books…' } },
+      // _Freshness: a small bordered pill, grey clock, "Last updated …" and Refresh - not a blue banner.
+      { t: 'note', icon: 'clock', tone: 'neutral', pill: true, text: 'Last updated 4 min ago', action: { label: 'Refresh', open: 'toast:Refreshing from Zoho Books…' } },
       { t: 'stats', items: [
         { label: 'Cash in bank', value: '₹248,350.00', sub: '2 accounts' },
         { label: 'Owed to you', value: '₹1,620.00', sub: '₹420.00 overdue · 2 invoices' },
@@ -8693,9 +8798,15 @@ BB.screen('accountingXeroNewBillChosenBtBusiness', {
         { label: 'Net profit', value: '₹64,200.00', sub: 'December to date · +₹8,150.00 on November', tone: 'success' }
       ] },
       { t: 'section', title: 'Bank accounts' },
-      { t: 'rows', items: [
-        { icon: 'landmark', title: 'HDFC Current', sub: 'Ending 4821 · In ₹92,400.00 · Out ₹41,250.00 this month', value: '₹231,900.00', badge: { label: '3 to match', tone: 'warning' }, chevron: true, open: 'tab:3' },
-        { icon: 'landmark', title: 'Petty cash', sub: 'Ending 0001 · No money in or out this month', value: '₹16,450.00', badge: { label: 'All matched', tone: 'success' } }
+      // _BankBox: one bordered box per account - name, "Ending …", the balance large, the month's movement, then
+      // "3 to match →" as a brand link to the Bank accounts tab (or plain "All matched"). No badges, no row.
+      { t: 'card', title: 'HDFC Current', text: 'Ending 4821', value: '₹231,900.00', body: [
+        { t: 'text', muted: true, text: 'In ₹92,400.00 · Out ₹41,250.00 this month' },
+        { t: 'button', label: '3 to match', icon: 'arrow-right', iconAfter: true, style: 'link', inline: true, open: 'tab:3' }
+      ] },
+      { t: 'card', title: 'Petty cash', text: 'Ending 0001', value: '₹16,450.00', body: [
+        { t: 'text', muted: true, text: 'No money in or out this month' },
+        { t: 'text', muted: true, text: 'All matched' }
       ] },
       { t: 'section', title: 'Invoices owed to you' },
       { t: 'stats', items: [
@@ -8703,9 +8814,9 @@ BB.screen('accountingXeroNewBillChosenBtBusiness', {
         { label: 'Awaiting payment', value: '1', sub: '₹1,200.00', open: 'tab:1' },
         { label: 'Overdue', value: '1', sub: '₹420.00', tone: 'danger', open: 'tab:1' }
       ] },
-      { t: 'text', muted: true, text: 'How late the money is' },
-      { t: 'kv', items: [ ['Current', '₹1,200.00'], ['1-30 days', '₹420.00'], ['31-60 days', '₹0.00'], ['61-90 days', '₹0.00'], ['Over 90 days', '₹0.00'] ] },
-      { t: 'rows', title: 'Most overdue customers', items: [
+      { t: 'text', muted: true, text: 'HOW LATE THE MONEY IS' },
+      { t: 'kv', aged: true, items: [ ['Current', '₹1,200.00'], ['1-30 days', '₹420.00'], ['31-60 days', '₹0.00'], ['61-90 days', '₹0.00'], ['Over 90 days', '₹0.00'] ] },
+      { t: 'rows', title: 'MOST OVERDUE CUSTOMERS', items: [
         { title: 'Patel Homes', sub: '9 days late', value: '₹420.00', chevron: true, open: 'tab:4' }
       ] },
       { t: 'section', title: 'Bills to pay' },
@@ -8715,9 +8826,9 @@ BB.screen('accountingXeroNewBillChosenBtBusiness', {
         { label: 'Due this week', value: '2', sub: '₹22,000.00', tone: 'warning', open: 'tab:2' },
         { label: 'Overdue', value: '1', sub: '₹6,400.00', tone: 'danger', open: 'tab:2' }
       ] },
-      { t: 'text', muted: true, text: 'How late the money is' },
-      { t: 'kv', items: [ ['Current', '₹22,000.00'], ['1-30 days', '₹6,400.00'], ['31-60 days', '₹0.00'], ['61-90 days', '₹0.00'], ['Over 90 days', '₹0.00'] ] },
-      { t: 'rows', title: 'Most overdue suppliers', items: [
+      { t: 'text', muted: true, text: 'HOW LATE THE MONEY IS' },
+      { t: 'kv', aged: true, items: [ ['Current', '₹22,000.00'], ['1-30 days', '₹6,400.00'], ['31-60 days', '₹0.00'], ['61-90 days', '₹0.00'], ['Over 90 days', '₹0.00'] ] },
+      { t: 'rows', title: 'MOST OVERDUE SUPPLIERS', items: [
         { title: 'Mumbai Flour Mills', sub: '5 days late', value: '₹6,400.00', chevron: true, open: 'tab:4' }
       ] },
       { t: 'section', title: 'Money in and out' },
@@ -8752,47 +8863,49 @@ BB.screen('accountingXeroNewBillChosenBtBusiness', {
     ] },
     { label: 'Invoices', body: [
       head,
-      { t: 'button', label: 'New invoice', style: 'primary', icon: 'plus', open: 'screen:accountingZohoBooksNewInvoice' },
+      // Phone: the "+" in the top bar (CollapsingHeader trailing), not a full-width button.
+      { t: 'button', appbar: true, label: 'New invoice', style: 'primary', icon: 'plus', open: 'screen:accountingZohoBooksNewInvoice' },
       { t: 'intro', text: 'Every invoice in your Zoho Books, with its GST and e-invoice. Open one to see it in full.' },
       { t: 'chips', items: ['All', 'Draft 1', 'Awaiting payment 1', 'Overdue 1', 'Paid 1'], sel: 0, bodies: [
-        [ { t: 'search', placeholder: 'Search number, reference or name' }, { t: 'rows', items: [ inv1, inv2, inv3, inv0 ] }, pager, page1 ],
-        [ { t: 'search', placeholder: 'Search number, reference or name' }, { t: 'rows', items: [ inv3 ] }, pager, page1 ],
-        [ { t: 'search', placeholder: 'Search number, reference or name' }, { t: 'rows', items: [ inv2 ] }, pager, page1 ],
-        [ { t: 'search', placeholder: 'Search number, reference or name' }, { t: 'rows', items: [ inv1 ] }, pager, page1 ],
-        [ { t: 'search', placeholder: 'Search number, reference or name' }, { t: 'rows', items: [ inv0 ] }, pager, page1 ]
+        [ { t: 'search', placeholder: 'Search number, reference or name' }, { t: 'rows', cards: true, items: [ inv1, inv2, inv3, inv0 ] }, pager, page1 ],
+        [ { t: 'search', placeholder: 'Search number, reference or name' }, { t: 'rows', cards: true, items: [ inv3 ] }, pager, page1 ],
+        [ { t: 'search', placeholder: 'Search number, reference or name' }, { t: 'rows', cards: true, items: [ inv2 ] }, pager, page1 ],
+        [ { t: 'search', placeholder: 'Search number, reference or name' }, { t: 'rows', cards: true, items: [ inv1 ] }, pager, page1 ],
+        [ { t: 'search', placeholder: 'Search number, reference or name' }, { t: 'rows', cards: true, items: [ inv0 ] }, pager, page1 ]
       ] }
     ] },
     { label: 'Bills', body: [
       head,
       { t: 'intro', text: 'Every bill from your suppliers in Zoho Books, and when each is due. Open one to see it in full.' },
       { t: 'chips', items: ['All', 'Draft 0', 'Awaiting payment 2', 'Overdue 1', 'Paid 2'], sel: 0, bodies: [
-        [ { t: 'search', placeholder: 'Search number, reference or name' }, { t: 'rows', items: [ bill1, bill2, bill3, bill4, bill5 ] }, pager, page1 ],
+        [ { t: 'search', placeholder: 'Search number, reference or name' }, { t: 'rows', cards: true, items: [ bill1, bill2, bill3, bill4, bill5 ] }, pager, page1 ],
         [ { t: 'search', placeholder: 'Search number, reference or name' }, { t: 'text', muted: true, text: 'No draft bills.' }, pager, page1 ],
-        [ { t: 'search', placeholder: 'Search number, reference or name' }, { t: 'rows', items: [ bill2, bill3 ] }, pager, page1 ],
-        [ { t: 'search', placeholder: 'Search number, reference or name' }, { t: 'rows', items: [ bill1 ] }, pager, page1 ],
-        [ { t: 'search', placeholder: 'Search number, reference or name' }, { t: 'rows', items: [ bill4, bill5 ] }, pager, page1 ]
+        [ { t: 'search', placeholder: 'Search number, reference or name' }, { t: 'rows', cards: true, items: [ bill2, bill3 ] }, pager, page1 ],
+        [ { t: 'search', placeholder: 'Search number, reference or name' }, { t: 'rows', cards: true, items: [ bill1 ] }, pager, page1 ],
+        [ { t: 'search', placeholder: 'Search number, reference or name' }, { t: 'rows', cards: true, items: [ bill4, bill5 ] }, pager, page1 ]
       ] }
     ] },
     { label: 'Bank accounts', body: [
       head,
       { t: 'intro', text: 'Your bank accounts in Zoho Books. Match each line to an invoice or bill, or say what it was.' },
       { t: 'section', title: 'Your accounts' },
-      { t: 'segmented', items: ['HDFC Current', 'Petty cash'], sel: 0, bodies: [
+      // _AccountCard: selectable cards in a sideways row (brand-tinted when chosen) holding name, type, balance,
+      // In / Out this month side by side and "3 to match" - not a segmented control over a separate card.
+      // On a phone the Zoho cards stack one per line (compact: 1 column) and carry no balance: name and type with
+      // the brand landmark, In / Out this month, then "3 to match" (fg) or "All matched" (muted).
+      { t: 'accountCards', stack: true, items: [
+        { label: 'HDFC Current', sub: 'Bank account · ••4821', figures: [ ['In this month', '₹92,400.00'], ['Out this month', '₹41,250.00'] ], foot: '3 to match' },
+        { label: 'Petty cash', sub: 'Cash', figures: [ ['In this month', '₹0.00'], ['Out this month', '₹0.00'] ], foot: 'All matched', footTone: 'muted' }
+      ], sel: 0, bodies: [
         [
-          { t: 'card', icon: 'landmark', title: 'HDFC Current', text: 'Bank account · ••4821', value: '₹231,900.00',
-            rows: [ { title: 'In this month', value: '₹92,400.00' }, { title: 'Out this month', value: '₹41,250.00' } ],
-            badge: { label: '3 to match', tone: 'warning' } },
           { t: 'section', title: 'Lines in HDFC Current' },
           { t: 'chips', items: ['To match', 'Matched', 'All'], sel: 0, bodies: [
-            [ { t: 'rows', items: [ lineIn1, lineIn2, lineOut1 ] }, pager, page1 ],
-            [ { t: 'rows', items: [ lineDone1, lineDone2 ] }, pager, page1 ],
-            [ { t: 'rows', items: [ lineIn1, lineIn2, lineOut1, lineDone1, lineDone2 ] }, pager, page1 ]
+            [ { t: 'rows', cards: true, items: [ lineIn1, lineIn2, lineOut1 ] }, pager, page1 ],
+            [ { t: 'rows', cards: true, items: [ lineDone1, lineDone2 ] }, pager, page1 ],
+            [ { t: 'rows', cards: true, items: [ lineIn1, lineIn2, lineOut1, lineDone1, lineDone2 ] }, pager, page1 ]
           ] }
         ],
         [
-          { t: 'card', icon: 'landmark', title: 'Petty cash', text: 'Cash', value: '₹16,450.00',
-            rows: [ { title: 'In this month', value: '₹0.00' }, { title: 'Out this month', value: '₹0.00' } ],
-            badge: { label: 'All matched', tone: 'success' } },
           { t: 'section', title: 'Lines in Petty cash' },
           { t: 'chips', items: ['To match', 'Matched', 'All'], sel: 0, bodies: [
             [ { t: 'text', muted: true, text: 'Nothing to match here. Every line is sorted.' } ],
@@ -8804,9 +8917,11 @@ BB.screen('accountingXeroNewBillChosenBtBusiness', {
     ] },
     { label: 'Contacts', body: [
       head,
-      { t: 'button', label: 'Add contact', style: 'primary', icon: 'plus', open: 'screen:accountingZohoBooksContactAdd' },
+      // Phone: the "+" in the top bar (CollapsingHeader trailing), not a full-width button.
+      { t: 'button', appbar: true, label: 'Add contact', style: 'primary', icon: 'plus', open: 'screen:accountingZohoBooksContactAdd' },
       { t: 'intro', text: 'Everyone in your Zoho Books you sell to or buy from, with their GST details. Open a contact to see what is still open with them.' },
-      { t: 'segmented', items: ['Customers', 'Suppliers', 'All'], sel: 0, bodies: [
+      // Phone: CUnderlineTabs, not a segmented control.
+      { t: 'segmented', look: 'underline', items: ['Customers', 'Suppliers', 'All'], sel: 0, bodies: [
         [ { t: 'search', placeholder: 'Search name, company, email or GSTIN' }, cPatel, cGreen, cOak, pager, page1 ],
         [ { t: 'search', placeholder: 'Search name, company, email or GSTIN' }, cFlour, cPack, cDairy, pager, page1 ],
         [ { t: 'search', placeholder: 'Search name, company, email or GSTIN' }, cDairy, cGreen, cFlour, cOak, cPack, cPatel, pager, page1 ]
@@ -8814,7 +8929,8 @@ BB.screen('accountingXeroNewBillChosenBtBusiness', {
     ] },
     { label: 'Reports', body: [
       head,
-      { t: 'chips', items: ['Profit and loss', 'Balance sheet', 'Who owes you', 'What you owe', 'GST summary', 'TDS receivable'], sel: 0, bodies: [
+      // Phone: CUnderlineTabs that scroll sideways.
+      { t: 'chips', look: 'underline', items: ['Profit and loss', 'Balance sheet', 'Who owes you', 'What you owe', 'GST summary', 'TDS receivable'], sel: 0, bodies: [
         report('Profit and loss', 'profit-and-loss-2026-12-01-to-2026-12-22', '1 Dec 2026 to 22 Dec 2026', ranged, [
           ['Operating income', ''], ['Sales', '₹118,600.00'], ['Total operating income', '₹118,600.00'],
           ['Cost of goods sold', ''], ['Ingredients', '₹24,750.00'], ['Packaging', '₹8,200.00'],
@@ -8853,50 +8969,54 @@ BB.screen('accountingXeroNewBillChosenBtBusiness', {
           { label: 'Change organisation', style: 'secondary', open: 'replace:accountingZohoBooksChangeOrg' },
           { label: 'Disconnect', style: 'secondary', open: 'sheet:accountingZohoBooksDisconnect' }
         ] },
-      { t: 'section', title: 'GST, SAC and accounts', action: { label: 'Refresh from Zoho', open: 'toast:Reading your Zoho Books' } },
-      { t: 'text', text: 'How invoices from BossBuddy are written in Zoho Books. Saving checks each choice against Zoho.' },
-      { t: 'text', text: 'Invoices you send go to Zoho Books too. Sending began on 3 December 2026.' },
-      { t: 'field', label: 'Where the money from your invoices is recorded', kind: 'select', value: 'Sales', hint: 'Zoho calls this your income account. Sales is the usual one.', open: 'popup:accountingZohoBooksPopIncome' },
-      { t: 'field', label: 'Where tax your customers deduct at source is recorded (optional)', kind: 'select', value: 'TDS Receivable', hint: 'Zoho calls this your TDS receivable account. Leave it empty if no customer takes TDS off what they pay you.', open: 'popup:accountingZohoBooksPopTds' },
-      { t: 'field', label: 'The GST you usually charge', kind: 'select', value: '18%', hint: 'Your default GST rate. Its two taxes below are the ones that must be filled in.', open: 'popup:accountingZohoBooksPopRate' },
-      { t: 'field', label: 'The state your GST is registered in', kind: 'select', value: 'Maharashtra', hint: 'Your GST state. I\'ve taken it from your GSTIN, and it decides which tax each sale carries.', open: 'popup:accountingZohoBooksPopState' },
-      { t: 'field', label: 'Who you usually sell to', kind: 'select', value: 'Business, registered for GST', hint: 'Zoho calls this the GST treatment. A customer\'s own details still win on their invoice.', open: 'popup:accountingZohoBooksPopTreatment' },
-      { t: 'section', title: 'The Zoho tax for each GST rate' },
-      { t: 'text', muted: true, text: 'A sale within your state carries CGST and SGST. A sale to another state carries IGST. Zoho calls these tax rates and tax groups.' },
-      { t: 'card', title: '0% GST', rows: [
-        { title: 'Within your state (CGST + SGST)', value: 'GST0 [0%]', chevron: true, open: 'popup:accountingZohoBooksPopTax0In' },
-        { title: 'To another state (IGST)', value: 'IGST0 [0%]', chevron: true, open: 'popup:accountingZohoBooksPopTax0Out' } ] },
-      { t: 'card', title: '5% GST', rows: [
-        { title: 'Within your state (CGST + SGST)', value: 'GST5 [5%]', chevron: true, open: 'popup:accountingZohoBooksPopTax5In' },
-        { title: 'To another state (IGST)', value: 'IGST5 [5%]', chevron: true, open: 'popup:accountingZohoBooksPopTax5Out' } ] },
-      { t: 'card', title: '12% GST', rows: [
-        { title: 'Within your state (CGST + SGST)', sub: 'Zoho Books has no tax like this yet. Add it in Zoho, then refresh.' },
-        { title: 'To another state (IGST)', sub: 'Zoho Books has no tax like this yet. Add it in Zoho, then refresh.' } ] },
-      { t: 'card', title: '18% GST', badge: { label: 'Needed', tone: 'info' }, rows: [
-        { title: 'Within your state (CGST + SGST)', value: 'GST18 [18%]', chevron: true, open: 'popup:accountingZohoBooksPopTax18In' },
-        { title: 'To another state (IGST)', value: 'IGST18 [18%]', chevron: true, open: 'popup:accountingZohoBooksPopTax18Out' } ] },
-      { t: 'card', title: '28% GST', rows: [
-        { title: 'Within your state (CGST + SGST)', sub: 'Zoho Books has no tax like this yet. Add it in Zoho, then refresh.' },
-        { title: 'To another state (IGST)', sub: 'Zoho Books has no tax like this yet. Add it in Zoho, then refresh.' } ] },
-      { t: 'card', title: 'No GST (exempt)', rows: [
-        { title: 'Within your state (CGST + SGST)', value: 'Exempt', chevron: true, open: 'popup:accountingZohoBooksPopTaxExIn' },
-        { title: 'To another state (IGST)', value: 'Exempt', chevron: true, open: 'popup:accountingZohoBooksPopTaxExOut' } ] },
-      { t: 'rows', items: [ { title: 'Invoices are under reverse charge', sub: 'Your customer pays the GST to the government instead of you. Most businesses leave this off. Check with your accountant if you\'re unsure.', toggle: true, on: false } ] },
-      { t: 'field', label: 'The code for what you sell (optional)', value: '1905', placeholder: 'For example 998314', hint: 'Your SAC code for a service, or HSN code for goods: 4 to 8 digits. It goes on any line that has no code of its own.' },
-      { t: 'field', label: 'The Zoho item each line is written as (optional)', kind: 'select', value: 'None', hint: 'Leave it empty and each line keeps its own description.', open: 'popup:accountingZohoBooksPopItem' },
-      { t: 'button', label: 'Save changes', style: 'primary', open: 'toast:Saved. Invoices you send from now on go to Zoho Books this way.' },
-      { t: 'text', muted: true, text: 'Last checked against Zoho at 22 Dec 2026, 10:40 AM.' },
-      { t: 'section', title: 'Sync health', action: { label: 'More actions', open: 'popup:accountingZohoBooksSyncMenu' } },
-      { t: 'kv', items: [
-        ['Invoices sent', '6 in Zoho · 0 waiting · 1 need you'],
-        ['Payments', 'Checked every 15 minutes, last at 22 Dec 2026, 10:30'],
-        ['Requests today', '142 of 2,000'],
-        ['Instant updates', 'Off']
+      // ZohoMappings: the whole GST, SAC and accounts form sits in one card (heading, line, Refresh at its top).
+      { t: 'card', title: 'GST, SAC and accounts', action: { label: 'Refresh from Zoho', open: 'toast:Reading your Zoho Books' }, body: [
+        { t: 'text', text: 'How invoices from BossBuddy are written in Zoho Books. Saving checks each choice against Zoho.' },
+        { t: 'text', text: 'Invoices you send go to Zoho Books too. Sending began on 3 December 2026.' },
+        { t: 'field', label: 'Where the money from your invoices is recorded', kind: 'select', value: 'Sales', hint: 'Zoho calls this your income account. Sales is the usual one.', open: 'popup:accountingZohoBooksPopIncome' },
+        { t: 'field', label: 'Where tax your customers deduct at source is recorded (optional)', kind: 'select', value: 'TDS Receivable', hint: 'Zoho calls this your TDS receivable account. Leave it empty if no customer takes TDS off what they pay you.', open: 'popup:accountingZohoBooksPopTds' },
+        { t: 'field', label: 'The GST you usually charge', kind: 'select', value: '18%', hint: 'Your default GST rate. Its two taxes below are the ones that must be filled in.', open: 'popup:accountingZohoBooksPopRate' },
+        { t: 'field', label: 'The state your GST is registered in', kind: 'select', value: 'Maharashtra', hint: 'Your GST state. I\'ve taken it from your GSTIN, and it decides which tax each sale carries.', open: 'popup:accountingZohoBooksPopState' },
+        { t: 'field', label: 'Who you usually sell to', kind: 'select', value: 'Business, registered for GST', hint: 'Zoho calls this the GST treatment. A customer\'s own details still win on their invoice.', open: 'popup:accountingZohoBooksPopTreatment' },
+        { t: 'section', title: 'The Zoho tax for each GST rate' },
+        { t: 'text', muted: true, text: 'A sale within your state carries CGST and SGST. A sale to another state carries IGST. Zoho calls these tax rates and tax groups.' },
+        { t: 'card', title: '0% GST', rows: [
+          { title: 'Within your state (CGST + SGST)', value: 'GST0 [0%]', chevron: true, open: 'popup:accountingZohoBooksPopTax0In' },
+          { title: 'To another state (IGST)', value: 'IGST0 [0%]', chevron: true, open: 'popup:accountingZohoBooksPopTax0Out' } ] },
+        { t: 'card', title: '5% GST', rows: [
+          { title: 'Within your state (CGST + SGST)', value: 'GST5 [5%]', chevron: true, open: 'popup:accountingZohoBooksPopTax5In' },
+          { title: 'To another state (IGST)', value: 'IGST5 [5%]', chevron: true, open: 'popup:accountingZohoBooksPopTax5Out' } ] },
+        { t: 'card', title: '12% GST', rows: [
+          { title: 'Within your state (CGST + SGST)', sub: 'Zoho Books has no tax like this yet. Add it in Zoho, then refresh.' },
+          { title: 'To another state (IGST)', sub: 'Zoho Books has no tax like this yet. Add it in Zoho, then refresh.' } ] },
+        { t: 'card', title: '18% GST', badge: { label: 'Needed', tone: 'info' }, rows: [
+          { title: 'Within your state (CGST + SGST)', value: 'GST18 [18%]', chevron: true, open: 'popup:accountingZohoBooksPopTax18In' },
+          { title: 'To another state (IGST)', value: 'IGST18 [18%]', chevron: true, open: 'popup:accountingZohoBooksPopTax18Out' } ] },
+        { t: 'card', title: '28% GST', rows: [
+          { title: 'Within your state (CGST + SGST)', sub: 'Zoho Books has no tax like this yet. Add it in Zoho, then refresh.' },
+          { title: 'To another state (IGST)', sub: 'Zoho Books has no tax like this yet. Add it in Zoho, then refresh.' } ] },
+        { t: 'card', title: 'No GST (exempt)', rows: [
+          { title: 'Within your state (CGST + SGST)', value: 'Exempt', chevron: true, open: 'popup:accountingZohoBooksPopTaxExIn' },
+          { title: 'To another state (IGST)', value: 'Exempt', chevron: true, open: 'popup:accountingZohoBooksPopTaxExOut' } ] },
+        { t: 'rows', items: [ { title: 'Invoices are under reverse charge', sub: 'Your customer pays the GST to the government instead of you. Most businesses leave this off. Check with your accountant if you\'re unsure.', toggle: true, on: false } ] },
+        { t: 'field', label: 'The code for what you sell (optional)', value: '1905', placeholder: 'For example 998314', hint: 'Your SAC code for a service, or HSN code for goods: 4 to 8 digits. It goes on any line that has no code of its own.' },
+        { t: 'field', label: 'The Zoho item each line is written as (optional)', kind: 'select', value: 'None', hint: 'Leave it empty and each line keeps its own description.', open: 'popup:accountingZohoBooksPopItem' },
+        { t: 'button', label: 'Save changes', style: 'primary', open: 'toast:Saved. Invoices you send from now on go to Zoho Books this way.' },
+        { t: 'text', muted: true, text: 'Last checked against Zoho at 22 Dec 2026, 10:40 AM.' }
       ] },
-      { t: 'text', text: 'Payments show up within 15 minutes. Set up instant updates to see them in seconds.' },
-      { t: 'section', title: 'Invoices that need you' },
-      { t: 'card', icon: 'triangle-alert', tone: 'warning', title: 'Invoice INV-0004', text: 'The GST tax for 18% is not set in Zoho Books.\nTried 3 times, last at 21 Dec 2026, 16:05', badge: { label: 'Zoho said no', tone: 'danger' },
-        buttons: [ { label: 'Try again', style: 'secondary', flip: { label: 'Sending it to Zoho Books again now.', style: 'quiet' } } ] }
+      // ZohoSyncHealth: one card - heading with the ⋯ menu, the counts, then what needs you.
+      { t: 'card', title: 'Sync health', action: { label: '', icon: 'ellipsis', open: 'popup:accountingZohoBooksSyncMenu' }, body: [
+        { t: 'kv', items: [
+          ['Invoices sent', '6 in Zoho · 0 waiting · 1 need you'],
+          ['Payments', 'Checked every 15 minutes, last at 22 Dec 2026, 10:30'],
+          ['Requests today', '142 of 2,000'],
+          ['Instant updates', 'Off']
+        ] },
+        { t: 'text', text: 'Payments show up within 15 minutes. Set up instant updates to see them in seconds.' },
+        { t: 'text', muted: true, text: 'INVOICES THAT NEED YOU' },
+        { t: 'card', icon: 'triangle-alert', tone: 'warning', title: 'Invoice INV-0004', text: 'The GST tax for 18% is not set in Zoho Books.\nTried 3 times, last at 21 Dec 2026, 16:05', badge: { label: 'Zoho said no', tone: 'danger' },
+          buttons: [ { label: 'Try again', style: 'secondary', flip: { label: 'Sending it to Zoho Books again now.', style: 'quiet' } } ] }
+      ] }
     ] }
   ];
 
@@ -9032,7 +9152,7 @@ BB.screen('accountingZohoBooksChooseOrg', {
 BB.screen('accountingZohoBooksChangeOrg', {
   title: 'Zoho Books',
   body: [
-    { t: 'card', icon: 'book-open', title: 'Bright Bakes Ltd', badge: { label: 'Connected to Zoho Books · books.zoho.in', tone: 'success' } },
+    { t: 'card', icon: 'book-open', title: 'Bright Bakes Ltd', text: 'Connected to Zoho Books · books.zoho.in' },
     { t: 'empty', icon: 'book-open', title: 'Your Zoho login has 2 organisations', text: 'Choose the one to use. You can change it later in Settings.' },
     { t: 'button', label: 'Bright Bakes Ltd · Standard', style: 'secondary', open: 'replace:accountingZohoBooksAtSettings' },
     { t: 'button', label: 'Bright Bakes Catering · Free', style: 'secondary', open: 'replace:accountingZohoBooksAtSettings' },
@@ -9077,13 +9197,15 @@ BB.sheet('accountingZohoBooksWatchPick', {
 BB.screen('accountingZohoBooksInvoice', {
   title: 'INV-0001 · Patel Homes',
   body: [
-    { t: 'rows', items: [ { title: 'Dated 13 Nov 2026, due 13 Dec 2026', sub: '9 days overdue', badge: { label: 'Overdue', tone: 'danger' } } ] },
-    { t: 'buttons', items: [
+    // Phone: the status badge and the dates on one line (a Wrap), not a row.
+    { t: 'text', badge: { label: 'Overdue', tone: 'danger' }, text: 'Dated 13 Nov 2026, due 13 Dec 2026 · 9 days overdue' },
+    // Phone: the first action, then the ⋯ menu pushed to the far end (Spacer).
+    { t: 'buttons', spread: true, items: [
       { label: 'Email to customer', style: 'primary', open: 'screen:accountingZohoBooksEmail' },
-      { label: 'More actions', style: 'quiet', icon: 'ellipsis', open: 'popup:accountingZohoBooksInvoiceMenu' }
+      { label: '', style: 'ghost', icon: 'ellipsis', open: 'popup:accountingZohoBooksInvoiceMenu' }
     ] },
     { t: 'card', text: 'This one came from your Invoicing. Change it there.' },
-    { t: 'stats', items: [
+    { t: 'stats', cols: 3, sunken: true, items: [
       { label: 'Total', value: '₹420.00' },
       { label: 'Paid', value: '₹0.00' },
       { label: 'Still due', value: '₹420.00' }
@@ -9093,7 +9215,7 @@ BB.screen('accountingZohoBooksInvoice', {
     { t: 'rows', items: [
       { title: 'Afternoon tea cakes, monthly', sub: '1 at ₹355.93 · HSN 1905 · GST18 at 18%', value: '₹355.93' }
     ] },
-    { t: 'kv', items: [ ['Subtotal', '₹355.93'], ['CGST', '₹32.03'], ['SGST', '₹32.04'], ['Total', '₹420.00'] ] },
+    { t: 'kv', plain: true, items: [ ['Subtotal', '₹355.93'], ['CGST', '₹32.03'], ['SGST', '₹32.04'], ['Total', '₹420.00'] ] },
     { t: 'section', title: 'Payments' },
     { t: 'text', muted: true, text: 'No payments yet.' },
     { t: 'section', title: 'e-Invoice' },
@@ -9119,12 +9241,14 @@ BB.sheet('accountingZohoBooksInvoiceMore', {
 BB.screen('accountingZohoBooksInvoiceDraft', {
   title: 'INV-0003 · Oak & Co',
   body: [
-    { t: 'rows', items: [ { title: 'Dated 22 Dec 2026, due 5 Jan 2027', badge: { label: 'Draft' } } ] },
-    { t: 'buttons', items: [
+    // Phone: the status badge and the dates on one line (a Wrap), not a row.
+    { t: 'text', badge: { label: 'Draft' }, text: 'Dated 22 Dec 2026, due 5 Jan 2027' },
+    // Phone: the first action, then the ⋯ menu pushed to the far end (Spacer).
+    { t: 'buttons', spread: true, items: [
       { label: 'Approve', style: 'primary', open: 'screen:accountingZohoBooksApprove' },
-      { label: 'More actions', style: 'quiet', icon: 'ellipsis', open: 'popup:accountingZohoBooksDraftMenu' }
+      { label: '', style: 'ghost', icon: 'ellipsis', open: 'popup:accountingZohoBooksDraftMenu' }
     ] },
-    { t: 'stats', items: [
+    { t: 'stats', cols: 3, sunken: true, items: [
       { label: 'Total', value: '₹750.00' },
       { label: 'Paid', value: '₹0.00' },
       { label: 'Still due', value: '₹750.00' }
@@ -9132,7 +9256,7 @@ BB.screen('accountingZohoBooksInvoiceDraft', {
     { t: 'kv', items: [ ['Customer\'s GSTIN', 'None given'], ['Place of supply', 'Maharashtra (MH)'], ['Made in', 'Zoho Books'] ] },
     { t: 'section', title: 'What it is for' },
     { t: 'rows', items: [ { title: 'Celebration cake, 2 kg', sub: '1 at ₹635.59 · HSN 1905 · GST18 at 18%', value: '₹635.59' } ] },
-    { t: 'kv', items: [ ['Subtotal', '₹635.59'], ['CGST', '₹57.20'], ['SGST', '₹57.21'], ['Total', '₹750.00'] ] },
+    { t: 'kv', plain: true, items: [ ['Subtotal', '₹635.59'], ['CGST', '₹57.20'], ['SGST', '₹57.21'], ['Total', '₹750.00'] ] },
     { t: 'section', title: 'Payments' },
     { t: 'text', muted: true, text: 'No payments yet.' },
     { t: 'section', title: 'e-Invoice' },
@@ -9155,12 +9279,14 @@ BB.sheet('accountingZohoBooksDraftMore', {
 BB.screen('accountingZohoBooksBill', {
   title: 'MFM-2291 · Mumbai Flour Mills',
   body: [
-    { t: 'rows', items: [ { title: 'Dated 7 Dec 2026, due 17 Dec 2026', sub: '5 days overdue', badge: { label: 'Overdue', tone: 'danger' } } ] },
-    { t: 'buttons', items: [
+    // Phone: the status badge and the dates on one line (a Wrap), not a row.
+    { t: 'text', badge: { label: 'Overdue', tone: 'danger' }, text: 'Dated 7 Dec 2026, due 17 Dec 2026 · 5 days overdue' },
+    // Phone: the first action, then the ⋯ menu pushed to the far end (Spacer).
+    { t: 'buttons', spread: true, items: [
       { label: 'Pay bill', style: 'primary', open: 'screen:accountingZohoBooksPayBill' },
-      { label: 'More actions', style: 'quiet', icon: 'ellipsis', open: 'popup:accountingZohoBooksBillMenu' }
+      { label: '', style: 'ghost', icon: 'ellipsis', open: 'popup:accountingZohoBooksBillMenu' }
     ] },
-    { t: 'stats', items: [
+    { t: 'stats', cols: 3, sunken: true, items: [
       { label: 'Total', value: '₹6,400.00' },
       { label: 'Paid', value: '₹0.00' },
       { label: 'Still due', value: '₹6,400.00' }
@@ -9168,7 +9294,7 @@ BB.screen('accountingZohoBooksBill', {
     { t: 'kv', items: [ ['Supplier\'s GSTIN', '27AABCM7712K1Z3'], ['Place of supply', 'Maharashtra (MH)'] ] },
     { t: 'section', title: 'What it is for' },
     { t: 'rows', items: [ { title: 'Maida flour, 50 kg', sub: '4 at ₹1,523.81 · HSN 1101 · GST5 at 5%', value: '₹6,095.24' } ] },
-    { t: 'kv', items: [ ['Subtotal', '₹6,095.24'], ['CGST', '₹152.38'], ['SGST', '₹152.38'], ['Total', '₹6,400.00'] ] },
+    { t: 'kv', plain: true, items: [ ['Subtotal', '₹6,095.24'], ['CGST', '₹152.38'], ['SGST', '₹152.38'], ['Total', '₹6,400.00'] ] },
     { t: 'section', title: 'Payments' },
     { t: 'text', muted: true, text: 'No payments yet.' }
   ]
@@ -9187,54 +9313,50 @@ BB.sheet('accountingZohoBooksBillMore', {
 
 BB.screen('accountingZohoBooksApprove', {
   title: 'Approve',
+  large: true,
   body: [
-    { t: 'intro', text: 'Approve INV-0003? It becomes final in your Zoho Books, waiting for payment.' },
-    { t: 'text', text: '₹750.00 for Oak & Co. It isn\'t emailed to anyone; you can send it next.' }
-  ],
-  footer: [
-    { label: 'Not yet', style: 'quiet', open: 'back' },
-    { label: 'Approve it', style: 'primary', open: 'replace:accountingZohoBooksDone' }
+    { t: 'text', ask: true, text: 'Approve INV-0003? It becomes final in your Zoho Books, waiting for payment.' },
+    { t: 'text', text: '₹750.00 for Oak & Co. It isn\'t emailed to anyone; you can send it next.' },
+    // XeroButtons: inline at the end of the form, right-aligned (not a pinned footer).
+    { t: 'buttons', align: 'end', items: [ { label: 'Not yet', style: 'ghost', open: 'back' }, { label: 'Approve it', style: 'primary', open: 'replace:accountingZohoBooksDone' } ] }
   ]
 });
 
 BB.screen('accountingZohoBooksEmail', {
   title: 'Email to customer',
+  large: true,
   body: [
-    { t: 'intro', text: 'Email INV-0001 to accounts@patelhomes.in from your Zoho Books?' },
-    { t: 'button', label: 'Check who it goes to again', style: 'secondary', open: 'toast:Checking who it goes to in Zoho Books' }
-  ],
-  footer: [
-    { label: 'Cancel', style: 'quiet', open: 'back' },
-    { label: 'Send it', style: 'primary', open: 'replace:accountingZohoBooksDone' }
+    { t: 'text', ask: true, text: 'Email INV-0001 to accounts@patelhomes.in from your Zoho Books?' },
+    { t: 'button', label: 'Check who it goes to again', style: 'secondary', open: 'toast:Checking who it goes to in Zoho Books' },
+    // XeroButtons: inline at the end of the form, right-aligned (not a pinned footer).
+    { t: 'buttons', align: 'end', items: [ { label: 'Cancel', style: 'ghost', open: 'back' }, { label: 'Send it', style: 'primary', open: 'replace:accountingZohoBooksDone' } ] }
   ]
 });
 
 BB.screen('accountingZohoBooksReminder', {
   title: 'Send reminder',
+  large: true,
   body: [
-    { t: 'intro', text: 'Email a reminder about INV-0001 to accounts@patelhomes.in from your Zoho Books?' },
-    { t: 'button', label: 'Check who it goes to again', style: 'secondary', open: 'toast:Checking who it goes to in Zoho Books' }
-  ],
-  footer: [
-    { label: 'Cancel', style: 'quiet', open: 'back' },
-    { label: 'Send it', style: 'primary', open: 'replace:accountingZohoBooksDone' }
+    { t: 'text', ask: true, text: 'Email a reminder about INV-0001 to accounts@patelhomes.in from your Zoho Books?' },
+    { t: 'button', label: 'Check who it goes to again', style: 'secondary', open: 'toast:Checking who it goes to in Zoho Books' },
+    // XeroButtons: inline at the end of the form, right-aligned (not a pinned footer).
+    { t: 'buttons', align: 'end', items: [ { label: 'Cancel', style: 'ghost', open: 'back' }, { label: 'Send it', style: 'primary', open: 'replace:accountingZohoBooksDone' } ] }
   ]
 });
 
 BB.screen('accountingZohoBooksPayment', {
   title: 'Record payment',
+  large: true,
   body: [
-    { t: 'intro', text: '₹420.00 is still due on INV-0001.' },
+    { t: 'text', ask: true, text: '₹420.00 is still due on INV-0001.' },
     { t: 'field', label: 'Amount received', value: '420.00' },
     { t: 'field', label: 'TDS withheld (if any)', placeholder: '0.00' },
     { t: 'field', label: 'Date', kind: 'date', value: '22 Dec 2026' },
     { t: 'field', label: 'Paid into', kind: 'select', value: 'HDFC Current ••4821', open: 'popup:accountingZohoBooksPopPaidInto' },
     { t: 'text', muted: true, text: 'TDS is what your customer kept back for the tax office. It settles the invoice too, but it isn\'t cash.' },
-    { t: 'field', label: 'Reference (if you have one)', placeholder: 'Like the bank\'s UTR' }
-  ],
-  footer: [
-    { label: 'Cancel', style: 'quiet', open: 'back' },
-    { label: 'Check the payment', style: 'primary', open: 'replace:accountingZohoBooksPaymentCheck' }
+    { t: 'field', label: 'Reference (if you have one)', placeholder: 'Like the bank\'s UTR' },
+    // XeroButtons: inline at the end of the form, right-aligned (not a pinned footer).
+    { t: 'buttons', align: 'end', items: [ { label: 'Cancel', style: 'ghost', open: 'back' }, { label: 'Check the payment', style: 'primary', open: 'replace:accountingZohoBooksPaymentCheck' } ] }
   ]
 });
 
@@ -9252,102 +9374,99 @@ BB.sheet('accountingZohoBooksPickBankAccount', {
 
 BB.screen('accountingZohoBooksPaymentCheck', {
   title: 'Record payment',
+  large: true,
   body: [
-    { t: 'intro', text: 'Record ₹420.00 received on INV-0001? This notes it in Zoho Books; it moves no money.' },
+    { t: 'text', ask: true, text: 'Record ₹420.00 received on INV-0001? This notes it in Zoho Books; it moves no money.' },
     { t: 'text', text: 'Paid into HDFC Current ••4821 on 22 Dec 2026.' },
-    { t: 'text', muted: true, text: 'Reference: UTR 3521 8890 4412.' }
-  ],
-  footer: [
-    { label: 'Back', style: 'quiet', open: 'replace:accountingZohoBooksPayment' },
-    { label: 'Record payment', style: 'primary', open: 'replace:accountingZohoBooksDone' }
+    { t: 'text', muted: true, text: 'Reference: UTR 3521 8890 4412.' },
+    // XeroButtons: inline at the end of the form, right-aligned (not a pinned footer).
+    { t: 'buttons', align: 'end', items: [ { label: 'Back', style: 'ghost', open: 'replace:accountingZohoBooksPayment' }, { label: 'Record payment', style: 'primary', open: 'replace:accountingZohoBooksDone' } ] }
   ]
 });
 
 BB.screen('accountingZohoBooksPayBill', {
   title: 'Pay bill',
+  large: true,
   body: [
-    { t: 'intro', text: '₹6,400.00 is still due on MFM-2291. Pay it from your bank as you usually do, then note it here.' },
+    { t: 'text', ask: true, text: '₹6,400.00 is still due on MFM-2291. Pay it from your bank as you usually do, then note it here.' },
     { t: 'field', label: 'Amount paid', value: '6400.00' },
     { t: 'field', label: 'Date', kind: 'date', value: '22 Dec 2026' },
     { t: 'field', label: 'Paid from', kind: 'select', value: 'HDFC Current ••4821', open: 'popup:accountingZohoBooksPopPaidInto' },
-    { t: 'field', label: 'Reference (if you have one)', placeholder: 'Like the bank\'s UTR' }
-  ],
-  footer: [
-    { label: 'Cancel', style: 'quiet', open: 'back' },
-    { label: 'Check the payment', style: 'primary', open: 'replace:accountingZohoBooksPayBillCheck' }
+    { t: 'field', label: 'Reference (if you have one)', placeholder: 'Like the bank\'s UTR' },
+    // XeroButtons: inline at the end of the form, right-aligned (not a pinned footer).
+    { t: 'buttons', align: 'end', items: [ { label: 'Cancel', style: 'ghost', open: 'back' }, { label: 'Check the payment', style: 'primary', open: 'replace:accountingZohoBooksPayBillCheck' } ] }
   ]
 });
 
 BB.screen('accountingZohoBooksPayBillCheck', {
   title: 'Pay bill',
+  large: true,
   body: [
-    { t: 'intro', text: 'Record ₹6,400.00 paid to Mumbai Flour Mills on MFM-2291? This notes it in Zoho Books; it moves no money.' },
-    { t: 'text', text: 'Paid from HDFC Current ••4821 on 22 Dec 2026.' }
-  ],
-  footer: [
-    { label: 'Back', style: 'quiet', open: 'replace:accountingZohoBooksPayBill' },
-    { label: 'Record payment', style: 'primary', open: 'replace:accountingZohoBooksDone' }
+    { t: 'text', ask: true, text: 'Record ₹6,400.00 paid to Mumbai Flour Mills on MFM-2291? This notes it in Zoho Books; it moves no money.' },
+    { t: 'text', text: 'Paid from HDFC Current ••4821 on 22 Dec 2026.' },
+    // XeroButtons: inline at the end of the form, right-aligned (not a pinned footer).
+    { t: 'buttons', align: 'end', items: [ { label: 'Back', style: 'ghost', open: 'replace:accountingZohoBooksPayBill' }, { label: 'Record payment', style: 'primary', open: 'replace:accountingZohoBooksDone' } ] }
   ]
 });
 
 BB.screen('accountingZohoBooksVoid', {
   title: 'Void',
+  large: true,
   body: [
-    { t: 'intro', text: 'Void INV-0001? It stays in your Zoho Books, marked void, so your numbering has no gaps. Its ₹420.00 no longer counts as owed.' },
-    { t: 'field', label: 'Why', kind: 'area', placeholder: '', hint: 'A few words is plenty, like "Raised twice". It\'s kept with it in Zoho Books.' }
-  ],
-  footer: [
-    { label: 'Keep it', style: 'quiet', open: 'back' },
-    { label: 'Void it', style: 'danger', open: 'replace:accountingZohoBooksDone' }
+    { t: 'text', ask: true, text: 'Void INV-0001? It stays in your Zoho Books, marked void, so your numbering has no gaps. Its ₹420.00 no longer counts as owed.' },
+    { t: 'field', label: 'Why', kind: 'area', placeholder: '', hint: 'A few words is plenty, like "Raised twice". It\'s kept with it in Zoho Books.' },
+    // XeroButtons: inline at the end of the form, right-aligned (not a pinned footer).
+    { t: 'buttons', align: 'end', items: [ { label: 'Keep it', style: 'ghost', open: 'back' }, { label: 'Void it', style: 'danger', open: 'replace:accountingZohoBooksDone' } ] }
   ]
 });
 
 BB.screen('accountingZohoBooksVoidBill', {
   title: 'Void',
+  large: true,
   body: [
-    { t: 'intro', text: 'Void MFM-2291? It stays in your Zoho Books, marked void, so your numbering has no gaps. Its ₹6,400.00 no longer counts as owed.' },
-    { t: 'field', label: 'Why', kind: 'area', hint: 'A few words is plenty. It\'s kept with it in Zoho Books.' }
-  ],
-  footer: [
-    { label: 'Keep it', style: 'quiet', open: 'back' },
-    { label: 'Void it', style: 'danger', open: 'replace:accountingZohoBooksDone' }
+    { t: 'text', ask: true, text: 'Void MFM-2291? It stays in your Zoho Books, marked void, so your numbering has no gaps. Its ₹6,400.00 no longer counts as owed.' },
+    { t: 'field', label: 'Why', kind: 'area', hint: 'A few words is plenty. It\'s kept with it in Zoho Books.' },
+    // XeroButtons: inline at the end of the form, right-aligned (not a pinned footer).
+    { t: 'buttons', align: 'end', items: [ { label: 'Keep it', style: 'ghost', open: 'back' }, { label: 'Void it', style: 'danger', open: 'replace:accountingZohoBooksDone' } ] }
   ]
 });
 
 BB.screen('accountingZohoBooksEInvoice', {
   title: 'Generate e-invoice',
+  large: true,
   body: [
-    { t: 'intro', text: 'Generate the e-invoice for INV-0001? Zoho Books sends it to the government\'s e-invoice portal, which gives it an IRN.' },
-    { t: 'note', tone: 'warning', icon: 'triangle-alert', text: 'Check Patel Homes\'s GSTIN and the lines first. Once generated, an e-invoice can only be cancelled within 24 hours.' }
-  ],
-  footer: [
-    { label: 'Not yet', style: 'quiet', open: 'back' },
-    { label: 'Generate it', style: 'primary', open: 'replace:accountingZohoBooksDone' }
+    { t: 'text', ask: true, text: 'Generate the e-invoice for INV-0001? Zoho Books sends it to the government\'s e-invoice portal, which gives it an IRN.' },
+    { t: 'note', tone: 'warning', icon: 'triangle-alert', text: 'Check Patel Homes\'s GSTIN and the lines first. Once generated, an e-invoice can only be cancelled within 24 hours.' },
+    // XeroButtons: inline at the end of the form, right-aligned (not a pinned footer).
+    { t: 'buttons', align: 'end', items: [ { label: 'Not yet', style: 'ghost', open: 'back' }, { label: 'Generate it', style: 'primary', open: 'replace:accountingZohoBooksDone' } ] }
   ]
 });
 
 /* "It worked", after a one-step form: Done closes the form too. */
 BB.screen('accountingZohoBooksDone', {
   title: 'Zoho Books',
+  large: true,
   body: [
-    { t: 'note', tone: 'success', icon: 'check', text: 'Done in your Zoho Books.' },
-    { t: 'button', label: 'Open in Zoho', style: 'link', icon: 'arrow-up-right', open: 'toast:Opens Zoho Books in the browser' }
-  ],
-  footer: [ { label: 'Done', style: 'primary', open: 'back' } ]
+    // ZohoWriteDone: a flat card with a brand check and the note, then Open in Zoho and Done together at the end.
+    { t: 'note', tone: 'neutral', icon: 'check', iconTone: 'brand', text: 'Done in your Zoho Books.' },
+    { t: 'buttons', align: 'end', items: [ { label: 'Open in Zoho', style: 'link', icon: 'arrow-up-right', open: 'toast:Opens Zoho Books in the browser' }, { label: 'Done', style: 'primary', open: 'back' } ] }
+  ]
 });
 
 /* "It worked", after a form with a check step: Done closes both. */
 BB.screen('accountingZohoBooksDoneAfterCheck', {
   title: 'Zoho Books',
+  large: true,
   body: [
-    { t: 'note', tone: 'success', icon: 'check', text: 'Done in your Zoho Books.' },
-    { t: 'button', label: 'Open in Zoho', style: 'link', icon: 'arrow-up-right', open: 'toast:Opens Zoho Books in the browser' }
-  ],
-  footer: [ { label: 'Done', style: 'primary', open: 'back' } ]
+    // ZohoWriteDone: a flat card with a brand check and the note, then Open in Zoho and Done together at the end.
+    { t: 'note', tone: 'neutral', icon: 'check', iconTone: 'brand', text: 'Done in your Zoho Books.' },
+    { t: 'buttons', align: 'end', items: [ { label: 'Open in Zoho', style: 'link', icon: 'arrow-up-right', open: 'toast:Opens Zoho Books in the browser' }, { label: 'Done', style: 'primary', open: 'back' } ] }
+  ]
 });
 
 BB.screen('accountingZohoBooksNewInvoice', {
   title: 'New invoice',
+  large: true,
   body: [
     { t: 'field', label: 'Customer', kind: 'select', value: 'Patel Homes', hint: 'GSTIN 27AAKCP4821L1Z5', open: 'popup:accountingZohoBooksPopCustomer' },
     { t: 'field', label: 'Date', kind: 'date', value: '22 Dec 2026' },
@@ -9369,12 +9488,9 @@ BB.screen('accountingZohoBooksNewInvoice', {
       { t: 'field', label: 'SAC (or HSN)', placeholder: '998314' },
       { t: 'text', muted: true, text: 'Before GST ₹0.00' }
     ] },
-    { t: 'kv', items: [ ['Total before GST', '₹180.00'] ] }
-  ],
-  footer: [
-    { label: 'Cancel', style: 'quiet', open: 'back' },
-    { label: 'Save as draft', style: 'secondary', open: 'replace:accountingZohoBooksNewInvoiceDraft' },
-    { label: 'Approve and email', style: 'primary', open: 'replace:accountingZohoBooksNewInvoiceSend' }
+    { t: 'kv', items: [ ['Total before GST', '₹180.00'] ] },
+    // XeroButtons: inline at the end of the form, right-aligned (not a pinned footer).
+    { t: 'buttons', align: 'end', items: [ { label: 'Cancel', style: 'ghost', open: 'back' }, { label: 'Save as draft', style: 'secondary', open: 'replace:accountingZohoBooksNewInvoiceDraft' }, { label: 'Approve and email', style: 'primary', open: 'replace:accountingZohoBooksNewInvoiceSend' } ] }
   ]
 });
 
@@ -9408,50 +9524,46 @@ BB.sheet('accountingZohoBooksPickGstRate', {
 
 BB.screen('accountingZohoBooksNewInvoiceSend', {
   title: 'New invoice',
+  large: true,
   body: [
-    { t: 'intro', text: 'Make this invoice for Patel Homes, approve it, and email it to accounts@patelhomes.in?' },
+    { t: 'text', ask: true, text: 'Make this invoice for Patel Homes, approve it, and email it to accounts@patelhomes.in?' },
     { t: 'kv', items: [ ['Customer\'s GSTIN', '27AAKCP4821L1Z5'], ['Reference', 'None'], ['Date', '22 Dec 2026'], ['Due', '21 Jan 2027'] ] },
     { t: 'rows', items: [ { title: 'Afternoon tea cakes, monthly', sub: '1 at ₹180.00 · GST18 at 18% · SAC 1905', value: '₹180.00' } ] },
     { t: 'kv', items: [ ['Total before GST', '₹180.00'] ] },
-    { t: 'text', muted: true, text: 'Zoho Books adds CGST and SGST, or IGST, on top.' }
-  ],
-  footer: [
-    { label: 'Back', style: 'quiet', open: 'replace:accountingZohoBooksNewInvoice' },
-    { label: 'Approve and email', style: 'primary', open: 'replace:accountingZohoBooksDone' }
+    { t: 'text', muted: true, text: 'Zoho Books adds CGST and SGST, or IGST, on top.' },
+    // XeroButtons: inline at the end of the form, right-aligned (not a pinned footer).
+    { t: 'buttons', align: 'end', items: [ { label: 'Back', style: 'ghost', open: 'replace:accountingZohoBooksNewInvoice' }, { label: 'Approve and email', style: 'primary', open: 'replace:accountingZohoBooksDone' } ] }
   ]
 });
 
 BB.screen('accountingZohoBooksNewInvoiceDraft', {
   title: 'New invoice',
+  large: true,
   body: [
-    { t: 'intro', text: 'Save this invoice for Patel Homes as a draft in your Zoho Books? Nobody is emailed.' },
+    { t: 'text', ask: true, text: 'Save this invoice for Patel Homes as a draft in your Zoho Books? Nobody is emailed.' },
     { t: 'kv', items: [ ['Customer\'s GSTIN', '27AAKCP4821L1Z5'], ['Reference', 'None'], ['Date', '22 Dec 2026'], ['Due', '21 Jan 2027'] ] },
     { t: 'rows', items: [ { title: 'Afternoon tea cakes, monthly', sub: '1 at ₹180.00 · GST18 at 18% · SAC 1905', value: '₹180.00' } ] },
     { t: 'kv', items: [ ['Total before GST', '₹180.00'] ] },
-    { t: 'text', muted: true, text: 'Zoho Books adds CGST and SGST, or IGST, on top.' }
-  ],
-  footer: [
-    { label: 'Back', style: 'quiet', open: 'replace:accountingZohoBooksNewInvoice' },
-    { label: 'Save as draft', style: 'primary', open: 'replace:accountingZohoBooksDone' }
+    { t: 'text', muted: true, text: 'Zoho Books adds CGST and SGST, or IGST, on top.' },
+    // XeroButtons: inline at the end of the form, right-aligned (not a pinned footer).
+    { t: 'buttons', align: 'end', items: [ { label: 'Back', style: 'ghost', open: 'replace:accountingZohoBooksNewInvoice' }, { label: 'Save as draft', style: 'primary', open: 'replace:accountingZohoBooksDone' } ] }
   ]
 });
 
 BB.screen('accountingZohoBooksContact', {
   title: 'Patel Homes',
+  // _ContactDetails on a phone: each fact as its label over its value (email and phone as brand links),
+  // They owe / You owe in two sunken boxes, then Open in Zoho as an inline primary button.
   body: [
-    { t: 'kv', items: [
-      ['Type', 'Customer'],
-      ['Company', 'Patel Homes Pvt Ltd'],
-      ['GST treatment', 'Registered business'],
-      ['GSTIN', '27AAKCP4821L1Z5'],
-      ['State', 'Maharashtra']
-    ] },
-    { t: 'rows', items: [
-      { title: 'Email', sub: 'accounts@patelhomes.in', chevron: false, open: 'toast:Opens your email app' },
-      { title: 'Phone', sub: '+91 98200 41821', chevron: false, open: 'toast:Opens your phone app' }
-    ] },
-    { t: 'kv', items: [ ['Address', '14 Hill Road, Bandra West, Mumbai 400050'] ] },
-    { t: 'stats', items: [
+    { t: 'text', text: 'Type' }, { t: 'text', text: 'Customer' },
+    { t: 'text', text: 'Company' }, { t: 'text', text: 'Patel Homes Pvt Ltd' },
+    { t: 'text', text: 'GST treatment' }, { t: 'text', text: 'Registered business' },
+    { t: 'text', text: 'GSTIN' }, { t: 'text', text: '27AAKCP4821L1Z5' },
+    { t: 'text', text: 'State' }, { t: 'text', text: 'Maharashtra' },
+    { t: 'text', text: 'Email' }, { t: 'button', label: 'accounts@patelhomes.in', style: 'link', inline: true, open: 'toast:Opens your email app' },
+    { t: 'text', text: 'Phone' }, { t: 'button', label: '+91 98200 41821', style: 'link', inline: true, open: 'toast:Opens your phone app' },
+    { t: 'text', text: 'Address' }, { t: 'text', text: '14 Hill Road, Bandra West, Mumbai 400050' },
+    { t: 'stats', sunken: true, items: [
       { label: 'They owe', value: '₹420.00' },
       { label: 'You owe', value: '₹0.00' }
     ] },
@@ -9459,23 +9571,21 @@ BB.screen('accountingZohoBooksContact', {
     { t: 'rows', items: [
       { title: 'INV-0001', sub: '9 days overdue', value: '₹420.00', chevron: true, open: 'screen:accountingZohoBooksInvoice' }
     ] },
-    { t: 'button', label: 'Open in Zoho', style: 'link', icon: 'arrow-up-right', open: 'toast:Opens Zoho Books in the browser' }
+    { t: 'button', label: 'Open in Zoho', style: 'primary', inline: true, icon: 'arrow-up-right', open: 'toast:Opens Zoho Books in the browser' }
   ]
 });
 
 BB.screen('accountingZohoBooksContactSupplier', {
   title: 'Mumbai Flour Mills',
+  // _ContactDetails on a phone: each fact as its label over its value (email and phone as brand links),
+  // They owe / You owe in two sunken boxes, then Open in Zoho as an inline primary button.
   body: [
-    { t: 'kv', items: [
-      ['Type', 'Supplier'],
-      ['GST treatment', 'Registered business'],
-      ['GSTIN', '27AABCM7712K1Z3'],
-      ['State', 'Maharashtra']
-    ] },
-    { t: 'rows', items: [
-      { title: 'Email', sub: 'billing@mumbaiflour.in', chevron: false, open: 'toast:Opens your email app' }
-    ] },
-    { t: 'stats', items: [
+    { t: 'text', text: 'Type' }, { t: 'text', text: 'Supplier' },
+    { t: 'text', text: 'GST treatment' }, { t: 'text', text: 'Registered business' },
+    { t: 'text', text: 'GSTIN' }, { t: 'text', text: '27AABCM7712K1Z3' },
+    { t: 'text', text: 'State' }, { t: 'text', text: 'Maharashtra' },
+    { t: 'text', text: 'Email' }, { t: 'button', label: 'billing@mumbaiflour.in', style: 'link', inline: true, open: 'toast:Opens your email app' },
+    { t: 'stats', sunken: true, items: [
       { label: 'They owe', value: '₹0.00' },
       { label: 'You owe', value: '₹6,400.00' }
     ] },
@@ -9483,12 +9593,13 @@ BB.screen('accountingZohoBooksContactSupplier', {
     { t: 'rows', items: [
       { title: 'MFM-2291', sub: '5 days overdue', value: '₹6,400.00', chevron: true, open: 'screen:accountingZohoBooksBill' }
     ] },
-    { t: 'button', label: 'Open in Zoho', style: 'link', icon: 'arrow-up-right', open: 'toast:Opens Zoho Books in the browser' }
+    { t: 'button', label: 'Open in Zoho', style: 'primary', inline: true, icon: 'arrow-up-right', open: 'toast:Opens Zoho Books in the browser' }
   ]
 });
 
 BB.screen('accountingZohoBooksContactAdd', {
   title: 'Add a contact to Zoho Books',
+  large: true,
   body: [
     { t: 'field', label: 'Name', value: 'Green Leaf Cafe' },
     { t: 'field', label: 'Customer or supplier', kind: 'select', value: 'Customer', open: 'popup:accountingZohoBooksPopContactType' },
@@ -9500,11 +9611,9 @@ BB.screen('accountingZohoBooksContactAdd', {
     { t: 'section', title: 'Address' },
     { t: 'field', label: 'Street address', value: '22 Linking Road' },
     { t: 'field', label: 'City', value: 'Mumbai' },
-    { t: 'field', label: 'PIN code', value: '400054' }
-  ],
-  footer: [
-    { label: 'Cancel', style: 'quiet', open: 'back' },
-    { label: 'Check the details', style: 'primary', open: 'replace:accountingZohoBooksContactAddCheck' }
+    { t: 'field', label: 'PIN code', value: '400054' },
+    // XeroButtons: inline at the end of the form, right-aligned (not a pinned footer).
+    { t: 'buttons', align: 'end', items: [ { label: 'Cancel', style: 'ghost', open: 'back' }, { label: 'Check the details', style: 'primary', open: 'replace:accountingZohoBooksContactAddCheck' } ] }
   ]
 });
 
@@ -9543,8 +9652,9 @@ BB.sheet('accountingZohoBooksPickContactState', {
 
 BB.screen('accountingZohoBooksContactAddCheck', {
   title: 'Add a contact to Zoho Books',
+  large: true,
   body: [
-    { t: 'intro', text: 'This is what I\'ll add to your Zoho Books. Nothing goes until you tap Add to Zoho Books.' },
+    { t: 'text', ask: true, text: 'This is what I\'ll add to your Zoho Books. Nothing goes until you tap Add to Zoho Books.' },
     { t: 'kv', items: [
       ['Name', 'Green Leaf Cafe'],
       ['Type', 'Customer'],
@@ -9556,28 +9666,29 @@ BB.screen('accountingZohoBooksContactAddCheck', {
       ['Address', '22 Linking Road'],
       ['City', 'Mumbai'],
       ['PIN code', '400054']
-    ] }
-  ],
-  footer: [
-    { label: 'Change the details', style: 'quiet', open: 'replace:accountingZohoBooksContactAdd' },
-    { label: 'Add to Zoho Books', style: 'primary', open: 'replace:accountingZohoBooksContactAdded' }
+    ] },
+    // XeroButtons: inline at the end of the form, right-aligned (not a pinned footer).
+    { t: 'buttons', align: 'end', items: [ { label: 'Change the details', style: 'ghost', open: 'replace:accountingZohoBooksContactAdd' }, { label: 'Add to Zoho Books', style: 'primary', open: 'replace:accountingZohoBooksContactAdded' } ] }
   ]
 });
 
 BB.screen('accountingZohoBooksContactAdded', {
   title: 'Add a contact to Zoho Books',
+  large: true,
   body: [
-    { t: 'note', tone: 'success', icon: 'check', text: 'I\'ve added Green Leaf Cafe to your Zoho Books.' },
-    { t: 'button', label: 'Open in Zoho', style: 'link', icon: 'arrow-up-right', open: 'toast:Opens Zoho Books in the browser' }
-  ],
-  footer: [ { label: 'Done', style: 'primary', open: 'back' } ]
+    // ZohoWriteDone: a flat card with a brand check and the note, then Open in Zoho and Done together at the end.
+    { t: 'note', tone: 'neutral', icon: 'check', iconTone: 'brand', text: 'I\'ve added Green Leaf Cafe to your Zoho Books.' },
+    { t: 'buttons', align: 'end', items: [ { label: 'Open in Zoho', style: 'link', icon: 'arrow-up-right', open: 'toast:Opens Zoho Books in the browser' }, { label: 'Done', style: 'primary', open: 'back' } ] }
+  ]
 });
 
 BB.screen('accountingZohoBooksBankLine', {
   title: 'Money in',
   body: [
-    { t: 'card', title: 'NEFT PATEL HOMES', text: '21 Dec 2026 · HDFC Current', value: 'Money in ₹420.00' },
-    { t: 'segmented', items: ['Match', 'Categorise'], sel: 0, bodies: [
+    // _Summary: name, the date line, then the amount large underneath (not at the side).
+    { t: 'card', title: 'NEFT PATEL HOMES', text: '21 Dec 2026 · HDFC Current', value: 'Money in ₹420.00', valueBelow: true },
+    // Phone: chip-size pill buttons that scroll sideways, not a segmented control.
+    { t: 'chips', items: ['Match', 'Categorise'], sel: 0, bodies: [
       [
         { t: 'section', title: 'What Zoho Books suggests' },
         { t: 'text', text: 'Tick the invoices this line pays, and how much goes to each.' },
@@ -9588,7 +9699,7 @@ BB.screen('accountingZohoBooksBankLine', {
         { t: 'note', tone: 'success', icon: 'circle-check', text: 'They add up: ₹420.00 of ₹420.00.' },
         { t: 'text', muted: true, text: 'TDS isn\'t in the sum: your customer kept it back, so it never reached the bank.' },
         { t: 'field', label: 'A note for Zoho Books (optional)' },
-        { t: 'button', label: 'Match', style: 'primary', open: 'replace:accountingZohoBooksBankLineCheck' }
+        { t: 'button', label: 'Match', style: 'primary', inline: true, open: 'replace:accountingZohoBooksBankLineCheck' }
       ],
       [
         { t: 'section', title: 'What was it?' },
@@ -9597,12 +9708,12 @@ BB.screen('accountingZohoBooksBankLine', {
             { t: 'field', label: 'Which customer paid you', placeholder: 'Search your customers' },
             { t: 'field', kind: 'select', value: 'Patel Homes', open: 'popup:accountingZohoBooksPopBankCustomer' },
             { t: 'field', label: 'A note for Zoho Books (optional)' },
-            { t: 'button', label: 'Categorise', style: 'primary', open: 'replace:accountingZohoBooksBankLineCatCheck' }
+            { t: 'button', label: 'Categorise', style: 'primary', inline: true, open: 'replace:accountingZohoBooksBankLineCatCheck' }
           ],
           [
             { t: 'field', label: 'Which account it came from', kind: 'select', value: 'Petty cash', open: 'popup:accountingZohoBooksPopBankOther' },
             { t: 'field', label: 'A note for Zoho Books (optional)' },
-            { t: 'button', label: 'Categorise', style: 'primary', open: 'replace:accountingZohoBooksBankLineCatCheck' }
+            { t: 'button', label: 'Categorise', style: 'primary', inline: true, open: 'replace:accountingZohoBooksBankLineCatCheck' }
           ]
         ] }
       ]
@@ -9613,8 +9724,10 @@ BB.screen('accountingZohoBooksBankLine', {
 BB.screen('accountingZohoBooksBankLineOut', {
   title: 'Money out',
   body: [
-    { t: 'card', title: 'NEFT MUMBAI FLOUR MILLS', text: '19 Dec 2026 · HDFC Current', value: 'Money out ₹6,400.00' },
-    { t: 'segmented', items: ['Match', 'Categorise'], sel: 0, bodies: [
+    // _Summary: name, the date line, then the amount large underneath (not at the side).
+    { t: 'card', title: 'NEFT MUMBAI FLOUR MILLS', text: '19 Dec 2026 · HDFC Current', value: 'Money out ₹6,400.00', valueBelow: true },
+    // Phone: chip-size pill buttons that scroll sideways, not a segmented control.
+    { t: 'chips', items: ['Match', 'Categorise'], sel: 0, bodies: [
       [
         { t: 'section', title: 'What Zoho Books suggests' },
         { t: 'text', text: 'Tick the bills this line pays, and how much goes to each.' },
@@ -9622,7 +9735,7 @@ BB.screen('accountingZohoBooksBankLineOut', {
         { t: 'field', label: 'Amount from this line', value: '6400.00' },
         { t: 'note', tone: 'success', icon: 'circle-check', text: 'They add up: ₹6,400.00 of ₹6,400.00.' },
         { t: 'field', label: 'A note for Zoho Books (optional)' },
-        { t: 'button', label: 'Match', style: 'primary', open: 'replace:accountingZohoBooksBankLineOutCheck' }
+        { t: 'button', label: 'Match', style: 'primary', inline: true, open: 'replace:accountingZohoBooksBankLineOutCheck' }
       ],
       [
         { t: 'section', title: 'What was it?' },
@@ -9631,19 +9744,19 @@ BB.screen('accountingZohoBooksBankLineOut', {
             { t: 'field', label: 'Which supplier you paid', placeholder: 'Search your suppliers' },
             { t: 'field', kind: 'select', value: 'Mumbai Flour Mills', open: 'popup:accountingZohoBooksPopBankSupplier' },
             { t: 'field', label: 'A note for Zoho Books (optional)' },
-            { t: 'button', label: 'Categorise', style: 'primary', open: 'replace:accountingZohoBooksBankLineOutCatCheck' }
+            { t: 'button', label: 'Categorise', style: 'primary', inline: true, open: 'replace:accountingZohoBooksBankLineOutCatCheck' }
           ],
           [
             { t: 'field', label: 'Which expense account', kind: 'select', value: 'Ingredients', open: 'popup:accountingZohoBooksPopBankExpense' },
             { t: 'field', label: 'Which supplier you paid (if there was one)', placeholder: 'Search your suppliers' },
             { t: 'field', kind: 'select', value: 'Mumbai Flour Mills', open: 'popup:accountingZohoBooksPopBankSupplier' },
             { t: 'field', label: 'A note for Zoho Books (optional)' },
-            { t: 'button', label: 'Categorise', style: 'primary', open: 'replace:accountingZohoBooksBankLineOutCatCheck' }
+            { t: 'button', label: 'Categorise', style: 'primary', inline: true, open: 'replace:accountingZohoBooksBankLineOutCatCheck' }
           ],
           [
             { t: 'field', label: 'Which account it went to', kind: 'select', value: 'Petty cash', open: 'popup:accountingZohoBooksPopBankOther' },
             { t: 'field', label: 'A note for Zoho Books (optional)' },
-            { t: 'button', label: 'Categorise', style: 'primary', open: 'replace:accountingZohoBooksBankLineOutCatCheck' }
+            { t: 'button', label: 'Categorise', style: 'primary', inline: true, open: 'replace:accountingZohoBooksBankLineOutCatCheck' }
           ]
         ] }
       ]
@@ -9689,39 +9802,38 @@ BB.sheet('accountingZohoBooksBankPickExpense', {
 
 BB.screen('accountingZohoBooksBankLineCheck', {
   title: 'Money in',
+  large: true,
   body: [
     { t: 'card', title: 'NEFT PATEL HOMES', text: '21 Dec 2026 · HDFC Current', value: 'Money in ₹420.00' },
     { t: 'section', title: 'Check it before it goes to Zoho Books' },
     { t: 'text', text: 'I\'ll match the ₹420.00 line from 21 Dec 2026 and record in your Zoho Books:' },
     { t: 'rows', items: [ { title: '₹420.00 received on INV-0001 (Patel Homes)' } ] },
-    { t: 'text', muted: true, text: 'This notes it in Zoho Books; it moves no money.' }
-  ],
-  footer: [
-    { label: 'Yes, match it', style: 'primary', open: 'replace:accountingZohoBooksBankLineDone' },
-    { label: 'Back to change it', style: 'quiet', open: 'replace:accountingZohoBooksBankLine' }
+    { t: 'text', muted: true, text: 'This notes it in Zoho Books; it moves no money.' },
+    // XeroButtons: inline at the end of the form, right-aligned (not a pinned footer).
+    { t: 'buttons', align: 'end', items: [ { label: 'Yes, match it', style: 'primary', open: 'replace:accountingZohoBooksBankLineDone' }, { label: 'Back to change it', style: 'ghost', open: 'replace:accountingZohoBooksBankLine' } ] }
   ]
 });
 
 BB.screen('accountingZohoBooksBankLineCatCheck', {
   title: 'Money in',
+  large: true,
   body: [
     { t: 'card', title: 'NEFT PATEL HOMES', text: '21 Dec 2026 · HDFC Current', value: 'Money in ₹420.00' },
     { t: 'section', title: 'Check it before it goes to Zoho Books' },
     { t: 'text', text: 'I\'ll record the whole line from 21 Dec 2026 in your Zoho Books as a customer payment:' },
     { t: 'rows', items: [ { title: '₹420.00 received from Patel Homes into HDFC Current' } ] },
-    { t: 'text', muted: true, text: 'This notes it in Zoho Books; it moves no money.' }
-  ],
-  footer: [
-    { label: 'Yes, record it', style: 'primary', open: 'replace:accountingZohoBooksBankLineDone' },
-    { label: 'Back to change it', style: 'quiet', open: 'replace:accountingZohoBooksBankLine' }
+    { t: 'text', muted: true, text: 'This notes it in Zoho Books; it moves no money.' },
+    // XeroButtons: inline at the end of the form, right-aligned (not a pinned footer).
+    { t: 'buttons', align: 'end', items: [ { label: 'Yes, record it', style: 'primary', open: 'replace:accountingZohoBooksBankLineDone' }, { label: 'Back to change it', style: 'ghost', open: 'replace:accountingZohoBooksBankLine' } ] }
   ]
 });
 
 BB.screen('accountingZohoBooksBankLineDone', {
   title: 'Money in',
   body: [
-    { t: 'text', text: 'Matched in your Zoho Books.' },
-    { t: 'buttons', items: [
+    // ZohoWriteDone: a flat card with a brand check and the note, then the buttons at the end.
+    { t: 'note', tone: 'neutral', icon: 'check', iconTone: 'brand', text: 'Matched in your Zoho Books.' },
+    { t: 'buttons', align: 'end', items: [
       { label: 'Open in Zoho', style: 'link', icon: 'arrow-up-right', open: 'toast:Opens Zoho Books in the browser' },
       { label: 'Back to the lines', style: 'primary', open: 'back' }
     ] }
@@ -9730,39 +9842,38 @@ BB.screen('accountingZohoBooksBankLineDone', {
 
 BB.screen('accountingZohoBooksBankLineOutCheck', {
   title: 'Money out',
+  large: true,
   body: [
     { t: 'card', title: 'NEFT MUMBAI FLOUR MILLS', text: '19 Dec 2026 · HDFC Current', value: 'Money out ₹6,400.00' },
     { t: 'section', title: 'Check it before it goes to Zoho Books' },
     { t: 'text', text: 'I\'ll match the ₹6,400.00 line from 19 Dec 2026 and record in your Zoho Books:' },
     { t: 'rows', items: [ { title: '₹6,400.00 paid on MFM-2291 (Mumbai Flour Mills)' } ] },
-    { t: 'text', muted: true, text: 'This notes it in Zoho Books; it moves no money.' }
-  ],
-  footer: [
-    { label: 'Yes, match it', style: 'primary', open: 'replace:accountingZohoBooksBankLineOutDone' },
-    { label: 'Back to change it', style: 'quiet', open: 'replace:accountingZohoBooksBankLineOut' }
+    { t: 'text', muted: true, text: 'This notes it in Zoho Books; it moves no money.' },
+    // XeroButtons: inline at the end of the form, right-aligned (not a pinned footer).
+    { t: 'buttons', align: 'end', items: [ { label: 'Yes, match it', style: 'primary', open: 'replace:accountingZohoBooksBankLineOutDone' }, { label: 'Back to change it', style: 'ghost', open: 'replace:accountingZohoBooksBankLineOut' } ] }
   ]
 });
 
 BB.screen('accountingZohoBooksBankLineOutCatCheck', {
   title: 'Money out',
+  large: true,
   body: [
     { t: 'card', title: 'NEFT MUMBAI FLOUR MILLS', text: '19 Dec 2026 · HDFC Current', value: 'Money out ₹6,400.00' },
     { t: 'section', title: 'Check it before it goes to Zoho Books' },
     { t: 'text', text: 'I\'ll record the whole line from 19 Dec 2026 in your Zoho Books as a supplier payment:' },
     { t: 'rows', items: [ { title: '₹6,400.00 paid to Mumbai Flour Mills from HDFC Current' } ] },
-    { t: 'text', muted: true, text: 'This notes it in Zoho Books; it moves no money.' }
-  ],
-  footer: [
-    { label: 'Yes, record it', style: 'primary', open: 'replace:accountingZohoBooksBankLineOutDone' },
-    { label: 'Back to change it', style: 'quiet', open: 'replace:accountingZohoBooksBankLineOut' }
+    { t: 'text', muted: true, text: 'This notes it in Zoho Books; it moves no money.' },
+    // XeroButtons: inline at the end of the form, right-aligned (not a pinned footer).
+    { t: 'buttons', align: 'end', items: [ { label: 'Yes, record it', style: 'primary', open: 'replace:accountingZohoBooksBankLineOutDone' }, { label: 'Back to change it', style: 'ghost', open: 'replace:accountingZohoBooksBankLineOut' } ] }
   ]
 });
 
 BB.screen('accountingZohoBooksBankLineOutDone', {
   title: 'Money out',
   body: [
-    { t: 'text', text: 'Matched in your Zoho Books.' },
-    { t: 'buttons', items: [
+    // ZohoWriteDone: a flat card with a brand check and the note, then the buttons at the end.
+    { t: 'note', tone: 'neutral', icon: 'check', iconTone: 'brand', text: 'Matched in your Zoho Books.' },
+    { t: 'buttons', align: 'end', items: [
       { label: 'Open in Zoho', style: 'link', icon: 'arrow-up-right', open: 'toast:Opens Zoho Books in the browser' },
       { label: 'Back to the lines', style: 'primary', open: 'back' }
     ] }

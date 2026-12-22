@@ -94,11 +94,86 @@
     clearTimeout(toast.t); toast.t = setTimeout(function () { el.className = ''; }, 1800);
   }
 
+  /* ---------- Back / close controls drawn by the designs ----------
+     Many designs draw the back arrow as a bare icon (no "Back" word), some with a handler that only says
+     "Back to …", some with none. A tap on any back arrow, close X, "Back" word or the design's own scrim:
+     the design goes first (it may close its own sheet or leave an in-page sub-screen); if that changed
+     nothing, the page goes back in the shell, as the app would. */
+  var BACK_LABEL = /^(back|go back|close|back to\b.*)$/i;
+  var BACK_ICON = [
+    /M15 ?6l-6 6 6 6/i, /M15 ?18l-6-6 6-6/i, /m15 18-6-6 6-6/i, /15 18 9 12 15 6/,  // chevron left
+    /M19 12H5/i, /M11 ?6l-6 6 6 6/i, /m12 19-7-7 7-7/i,                             // arrow left
+    /M18 6L?6 18/i, /M6 6l12 12/i, /m6 6 12 12/i, /m18 6-12 12/i                     // close X
+  ];
+  function isBackIcon(svg) {
+    var d = Array.prototype.map.call(svg.querySelectorAll('path,polyline,line'), function (p) {
+      return p.getAttribute('d') || p.getAttribute('points') || [p.getAttribute('x1'), p.getAttribute('y1'), p.getAttribute('x2'), p.getAttribute('y2')].join(' ');
+    }).join(' ').replace(/,/g, ' ').replace(/\s+/g, ' ');
+    for (var i = 0; i < BACK_ICON.length; i++) if (BACK_ICON[i].test(d)) return true;
+    return false;
+  }
+  /* The back / close control a tap landed in, or null. Stops at anything labelled or worded otherwise. */
+  function backControl(t) {
+    var el = t && t.nodeType === 1 ? t : t && t.parentElement, hops = 0;
+    if (el && el.closest && el.closest('label,form,[role=search]')) return null;   // a clear-search X is not back
+    while (el && el !== document.body && el.id !== 'app' && hops < 6) {
+      if (el.hasAttribute('data-a')) return null;                       // bell, home, comm, me: handled below
+      if (el.classList.contains('scrim')) return el;                    // the design's own scrim
+      var lab = (el.getAttribute('aria-label') || el.getAttribute('title') || '').trim();
+      if (lab) return BACK_LABEL.test(lab) ? el : null;                 // labelled Search, Menu, Profile…: not back
+      if (el.tagName === 'INPUT' || el.tagName === 'TEXTAREA' || el.tagName === 'SELECT') return null;
+      var txt = (el.textContent || '').replace(/\s+/g, ' ').trim();
+      if (/^back$/i.test(txt)) return el;
+      if (txt || el.querySelector('img,input')) return null;            // words, avatars, fields: not a bare icon
+      var own = el.tagName.toLowerCase() === 'svg', svg = own ? el : el.querySelector('svg');
+      if (svg && (own || el.querySelectorAll('svg').length === 1) && isBackIcon(svg)) return el;
+      el = el.parentElement; hops++;
+    }
+    return null;
+  }
+  /* A tap just beside a bare back arrow (on its row, not on another control) counts as on it: a finger is wider than 22 px. */
+  function nearBackIcon(t, x, y) {
+    if (!t || !t.querySelectorAll || t.closest('button,a,input,[role=button],[data-dch],[data-a]')) return null;
+    var svgs = t.querySelectorAll('svg');
+    for (var i = 0; i < svgs.length; i++) {
+      var b = svgs[i].getBoundingClientRect();
+      if (b.width && b.left < 80 && x >= b.left - 14 && x <= b.right + 14 && y >= b.top - 14 && y <= b.bottom + 14 && isBackIcon(svgs[i])) return svgs[i];
+    }
+    return null;
+  }
+  var backTap = false, inst0 = null, startKey = null;
+  /* State of the design, leaving out search / filter words (a list's own back may clear those). */
+  function stateKey() {
+    var dc = inst0 || window.__dc, s = dc && dc.state, o = {};
+    try {
+      if (s && typeof s === 'object') { for (var k in s) if (!/^(q|query|search|typed|cat|grp|group|filter|sort|toast|toastText)$/.test(k)) o[k] = s[k]; return JSON.stringify(o); }
+    } catch (x) {}
+    var r = document.getElementById('app'); return r ? r.innerHTML : '';
+  }
+  document.addEventListener('click', function (e) {
+    if (leaving || cur === 'home') return;                              // Home is the base: its top-left icon is the design's own (menu)
+    var bc = backControl(e.target) || nearBackIcon(e.target, e.clientX, e.clientY); if (!bc) return;
+    e.bbBack = true;
+    var before = stateKey();
+    /* At the page's first state there is nothing of the design's own to close: back leaves the page,
+       even when the design's handler would open something (a list behind a calculator, a menu). */
+    var atStart = startKey !== null && before === startKey;
+    backTap = true;
+    setTimeout(function () {                                            // after the design's handler and its re-draw
+      backTap = false;
+      if (leaving) return;
+      if (!atStart && stateKey() !== before) return;                    // the design closed its own sheet / sub-screen
+      back();
+    }, 0);
+  }, true);
+
   window.NAV = {
     attach: function (inst) {
+      inst0 = inst; startKey = stateKey();
       var orig = inst.say ? inst.say.bind(inst) : null;
       inst.say = function (m) {
         var t = String(m || '');
+        if (backTap && /^(back|close)\b/i.test(t)) return;               // the back tap is handled above
         for (var i = 0; i < MSG.length; i++) if (MSG[i][0].test(t)) { if (MSG[i][1]()) return; }
         if (P && P.say(t)) { saidAt = Date.now(); return; }
         if (orig) orig(m); else toast(t);
@@ -108,7 +183,7 @@
   };
 
   document.addEventListener('click', function (e) {
-    if (leaving) return;
+    if (leaving || e.bbBack) return;
     if (P && Date.now() - saidAt < 300) return;
     if (e.target.classList && (e.target.classList.contains('dim') || e.target.classList.contains('home'))) { back(); return; }
     var a = e.target.closest && e.target.closest('[data-a]');
